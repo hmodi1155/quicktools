@@ -105,6 +105,10 @@ function phraseMap(locale) {
     map[tool.name] = translated[0];
     map[tool.desc] = translated[1];
     if (tool.intro) map[tool.intro] = translated[1];
+    /* HTML escapes ampersands and quotes in page copy and metadata. */
+    map[esc(tool.name)] = esc(translated[0]);
+    map[esc(tool.desc)] = esc(translated[1]);
+    if (tool.intro) map[esc(tool.intro)] = esc(translated[1]);
   }
 
   /* Common editorial labels on every tool detail page. */
