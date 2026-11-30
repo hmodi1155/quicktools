@@ -15,6 +15,7 @@
 const fs = require("fs");
 const path = require("path");
 const load = require("../scripts/load.js");
+const contentTranslations = require("../content-translations.js");
 const browserTests = require("./browser.js");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -140,6 +141,21 @@ check("every tool has a known category and a render function", () => {
   return Object.keys(cats).length + " categories";
 });
 
+check("Arabic editorial translations cover every public tool", () => {
+  const catalog = contentTranslations.ar || {};
+  const missing = tools.filter((tool) => {
+    const source = content[tool.id];
+    const target = catalog[tool.id];
+    if (!source || !target || !Array.isArray(target.how)) return true;
+    if (target.how.length !== String(source.how).split("|").length) return true;
+    if (!["who", "ex", "lim"].every((key) => typeof target[key] === "string" && target[key].length > 20)) return true;
+    if (!Array.isArray(target.faq) || target.faq.length !== source.faq.length) return true;
+    return target.faq.some((pair) => !Array.isArray(pair) || pair.length !== 2 || !pair[0] || !pair[1]);
+  });
+  assert(missing.length === 0, "missing or incomplete Arabic editorial translations: " + missing.map((tool) => tool.id).join(", "));
+  return Object.keys(catalog).length + " complete tool articles";
+});
+
 check("every tool has unique editorial content", () => {
   for (const tool of tools) {
     const item = content[tool.id];
@@ -149,6 +165,21 @@ check("every tool has unique editorial content", () => {
     item.faq.forEach((pair) => assert(Array.isArray(pair) && pair.length === 2 && pair[0] && pair[1], tool.id + " has a malformed FAQ pair"));
   }
   return Object.keys(content).length + " entries";
+});
+
+check("Arabic tool pages display translated editorial content", () => {
+  const missing = [];
+  for (const tool of tools) {
+    const file = "ar/tools/" + tool.id + "/index.html";
+    assert(exists(file), "missing Arabic route: " + file);
+    const html = read(file);
+    const translated = (contentTranslations.ar || {})[tool.id];
+    if (!html.includes("طريقة الاستخدام")) missing.push(tool.id + ": heading");
+    if (translated && translated.how && translated.how[0] && !html.includes(translated.how[0])) missing.push(tool.id + ": first step");
+    if (translated && translated.who && !html.includes(translated.who)) missing.push(tool.id + ": audience");
+  }
+  assert(missing.length === 0, missing.slice(0, 12).join("; "));
+  return tools.length + " localized detail pages";
 });
 
 check("related tool links point to real tools", () => {
