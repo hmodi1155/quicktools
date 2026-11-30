@@ -337,7 +337,7 @@ function localize(html, locale, rel) {
     )
     .replace(
       /<meta name="robots" content="[^"]*">/,
-      '<meta name="robots" content="' + (QT_SEO_LOCALE_ORDER.includes(locale) ? "index,follow,max-image-preview:large,max-snippet:-1" : "noindex,follow") + '">'
+      '<meta name="robots" content="' + (rel !== "404.html" && QT_SEO_LOCALE_ORDER.includes(locale) ? "index,follow,max-image-preview:large,max-snippet:-1" : "noindex,follow") + '">'
     )
     .replace(
       /<link rel="canonical" href="[^"]*">/,
@@ -448,7 +448,7 @@ function localize(html, locale, rel) {
       const nodes = Array.isArray(data) ? data : [data];
       nodes.forEach(function (node) {
         if (!node || typeof node !== "object") return;
-        if (node.inLanguage) node.inLanguage = locale;
+        if (node.inLanguage || (toolRoute && node["@type"] === "WebApplication")) node.inLanguage = locale;
         if (node["@type"] === "WebSite" && rel === "index.html") {
           node.description = l.homeDesc;
           node.url = urlFor(locale, rel);
