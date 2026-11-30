@@ -103,7 +103,7 @@ check("all literal form labels have Arabic translations", () => {
   const missing = [];
   for (const file of sourceFiles) {
     const source = read(file);
-    const labels = /\\b(?:F|btn|ck|radioGroup)\\(\\s*(["'])(.*?)\\1/g;
+    const labels = /\b(?:F|btn|ck|radioGroup)\(\s*(["'])(.*?)\1/g;
     for (const match of source.matchAll(labels)) {
       const phrase = match[2];
       if (/[A-Za-z]/.test(phrase) && !Object.prototype.hasOwnProperty.call(ui, phrase)) {
