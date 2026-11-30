@@ -294,11 +294,11 @@ function phraseMap(locale) {
 }
 
 function clampText(value, max) {
-  const text = String(value || "").replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim();
+  const text = String(value || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   if (text.length <= max) return text;
   const cut = text.slice(0, max - 1);
   const space = cut.lastIndexOf(" ");
-  return (space > max * 0.55 ? cut.slice(0, space) : cut).replace(/[,;:.\\-–—]$/, "") + "…";
+  return (space > max * 0.55 ? cut.slice(0, space) : cut).replace(/[,;:.\-–—]$/, "") + "…";
 }
 
 function renderArabicPage(html) {
@@ -323,12 +323,12 @@ function localize(html, locale, rel) {
     QT_SEO_LOCALE_ORDER.map(code =>
       '<link rel="alternate" hreflang="' + code + '" href="' +
       esc(urlFor(code, rel)) + '">'
-    ).join("\\n") +
+    ).join("\n") +
     '<link rel="alternate" hreflang="x-default" href="' +
     esc(urlFor("en", rel)) + '">';
 
   let out = html
-    .replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]*">\\n?/g, "")
+    .replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]*">\n?/g, "")
     .replace(
       /<html lang="en" dir="ltr" class="no-js" data-locale="en" data-root="[^"]*">/,
       '<html lang="' + esc(locale) + '" dir="' + esc(l.dir) +
@@ -341,7 +341,7 @@ function localize(html, locale, rel) {
     )
     .replace(
       /<link rel="canonical" href="[^"]*">/,
-      '<link rel="canonical" href="' + esc(canonical) + '">' + "\\n" + alternates
+      '<link rel="canonical" href="' + esc(canonical) + '">' + "\n" + alternates
     )
     .replace(
       /<meta property="og:url" content="[^"]*">/,
@@ -349,7 +349,7 @@ function localize(html, locale, rel) {
     );
 
   /* Apply page-specific editorial text before shared phrase replacements. */
-  const editorialRoute = /^tools\\/([^/]+)\\/index\\.html$/.exec(rel);
+  const editorialRoute = /^tools\/([^/]+)\/index\.html$/.exec(rel);
   const toolRoute = editorialRoute;
   if (editorialRoute) {
     const id = editorialRoute[1];
@@ -398,13 +398,13 @@ function localize(html, locale, rel) {
       const title = localizedTool[0] + " | QuickTools";
       const description = localizedTool[1];
       out = out
-        .replace(/<title>[\\s\\S]*?<\\/title>/, "<title>" + esc(title) + "</title>")
+        .replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(title) + "</title>")
         .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(description) + '">')
         .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(title) + '">')
         .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(description) + '">')
         .replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="' + esc(title) + '">')
         .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(description) + '">')
-        .replace(/(<p class="lede">)[\\s\\S]*?(<\\/p>)/, "$1" + esc(description) + "$2");
+        .replace(/(<p class="lede">)[\s\S]*?(<\/p>)/, "$1" + esc(description) + "$2");
     }
   }
 
@@ -412,7 +412,7 @@ function localize(html, locale, rel) {
   if (rel === "index.html") {
     const title = l.homeTitle + " | QuickTools";
     out = out
-      .replace(/<title>[\\s\\S]*?<\\/title>/, "<title>" + esc(title) + "</title>")
+      .replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(title) + "</title>")
       .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(l.homeDesc) + '">')
       .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(title) + '">')
       .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(l.homeDesc) + '">')
@@ -421,7 +421,7 @@ function localize(html, locale, rel) {
   }
 
   /* Use the original Arabic static-page copy on the dedicated /ar/ routes. */
-  const staticRoute = /^pages\\/([^/]+)\\/index\\.html$/.exec(rel);
+  const staticRoute = /^pages\/([^/]+)\/index\.html$/.exec(rel);
   if (locale === "ar" && staticRoute) {
     const entry = sourceRegistry.pages && sourceRegistry.pages[staticRoute[1]];
     if (Array.isArray(entry) && entry.length >= 2) {
@@ -429,9 +429,9 @@ function localize(html, locale, rel) {
       const body = renderArabicPage(entry[1]);
       const description = clampText(body, 158);
       out = out
-        .replace(/<title>[\\s\\S]*?<\\/title>/, "<title>" + esc(title) + "</title>")
-        .replace(/<h1>[\\s\\S]*?<\\/h1>/, "<h1>" + esc(entry[0]) + "</h1>")
-        .replace(/<article class="prose">[\\s\\S]*?<\\/article>/, '<article class="prose">' + body + "</article>")
+        .replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(title) + "</title>")
+        .replace(/<h1>[\s\S]*?<\/h1>/, "<h1>" + esc(entry[0]) + "</h1>")
+        .replace(/<article class="prose">[\s\S]*?<\/article>/, '<article class="prose">' + body + "</article>")
         .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(description) + '">')
         .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(title) + '">')
         .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(description) + '">')
@@ -442,7 +442,7 @@ function localize(html, locale, rel) {
 
   /* Match structured-data language, URL and localized tool content to the HTML. */
   const editorialForSchema = toolRoute && ((CONTENT_TRANSLATIONS[locale] || {})[toolRoute[1]]);
-  out = out.replace(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/g, function (whole, raw) {
+  out = out.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, function (whole, raw) {
     try {
       const data = JSON.parse(raw);
       const nodes = Array.isArray(data) ? data : [data];
