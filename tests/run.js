@@ -16,6 +16,7 @@ const fs = require("fs");
 const path = require("path");
 const load = require("../scripts/load.js");
 const contentTranslations = require("../content-translations.js");
+const { QT_LOCALE_ORDER } = require("../locales.js");
 const browserTests = require("./browser.js");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -281,10 +282,19 @@ check("sitemap and robots are consistent", () => {
   assert(sitemap.indexOf("<urlset") !== -1, "sitemap has no urlset");
   const locs = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)).map((match) => match[1]);
   const expected = 1 + tools.length + catKeys.length + 1 + Object.keys(pages).length;
-  assert(locs.length === expected, locs.length + " URLs instead of " + expected);
+  const expectedWithLocales = expected * (QT_LOCALE_ORDER.length + 1);
+  assert(locs.length === expectedWithLocales, locs.length + " URLs instead of " + expectedWithLocales);
   assert(new Set(locs).size === locs.length, "duplicate URLs in sitemap");
   for (const loc of locs) assert(/^https:\/\//.test(loc), "non-absolute URL: " + loc);
-  for (const tool of tools) assert(locs.some((loc) => loc.endsWith("/tools/" + tool.id + "/")), "sitemap misses " + tool.id);
+  for (const tool of tools) {
+    assert(locs.some((loc) => loc.endsWith("/tools/" + tool.id + "/")), "sitemap misses " + tool.id);
+    for (const locale of QT_LOCALE_ORDER) {
+      assert(
+        locs.some((loc) => loc.includes("/" + locale + "/tools/" + tool.id + "/")),
+        "sitemap misses " + locale + " translation of " + tool.id
+      );
+    }
+  }
   const robots = read("robots.txt");
   assert(/Sitemap: https:\/\//.test(robots), "robots.txt has no sitemap line");
   return locs.length + " URLs";
