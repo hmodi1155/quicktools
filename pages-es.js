@@ -21,7 +21,7 @@ window.QT_PAGES_ES = {
     "<h2>Informar de un problema</h2>",
     "<p>Para ayudarnos a investigar, indica el nombre de la herramienta, el navegador, el sistema operativo, los pasos que provocaron el problema y el resultado que esperabas. Si el problema afecta a un archivo, describe su tipo y tamaño en lugar de enviarlo.</p>",
     "<h2>Sugerir una herramienta</h2>",
-    "<p>欢迎cemos sugerencias. Explica qué tarea necesitas resolver y qué resultado esperas; así podremos valorar mejor la utilidad de la propuesta.</p>",
+    "<p>Agradecemos tus sugerencias. Explica qué tarea necesitas resolver y qué resultado esperas; así podremos valorar mejor la utilidad de la propuesta.</p>",
     "<h2>Privacidad del correo</h2>",
     "<p>Si nos escribes, utilizaremos tu mensaje para responder a la consulta. No envíes contraseñas, claves privadas, documentos de identidad ni archivos confidenciales.</p>"
   ].join("")],
