@@ -1,0 +1,453 @@
+#!/usr/bin/env node
+/*!
+ * QuickTools test suite.
+ *
+ * Run after `node build.js`:
+ *   node tests/run.js
+ *   node tests/run.js --no-browser
+ *
+ * The browser phase opens every generated page in headless Edge or Chrome and
+ * checks that the tool actually rendered. If no browser is installed the phase
+ * is skipped with a warning instead of failing the build.
+ */
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+const load = require("../scripts/load.js");
+const browserTests = require("./browser.js");
+
+const ROOT = path.resolve(__dirname, "..");
+const args = process.argv.slice(2);
+const NO_BROWSER = args.indexOf("--no-browser") !== -1;
+
+let passed = 0;
+const failed = [];
+const warnings = [];
+
+function check(name, fn) {
+  try {
+    const note = fn();
+    passed += 1;
+    console.log("  ok   " + name + (note ? " — " + note : ""));
+  } catch (err) {
+    failed.push({ name, message: err.message });
+    console.log("  FAIL " + name + " — " + err.message);
+  }
+}
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+function read(file) {
+  return fs.readFileSync(path.join(ROOT, file), "utf8");
+}
+
+function exists(file) {
+  return fs.existsSync(path.join(ROOT, file));
+}
+
+function textOf(html) {
+  return String(html || "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+}
+
+/* URLs the browser actually loads. Canonical/alternate links are metadata, not requests. */
+function resourceUrls(html) {
+  const urls = [];
+  for (const match of html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)) urls.push(match[1]);
+  for (const match of html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)) urls.push(match[1]);
+  for (const match of html.matchAll(/<link\b[^>]*\bhref="([^"]+)"/g)) {
+    if (/\brel="(?:canonical|alternate)"/.test(match[0])) continue;
+    urls.push(match[1]);
+  }
+  return urls;
+}
+
+/* ------------------------------------------------------------------ *
+ * 1. Registry and editorial data
+ * ------------------------------------------------------------------ */
+console.log("\nQuickTools tests\n");
+console.log("[1/6] Registry and content");
+
+const registry = load(ROOT);
+const tools = registry.tools.filter((tool) => tool.status !== "draft" && tool.status !== "hidden");
+const cats = registry.catInfo;
+const content = registry.content;
+const pages = registry.pages;
+
+check("all source modules load", () => {
+  assert(registry.missing.length === 0, "missing: " + registry.missing.join(", "));
+  return registry.missing.length + " missing";
+});
+
+check("tool registry has entries", () => {
+  assert(tools.length >= 34, "expected at least the 34 original tools, found " + tools.length);
+  return tools.length + " tools";
+});
+
+check("tool ids are unique and URL safe", () => {
+  const ids = tools.map((tool) => tool.id);
+  assert(new Set(ids).size === ids.length, "duplicate ids");
+  const bad = ids.filter((id) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id));
+  assert(bad.length === 0, "bad ids: " + bad.join(", "));
+  return ids.length + " ids";
+});
+
+check("every tool has a known category and a render function", () => {
+  for (const tool of tools) {
+    assert(cats[tool.cat], tool.id + " uses unknown category " + tool.cat);
+    assert(typeof tool.render === "function", tool.id + " has no render function");
+    assert(tool.name && tool.desc && tool.intro, tool.id + " is missing name, desc or intro");
+  }
+  return Object.keys(cats).length + " categories";
+});
+
+check("every tool has unique editorial content", () => {
+  for (const tool of tools) {
+    const item = content[tool.id];
+    assert(item, "missing content for " + tool.id);
+    for (const key of ["how", "who", "ex", "lim"]) assert(item[key] && item[key].length > 20, tool.id + " content." + key + " is too short");
+    assert(Array.isArray(item.faq) && item.faq.length >= 1, tool.id + " has no FAQ");
+    item.faq.forEach((pair) => assert(Array.isArray(pair) && pair.length === 2 && pair[0] && pair[1], tool.id + " has a malformed FAQ pair"));
+  }
+  return Object.keys(content).length + " entries";
+});
+
+check("related tool links point to real tools", () => {
+  const ids = new Set(tools.map((tool) => tool.id));
+  for (const tool of tools) {
+    for (const related of tool.related || []) {
+      assert(ids.has(related), tool.id + " → " + related + " does not exist");
+      assert(related !== tool.id, tool.id + " links to itself");
+    }
+  }
+  return "ok";
+});
+
+check("static page definitions are valid", () => {
+  const keys = Object.keys(pages);
+  assert(keys.length >= 8, "expected at least 8 static pages, found " + keys.length);
+  for (const key of keys) {
+    assert(Array.isArray(pages[key]) && pages[key].length === 2, key + " is not [title, html]");
+  }
+  return keys.length + " pages";
+});
+
+/* ------------------------------------------------------------------ *
+ * 2. Generated files
+ * ------------------------------------------------------------------ */
+console.log("\n[2/6] Generated files");
+
+const catKeys = Object.keys(cats).filter((key) => tools.some((tool) => tool.cat === key));
+
+check("home page exists with every tool card", () => {
+  assert(exists("index.html"), "index.html is missing — run node build.js first");
+  const html = read("index.html");
+  const cards = (html.match(/data-tool-card/g) || []).length;
+  assert(cards === tools.length, cards + " cards instead of " + tools.length);
+  assert(html.indexOf('id="tool-search"') !== -1, "search input is missing");
+  return cards + " cards";
+});
+
+check("every tool page exists", () => {
+  const missing = tools.filter((tool) => !exists("tools/" + tool.id + "/index.html"));
+  assert(missing.length === 0, "missing: " + missing.map((tool) => tool.id).join(", "));
+  return tools.length + " pages";
+});
+
+check("every category page exists", () => {
+  for (const key of catKeys) assert(exists("categories/" + key + "/index.html"), "missing category " + key);
+  assert(exists("categories/index.html"), "missing categories index");
+  return catKeys.length + " categories";
+});
+
+check("every static page exists", () => {
+  for (const key of Object.keys(pages)) assert(exists("pages/" + key + "/index.html"), "missing page " + key);
+  return Object.keys(pages).length + " pages";
+});
+
+check("supporting files exist", () => {
+  for (const file of ["404.html", "robots.txt", "manifest.webmanifest", ".nojekyll", "assets/favicon.svg", "assets/icon.svg", "assets/og.png"]) {
+    assert(exists(file), "missing " + file);
+  }
+  const manifest = JSON.parse(read("manifest.webmanifest"));
+  assert(manifest.name && manifest.start_url && manifest.icons.length, "manifest is incomplete");
+  assert(fs.statSync(path.join(ROOT, "assets/og.png")).size > 10000, "og.png looks empty");
+  return "ok";
+});
+
+check("vendored PDF and QR engines are present", () => {
+  for (const file of ["assets/vendor/pdf-lib.min.js", "assets/vendor/qrcode.js"]) {
+    assert(exists(file), "missing " + file);
+    assert(fs.statSync(path.join(ROOT, file)).size > 20000, file + " looks truncated");
+  }
+  assert(exists("assets/vendor/pdf-lib.LICENSE.md"), "pdf-lib licence is missing");
+  assert(exists("assets/vendor/qrcode.LICENSE.txt"), "qrcode licence is missing");
+  return "pdf-lib + qrcode-generator";
+});
+
+check("vendored engines expose their APIs", () => {
+  const PDFLib = require(path.join(ROOT, "assets", "vendor", "pdf-lib.min.js"));
+  assert(typeof PDFLib.PDFDocument === "function" && typeof PDFLib.PDFDocument.create === "function", "pdf-lib API is missing");
+  const qrcode = require(path.join(ROOT, "assets", "vendor", "qrcode.js"));
+  const qr = qrcode(0, "M");
+  qr.addData("QuickTools");
+  qr.make();
+  assert(qr.getModuleCount() > 0, "qrcode-generator returned no modules");
+  return "PDFDocument.create + qrcode modules";
+});
+
+check("sitemap and robots are consistent", () => {
+  if (!exists("sitemap.xml")) {
+    warnings.push("sitemap.xml is absent because site.json baseUrl is empty; the GitHub Actions build generates it from GITHUB_REPOSITORY");
+    return "skipped (no base URL)";
+  }
+  const sitemap = read("sitemap.xml");
+  assert(sitemap.indexOf("<urlset") !== -1, "sitemap has no urlset");
+  const locs = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)).map((match) => match[1]);
+  const expected = 1 + tools.length + catKeys.length + 1 + Object.keys(pages).length;
+  assert(locs.length === expected, locs.length + " URLs instead of " + expected);
+  assert(new Set(locs).size === locs.length, "duplicate URLs in sitemap");
+  for (const loc of locs) assert(/^https:\/\//.test(loc), "non-absolute URL: " + loc);
+  for (const tool of tools) assert(locs.some((loc) => loc.endsWith("/tools/" + tool.id + "/")), "sitemap misses " + tool.id);
+  const robots = read("robots.txt");
+  assert(/Sitemap: https:\/\//.test(robots), "robots.txt has no sitemap line");
+  return locs.length + " URLs";
+});
+
+/* ------------------------------------------------------------------ *
+ * 3. HTML, SEO and structured data
+ * ------------------------------------------------------------------ */
+console.log("\n[3/6] HTML and SEO");
+
+const htmlPages = [
+  { file: "index.html", label: "home", canonical: true },
+  ...tools.map((tool) => ({ file: "tools/" + tool.id + "/index.html", label: tool.id, canonical: true, tool })),
+  ...catKeys.map((key) => ({ file: "categories/" + key + "/index.html", label: "category:" + key, canonical: true })),
+  { file: "categories/index.html", label: "categories", canonical: true },
+  ...Object.keys(pages).map((key) => ({ file: "pages/" + key + "/index.html", label: "page:" + key, canonical: true }))
+];
+
+check("every page has a title, description, canonical and one h1", () => {
+  const problems = [];
+  for (const page of htmlPages) {
+    const html = read(page.file);
+    const title = /<title>([\s\S]*?)<\/title>/.exec(html);
+    const desc = /<meta name="description" content="([^"]*)">/.exec(html);
+    const h1s = html.match(/<h1\b/g) || [];
+    if (!title || textOf(title[1]).length < 12) problems.push(page.label + ": weak title");
+    if (title && textOf(title[1]).length > 90) problems.push(page.label + ": title is " + textOf(title[1]).length + " characters");
+    if (!desc || textOf(desc[1]).length < 50) problems.push(page.label + ": weak description");
+    if (desc && textOf(desc[1]).length > 180) problems.push(page.label + ": description is " + textOf(desc[1]).length + " characters");
+    if (page.canonical && html.indexOf('rel="canonical"') === -1) problems.push(page.label + ": no canonical");
+    if (h1s.length !== 1) problems.push(page.label + ": " + h1s.length + " h1 elements");
+  }
+  assert(problems.length === 0, problems.slice(0, 8).join("; ") + (problems.length > 8 ? " (+" + (problems.length - 8) + ")" : ""));
+  return htmlPages.length + " pages";
+});
+
+check("structured data is valid JSON-LD", () => {
+  let blocks = 0;
+  const problems = [];
+  for (const page of htmlPages) {
+    const html = read(page.file);
+    const matches = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g));
+    if (!matches.length) problems.push(page.label + ": no JSON-LD");
+    for (const match of matches) {
+      try {
+        const data = JSON.parse(match[1]);
+        if (!data["@context"] || !data["@type"]) problems.push(page.label + ": JSON-LD lacks @context/@type");
+        blocks += 1;
+      } catch (err) {
+        problems.push(page.label + ": invalid JSON-LD (" + err.message + ")");
+      }
+    }
+  }
+  assert(problems.length === 0, problems.slice(0, 6).join("; "));
+  return blocks + " blocks";
+});
+
+check("tool pages carry the right schema and mount point", () => {
+  const problems = [];
+  for (const tool of tools) {
+    const html = read("tools/" + tool.id + "/index.html");
+    if (html.indexOf('data-tool="' + tool.id + '"') === -1) problems.push(tool.id + ": missing data-tool");
+    if (html.indexOf('"@type":"WebApplication"') === -1) problems.push(tool.id + ": missing WebApplication");
+    if (html.indexOf('"@type":"HowTo"') === -1) problems.push(tool.id + ": missing HowTo");
+    if (html.indexOf('"@type":"FAQPage"') === -1) problems.push(tool.id + ": missing FAQPage");
+    if (html.indexOf('id="tool-mount"') === -1) problems.push(tool.id + ": missing tool mount");
+    const origin = registry.origin[tool.id];
+    if (html.indexOf(origin) === -1) problems.push(tool.id + ": does not load " + origin);
+  }
+  assert(problems.length === 0, problems.slice(0, 8).join("; "));
+  return tools.length + " pages";
+});
+
+check("every page declares the CSP and loads only local resources", () => {
+  const problems = [];
+  for (const page of htmlPages) {
+    const html = read(page.file);
+    if (html.indexOf("Content-Security-Policy") === -1) problems.push(page.label + ": no CSP");
+    const resources = resourceUrls(html);
+    for (const url of resources) {
+      if (/^(https?:)?\/\//i.test(url)) problems.push(page.label + ": external resource " + url);
+    }
+    const inline = Array.from(html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g));
+    if (inline.length) problems.push(page.label + ": inline script");
+  }
+  assert(problems.length === 0, problems.slice(0, 6).join("; "));
+  return htmlPages.length + " pages";
+});
+
+check("no unresolved template placeholders remain", () => {
+  const problems = [];
+  for (const page of htmlPages) {
+    if (/\{\{[A-Z_]+\}\}/.test(read(page.file))) problems.push(page.label);
+  }
+  assert(problems.length === 0, "placeholders in " + problems.join(", "));
+  return "clean";
+});
+
+/* ------------------------------------------------------------------ *
+ * 4. Internal links
+ * ------------------------------------------------------------------ */
+console.log("\n[4/6] Internal links");
+
+check("every internal link resolves to a file", () => {
+  const problems = [];
+  let checked = 0;
+  for (const page of htmlPages) {
+    const html = read(page.file);
+    const baseDir = path.dirname(path.join(ROOT, page.file));
+    for (const match of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+      const raw = match[1];
+      if (/^(https?:|mailto:|tel:|data:|blob:|javascript:|\/\/)/i.test(raw)) continue;
+      const clean = raw.split("#")[0].split("?")[0];
+      if (!clean) continue;
+      if (clean.startsWith("/")) {
+        problems.push(page.label + ": root-absolute link " + raw + " breaks on a GitHub Pages subpath");
+        continue;
+      }
+      let target = path.resolve(baseDir, clean);
+      if (clean.endsWith("/") || !path.extname(target)) target = path.join(target, "index.html");
+      checked += 1;
+      if (!fs.existsSync(target)) problems.push(page.label + ": " + raw);
+    }
+  }
+  assert(problems.length === 0, problems.slice(0, 8).join("; "));
+  return checked + " links";
+});
+
+check("tool cards link to the matching tool pages", () => {
+  const html = read("index.html");
+  const missing = tools.filter((tool) => html.indexOf('href="tools/' + tool.id + '/"') === -1);
+  assert(missing.length === 0, "home misses " + missing.map((tool) => tool.id).join(", "));
+  return tools.length + " links";
+});
+
+/* ------------------------------------------------------------------ *
+ * 5. Security and privacy
+ * ------------------------------------------------------------------ */
+console.log("\n[5/6] Security and privacy");
+
+check("no network calls in the runtime", () => {
+  const files = ["registry.js", "tools.js", "tools2.js", "tools3.js", "app.js", "page.js", "ui.js", "theme.js"];
+  const problems = [];
+  for (const file of files) {
+    const code = read(file);
+    if (/\bfetch\s*\(/.test(code)) problems.push(file + ": fetch()");
+    if (/XMLHttpRequest/.test(code)) problems.push(file + ": XMLHttpRequest");
+    if (/new\s+WebSocket/.test(code)) problems.push(file + ": WebSocket");
+    if (/navigator\.sendBeacon/.test(code)) problems.push(file + ": sendBeacon");
+  }
+  assert(problems.length === 0, problems.join(", "));
+  return files.length + " files";
+});
+
+check("no inline event handlers in generated pages", () => {
+  const problems = [];
+  for (const page of htmlPages) {
+    if (/\son(?:click|load|error|change|input|submit|keydown|keyup|mouseover)\s*=/.test(read(page.file))) problems.push(page.label);
+  }
+  assert(problems.length === 0, "inline handlers in " + problems.join(", "));
+  return "clean";
+});
+
+check("the 404 page is noindex and CSP protected", () => {
+  const html = read("404.html");
+  assert(html.indexOf('name="robots" content="noindex') !== -1, "404.html is indexable");
+  assert(html.indexOf("Content-Security-Policy") !== -1, "404.html has no Content-Security-Policy");
+  assert(!/<script\b/i.test(html), "404.html still contains an inline script");
+  return "noindex + CSP";
+});
+
+check("no third-party requests are referenced anywhere", () => {
+  const files = ["index.html", "404.html", ...htmlPages.map((page) => page.file)];
+  const problems = [];
+  for (const file of files) {
+    const html = read(file);
+    for (const url of resourceUrls(html)) if (/^https?:\/\//i.test(url)) problems.push(file + " → " + url);
+  }
+  assert(problems.length === 0, problems.slice(0, 5).join(", "));
+  return "same-origin only";
+});
+
+/* ------------------------------------------------------------------ *
+ * 6. Browser rendering
+ * ------------------------------------------------------------------ */
+console.log("\n[6/6] Browser rendering");
+
+if (NO_BROWSER) {
+  warnings.push("browser phase skipped with --no-browser");
+  console.log("  skip browser phase (--no-browser)");
+} else {
+  const report = browserTests.run({
+    tools,
+    progress(done, total) { console.log("       … " + done + "/" + total + " pages"); }
+  });
+  if (!report.available) {
+    warnings.push("no Edge or Chrome found: browser phase skipped");
+    console.log("  skip no Edge/Chrome found");
+  } else {
+    console.log("  browser: " + report.browser);
+    console.log("  checked: " + report.checked + ", passed: " + report.passed + ", failed: " + report.failed.length);
+    for (const failure of report.failed.slice(0, 20)) console.log("  FAIL " + failure.id + " — " + failure.reason);
+    if (report.failed.length) {
+      failed.push({ name: "browser rendering", message: report.failed.length + " page(s) failed" });
+    } else {
+      passed += 1;
+      console.log("  ok   every tool rendered in a real browser");
+    }
+  }
+}
+
+if (!NO_BROWSER) {
+  const interaction = require("./interaction.js");
+  const result = interaction.run();
+  if (!result.available) {
+    warnings.push("interaction tests skipped: no browser");
+    console.log("  skip interaction tests (no browser)");
+  } else {
+    console.log("  interaction: " + result.summary);
+    for (const row of result.rows) console.log("    " + (row.ok ? "ok  " : "FAIL") + " " + row.id + " — " + row.detail);
+    if (result.ok) {
+      passed += 1;
+      console.log("  ok   five tools responded correctly to real input");
+    } else {
+      failed.push({ name: "interaction tests", message: result.summary });
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Summary
+ * ------------------------------------------------------------------ */
+console.log("\n" + "-".repeat(60));
+for (const warning of warnings) console.log("warning: " + warning);
+if (failed.length) {
+  console.log("FAILED " + failed.length + " check(s), passed " + passed + ":");
+  for (const failure of failed) console.log("  - " + failure.name + ": " + failure.message);
+  process.exit(1);
+}
+console.log("PASS — " + passed + " checks, " + tools.length + " tools, " + htmlPages.length + " HTML pages");
