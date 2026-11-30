@@ -1,0 +1,770 @@
+#!/usr/bin/env node
+/*!
+ * QuickTools static site builder.
+ *
+ * Reads the browser modules (registry, tools, content, pages), validates them,
+ * then writes index.html, tools/<id>/, categories/<category>/, pages/<slug>/,
+ * 404.html, robots.txt, sitemap.xml and the web manifest.
+ *
+ * Usage:
+ *   node build.js
+ *   node build.js --base=https://owner.github.io/repo
+ *
+ * When baseUrl is empty the build still works: canonical links stay relative,
+ * Open Graph URLs are omitted and sitemap.xml is not written, because a sitemap
+ * with relative URLs would be invalid.
+ */
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+const crypto = require("crypto");
+const load = require("./scripts/load.js");
+const localeCatalog = require("./locales.js");
+const LOCALES = localeCatalog.QT_LOCALES;
+const LOCALE_ORDER = localeCatalog.QT_LOCALE_ORDER;
+
+const ROOT = __dirname;
+const SITE_NAME = "QuickTools";
+const BUILD_DATE = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const CSP = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "media-src 'self' blob:",
+  "form-action 'none'",
+  "frame-ancestors 'none'"
+].join("; ");
+
+const LOGO_SVG = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="#fff" stroke="none"/></svg>';
+const SUN_SVG = '<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON_SVG = '<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+const MENU_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+const SEARCH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg>';
+const SHIELD_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.7 7 9 4-1.3 7-4.6 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg>';
+const BOLT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>';
+const DEVICE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>';
+const LOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+
+const CAT_ICON = {
+  text: "🔤", dev: "⚙️", calc: "🧮", conv: "🔁", time: "🕒", design: "🎨",
+  image: "🖼️", pdf: "📄", data: "📊", life: "🧰", productivity: "✅"
+};
+
+const POPULAR = ["word-counter", "json-formatter", "image-tool", "pdf-merge", "percentage-calculator", "qr-code-generator"];
+const HOME_FAQ = [
+  ["Are all the tools free?", "Yes. Every tool is free to use, with no account, no trial and no paywall. There is nothing to install."],
+  ["Are my files uploaded to a server?", "No. Text, images and PDFs are processed by JavaScript in your browser. The PDF and QR engines are served from this site, not from a third-party CDN, and there is no upload endpoint."],
+  ["Do the tools work on a phone or tablet?", "Yes. Every page is responsive and the controls are touch friendly. Very large images may take longer on older phones because all processing happens on the device."],
+  ["Do I need an account?", "No. There is no sign-up, no login and no email required. Preferences such as the theme and favourites are stored only in your browser."],
+  ["Can I use the output commercially?", "The text and files you create are yours to use. Make sure you have the rights to the material you put in, especially images, fonts and documents."],
+  ["Why do the tools need JavaScript?", "All processing happens in your browser, so JavaScript is the engine. Without it the pages remain readable, but the interactive tools cannot run."]
+];
+
+/* ------------------------------------------------------------------ *
+ * Helpers
+ * ------------------------------------------------------------------ */
+function fail(message) {
+  console.error("BUILD ERROR: " + message);
+  process.exitCode = 1;
+  throw new Error(message);
+}
+
+function esc(value) {
+  return String(value == null ? "" : value).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+
+function clamp(value, max) {
+  const text = String(value || "").replace(/\s+/g, " ").trim();
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const space = cut.lastIndexOf(" ");
+  return (space > max * 0.55 ? cut.slice(0, space) : cut).replace(/[,;:.\-–—]$/, "") + "…";
+}
+
+function jsonld(value) {
+  return JSON.stringify(value).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+}
+
+function plural(count, one, many) {
+  return count + " " + (count === 1 ? one : many);
+}
+
+function prettyDate(iso) {
+  const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+  if (!match) return String(iso || "");
+  return Number(match[3]) + " " + months[Number(match[2]) - 1] + " " + match[1];
+}
+
+function stripTags(html) {
+  return String(html || "").replace(/<[^>]+>/g, " ").replace(/\{\{[A-Z_]+\}\}/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function normalizeBase(value) {
+  let base = String(value || "").trim().replace(/\/+$/, "");
+  if (!base) return "";
+  if (!/^https:\/\//i.test(base)) fail("baseUrl must start with https:// (got " + base + ")");
+  if (/[?#\s]/.test(base)) fail("baseUrl must not contain a query string, a hash or spaces");
+  try {
+    const parsed = new URL(base);
+    if (parsed.pathname === "/") base = parsed.origin;
+  } catch (err) {
+    fail("baseUrl is not a valid URL: " + base);
+  }
+  return base;
+}
+
+function detectBase(cfg) {
+  const arg = process.argv.slice(2).find((item) => item.indexOf("--base=") === 0);
+  if (arg) return normalizeBase(arg.slice("--base=".length));
+  if (process.env.SITE_BASE_URL) return normalizeBase(process.env.SITE_BASE_URL);
+  if (cfg && String(cfg.baseUrl || "").trim()) return normalizeBase(cfg.baseUrl);
+  if (process.env.GITHUB_REPOSITORY) {
+    const parts = process.env.GITHUB_REPOSITORY.split("/");
+    const owner = (parts[0] || "").toLowerCase();
+    const repo = parts[1] || "";
+    if (owner && repo) {
+      if (repo.toLowerCase() === owner + ".github.io") return normalizeBase("https://" + owner + ".github.io");
+      return normalizeBase("https://" + owner + ".github.io/" + repo);
+    }
+  }
+  return "";
+}
+
+function hashes() {
+  const files = ["style.css", "theme.js", "ui.js", "app.js", "page.js", "registry.js", "tools.js", "tools2.js", "tools3.js", "locales.js", "consent.js"];
+  const out = {};
+  for (const file of files) {
+    const full = path.join(ROOT, file);
+    if (fs.existsSync(full)) out[file] = crypto.createHash("sha1").update(fs.readFileSync(full)).digest("hex").slice(0, 8);
+  }
+  return out;
+}
+
+/* ------------------------------------------------------------------ *
+ * Build
+ * ------------------------------------------------------------------ */
+function build(options) {
+  options = options || {};
+  let cfg = {};
+  const cfgPath = path.join(ROOT, "site.json");
+  if (fs.existsSync(cfgPath)) {
+    try {
+      cfg = JSON.parse(fs.readFileSync(cfgPath, "utf8").replace(/^\uFEFF/, ""));
+    } catch (err) {
+      fail("site.json is not valid JSON (" + err.message + ")");
+    }
+  }
+  if (cfg.contactEmail && !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(String(cfg.contactEmail).trim())) {
+    fail("site.json contactEmail is not a valid email address");
+  }
+  if (cfg.googleSiteVerification && !/^[\w-]+$/.test(String(cfg.googleSiteVerification))) {
+    fail("site.json googleSiteVerification should contain only the content value");
+  }
+
+  const base = Object.prototype.hasOwnProperty.call(options, "base") ? normalizeBase(options.base) : detectBase(cfg);
+  const abs = (p) => (base ? base + "/" + String(p || "") : "");
+  const canonical = (p) => (base ? abs(p) : "./");
+  const version = hashes();
+  const v = (file) => (version[file] ? "?v=" + version[file] : "");
+
+  const registry = load(ROOT);
+  if (registry.missing.length) fail("missing source files: " + registry.missing.join(", "));
+  const allTools = registry.tools;
+  const tools = allTools.filter((tool) => tool.status !== "draft" && tool.status !== "hidden");
+  const content = registry.content;
+  const pages = registry.pages;
+  const cats = registry.catInfo;
+  const origin = registry.origin;
+  const byId = {};
+  tools.forEach((tool) => { byId[tool.id] = tool; });
+  const catKeys = Object.keys(cats);
+  const catTools = {};
+  catKeys.forEach((key) => { catTools[key] = tools.filter((tool) => tool.cat === key); });
+
+  const warnings = [];
+
+  /* ------------------------------ validation ------------------------------ */
+  if (!tools.length) fail("the registry contains no tools");
+  if (new Set(allTools.map((tool) => tool.id)).size !== allTools.length) fail("duplicate tool ids in the registry");
+  for (const tool of allTools) {
+    if (!tool.id || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tool.id)) fail("invalid tool id: " + tool.id);
+    if (!tool.name || !tool.desc) fail("tool " + tool.id + " is missing a name or description");
+    if (!cats[tool.cat]) fail("tool " + tool.id + " uses unknown category " + tool.cat);
+    if (typeof tool.render !== "function") fail("tool " + tool.id + " has no render function");
+    if (!origin[tool.id]) fail("tool " + tool.id + " is not defined in a tools module");
+    if (!content[tool.id]) fail("missing editorial content for tool " + tool.id);
+    const item = content[tool.id];
+    if (!item.how || !item.who || !item.ex || !item.lim) fail("content for " + tool.id + " needs how, who, ex and lim");
+    if (!Array.isArray(item.faq) || item.faq.some((pair) => !Array.isArray(pair) || pair.length !== 2)) {
+      fail("content for " + tool.id + " has an invalid faq array");
+    }
+    for (const related of tool.related || []) {
+      if (!byId[related]) fail(tool.id + " has unknown related tool " + related);
+      if (related === tool.id) fail(tool.id + " lists itself as a related tool");
+    }
+    if (tool.desc.length > 180) warnings.push(tool.id + ": description is " + tool.desc.length + " characters (search engines truncate around 160)");
+  }
+  for (const key of Object.keys(content)) {
+    if (!byId[key]) warnings.push("content.js has an entry for unknown or hidden tool " + key);
+  }
+  for (const key of catKeys) {
+    if (!catTools[key].length) warnings.push("category " + key + " has no tools and will not be linked");
+  }
+  for (const file of ["assets/vendor/pdf-lib.min.js", "assets/vendor/qrcode.js"]) {
+    if (!fs.existsSync(path.join(ROOT, file))) warnings.push("missing vendor file " + file + " (PDF and QR tools will fail until it is added)");
+  }
+  if (!base) warnings.push("baseUrl is empty: canonical links are relative, Open Graph URLs are omitted and sitemap.xml is skipped");
+  if (!String(cfg.contactEmail || "").trim()) warnings.push("site.json contactEmail is empty: the contact page explains that no address is published yet");
+  if (!String(cfg.operatorName || "").trim()) warnings.push("site.json operatorName is empty: legal pages say \"the owner of this website\"");
+  if (!fs.existsSync(path.join(ROOT, "assets/og.png"))) warnings.push("assets/og.png is missing: social previews will not include an image");
+
+  /* ------------------------------ shell ------------------------------ */
+  function head(o) {
+    const image = base && fs.existsSync(path.join(ROOT, "assets/og.png")) ? base + "/assets/og.png" : "";
+    const ld = (o.ld || []).map((item) => '<script type="application/ld+json">' + jsonld(item) + "</script>").join("\n");
+    const alternateLinks = LOCALE_ORDER.map((code) => '<link rel="alternate" hreflang="' + code + '" href="' + esc(base ? abs(code + "/" + String(o.path || "")) : "./") + '">').join("\n") +
+      '<link rel="alternate" hreflang="x-default" href="' + esc(base ? abs("en/" + String(o.path || "")) : "./") + '">';
+    return "<!doctype html>\n" +
+      '<html lang="en" dir="ltr" class="no-js" data-locale="en" data-root="' + esc(o.root) + '">\n' +
+      "<head>\n" +
+      '<meta charset="utf-8">\n' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+      '<meta http-equiv="Content-Security-Policy" content="' + esc(CSP) + '">\n' +
+      "<title>" + esc(o.title) + "</title>\n" +
+      '<meta name="description" content="' + esc(o.desc) + '">\n' +
+      '<meta name="robots" content="' + (o.noindex ? "noindex,nofollow" : "index,follow,max-image-preview:large,max-snippet:-1") + '">\n' +
+      '<meta name="color-scheme" content="light dark">\n' +
+      '<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">\n' +
+      '<meta name="theme-color" content="#080b13" media="(prefers-color-scheme: dark)">\n' +
+      '<meta name="generator" content="QuickTools static builder">\n' +
+      (o.canonical === null ? "" : '<link rel="canonical" href="' + esc(o.canonical || canonical(o.path)) + '">\n' + alternateLinks + "\n") +
+      '<meta property="og:type" content="' + esc(o.ogType || "website") + '">\n' +
+      '<meta property="og:site_name" content="' + SITE_NAME + '">\n' +
+      '<meta property="og:title" content="' + esc(o.title) + '">\n' +
+      '<meta property="og:description" content="' + esc(o.desc) + '">\n' +
+      (base && o.canonical !== null ? '<meta property="og:url" content="' + esc(o.canonical || canonical(o.path)) + '">\n' : "") +
+      (image ? '<meta property="og:image" content="' + esc(image) + '">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="QuickTools — free browser-based tools">\n' : "") +
+      '<meta name="twitter:card" content="' + (image ? "summary_large_image" : "summary") + '">\n' +
+      '<meta name="twitter:title" content="' + esc(o.title) + '">\n' +
+      '<meta name="twitter:description" content="' + esc(o.desc) + '">\n' +
+      (image ? '<meta name="twitter:image" content="' + esc(image) + '">\n' : "") +
+      (cfg.googleSiteVerification ? '<meta name="google-site-verification" content="' + esc(cfg.googleSiteVerification) + '">\n' : "") +
+      '<link rel="icon" href="' + o.root + 'assets/favicon.svg" type="image/svg+xml">\n' +
+      '<link rel="manifest" href="' + o.root + 'manifest.webmanifest">\n' +
+      '<script src="' + o.root + 'locales.js' + v("locales.js") + '"></script>\n' +
+      '<script src="' + o.root + 'consent.js' + v("consent.js") + '"></script>\n' +
+      '<script src="' + o.root + 'theme.js' + v("theme.js") + '"></script>\n' +
+      '<link rel="stylesheet" href="' + o.root + 'style.css' + v("style.css") + '">\n' +
+      ld + "\n" +
+      "</head>\n";
+  }
+
+  function header(root, current) {
+    const links = [
+      [root + "#directory", "All tools", "tools"],
+      [root + "categories/", "Categories", "categories"],
+      [root + "pages/about/", "About", "about"],
+      [root + "pages/contact/", "Contact", "contact"]
+    ];
+    const nav = links.map(([href, label, key]) =>
+      '<a href="' + href + '"' + (current === key ? ' aria-current="page"' : "") + ">" + label + "</a>"
+    ).join("");
+    const mobile = links.map(([href, label]) => '<a href="' + href + '">' + label + "</a>").join("") +
+      '<a href="' + root + 'pages/privacy/">Privacy</a>';
+    const languageOptions = LOCALE_ORDER.map((code) => '<option value="' + code + '">' + esc(LOCALES[code].native) + '</option>').join("");
+    return '<a class="skip" href="#main">Skip to content</a>\n' +
+      '<header class="site">\n' +
+      '<div class="w nav">\n' +
+      '<a class="logo" href="' + root + '" aria-label="' + SITE_NAME + ' home"><span class="logo-mark" aria-hidden="true">' + LOGO_SVG + "</span><span>Quick<b>Tools</b></span></a>\n" +
+      '<nav class="nav-links" aria-label="Main">' + nav + "</nav>\n" +
+      '<div class="nav-tools">\n' +
+      '<label class="language-picker"><span class="sr-only">Language</span><select id="locale-select" data-locale-select aria-label="Language">' + languageOptions + '</select></label>\n' +
+      '<button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch theme" title="Switch theme">' + SUN_SVG + MOON_SVG + "</button>\n" +
+      '<button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">' + MENU_SVG + "</button>\n" +
+      "</div>\n</div>\n" +
+      '<div class="mobile-menu" id="mobile-menu">' + mobile + "</div>\n" +
+      "</header>\n";
+  }
+
+  function footer(root) {
+    const catLinks = catKeys.filter((key) => catTools[key].length)
+      .map((key) => '<a href="' + root + 'categories/' + key + '/">' + esc(cats[key].name) + "</a>").join("");
+    const popular = POPULAR.filter((id) => byId[id])
+      .map((id) => '<a href="' + root + 'tools/' + id + '/">' + esc(byId[id].name) + "</a>").join("");
+    return '<footer class="site">\n<div class="w">\n<div class="footer-grid">\n' +
+      '<div class="footer-brand"><a class="logo" href="' + root + '"><span class="logo-mark" aria-hidden="true">' + LOGO_SVG + "</span><span>Quick<b>Tools</b></span></a>" +
+      "<p>Free, browser-based tools for text, files, data and everyday calculations. No accounts and no uploads.</p>" +
+      '<p><span class="badge"><span class="dot"></span>100% client-side</span></p></div>\n' +
+      "<div><h3>Categories</h3>" + catLinks + '<a href="' + root + 'categories/">All categories</a></div>\n' +
+      "<div><h3>Popular tools</h3>" + popular + "</div>\n" +
+      "<div><h3>Site</h3>" +
+      '<a href="' + root + 'pages/about/">About</a>' +
+      '<a href="' + root + 'pages/contact/">Contact</a>' +
+      '<a href="' + root + 'pages/privacy/">Privacy policy</a>' +
+      '<a href="' + root + 'pages/terms/">Terms of use</a>' +
+      '<a href="' + root + 'pages/cookies/">Cookie policy</a>' +
+      '<a href="' + root + 'pages/accessibility/">Accessibility</a>' +
+      '<a href="' + root + 'pages/disclaimer/">Disclaimer</a>' +
+      '<a href="' + root + 'pages/editorial/">Editorial policy</a>' +
+      "</div>\n</div>\n" +
+      '<div class="footer-bottom"><p>© <span data-year>2026</span> ' + SITE_NAME + ". Free to use. Not affiliated with Google.</p>" +
+      "<p>Built with plain HTML, CSS and JavaScript.</p></div>\n</div>\n</footer>\n";
+  }
+
+  function crumbs(items) {
+    return '<nav class="crumbs" aria-label="Breadcrumb">' + items.map((item, index) =>
+      (index ? '<span class="sep" aria-hidden="true">/</span>' : "") +
+      (item.href ? '<a href="' + item.href + '">' + esc(item.label) + "</a>" : '<span aria-current="page">' + esc(item.label) + "</span>")
+    ).join("") + "</nav>";
+  }
+
+  function card(tool, root) {
+    const cat = cats[tool.cat];
+    return '<article class="card" data-tool-card data-id="' + tool.id + '" data-cat="' + tool.cat + '" data-name="' + esc(tool.name) +
+      '" data-desc="' + esc(tool.desc) + '" data-kw="' + esc(tool.kw || "") + '" data-added="' + esc(tool.added || "") + '">' +
+      '<span class="ic" aria-hidden="true">' + esc(tool.icon || "•") + "</span>" +
+      '<a class="title" href="' + root + "tools/" + tool.id + '/">' + esc(tool.name) + "</a>" +
+      "<p>" + esc(tool.desc) + "</p>" +
+      '<div class="meta"><span>' + esc(cat.short) + '</span><span aria-hidden="true">→</span></div>' +
+      "</article>";
+  }
+
+  function catCard(key, root) {
+    return '<a class="cat-card" href="' + root + "categories/" + key + '/">' +
+      '<span class="cat-icon" aria-hidden="true">' + (CAT_ICON[key] || "•") + "</span>" +
+      "<h3>" + esc(cats[key].name) + "</h3><p>" + esc(cats[key].blurb) + "</p>" +
+      '<span class="cat-count">' + plural(catTools[key].length, "tool", "tools") + " →</span></a>";
+  }
+
+  function faqHtml(list) {
+    return '<div class="faq">' + list.map((pair) =>
+      "<details><summary>" + esc(pair[0]) + "</summary><p>" + esc(pair[1]) + "</p></details>"
+    ).join("") + "</div>";
+  }
+
+  function kvHtml(pairs) {
+    return '<dl class="kv">' + pairs.map((pair) => "<dt>" + esc(pair[0]) + "</dt><dd>" + pair[1] + "</dd>").join("") + "</dl>";
+  }
+
+  function breadcrumbLd(items) {
+    return {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: items.map((item, index) => {
+        const node = { "@type": "ListItem", position: index + 1, name: item.name };
+        if (base) node.item = abs(item.path || "");
+        return node;
+      })
+    };
+  }
+
+  function faqLd(list) {
+    return {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: list.map((pair) => ({
+        "@type": "Question",
+        name: pair[0],
+        acceptedAnswer: { "@type": "Answer", text: pair[1] }
+      }))
+    };
+  }
+
+  function pageHtml(o) {
+    return head(o) + "<body" + (o.bodyAttrs ? " " + o.bodyAttrs : "") + ">\n" + header(o.root, o.current) + '<main id="main">' + o.body + "</main>\n" + footer(o.root) + o.scripts + "</body>\n</html>\n";
+  }
+
+  /* ------------------------------ home ------------------------------ */
+  const homeTitle = SITE_NAME + " — " + tools.length + " Free Online Tools That Run in Your Browser";
+  const homeDesc = clamp(tools.length + " free online tools for text, images, PDFs, data and everyday calculations. Everything runs in your browser, so your files never leave your device.", 158);
+  const homeLd = [{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_NAME,
+    description: homeDesc,
+    inLanguage: "en",
+    ...(base ? {
+      url: abs(""),
+      potentialAction: {
+        "@type": "SearchAction",
+        target: { "@type": "EntryPoint", urlTemplate: abs("?q={search_term_string}") },
+        "query-input": "required name=search_term_string"
+      }
+    } : {})
+  }, faqLd(HOME_FAQ)];
+
+  const chips = '<a class="chip is-active" href="#directory" data-filter-cat="" aria-current="true">All <span class="count">' + tools.length + "</span></a>" +
+    catKeys.filter((key) => catTools[key].length).map((key) =>
+      '<a class="chip" href="categories/' + key + '/" data-filter-cat="' + key + '">' + esc(cats[key].short) + ' <span class="count">' + catTools[key].length + "</span></a>"
+    ).join("");
+
+  const homeBody =
+    '<section class="hero"><div class="w">' +
+    '<span class="badge"><span class="dot"></span>Free · no sign-up · nothing uploaded</span>' +
+    "<h1>Everyday tools.<br><span class=\"grad\">Zero uploads.</span></h1>" +
+    '<p class="lede">' + tools.length + " free tools for text, images, PDFs, data and calculations. Everything runs on your device, so nothing you paste or open is sent to a server.</p>" +
+    '<div class="search js-only">' + SEARCH_SVG +
+    '<input id="tool-search" type="search" placeholder="Search ' + tools.length + ' tools — try “PDF”, “JSON” or “BMI”" aria-label="Search tools" autocomplete="off" spellcheck="false">' +
+    "<kbd>/</kbd></div>" +
+    '<div class="hero-stats">' +
+    "<span>" + BOLT_SVG + "<b>" + tools.length + "</b> tools</span>" +
+    "<span>" + SHIELD_SVG + "<b>0</b> uploads</span>" +
+    "<span>" + LOCK_SVG + "<b>0</b> accounts</span>" +
+    "<span>" + DEVICE_SVG + "<b>11</b> categories</span>" +
+    "</div></div></section>" +
+    '<section class="w section" id="directory">' +
+    '<div class="section-head"><div><h2>Browse every tool</h2><p>Filter by category or search by name, task or keyword.</p></div></div>' +
+    '<div class="chips">' + chips + "</div>" +
+    '<div class="toolbar js-only">' +
+    '<label class="field"><span class="field-label">Sort by</span><select id="tool-sort"><option value="az">Name A–Z</option><option value="new">Newest first</option></select></label>' +
+    '<label class="check"><input type="checkbox" id="fav-only"> <span>Favourites only</span></label>' +
+    '<span class="result-count" id="result-count">' + tools.length + " tools</span></div>" +
+    '<noscript><p class="msg warn">JavaScript is off, so search and sorting are hidden. All ' + tools.length + " tools are listed below.</p></noscript>" +
+    '<div class="grid" id="tool-grid">' + tools.map((tool) => card(tool, "")).join("") +
+    '<div class="empty" id="empty-state" hidden><b>No tools match that search.</b><p>Try a shorter word, or clear the filters.</p></div></div>' +
+    "</section>" +
+    '<section class="w section"><div class="section-head"><div><h2>Why QuickTools</h2><p>Small, focused pages instead of an app you have to trust.</p></div></div>' +
+    '<div class="cat-grid">' +
+    '<div class="cat-card"><span class="cat-icon" aria-hidden="true">' + SHIELD_SVG + "</span><h3>Private by design</h3><p>Text stays in memory, images are drawn on a canvas and PDFs are edited by an engine served from this site. There is no upload endpoint to leak.</p></div>" +
+    '<div class="cat-card"><span class="cat-icon" aria-hidden="true">' + BOLT_SVG + "</span><h3>No sign-up, no limits</h3><p>Open a tool and use it. No account, no email, no daily quota and no download behind a countdown.</p></div>" +
+    '<div class="cat-card"><span class="cat-icon" aria-hidden="true">' + DEVICE_SVG + "</span><h3>Fast and responsive</h3><p>Static HTML, one small stylesheet and no framework. Every page works on a phone, a tablet and a desktop.</p></div>" +
+    "</div></section>" +
+    '<section class="w section"><div class="section-head"><div><h2>Questions, answered</h2><p>The short version before you trust a tool with a file.</p></div></div>' + faqHtml(HOME_FAQ) + "</section>";
+
+  const home = pageHtml({
+    root: "",
+    current: "tools",
+    title: homeTitle,
+    desc: homeDesc,
+    path: "",
+    ld: homeLd,
+    body: homeBody,
+    scripts: '<script src="ui.js' + v("ui.js") + '"></script><script src="app.js' + v("app.js") + '"></script>'
+  });
+
+  /* ------------------------------ categories index ------------------------------ */
+  const catIndexBody =
+    '<div class="w">' + crumbs([{ label: "Home", href: "" }, { label: "Categories" }]) +
+    '<header class="page-head"><h1>All categories</h1><p class="lede">' + tools.length + " tools grouped by the job they do. Every tool is free and runs in your browser.</p></header>" +
+    '<div class="cat-grid">' + catKeys.filter((key) => catTools[key].length).map((key) => catCard(key, "../")).join("") + "</div>" +
+    '<section class="section"><div class="section-head"><h2>Not sure where to start?</h2><p>These are the tools people open most often.</p></div>' +
+    '<div class="grid">' + POPULAR.filter((id) => byId[id]).map((id) => card(byId[id], "../")).join("") + "</div></section></div>";
+
+  const catIndex = pageHtml({
+    root: "../",
+    current: "categories",
+    title: "All Categories — " + tools.length + " Free Online Tools | " + SITE_NAME,
+    desc: clamp("Browse " + tools.length + " free browser-based tools by category: text, developer, calculators, converters, date and time, design, images, PDF, data and everyday utilities.", 158),
+    path: "categories/",
+    ld: [{
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "All categories",
+      description: "Every QuickTools category.",
+      inLanguage: "en",
+      ...(base ? { url: abs("categories/") } : {})
+    }, breadcrumbLd([{ name: "Home", path: "" }, { name: "Categories", path: "categories/" }])],
+    body: catIndexBody,
+    scripts: '<script src="../ui.js' + v("ui.js") + '"></script>'
+  });
+
+  /* ------------------------------ category pages ------------------------------ */
+  const categoryPages = {};
+  for (const key of catKeys) {
+    if (!catTools[key].length) continue;
+    const cat = cats[key];
+    const list = catTools[key];
+    const latest = list.map((tool) => tool.updated || tool.added || BUILD_DATE).sort().pop();
+    const body =
+      '<div class="w">' + crumbs([{ label: "Home", href: "../../" }, { label: "Categories", href: "../../categories/" }, { label: cat.name }]) +
+      '<header class="page-head"><span class="badge">' + plural(list.length, "tool", "tools") + "</span><h1>" + esc(cat.name) + "</h1><p class=\"lede\">" + esc(cat.blurb) + "</p></header>" +
+      '<div class="grid">' + list.map((tool) => card(tool, "../../")).join("") + "</div>" +
+      '<section class="section"><div class="section-head"><h2>Other categories</h2><p>Jump to another group of tools.</p></div><div class="chips">' +
+      catKeys.filter((other) => other !== key && catTools[other].length).map((other) =>
+        '<a class="chip" href="../../categories/' + other + '/">' + esc(cats[other].short) + ' <span class="count">' + catTools[other].length + "</span></a>"
+      ).join("") + "</div></section></div>";
+
+    categoryPages[key] = pageHtml({
+      root: "../../",
+      current: "categories",
+      title: cat.name + " — " + plural(list.length, "Free Online Tool", "Free Online Tools") + " | " + SITE_NAME,
+      desc: clamp(cat.blurb + " " + (list.length === 1 ? "The tool is free, needs no sign-up and runs in your browser." : "All " + list.length + " tools are free, need no sign-up and run in your browser."), 158),
+      path: "categories/" + key + "/",
+      ld: [{
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: cat.name,
+        description: cat.blurb,
+        inLanguage: "en",
+        ...(base ? { url: abs("categories/" + key + "/") } : {}),
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: list.map((tool, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: tool.name,
+            ...(base ? { url: abs("tools/" + tool.id + "/") } : {})
+          }))
+        }
+      }, breadcrumbLd([{ name: "Home", path: "" }, { name: "Categories", path: "categories/" }, { name: cat.name, path: "categories/" + key + "/" }])],
+      body,
+      scripts: '<script src="../../ui.js' + v("ui.js") + '"></script>'
+    });
+  }
+
+  /* ------------------------------ tool pages ------------------------------ */
+  const toolPages = {};
+  for (const tool of tools) {
+    const item = content[tool.id];
+    const cat = cats[tool.cat];
+    const root = "../../";
+    const urlPath = "tools/" + tool.id + "/";
+    const steps = String(item.how).split("|").map((step) => step.trim()).filter(Boolean);
+    const updated = tool.updated || tool.added || BUILD_DATE;
+    const related = (tool.related || []).map((id) => byId[id]).filter(Boolean);
+    const privacy = tool.cat === "image" || tool.cat === "pdf"
+      ? "Files you open are read by your browser and processed on this device. They are not uploaded to QuickTools or to any third party. Closing the tab discards them."
+      : "What you type or paste is processed in memory in this tab. It is not sent to a server, and nothing is saved after you close the page unless the tool says otherwise.";
+
+    const ld = [{
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: tool.name,
+      description: tool.desc,
+      applicationCategory: "UtilitiesApplication",
+      applicationSubCategory: cat.name,
+      operatingSystem: "Any (modern web browser)",
+      browserRequirements: "Requires JavaScript",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      inLanguage: "en",
+      ...(base ? { url: abs(urlPath) } : {})
+    },
+    breadcrumbLd([{ name: "Home", path: "" }, { name: cat.name, path: "categories/" + tool.cat + "/" }, { name: tool.name, path: urlPath }]),
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: "How to use the " + tool.name,
+      step: steps.map((step, index) => ({ "@type": "HowToStep", position: index + 1, text: step }))
+    },
+    faqLd(item.faq)];
+
+    const body =
+      '<div class="w">' +
+      crumbs([{ label: "Home", href: root }, { label: cat.name, href: root + "categories/" + tool.cat + "/" }, { label: tool.name }]) +
+      '<header class="page-head"><span class="badge">' + esc(cat.name) + "</span><h1>" + esc(tool.name) + "</h1>" +
+      '<p class="lede">' + esc(tool.intro || tool.desc) + "</p>" +
+      '<p class="meta-line">Updated <time datetime="' + esc(updated) + '">' + esc(prettyDate(updated)) + "</time> · Free · No sign-up · Runs on your device</p></header>" +
+      '<div class="tool-layout">' +
+      '<div class="tool-panel"><div id="tool-mount"><p class="loading">Loading the tool…</p>' +
+      '<noscript><p class="msg warn">This tool needs JavaScript. Everything still runs on your device.</p></noscript></div></div>' +
+      '<article class="prose">' +
+      "<h2>How to use it</h2><ol class=\"steps\">" + steps.map((step) => "<li>" + esc(step) + "</li>").join("") + "</ol>" +
+      "<h2>Who it helps</h2><p>" + esc(item.who) + "</p>" +
+      "<h2>Worked example</h2><p>" + esc(item.ex) + "</p>" +
+      "<h2>Limitations</h2><p>" + esc(item.lim) + "</p>" +
+      "<h2>Privacy</h2><p>" + esc(privacy) + "</p>" +
+      "<h2>FAQ</h2>" + faqHtml(item.faq) +
+      "<h2>Quick facts</h2>" + kvHtml([
+        ["Category", '<a href="' + root + "categories/" + tool.cat + '/">' + esc(cat.name) + "</a>"],
+        ["Works on", "Phone, tablet and desktop"],
+        ["Account", "Not required"],
+        ["Price", "Free"],
+        ["Data", "Stays on your device"],
+        ["Updated", '<time datetime="' + esc(updated) + '">' + esc(prettyDate(updated)) + "</time>"]
+      ]) +
+      "</article>" +
+      (related.length ? '<section class="related"><div class="section-head"><h2>Related tools</h2><p>More tools for the same kind of job.</p></div><div class="grid">' +
+        related.map((other) => card(other, root)).join("") + "</div></section>" : "") +
+      "</div></div>";
+
+    toolPages[tool.id] = pageHtml({
+      root,
+      current: "tools",
+      bodyAttrs: 'data-tool="' + tool.id + '" data-page="tool"',
+      title: tool.name + " — Free Online Tool | " + SITE_NAME,
+      desc: clamp(tool.desc + " Free, private and no sign-up.", 158),
+      path: urlPath,
+      ld,
+      body,
+      scripts: '<script src="' + root + "registry.js" + v("registry.js") + '"></script>' +
+        '<script src="' + root + origin[tool.id] + v(origin[tool.id]) + '"></script>' +
+        '<script src="' + root + "page.js" + v("page.js") + '"></script>'
+    });
+  }
+
+  /* ------------------------------ static pages ------------------------------ */
+  function renderPageHtml(html) {
+    const email = String(cfg.contactEmail || "").trim();
+    const operator = String(cfg.operatorName || "").trim();
+    const address = String(cfg.address || "").trim();
+    const mail = email ? '<a href="mailto:' + esc(email) + '">' + esc(email) + "</a>" : "";
+    const contactBlock = email
+      ? "<p>For questions, bug reports or tool suggestions, email " + mail + "." + (address ? " Postal address: " + esc(address) + "." : "") + "</p>"
+      : "<p>No contact address has been published yet. This page will be updated when one is available.</p>";
+    return String(html)
+      .split("{{OPERATOR}}").join(operator ? esc(operator) : "the owner of this website")
+      .split("{{EMAIL_REF}}").join(email ? mail : "the contact details on this page")
+      .split("{{CONTACT_BLOCK}}").join(contactBlock);
+  }
+
+  const staticPages = {};
+  for (const key of Object.keys(pages)) {
+    const entry = pages[key];
+    if (!Array.isArray(entry) || entry.length < 2) fail("page " + key + " must be [title, html]");
+    const title = String(entry[0]);
+    const html = renderPageHtml(entry[1]);
+    if (/\{\{[A-Z_]+\}\}/.test(html)) fail("page " + key + " still contains an unresolved placeholder");
+    const text = stripTags(html);
+    const isContact = key === "contact";
+    const body =
+      '<div class="w">' + crumbs([{ label: "Home", href: "../../" }, { label: title }]) +
+      '<header class="page-head"><h1>' + esc(title) + "</h1><p class=\"meta-line\">Updated " + prettyDate(BUILD_DATE) + "</p></header>" +
+      '<article class="prose">' + html + "</article>" +
+      (isContact && !String(cfg.contactEmail || "").trim()
+        ? '<p class="msg warn">The site owner has not configured a contact address yet. Set <code>contactEmail</code> in <code>site.json</code> and rebuild to publish one.</p>'
+        : "") +
+      "</div>";
+    staticPages[key] = pageHtml({
+      root: "../../",
+      current: key === "about" ? "about" : key === "contact" ? "contact" : "",
+      title: title + " | " + SITE_NAME,
+      desc: clamp(text, 158),
+      path: "pages/" + key + "/",
+      ld: [{
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: title,
+        description: clamp(text, 158),
+        inLanguage: "en",
+        ...(base ? { url: abs("pages/" + key + "/") } : {})
+      }, breadcrumbLd([{ name: "Home", path: "" }, { name: title, path: "pages/" + key + "/" }])],
+      body,
+      scripts: '<script src="../../ui.js' + v("ui.js") + '"></script>'
+    });
+  }
+
+  /* ------------------------------ 404 ------------------------------ */
+  const homeHref = base ? abs("") : "/";
+  const notFound = "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n" +
+    '<meta name="robots" content="noindex,nofollow">\n' +
+    "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'\">\n" +
+    '<title>Page not found | ' + SITE_NAME + "</title>\n" +
+    "<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f7fb;color:#111827;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px}" +
+    ".box{max-width:520px;text-align:center}.mark{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#4f46e5,#0891b2);display:grid;place-items:center;margin:0 auto 20px;color:#fff;font-size:26px;font-weight:800}" +
+    "h1{font-size:clamp(1.8rem,5vw,2.4rem);margin:0 0 10px;letter-spacing:-.03em}p{color:#4b5563;margin:0 0 22px}" +
+    "a{display:inline-block;background:#4f46e5;color:#fff;text-decoration:none;padding:11px 20px;border-radius:10px;font-weight:650}a:focus-visible{outline:3px solid #c7d2fe;outline-offset:2px}" +
+    "@media (prefers-color-scheme:dark){body{background:#080b13;color:#e5e7eb}p{color:#9aa4b2}}" +
+    "</style>\n</head>\n<body><div class=\"box\"><div class=\"mark\" aria-hidden=\"true\">Q</div><h1>Page not found</h1>" +
+    "<p>The page you asked for does not exist. It may have moved, or the address may have a typo.</p>" +
+    '<p><a href="' + esc(homeHref) + '">Back to all tools</a></p></div>\n' +
+    "</body>\n</html>\n";
+
+  /* ------------------------------ files ------------------------------ */
+  const outDirs = ["tools", "pages", "categories"].map((dir) => path.join(ROOT, dir));
+  for (const dir of outDirs) fs.rmSync(dir, { recursive: true, force: true });
+
+  let written = 0;
+  function write(rel, data) {
+    const full = path.join(ROOT, rel);
+    fs.mkdirSync(path.dirname(full), { recursive: true });
+    const buffer = Buffer.isBuffer(data) ? data : Buffer.from(String(data), "utf8");
+    if (fs.existsSync(full) && fs.readFileSync(full).equals(buffer)) return false;
+    fs.writeFileSync(full, buffer);
+    written += 1;
+    return true;
+  }
+
+  write("index.html", home);
+  write("categories/index.html", catIndex);
+  for (const key of Object.keys(categoryPages)) write("categories/" + key + "/index.html", categoryPages[key]);
+  for (const id of Object.keys(toolPages)) write("tools/" + id + "/index.html", toolPages[id]);
+  for (const key of Object.keys(staticPages)) write("pages/" + key + "/index.html", staticPages[key]);
+  write("404.html", notFound);
+  write(".nojekyll", "");
+
+  const robots = "User-agent: *\nAllow: /\n\nSitemap: " + (base ? abs("sitemap.xml") : "") + "\n";
+  write("robots.txt", base ? robots : "User-agent: *\nAllow: /\n");
+
+  if (base) {
+    const urls = [
+      { loc: abs(""), lastmod: tools.map((tool) => tool.updated || tool.added || BUILD_DATE).sort().pop(), changefreq: "weekly", priority: "1.0" },
+      ...tools.map((tool) => ({
+        loc: abs("tools/" + tool.id + "/"),
+        lastmod: tool.updated || tool.added || BUILD_DATE,
+        changefreq: "monthly",
+        priority: "0.8"
+      })),
+      ...catKeys.filter((key) => catTools[key].length).map((key) => ({
+        loc: abs("categories/" + key + "/"),
+        lastmod: catTools[key].map((tool) => tool.updated || tool.added || BUILD_DATE).sort().pop(),
+        changefreq: "monthly",
+        priority: "0.6"
+      })),
+      { loc: abs("categories/"), lastmod: BUILD_DATE, changefreq: "monthly", priority: "0.6" },
+      ...Object.keys(staticPages).map((key) => ({
+        loc: abs("pages/" + key + "/"),
+        lastmod: BUILD_DATE,
+        changefreq: "yearly",
+        priority: ["about", "contact"].indexOf(key) === -1 ? "0.3" : "0.4"
+      }))
+    ];
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      urls.map((url) => "<url><loc>" + esc(url.loc) + "</loc><lastmod>" + url.lastmod + "</lastmod><changefreq>" + url.changefreq + "</changefreq><priority>" + url.priority + "</priority></url>").join("\n") +
+      "\n</urlset>\n");
+  } else {
+    fs.rmSync(path.join(ROOT, "sitemap.xml"), { force: true });
+  }
+
+  write("manifest.webmanifest", JSON.stringify({
+    name: SITE_NAME + " — free browser tools",
+    short_name: SITE_NAME,
+    description: homeDesc,
+    start_url: "./",
+    scope: "./",
+    display: "standalone",
+    background_color: "#f6f7fb",
+    theme_color: "#4f46e5",
+    lang: "en",
+    categories: ["utilities", "productivity"],
+    icons: [{ src: "assets/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }]
+  }, null, 2) + "\n");
+
+  const summary = {
+    base,
+    tools: tools.length,
+    categories: catKeys.filter((key) => catTools[key].length).length,
+    staticPages: Object.keys(staticPages).length,
+    toolPages: Object.keys(toolPages).length,
+    written,
+    warnings
+  };
+
+  console.log("QuickTools build");
+  console.log("  base URL : " + (base || "(not set — relative canonical, no sitemap)"));
+  console.log("  tools    : " + summary.tools + " in " + summary.categories + " categories");
+  console.log("  pages    : home + " + summary.toolPages + " tools + " + summary.categories + " categories + " + summary.staticPages + " static + categories index + 404");
+  console.log("  files    : " + written + " written this run");
+  for (const warning of warnings) console.log("  warning  : " + warning);
+  return summary;
+}
+
+if (require.main === module) {
+  try {
+    build();
+  } catch (err) {
+    if (!process.exitCode) process.exitCode = 1;
+    console.error(err && err.message ? err.message : err);
+  }
+}
+
+module.exports = { build };

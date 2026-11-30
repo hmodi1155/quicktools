@@ -1,0 +1,16 @@
+{
+  "name": "quicktools",
+  "version": "3.0.0",
+  "private": true,
+  "description": "61 free, private, browser-based tools built as static HTML for GitHub Pages.",
+  "scripts": {
+    "build": "node build.js && node scripts/build-locales.js",
+    "test": "node tests/run.js",
+    "test:fast": "node tests/run.js --no-browser",
+    "test:deploy": "node tests/deploy.js",
+    "serve": "node tests/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
