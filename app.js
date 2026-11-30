@@ -8,20 +8,42 @@
 
   var docEl = document.documentElement;
   var langAttr = (docEl.getAttribute("data-locale") || docEl.getAttribute("lang") || "en").toLowerCase();
-  var isAr = langAttr.indexOf("ar") === 0;
-  var compareLocale = isAr ? "ar" : "en";
-
+  var locale = langAttr.split("-")[0];
+  var compareLocale = locale;
+  var UI = {
+    en:{save:"Save {name} to favourites",zero:"No tools",one:"tool",other:"tools"},
+    ar:{save:"إضافة {name} إلى المفضلة",zero:"لا توجد أدوات",one:"أداة",two:"أداتان",few:"أدوات",many:"أداة"},
+    fr:{save:"Ajouter {name} aux favoris",zero:"Aucun outil",one:"outil",other:"outils"},
+    es:{save:"Guardar {name} en favoritos",zero:"No hay herramientas",one:"herramienta",other:"herramientas"},
+    de:{save:"{name} zu Favoriten hinzufügen",zero:"Keine Tools",one:"Tool",other:"Tools"},
+    pt:{save:"Guardar {name} nos favoritos",zero:"Nenhuma ferramenta",one:"ferramenta",other:"ferramentas"},
+    tr:{save:"{name} öğesini favorilere ekle",zero:"Araç yok",one:"araç",other:"araç"},
+    hi:{save:"{name} को पसंदीदा में जोड़ें",zero:"कोई टूल नहीं",one:"टूल",other:"टूल"},
+    zh:{save:"收藏{name}",zero:"没有工具",one:"个工具",other:"个工具"},
+    ja:{save:"{name}をお気に入りに追加",zero:"ツールはありません",one:"件のツール",other:"件のツール"},
+    ko:{save:"{name} 즐겨찾기에 추가",zero:"도구가 없습니다",one:"개 도구",other:"개 도구"},
+    ru:{save:"Добавить «{name}» в избранное",zero:"Нет инструментов",one:"инструмент",few:"инструмента",many:"инструментов",other:"инструмента"},
+    id:{save:"Simpan {name} ke favorit",zero:"Tidak ada alat",one:"alat",other:"alat"},
+    bn:{save:"{name} পছন্দের তালিকায় যোগ করুন",zero:"কোনো টুল নেই",one:"টি টুল",other:"টি টুল"},
+    ur:{save:"{name} کو پسندیدہ میں شامل کریں",zero:"کوئی ٹول نہیں",one:"ٹول",other:"ٹولز"}
+  };
+  var words = UI[locale] || UI.en;
   function formatFavLabel(name) {
-    return isAr ? "إضافة " + name + " إلى المفضلة" : "Save " + name + " to favourites";
+    return words.save.replace("{name}", name || "");
   }
-
   function formatCount(n) {
-    if (!isAr) return n + (n === 1 ? " tool" : " tools");
-    if (n === 0) return "لا توجد أدوات";
-    if (n === 1) return "أداة واحدة";
-    if (n === 2) return "أداتان";
-    if (n >= 3 && n <= 10) return n + " أدوات";
-    return n + " أداة";
+    if (n === 0) return words.zero;
+    if (locale === "ar") {
+      if (n === 1) return "أداة واحدة";
+      if (n === 2) return "أداتان";
+      if (n >= 3 && n <= 10) return n + " أدوات";
+      return n + " أداة";
+    }
+    var category = "other";
+    try { category = new Intl.PluralRules(locale).select(n); } catch (err) {}
+    var unit = words[category] || words.other || words.one;
+    if (locale === "zh" || locale === "ja" || locale === "ko") return n + unit;
+    return n + " " + unit;
   }
 
   var cards = Array.prototype.slice.call(grid.querySelectorAll("[data-tool-card]"));
