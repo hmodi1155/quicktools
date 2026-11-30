@@ -5,7 +5,7 @@ const path = require("path");
 const { QT_LOCALES, QT_LOCALE_ORDER } = require("../locales.js");
 const ROOT = path.resolve(__dirname, "..");
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "site.json"), "utf8").replace(/^\uFEFF/, ""));
-const base = String(process.env.SITE_BASE_URL || cfg.baseUrl || "").replace(/\/$/, "");
+const base = String(process.env.SITE_BASE_URL || cfg.baseUrl || (process.env.GITHUB_REPOSITORY ? `https://${process.env.GITHUB_REPOSITORY.split("/")[0]}.github.io/${process.env.GITHUB_REPOSITORY.split("/")[1]}` : "")).replace(/\/$/, "");
 const runtime = ["style.css","theme.js","ui.js","app.js","page.js","registry.js","tools.js","tools2.js","tools3.js","locales.js","consent.js","manifest.webmanifest",".nojekyll"];
 const roots = ["assets","categories","pages","tools"];
 for (const stale of QT_LOCALE_ORDER) fs.rmSync(path.join(ROOT, stale), { recursive: true, force: true });
