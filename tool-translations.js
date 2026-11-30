@@ -745,6 +745,218 @@
       "Calcula la edad en años, meses y días, y consulta la fecha del próximo cumpleaños."
     ]
   },
+    "case-converter": [
+      "Convertidor de mayúsculas y minúsculas",
+      "Convierte texto a mayúsculas, minúsculas, formato de título y otros estilos."
+    ],
+    "text-diff": [
+      "Comparador de textos",
+      "Compara dos textos y resalta las diferencias entre ellos."
+    ],
+    "base64": [
+      "Codificador y decodificador Base64",
+      "Codifica y decodifica texto y datos con formato Base64."
+    ],
+    "url-codec": [
+      "Codificador y decodificador de URL",
+      "Codifica o decodifica caracteres especiales en direcciones URL."
+    ],
+    "percentage-calculator": [
+      "Calculadora de porcentajes",
+      "Calcula porcentajes, aumentos, disminuciones y diferencias porcentuales."
+    ],
+    "date-calculator": [
+      "Calculadora de fechas",
+      "Suma o resta días a una fecha y calcula la diferencia entre fechas."
+    ],
+    "color-converter": [
+      "Conversor de colores",
+      "Convierte colores entre HEX, RGB, HSL y otros formatos."
+    ],
+    "discount-calculator": [
+      "Calculadora de descuentos",
+      "Calcula el precio final y el ahorro después de aplicar un descuento."
+    ],
+    "sales-tax-calculator": [
+      "Calculadora de impuestos sobre ventas",
+      "Calcula el impuesto sobre las ventas y el precio total."
+    ],
+    "tip-calculator": [
+      "Calculadora de propinas",
+      "Calcula la propina y divide la cuenta entre varias personas."
+    ],
+    "loan-calculator": [
+      "Calculadora de préstamos",
+      "Estima las cuotas, los intereses y el coste total de un préstamo."
+    ],
+    "compound-interest-calculator": [
+      "Calculadora de interés compuesto",
+      "Calcula cómo crecen los ahorros con interés compuesto."
+    ],
+    "line-tools": [
+      "Herramientas de líneas de texto",
+      "Ordena, elimina duplicados y procesa líneas de texto."
+    ],
+    "text-cleaner": [
+      "Limpiador de texto",
+      "Elimina espacios sobrantes y limpia el formato del texto."
+    ],
+    "uuid-generator": [
+      "Generador de UUID",
+      "Genera identificadores únicos universales al instante."
+    ],
+    "hash-generator": [
+      "Generador de hashes",
+      "Calcula hashes de texto con algoritmos compatibles."
+    ],
+    "csv-viewer": [
+      "Visor de archivos CSV",
+      "Abre y consulta datos CSV en una tabla."
+    ],
+    "csv-json-converter": [
+      "Conversor de CSV a JSON",
+      "Convierte datos entre formatos CSV y JSON."
+    ],
+    "contrast-checker": [
+      "Comprobador de contraste",
+      "Comprueba el contraste entre colores para mejorar la accesibilidad."
+    ],
+    "palette-generator": [
+      "Generador de paletas de colores",
+      "Crea paletas de colores para tus proyectos."
+    ],
+    "stopwatch-timer": [
+      "Cronómetro y temporizador",
+      "Mide el tiempo o configura una cuenta atrás."
+    ],
+    "checklist": [
+      "Lista de tareas",
+      "Crea una lista sencilla de tareas y marca los elementos completados."
+    ],
+    "time-zone-converter": [
+      "Conversor de zonas horarias",
+      "Compara y convierte horas entre distintas zonas horarias."
+    ],
+    "image-crop-rotate": [
+      "Recortar y girar imágenes",
+      "Recorta, gira y ajusta imágenes directamente en el navegador."
+    ],
+    "image-watermark": [
+      "Añadir marca de agua a imágenes",
+      "Añade texto como marca de agua a tus imágenes."
+    ],
+    "pdf-extract-pages": [
+      "Extraer páginas de PDF",
+      "Extrae páginas seleccionadas de un documento PDF."
+    ],
+    "images-to-pdf": [
+      "Convertir imágenes a PDF",
+      "Combina imágenes en un documento PDF."
+    ],
+    "lorem-ipsum-generator": [
+      "Generador de texto Lorem Ipsum",
+      "Genera texto de relleno para diseños y maquetas."
+    ],
+    "slug-generator": [
+      "Generador de slugs",
+      "Convierte títulos en direcciones URL legibles."
+    ],
+    "find-replace": [
+      "Buscar y reemplazar texto",
+      "Busca palabras o frases y reemplázalas en el texto."
+    ],
+    "markdown-preview": [
+      "Vista previa de Markdown",
+      "Escribe Markdown y visualiza el resultado formateado."
+    ],
+    "word-frequency": [
+      "Analizador de frecuencia de palabras",
+      "Cuenta la frecuencia de las palabras en un texto."
+    ],
+    "regex-tester": [
+      "Probador de expresiones regulares",
+      "Prueba expresiones regulares con texto de ejemplo."
+    ],
+    "jwt-decoder": [
+      "Decodificador JWT",
+      "Decodifica y muestra el contenido de tokens JWT."
+    ],
+    "html-entities": [
+      "Codificador y decodificador de entidades HTML",
+      "Convierte caracteres especiales a entidades HTML y viceversa."
+    ],
+    "timestamp-converter": [
+      "Conversor de marcas de tiempo",
+      "Convierte marcas de tiempo Unix a fechas y horas."
+    ],
+    "url-parser": [
+      "Analizador de URL",
+      "Desglosa una URL en sus componentes principales."
+    ],
+    "number-base-converter": [
+      "Conversor de bases numéricas",
+      "Convierte números entre bases binarias, octales, decimales y hexadecimales."
+    ],
+    "bmi-calculator": [
+      "Calculadora de índice de masa corporal",
+      "Calcula el IMC a partir de la altura y el peso."
+    ],
+    "statistics-calculator": [
+      "Calculadora de estadísticas",
+      "Calcula media, mediana, moda y otras estadísticas."
+    ],
+    "fraction-calculator": [
+      "Calculadora de fracciones",
+      "Realiza operaciones matemáticas con fracciones."
+    ],
+    "random-number-generator": [
+      "Generador de números aleatorios",
+      "Genera números aleatorios dentro del intervalo elegido."
+    ],
+    "scientific-calculator": [
+      "Calculadora científica",
+      "Realiza operaciones matemáticas y funciones científicas."
+    ],
+    "days-until": [
+      "Calculadora de días restantes",
+      "Calcula cuántos días faltan para una fecha."
+    ],
+    "business-days": [
+      "Calculadora de días laborables",
+      "Cuenta los días laborables entre dos fechas."
+    ],
+    "gradient-generator": [
+      "Generador de degradados CSS",
+      "Crea degradados de color y copia el código CSS."
+    ],
+    "box-shadow-generator": [
+      "Generador de sombras CSS",
+      "Diseña sombras de cajas y copia el código CSS."
+    ],
+    "image-filters": [
+      "Filtros de imagen",
+      "Aplica filtros visuales a tus imágenes."
+    ],
+    "image-to-base64": [
+      "Convertidor de imagen a Base64",
+      "Convierte una imagen a una cadena de datos Base64."
+    ],
+    "pdf-rotate": [
+      "Rotar páginas de PDF",
+      "Gira las páginas de un documento PDF y guarda el resultado."
+    ],
+    "password-strength": [
+      "Comprobador de seguridad de contraseñas",
+      "Evalúa la fortaleza estimada de una contraseña."
+    ],
+    "random-picker": [
+      "Selector aleatorio",
+      "Elige elementos al azar de una lista."
+    ],
+    "text-to-speech": [
+      "Conversor de texto a voz",
+      "Escucha texto con las voces disponibles en tu navegador."
+    ],
   "fr": {
     "word-counter": [
       "Compteur de mots et de caractères",
