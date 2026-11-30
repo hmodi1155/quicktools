@@ -41,10 +41,17 @@ const QT_CATEGORY_LABELS = {
     life: ["Outils du quotidien", "Quotidien"], productivity: ["Outils de productivité", "Productivité"]
   },
   es: {
-    text: ["Herramientas de texto", "Texto"], dev: ["Herramientas para desarrolladores", "Desarrollo"], calc: ["Calculadoras", "Cálculos"],
-    conv: ["Convertidores de unidades", "Conversión"], time: ["Herramientas de fecha y hora", "Fecha y hora"], design: ["Herramientas de color y diseño", "Diseño"],
-    image: ["Herramientas de imagen", "Imágenes"], pdf: ["Herramientas PDF", "PDF"], data: ["Herramientas de datos y CSV", "Datos"],
-    life: ["Herramientas cotidianas", "Diario"], productivity: ["Herramientas de productividad", "Productividad"]
+    text: ["Herramientas de texto", "Texto", "Cuenta, limpia, convierte, compara y analiza texto directamente en el navegador."],
+    dev: ["Herramientas para desarrolladores", "Desarrollo", "Formatea JSON, codifica Base64, calcula hashes y analiza URL y marcas de tiempo."],
+    calc: ["Calculadoras", "Cálculos", "Calcula porcentajes, descuentos, impuestos, préstamos, estadísticas y otros valores."],
+    conv: ["Convertidores de unidades", "Conversión", "Convierte unidades habituales de longitud, masa, temperatura, volumen y velocidad."],
+    time: ["Herramientas de fecha y hora", "Fecha y hora", "Calcula edades, diferencias entre fechas, zonas horarias y días laborables."],
+    design: ["Herramientas de color y diseño", "Diseño", "Convierte colores y crea paletas, degradados y sombras CSS."],
+    image: ["Herramientas de imagen", "Imágenes", "Comprime, redimensiona, recorta, edita y convierte imágenes en tu dispositivo."],
+    pdf: ["Herramientas PDF", "PDF", "Combina archivos PDF, extrae o gira páginas y crea documentos PDF en el navegador."],
+    data: ["Herramientas de datos y CSV", "Datos", "Visualiza archivos CSV y convierte datos entre CSV y JSON."],
+    life: ["Herramientas cotidianas", "Diario", "Genera contraseñas y códigos QR, elige elementos al azar y utiliza la voz del navegador."],
+    productivity: ["Herramientas de productividad", "Productividad", "Utiliza temporizadores y listas de tareas para organizar tu trabajo."]
   },
   de: {
     text: ["Textwerkzeuge", "Text"], dev: ["Entwicklerwerkzeuge", "Entwicklung"], calc: ["Rechner", "Berechnungen"],
@@ -129,6 +136,6 @@ Object.keys(root.QT_LOCALES).forEach(function (locale) {
 
   root.QT_LOCALE_ORDER = ["en","ar","fr","es","de","pt","tr","hi","zh","ja","ko","ru","id","bn","ur"];
   /* Only languages with complete, reviewed page content are currently indexable. */
-  root.QT_SEO_LOCALE_ORDER = ["en", "ar"];
+  root.QT_SEO_LOCALE_ORDER = ["en", "ar", "es"];
 })(typeof window !== "undefined" ? window : globalThis);
 if (typeof module !== "undefined" && module.exports) module.exports = { QT_LOCALES: globalThis.QT_LOCALES, QT_LOCALE_ORDER: globalThis.QT_LOCALE_ORDER, QT_SEO_LOCALE_ORDER: globalThis.QT_SEO_LOCALE_ORDER };
