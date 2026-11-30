@@ -5,6 +5,7 @@ const fs = require("fs");
 const path = require("path");
 const { QT_LOCALES, QT_LOCALE_ORDER } = require("../locales.js");
 const TOOL_TRANSLATIONS = require("../tool-translations.js");
+const CONTENT_TRANSLATIONS = require("../content-translations.js");
 const loadRegistry = require("./load.js");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -111,6 +112,35 @@ function phraseMap(locale) {
     if (tool.intro) map[esc(tool.intro)] = esc(translated[1]);
   }
 
+  /* Translate each tool's editorial copy by its stable tool id. */
+  const localizedEditorial = CONTENT_TRANSLATIONS[locale] || {};
+  const sourceEditorial = sourceRegistry.content || {};
+  function addEditorialPhrase(from, to) {
+    if (from == null || to == null || !String(from).length) return;
+    map[String(from)] = String(to);
+    map[esc(String(from))] = esc(String(to));
+  }
+  for (const tool of sourceTools) {
+    const source = sourceEditorial[tool.id];
+    const target = localizedEditorial[tool.id];
+    if (!source || !target) continue;
+    const sourceSteps = String(source.how || "").split("|");
+    const targetSteps = Array.isArray(target.how) ? target.how : [];
+    if (sourceSteps.length === targetSteps.length) {
+      sourceSteps.forEach((phrase, index) => addEditorialPhrase(phrase, targetSteps[index]));
+    }
+    ["who", "ex", "lim"].forEach(key => addEditorialPhrase(source[key], target[key]));
+    const sourceFaq = Array.isArray(source.faq) ? source.faq : [];
+    const targetFaq = Array.isArray(target.faq) ? target.faq : [];
+    if (sourceFaq.length === targetFaq.length) {
+      sourceFaq.forEach((pair, index) => {
+        if (!Array.isArray(pair) || !Array.isArray(targetFaq[index])) return;
+        addEditorialPhrase(pair[0], targetFaq[index][0]);
+        addEditorialPhrase(pair[1], targetFaq[index][1]);
+      });
+    }
+  }
+
   /* Common editorial labels on every tool detail page. */
   if (locale === "ar") {
     Object.assign(map, {
@@ -140,6 +170,27 @@ function phraseMap(locale) {
       "No sign-up": "لا يتطلب التسجيل",
       "Runs on your device": "تعمل على جهازك"
     });
+  }
+
+  /* Shared editorial headings and facts for every supported language. */
+  const editorialLabels = {
+    fr: ["Comment l’utiliser","À qui s’adresse cet outil","Exemple pratique","Limites","Confidentialité","FAQ","Informations clés","Outils associés","D’autres outils pour des tâches similaires.","Catégorie","Compatible avec","Téléphone, tablette et ordinateur","Compte","Non requis","Prix","Gratuit","Données","Reste sur votre appareil","Mis à jour","Chargement de l’outil…","Cet outil nécessite JavaScript. Tout fonctionne sur votre appareil.","Aller au contenu","Outil gratuit en ligne","Sans inscription","Fonctionne sur votre appareil"],
+    es: ["Cómo usarla","A quién ayuda","Ejemplo práctico","Limitaciones","Privacidad","Preguntas frecuentes","Datos rápidos","Herramientas relacionadas","Más herramientas para tareas similares.","Categoría","Compatible con","Teléfono, tableta y ordenador","Cuenta","No se requiere","Precio","Gratis","Datos","Permanece en tu dispositivo","Actualizado","Cargando la herramienta…","Esta herramienta necesita JavaScript. Todo sigue funcionando en tu dispositivo.","Saltar al contenido","Herramienta gratuita en línea","Sin registro","Funciona en tu dispositivo"],
+    de: ["Anleitung","Für wen ist das hilfreich","Praktisches Beispiel","Einschränkungen","Datenschutz","FAQ","Kurzinfos","Ähnliche Tools","Weitere Tools für ähnliche Aufgaben.","Kategorie","Funktioniert auf","Telefon, Tablet und Desktop","Konto","Nicht erforderlich","Preis","Kostenlos","Daten","Bleiben auf deinem Gerät","Aktualisiert","Tool wird geladen…","Dieses Tool benötigt JavaScript. Alles läuft weiterhin auf deinem Gerät.","Zum Inhalt springen","Kostenloses Online-Tool","Keine Anmeldung","Läuft auf deinem Gerät"],
+    pt: ["Como usar","A quem ajuda","Exemplo prático","Limitações","Privacidade","Perguntas frequentes","Informações rápidas","Ferramentas relacionadas","Mais ferramentas para tarefas semelhantes.","Categoria","Funciona em","Telemóvel, tablet e computador","Conta","Não é necessário","Preço","Gratuito","Dados","Permanecem no seu dispositivo","Atualizado","A carregar a ferramenta…","Esta ferramenta precisa de JavaScript. Tudo continua a funcionar no seu dispositivo.","Ir para o conteúdo","Ferramenta online gratuita","Sem registo","Funciona no seu dispositivo"],
+    tr: ["Nasıl kullanılır","Kimler için yararlı","Uygulamalı örnek","Sınırlamalar","Gizlilik","SSS","Hızlı bilgiler","İlgili araçlar","Benzer işler için diğer araçlar.","Kategori","Çalıştığı cihazlar","Telefon, tablet ve bilgisayar","Hesap","Gerekli değil","Fiyat","Ücretsiz","Veriler","Cihazınızda kalır","Güncellendi","Araç yükleniyor…","Bu araç JavaScript gerektirir. Her şey yine cihazınızda çalışır.","İçeriğe geç","Ücretsiz çevrimiçi araç","Kayıt gerekmez","Cihazınızda çalışır"],
+    hi: ["इस्तेमाल कैसे करें","किनके लिए उपयोगी","उदाहरण","सीमाएँ","गोपनीयता","अक्सर पूछे जाने वाले प्रश्न","त्वरित जानकारी","संबंधित टूल","इसी तरह के कामों के लिए अन्य टूल।","श्रेणी","इन पर काम करता है","फ़ोन, टैबलेट और डेस्कटॉप","खाता","आवश्यक नहीं","कीमत","निःशुल्क","डेटा","आपके डिवाइस पर रहता है","अपडेट किया गया","टूल लोड हो रहा है…","इस टूल के लिए JavaScript ज़रूरी है। सब कुछ आपके डिवाइस पर ही चलता है।","मुख्य सामग्री पर जाएँ","मुफ़्त ऑनलाइन टूल","साइन अप ज़रूरी नहीं","आपके डिवाइस पर चलता है"],
+    zh: ["使用方法","适用人群","操作示例","限制","隐私","常见问题","快速信息","相关工具","适用于类似任务的其他工具。","类别","适用设备","手机、平板电脑和桌面设备","账户","无需","价格","免费","数据","保留在你的设备上","更新日期","正在加载工具…","此工具需要 JavaScript。所有处理仍在你的设备上进行。","跳转到正文","免费在线工具","无需注册","在你的设备上运行"],
+    ja: ["使い方","対象となるユーザー","使用例","制限事項","プライバシー","よくある質問","基本情報","関連ツール","同じような作業に使えるツール。","カテゴリ","対応環境","スマートフォン、タブレット、デスクトップ","アカウント","不要","価格","無料","データ","端末内に保存","更新日","ツールを読み込み中…","このツールにはJavaScriptが必要です。処理はすべて端末内で行われます。","本文へ移動","無料オンラインツール","登録不要","端末内で動作"],
+    ko: ["사용 방법","추천 사용자","사용 예시","제한 사항","개인정보 보호","자주 묻는 질문","빠른 정보","관련 도구","비슷한 작업을 위한 다른 도구입니다.","분류","지원 기기","휴대전화, 태블릿 및 데스크톱","계정","필요 없음","가격","무료","데이터","기기에 저장됩니다","업데이트","도구를 불러오는 중…","이 도구는 JavaScript가 필요합니다. 모든 처리는 기기에서 이루어집니다.","본문으로 건너뛰기","무료 온라인 도구","가입 불필요","기기에서 실행"],
+    ru: ["Как пользоваться","Кому пригодится","Пример","Ограничения","Конфиденциальность","Частые вопросы","Краткие сведения","Похожие инструменты","Другие инструменты для похожих задач.","Категория","Работает на","Телефон, планшет и компьютер","Аккаунт","Не требуется","Цена","Бесплатно","Данные","Остаются на вашем устройстве","Обновлено","Загрузка инструмента…","Для работы инструмента нужен JavaScript. Все операции выполняются на вашем устройстве.","Перейти к содержимому","Бесплатный онлайн-инструмент","Без регистрации","Работает на вашем устройстве"],
+    id: ["Cara menggunakan","Untuk siapa","Contoh penggunaan","Batasan","Privasi","Pertanyaan umum","Info singkat","Alat terkait","Alat lain untuk pekerjaan serupa.","Kategori","Berjalan di","Ponsel, tablet, dan desktop","Akun","Tidak diperlukan","Harga","Gratis","Data","Tetap di perangkat Anda","Diperbarui","Memuat alat…","Alat ini memerlukan JavaScript. Semua proses tetap berjalan di perangkat Anda.","Lewati ke konten","Alat online gratis","Tanpa pendaftaran","Berjalan di perangkat Anda"],
+    bn: ["ব্যবহারের নিয়ম","কার জন্য উপযোগী","ব্যবহারিক উদাহরণ","সীমাবদ্ধতা","গোপনীয়তা","সাধারণ প্রশ্ন","দ্রুত তথ্য","সম্পর্কিত টুল","একই ধরনের কাজের জন্য আরও টুল।","বিভাগ","যেখানে কাজ করে","ফোন, ট্যাবলেট ও ডেস্কটপ","অ্যাকাউন্ট","প্রয়োজন নেই","মূল্য","বিনামূল্যে","ডেটা","আপনার ডিভাইসেই থাকে","আপডেট করা হয়েছে","টুল লোড হচ্ছে…","এই টুলের জন্য JavaScript দরকার। সবকিছু আপনার ডিভাইসেই চলে।","মূল কনটেন্টে যান","বিনামূল্যের অনলাইন টুল","নিবন্ধন দরকার নেই","আপনার ডিভাইসে চলে"],
+    ur: ["استعمال کا طریقہ","کن لوگوں کے لیے مفید","عملی مثال","حدود","رازداری","اکثر پوچھے گئے سوالات","مختصر معلومات","متعلقہ ٹولز","اسی طرح کے کاموں کے لیے مزید ٹولز۔","زمرہ","دستیاب آلات","فون، ٹیبلٹ اور ڈیسک ٹاپ","اکاؤنٹ","ضروری نہیں","قیمت","مفت","ڈیٹا","آپ کے آلے پر رہتا ہے","اپ ڈیٹ شدہ","ٹول لوڈ ہو رہا ہے…","اس ٹول کے لیے JavaScript ضروری ہے۔ تمام کارروائی آپ کے آلے پر ہوتی ہے۔","مواد پر جائیں","مفت آن لائن ٹول","رجسٹریشن ضروری نہیں","آپ کے آلے پر چلتا ہے"]
+  };
+  const editorialKeys = ["How to use it","Who it helps","Worked example","Limitations","Privacy","FAQ","Quick facts","Related tools","More tools for the same kind of job.","Category","Works on","Phone, tablet and desktop","Account","Not required","Price","Free","Data","Stays on your device","Updated","Loading the tool…","This tool needs JavaScript. Everything still runs on your device.","Skip to content","Free Online Tool","No sign-up","Runs on your device"];
+  if (editorialLabels[locale]) {
+    editorialKeys.forEach((key, index) => { map[key] = editorialLabels[locale][index]; });
   }
 
   /* Translate the Arabic source category labels into the selected locale. */
