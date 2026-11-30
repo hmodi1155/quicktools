@@ -23,6 +23,7 @@ const load = require("./scripts/load.js");
 const localeCatalog = require("./locales.js");
 const LOCALES = localeCatalog.QT_LOCALES;
 const LOCALE_ORDER = localeCatalog.QT_LOCALE_ORDER;
+const SEO_LOCALE_ORDER = localeCatalog.QT_SEO_LOCALE_ORDER || ["en", "ar"];
 
 const ROOT = __dirname;
 const SITE_NAME = "QuickTools";
@@ -181,7 +182,7 @@ function build(options) {
   const allTools = registry.tools;
   const tools = allTools.filter((tool) => tool.status !== "draft" && tool.status !== "hidden");
   const content = registry.content;
-  const pages = registry.pages;
+  const pages = registry.pagesEn && Object.keys(registry.pagesEn).length ? registry.pagesEn : registry.pages;
   const cats = registry.catInfo;
   const origin = registry.origin;
   const byId = {};
@@ -231,8 +232,8 @@ function build(options) {
   function head(o) {
     const image = base && fs.existsSync(path.join(ROOT, "assets/og.png")) ? base + "/assets/og.png" : "";
     const ld = (o.ld || []).map((item) => '<script type="application/ld+json">' + jsonld(item) + "</script>").join("\n");
-    const alternateLinks = LOCALE_ORDER.map((code) => '<link rel="alternate" hreflang="' + code + '" href="' + esc(base ? abs(code + "/" + String(o.path || "")) : "./") + '">').join("\n") +
-      '<link rel="alternate" hreflang="x-default" href="' + esc(base ? abs("en/" + String(o.path || "")) : "./") + '">';
+    const alternateLinks = SEO_LOCALE_ORDER.map((code) => '<link rel="alternate" hreflang="' + code + '" href="' + esc(base ? abs((code === "en" ? "" : code + "/") + String(o.path || "")) : "./") + '">').join("\n") +
+      '<link rel="alternate" hreflang="x-default" href="' + esc(base ? abs(String(o.path || "")) : "./") + '">';
     return "<!doctype html>\n" +
       '<html lang="en" dir="ltr" class="no-js" data-locale="en" data-root="' + esc(o.root) + '">\n' +
       "<head>\n" +
