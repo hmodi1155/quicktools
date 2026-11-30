@@ -6,6 +6,24 @@
   var grid = document.getElementById("tool-grid");
   if (!grid) return;
 
+  var docEl = document.documentElement;
+  var langAttr = (docEl.getAttribute("data-locale") || docEl.getAttribute("lang") || "en").toLowerCase();
+  var isAr = langAttr.indexOf("ar") === 0;
+  var compareLocale = isAr ? "ar" : "en";
+
+  function formatFavLabel(name) {
+    return isAr ? "إضافة " + name + " إلى المفضلة" : "Save " + name + " to favourites";
+  }
+
+  function formatCount(n) {
+    if (!isAr) return n + (n === 1 ? " tool" : " tools");
+    if (n === 0) return "لا توجد أدوات";
+    if (n === 1) return "أداة واحدة";
+    if (n === 2) return "أداتان";
+    if (n >= 3 && n <= 10) return n + " أدوات";
+    return n + " أداة";
+  }
+
   var cards = Array.prototype.slice.call(grid.querySelectorAll("[data-tool-card]"));
   var search = document.getElementById("tool-search");
   var sort = document.getElementById("tool-sort");
@@ -32,7 +50,7 @@
     button.type = "button";
     button.className = "fav";
     button.setAttribute("aria-pressed", favourites.indexOf(id) === -1 ? "false" : "true");
-    button.setAttribute("aria-label", "Save " + card.getAttribute("data-name") + " to favourites");
+    button.setAttribute("aria-label", formatFavLabel(card.getAttribute("data-name")));
     button.textContent = favourites.indexOf(id) === -1 ? "☆" : "★";
     button.addEventListener("click", function () {
       var index = favourites.indexOf(id);
@@ -66,15 +84,15 @@
     visible.sort(function (a, b) {
       if (sortMode === "new") {
         return (b.getAttribute("data-added") || "").localeCompare(a.getAttribute("data-added") || "") ||
-          a.getAttribute("data-name").localeCompare(b.getAttribute("data-name"));
+          a.getAttribute("data-name").localeCompare(b.getAttribute("data-name"), compareLocale);
       }
-      return a.getAttribute("data-name").localeCompare(b.getAttribute("data-name"));
+      return a.getAttribute("data-name").localeCompare(b.getAttribute("data-name"), compareLocale);
     });
 
     cards.forEach(function (card) { card.hidden = true; });
     visible.forEach(function (card) { card.hidden = false; grid.appendChild(card); });
 
-    if (count) count.textContent = visible.length + (visible.length === 1 ? " tool" : " tools");
+    if (count) count.textContent = formatCount(visible.length);
     if (empty) empty.hidden = visible.length !== 0;
   }
 
