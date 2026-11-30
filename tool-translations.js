@@ -710,6 +710,149 @@
     "Success": "کامیابی"
   }
 };
+  var TOOL_METADATA_EXTRA = {
+  "es": {
+    "word-counter": [
+      "Contador de palabras y caracteres",
+      "Cuenta palabras, caracteres, frases y párrafos, y calcula el tiempo de lectura."
+    ],
+    "password-generator": [
+      "Generador de contraseñas",
+      "Crea contraseñas aleatorias y seguras localmente en tu navegador."
+    ],
+    "json-formatter": [
+      "Formateador y validador JSON",
+      "Da formato a JSON, valida su estructura y detecta errores."
+    ],
+    "image-tool": [
+      "Comprimir, redimensionar y convertir imágenes",
+      "Comprime imágenes, cambia sus dimensiones y conviértelas a JPG, PNG o WebP."
+    ],
+    "pdf-merge": [
+      "Unir archivos PDF",
+      "Combina varios archivos PDF en un único documento en el orden elegido."
+    ],
+    "qr-code-generator": [
+      "Generador de códigos QR",
+      "Crea un código QR para un enlace o texto y descárgalo como PNG o SVG."
+    ],
+    "unit-converter": [
+      "Conversor de unidades",
+      "Convierte unidades de longitud, masa, temperatura, área, volumen, velocidad y más."
+    ],
+    "age-calculator": [
+      "Calculadora de edad",
+      "Calcula la edad en años, meses y días, y consulta la fecha del próximo cumpleaños."
+    ]
+  },
+  "fr": {
+    "word-counter": [
+      "Compteur de mots et de caractères",
+      "Comptez les mots, caractères, phrases et paragraphes, et estimez le temps de lecture."
+    ],
+    "password-generator": [
+      "Générateur de mots de passe",
+      "Créez localement dans votre navigateur des mots de passe aléatoires et robustes."
+    ],
+    "json-formatter": [
+      "Formateur et validateur JSON",
+      "Formatez le JSON, vérifiez sa validité et repérez les erreurs."
+    ],
+    "image-tool": [
+      "Compresser, redimensionner et convertir des images",
+      "Compressez les images, modifiez leurs dimensions et convertissez-les en JPG, PNG ou WebP."
+    ],
+    "pdf-merge": [
+      "Fusionner des fichiers PDF",
+      "Réunissez plusieurs fichiers PDF en un seul document dans l’ordre choisi."
+    ],
+    "qr-code-generator": [
+      "Générateur de codes QR",
+      "Créez un code QR pour un lien ou un texte et téléchargez-le en PNG ou SVG."
+    ],
+    "unit-converter": [
+      "Convertisseur d’unités",
+      "Convertissez les unités de longueur, masse, température, surface, volume, vitesse et plus."
+    ],
+    "age-calculator": [
+      "Calculateur d’âge",
+      "Calculez votre âge en années, mois et jours, ainsi que la date du prochain anniversaire."
+    ]
+  },
+  "de": {
+    "word-counter": [
+      "Wort- und Zeichenzähler",
+      "Zählt Wörter, Zeichen, Sätze und Absätze und schätzt die Lesezeit."
+    ],
+    "password-generator": [
+      "Passwortgenerator",
+      "Erstellt sichere Zufallspasswörter direkt und lokal im Browser."
+    ],
+    "json-formatter": [
+      "JSON-Formatierer und -Validator",
+      "Formatiert JSON, prüft die Gültigkeit und zeigt Fehler an."
+    ],
+    "image-tool": [
+      "Bilder komprimieren, skalieren und konvertieren",
+      "Komprimiert Bilder, ändert ihre Größe und konvertiert sie in JPG, PNG oder WebP."
+    ],
+    "pdf-merge": [
+      "PDF-Dateien zusammenführen",
+      "Fügt mehrere PDF-Dateien in der gewünschten Reihenfolge zu einer Datei zusammen."
+    ],
+    "qr-code-generator": [
+      "QR-Code-Generator",
+      "Erstellt einen QR-Code für einen Link oder Text und lädt ihn als PNG oder SVG herunter."
+    ],
+    "unit-converter": [
+      "Einheitenumrechner",
+      "Rechnet Einheiten für Länge, Masse, Temperatur, Fläche, Volumen, Geschwindigkeit und mehr um."
+    ],
+    "age-calculator": [
+      "Altersrechner",
+      "Berechnet das Alter in Jahren, Monaten und Tagen sowie den nächsten Geburtstag."
+    ]
+  },
+  "pt": {
+    "word-counter": [
+      "Contador de palavras e caracteres",
+      "Conta palavras, caracteres, frases e parágrafos e estima o tempo de leitura."
+    ],
+    "password-generator": [
+      "Gerador de senhas",
+      "Cria senhas aleatórias e seguras localmente no navegador."
+    ],
+    "json-formatter": [
+      "Formatador e validador JSON",
+      "Formata JSON, verifica sua validade e identifica erros."
+    ],
+    "image-tool": [
+      "Comprimir, redimensionar e converter imagens",
+      "Comprime imagens, altera suas dimensões e converte para JPG, PNG ou WebP."
+    ],
+    "pdf-merge": [
+      "Mesclar arquivos PDF",
+      "Combina vários arquivos PDF em um único documento na ordem escolhida."
+    ],
+    "qr-code-generator": [
+      "Gerador de códigos QR",
+      "Cria um código QR para um link ou texto e permite baixá-lo em PNG ou SVG."
+    ],
+    "unit-converter": [
+      "Conversor de unidades",
+      "Converte unidades de comprimento, massa, temperatura, área, volume, velocidade e mais."
+    ],
+    "age-calculator": [
+      "Calculadora de idade",
+      "Calcula a idade em anos, meses e dias e informa a data do próximo aniversário."
+    ]
+  }
+};
+  Object.keys(TOOL_METADATA_EXTRA).forEach(function (locale) {
+    DATA[locale] = DATA[locale] || {};
+    DATA[locale].tools = Object.assign({}, DATA[locale].tools || {}, TOOL_METADATA_EXTRA[locale]);
+  });
+
   var EXTRA_UI = {
   "fr": {
     "Cancel": "Annuler",
