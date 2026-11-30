@@ -75,6 +75,7 @@ const tools = registry.tools.filter((tool) => tool.status !== "draft" && tool.st
 const cats = registry.catInfo;
 const content = registry.content;
 const pages = registry.pages;
+const translations = registry.translations || {};
 
 check("all source modules load", () => {
   assert(registry.missing.length === 0, "missing: " + registry.missing.join(", "));
@@ -84,6 +85,24 @@ check("all source modules load", () => {
 check("tool registry has entries", () => {
   assert(tools.length >= 34, "expected at least the 34 original tools, found " + tools.length);
   return tools.length + " tools";
+});
+
+check("Arabic translations cover every public tool", () => {
+  const catalog = (translations.ar && translations.ar.tools) || {};
+  const missing = tools.filter((tool) => {
+    const entry = catalog[tool.id];
+    return !Array.isArray(entry) || !entry[0] || !entry[1];
+  });
+  assert(missing.length === 0, "missing Arabic metadata for: " + missing.map((tool) => tool.id).join(", "));
+  return Object.keys(catalog).length + " translated tool entries";
+});
+
+check("Arabic interface catalog contains common controls and messages", () => {
+  const ui = (translations.ar && translations.ar.ui) || {};
+  for (const phrase of ["Output format", "Copy result", "Choose an image first.", "Processing…", "Start date"]) {
+    assert(ui[phrase], "missing Arabic UI phrase: " + phrase);
+  }
+  return Object.keys(ui).length + " interface phrases";
 });
 
 check("tool ids are unique and URL safe", () => {
@@ -266,6 +285,20 @@ check("structured data is valid JSON-LD", () => {
   }
   assert(problems.length === 0, problems.slice(0, 6).join("; "));
   return blocks + " blocks";
+});
+
+check("Arabic tool pages use localized names and descriptions", () => {
+  const catalog = (translations.ar && translations.ar.tools) || {};
+  const problems = [];
+  for (const tool of tools) {
+    const entry = catalog[tool.id];
+    const html = read("ar/tools/" + tool.id + "/index.html");
+    if (!entry || html.indexOf(entry[0]) === -1) problems.push(tool.id + ": name missing");
+    if (!entry || html.indexOf(entry[1]) === -1) problems.push(tool.id + ": description missing");
+    if (html.indexOf("tool-translations.js") === -1) problems.push(tool.id + ": translation script missing");
+  }
+  assert(problems.length === 0, problems.slice(0, 8).join("; "));
+  return tools.length + " localized tool pages";
 });
 
 check("tool pages carry the right schema and mount point", () => {
