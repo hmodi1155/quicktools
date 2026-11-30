@@ -424,7 +424,8 @@ check("English category pages have localized titles and unique descriptions", ()
       problems.push(key + ": missing English category copy");
       continue;
     }
-    if (html.indexOf("<h1>" + escapeHtml(info.name) + "</h1>") === -1) { const h1 = /<h1>([\s\S]*?)<\/h1>/.exec(html); problems.push(key + ": heading expected " + info.name + ", got " + (h1 ? textOf(h1[1]) : "missing")); }
+    const h1 = /<h1>([\s\S]*?)<\/h1>/.exec(html);
+    if (!h1 || textOf(h1[1]) !== info.name) problems.push(key + ": heading expected " + info.name + ", got " + (h1 ? textOf(h1[1]) : "missing"));
     if (html.indexOf(escapeHtml(info.blurb)) === -1) problems.push(key + ": category explanation");
     if (!desc || desc[1].indexOf(info.blurb) === -1) problems.push(key + ": meta description");
   }
