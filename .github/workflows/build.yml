@@ -45,7 +45,7 @@ jobs:
           mkdir -p _site
           cp -R index.html 404.html robots.txt manifest.webmanifest .nojekyll \
             style.css theme.js ui.js app.js page.js registry.js tools.js tools2.js tools3.js locales.js tool-translations.js consent.js \
-            assets tools categories pages en ar fr es de pt tr hi zh ja ko ru id bn ur _site/
+            assets tools categories pages ar fr es de pt tr hi zh ja ko ru id bn ur _site/
           if [ -f sitemap.xml ]; then cp sitemap.xml _site/; fi
 
       - name: Configure GitHub Pages
