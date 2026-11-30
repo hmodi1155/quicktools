@@ -198,7 +198,7 @@
         try {
           return new RegExp(source, flags);
         } catch (err) {
-          info.textContent = "Invalid regular expression: " + err.message;
+          info.textContent = QT.t("Invalid regular expression: ") + err.message;
           info.className = "msg er";
           return null;
         }
@@ -207,7 +207,7 @@
       function run() {
         if (!find.value) {
           output.value = text.value;
-          info.textContent = "Enter something to find.";
+          info.textContent = QT.t("Enter something to find.");
           info.className = "hint";
           return;
         }
@@ -216,7 +216,7 @@
         var matches = text.value.match(pattern);
         var count = matches ? matches.length : 0;
         output.value = text.value.replace(pattern, replace.value);
-        info.textContent = count + " match" + (count === 1 ? "" : "es") + " replaced.";
+        info.textContent = count + QT.t(" match") + (count === 1 ? "" : QT.t("es")) + QT.t(" replaced.");
         info.className = "hint";
       }
 
@@ -441,7 +441,7 @@
           );
         }
         out.textContent = "";
-        summary.textContent = nf(words.length) + " words read · " + nf(total) + " counted" + (hideStop.checked ? " after hiding common words" : "") + ".";
+        summary.textContent = nf(words.length) + QT.t(" words read · ") + nf(total) + QT.t(" counted") + (hideStop.checked ? QT.t(" after hiding common words") : "") + QT.t(".");
         out.appendChild(E("h3", {}, "Most frequent words"));
         out.appendChild(table(counts, "Word"));
         if (phrases.checked) {
@@ -502,7 +502,7 @@
         results.textContent = "";
         highlight.textContent = "";
         status.className = "hint";
-        if (!pattern.value) { status.textContent = "Enter a pattern to begin."; return; }
+        if (!pattern.value) { status.textContent = QT.t("Enter a pattern to begin."); return; }
         var activeFlags = Object.keys(flags).filter(function (f) { return flagBoxes[f].checked; }).join("");
         if (activeFlags.indexOf("g") === -1) activeFlags += "g";
         var regex;
@@ -510,7 +510,7 @@
           regex = new RegExp(pattern.value, activeFlags);
         } catch (err) {
           status.className = "msg er";
-          status.textContent = "Invalid pattern: " + err.message;
+          status.textContent = QT.t("Invalid pattern: ") + err.message;
           return;
         }
         var source = text.value;
@@ -521,7 +521,7 @@
           matches.push(match);
           if (match[0] === "") regex.lastIndex += 1;
         }
-        status.textContent = matches.length + " match" + (matches.length === 1 ? "" : "es") + (guard >= 2000 ? " (stopped at 2,000)" : "");
+        status.textContent = matches.length + QT.t(" match") + (matches.length === 1 ? "" : QT.t("es")) + (guard >= 2000 ? QT.t(" (stopped at 2,000)") : "");
 
         var cursor = 0;
         matches.forEach(function (item) {
@@ -530,7 +530,7 @@
           cursor = item.index + item[0].length;
         });
         if (cursor < source.length) highlight.appendChild(document.createTextNode(source.slice(cursor)));
-        if (!source) highlight.textContent = "The test text will appear here.";
+        if (!source) highlight.textContent = QT.t("The test text will appear here.");
 
         if (matches.length) {
           var table = E("table", { class: "table" },
@@ -599,16 +599,16 @@
         out.textContent = "";
         status.className = "hint";
         var token = input.value.trim().replace(/^Bearer\s+/i, "");
-        if (!token) { status.textContent = "Paste a token to decode it."; return; }
+        if (!token) { status.textContent = QT.t("Paste a token to decode it."); return; }
         var parts = token.split(".");
         if (parts.length === 5) {
           status.className = "msg er";
-          status.textContent = "This looks like an encrypted JWT (JWE), which this decoder cannot read.";
+          status.textContent = QT.t("This looks like an encrypted JWT (JWE), which this decoder cannot read.");
           return;
         }
         if (parts.length !== 3) {
           status.className = "msg er";
-          status.textContent = "A JWT must have three parts separated by dots (header.payload.signature).";
+          status.textContent = QT.t("A JWT must have three parts separated by dots (header.payload.signature).");
           return;
         }
         try {
@@ -635,10 +635,10 @@
             out.appendChild(QT.kv(claims, "compact"));
           }
           out.appendChild(E("p", { class: "msg warn" }, "Signature not verified. Decoding only proves the token is readable, not that it is authentic."));
-          status.textContent = "Decoded locally. The signature is " + (parts[2] ? "present" : "missing") + ".";
+          status.textContent = QT.t("Decoded locally. The signature is ") + (parts[2] ? QT.t("present") : QT.t("missing")) + QT.t(".");
         } catch (err) {
           status.className = "msg er";
-          status.textContent = "This is not a readable JWT. Header and payload must be Base64URL-encoded JSON.";
+          status.textContent = QT.t("This is not a readable JWT. Header and payload must be Base64URL-encoded JSON.");
         }
       }
 
@@ -691,7 +691,7 @@
           });
         }
         output.value = value;
-        status.textContent = "Encoded " + input.value.length + " characters.";
+        status.textContent = QT.t("Encoded ") + input.value.length + QT.t(" characters.");
       }
 
       function decode() {
@@ -708,7 +708,7 @@
           return Object.prototype.hasOwnProperty.call(NAMED, name) ? NAMED[name] : all;
         });
         output.value = value;
-        status.textContent = "Decoded entities into text.";
+        status.textContent = QT.t("Decoded entities into text.");
       }
 
       el.appendChild(F("Input", input));
@@ -772,11 +772,11 @@
         var date = parseInput(input.value);
         if (!date || isNaN(date.getTime())) {
           status.className = "msg er";
-          status.textContent = "Enter a Unix timestamp (seconds or milliseconds) or a date such as 2026-11-30T12:00:00Z.";
+          status.textContent = QT.t("Enter a Unix timestamp (seconds or milliseconds) or a date such as 2026-11-30T12:00:00Z.");
           return;
         }
         status.className = "hint";
-        status.textContent = "Parsed as " + (Math.abs(Number(input.value)) >= 1e12 ? "milliseconds" : /^\d+$/.test(input.value.trim()) ? "seconds" : "a date string") + ".";
+        status.textContent = QT.t("Parsed as ") + (Math.abs(Number(input.value)) >= 1e12 ? QT.t("milliseconds") : /^\d+$/.test(input.value.trim()) ? QT.t("seconds") : QT.t("a date string")) + QT.t(".");
         out.appendChild(E("p", { class: "big-result" }, date.toISOString()));
         out.appendChild(QT.kv([
           ["Unix seconds", String(Math.floor(date.getTime() / 1000))],
@@ -824,17 +824,17 @@
         out.textContent = "";
         status.className = "hint";
         var value = input.value.trim();
-        if (!value) { status.textContent = "Paste a URL to break it down."; return; }
+        if (!value) { status.textContent = QT.t("Paste a URL to break it down."); return; }
         var url;
         try {
           url = new URL(value);
         } catch (err) {
           try {
             url = new URL("https://" + value);
-            status.textContent = "No protocol given, so https:// was assumed.";
+            status.textContent = QT.t("No protocol given, so https:// was assumed.");
           } catch (err2) {
             status.className = "msg er";
-            status.textContent = "That does not look like a valid URL.";
+            status.textContent = QT.t("That does not look like a valid URL.");
             return;
           }
         }
@@ -919,11 +919,11 @@
         var parsed = parseBase(value.value, radix);
         if (parsed === null) {
           status.className = "msg er";
-          status.textContent = "That is not a valid base-" + radix + " integer. Digits must be below " + radix + ".";
+          status.textContent = QT.t("That is not a valid base-") + radix + QT.t(" integer. Digits must be below ") + radix + QT.t(".");
           return;
         }
         status.className = "hint";
-        status.textContent = "Value: " + parsed.toString(10) + " (arbitrary precision)";
+        status.textContent = QT.t("Value: ") + parsed.toString(10) + QT.t(" (arbitrary precision)");
         var rows = [
           ["Binary (2)", parsed.toString(2)],
           ["Octal (8)", parsed.toString(8)],
@@ -1173,7 +1173,7 @@
       function calculate() {
         out.textContent = "";
         var numbers = (input.value.match(/-?\d+(?:\.\d+)?(?:e[-+]?\d+)?/gi) || []).map(Number).filter(function (n) { return isFinite(n); });
-        if (!numbers.length) { note.textContent = "Enter at least one number."; return; }
+        if (!numbers.length) { note.textContent = QT.t("Enter at least one number."); return; }
         var sorted = numbers.slice().sort(function (a, b) { return a - b; });
         var count = numbers.length;
         var sum = numbers.reduce(function (a, b) { return a + b; }, 0);
@@ -1209,7 +1209,7 @@
           ["Sample standard deviation", nf(Math.sqrt(varianceSample), 6)],
           ["Outlier fence (1.5 × IQR)", nf(q1 - 1.5 * iqr, 4) + " to " + nf(q3 + 1.5 * iqr, 4)]
         ], "compact"));
-        note.textContent = "Sorted values: " + sorted.join(", ");
+        note.textContent = QT.t("Sorted values: ") + sorted.join(QT.t(", "));
       }
 
       input.addEventListener("input", QT.debounce(calculate, 200));
@@ -1526,16 +1526,16 @@
 
       function calculate() {
         var source = input.value.trim();
-        if (!source) { output.textContent = "—"; note.textContent = ""; return; }
+        if (!source) { output.textContent = QT.t("—"); note.textContent = ""; return; }
         try {
           var result = evaluate(source);
           if (!isFinite(result)) throw new Error("The result is not a finite number.");
           var pretty = Number(result.toPrecision(12));
           output.textContent = String(pretty);
           note.className = "hint";
-          note.textContent = "= " + Number(result).toLocaleString("en-US", { maximumSignificantDigits: 12 });
+          note.textContent = QT.t("= ") + Number(result).toLocaleString(QT.t("en-US"), { maximumSignificantDigits: 12 });
         } catch (err) {
-          output.textContent = "—";
+          output.textContent = QT.t("—");
           note.className = "msg er";
           note.textContent = err.message;
         }
@@ -1572,7 +1572,7 @@
       el.appendChild(E("div", { class: "tool-actions" },
         E("button", { type: "button", class: "btn primary", onclick: function () { calculate(); commit(); } }, "Calculate"),
         copyButton(function () { return output.textContent; }, "Copy result"),
-        E("button", { type: "button", class: "btn ghost", onclick: function () { input.value = ""; output.textContent = "—"; note.textContent = ""; history.textContent = ""; historyItems = []; } }, "Clear history")
+        E("button", { type: "button", class: "btn ghost", onclick: function () { input.value = ""; output.textContent = QT.t("—"); note.textContent = ""; history.textContent = ""; historyItems = []; } }, "Clear history")
       ));
       el.appendChild(E("h3", {}, "History"));
       el.appendChild(history);
@@ -1659,7 +1659,7 @@
             cells[2].textContent = String(Math.floor(value / 60000) % 60);
             cells[3].textContent = String(Math.floor(value / 1000) % 60);
             var heading = out.querySelector(".countdown-label");
-            if (heading) heading.textContent = (label.value.trim() || "Target date") + (negative ? " was" : " is in");
+            if (heading) heading.textContent = (label.value.trim() || QT.t("Target date")) + (negative ? QT.t(" was") : QT.t(" is in"));
           }
         }, 1000);
       }
@@ -1805,7 +1805,7 @@
           color.addEventListener("input", function () { stop.color = color.value; update(); });
           position.addEventListener("input", function () {
             stop.position = parseInt(position.value, 10);
-            positionLabel.textContent = stop.position + "%";
+            positionLabel.textContent = stop.position + QT.t("%");
             update();
           });
           stopsWrap.appendChild(E("div", { class: "stop-row" },
@@ -1821,7 +1821,7 @@
         var value = css();
         preview.style.background = value;
         output.value = "background: " + value + ";";
-        angleLabel.textContent = angle.value + "°";
+        angleLabel.textContent = angle.value + QT.t("°");
         angle.disabled = type.value === "radial";
       }
 
@@ -2046,13 +2046,13 @@
       file.addEventListener("change", function () {
         var selected = file.files && file.files[0];
         if (!selected) return;
-        if (selected.size > 10 * 1024 * 1024) { info.textContent = "Use an image under 10 MB for a data URI."; return; }
+        if (selected.size > 10 * 1024 * 1024) { info.textContent = QT.t("Use an image under 10 MB for a data URI."); return; }
         var reader = new FileReader();
         reader.onload = function () {
           output.value = reader.result;
           preview.src = reader.result;
           var base64 = String(reader.result).split(",")[1] || "";
-          info.textContent = selected.name + " · " + bytes(selected.size) + " → " + bytes(base64.length) + " of Base64 text (about 33% larger than the file).";
+          info.textContent = selected.name + QT.t(" · ") + bytes(selected.size) + QT.t(" → ") + bytes(base64.length) + QT.t(" of Base64 text (about 33% larger than the file).");
           snippets.textContent = "";
           snippets.appendChild(E("div", { class: "snippet" },
             E("span", { class: "snippet-label" }, "CSS"),
@@ -2073,13 +2073,13 @@
       var decodeInfo = E("p", { class: "hint" });
       var decodeButton = E("button", { type: "button", class: "btn", onclick: function () {
         var value = pasted.value.trim();
-        if (!/^data:image\/[a-z0-9.+-]+;base64,/i.test(value)) { decodeInfo.textContent = "Paste a data URI that starts with data:image/…;base64,"; return; }
+        if (!/^data:image\/[a-z0-9.+-]+;base64,/i.test(value)) { decodeInfo.textContent = QT.t("Paste a data URI that starts with data:image/…;base64,"); return; }
         decoded.src = value;
-        decodeInfo.textContent = "Decoded " + bytes(value.length) + " of Base64 text.";
+        decodeInfo.textContent = QT.t("Decoded ") + bytes(value.length) + QT.t(" of Base64 text.");
         var link = E("a", { class: "btn", href: value, download: "decoded-image" });
         decodeInfo.appendChild(document.createTextNode(" "));
         decodeInfo.appendChild(link);
-        link.textContent = "Download image";
+        link.textContent = QT.t("Download image");
       } }, "Preview & save");
 
       el.appendChild(F("Image file", file, "Up to 10 MB. The image is read locally with FileReader."));
@@ -2303,7 +2303,7 @@
           chosen.forEach(function (name) { winners[name] = true; });
           list.value = pool.filter(function (name) { return !winners[name]; }).join("\n");
         }
-        remaining.textContent = names().length + " name" + (names().length === 1 ? "" : "s") + " left in the list.";
+        remaining.textContent = names().length + QT.t(" name") + (names().length === 1 ? "" : QT.t("s")) + QT.t(" left in the list.");
       }
 
       /* Dice */
@@ -2343,7 +2343,7 @@
       el.appendChild(E("h3", {}, "Coin"));
       el.appendChild(E("div", { class: "tool-actions" }, E("button", { type: "button", class: "btn", onclick: flip }, "Flip a coin")));
       el.appendChild(coinOut);
-      remaining.textContent = "0 names in the list.";
+      remaining.textContent = QT.t("0 names in the list.");
     }
   });
 
@@ -2389,22 +2389,22 @@
       }
 
       function speak() {
-        if (!supported) { status.textContent = "This browser does not support speech synthesis."; return; }
-        if (!text.value.trim()) { status.textContent = "Enter some text first."; return; }
+        if (!supported) { status.textContent = QT.t("This browser does not support speech synthesis."); return; }
+        if (!text.value.trim()) { status.textContent = QT.t("Enter some text first."); return; }
         window.speechSynthesis.cancel();
         utterance = new SpeechSynthesisUtterance(text.value.slice(0, 20000));
         var chosen = voices[parseInt(voice.value, 10)];
         if (chosen) utterance.voice = chosen;
         utterance.rate = parseFloat(rate.value);
         utterance.pitch = parseFloat(pitch.value);
-        utterance.onstart = function () { status.textContent = "Speaking…"; };
-        utterance.onend = function () { status.textContent = "Finished."; };
-        utterance.onerror = function (event) { status.textContent = "Speech stopped (" + event.error + ")."; };
+        utterance.onstart = function () { status.textContent = QT.t("Speaking…"); };
+        utterance.onend = function () { status.textContent = QT.t("Finished."); };
+        utterance.onerror = function (event) { status.textContent = QT.t("Speech stopped (") + event.error + QT.t(")."); };
         window.speechSynthesis.speak(utterance);
       }
 
       if (!supported) {
-        status.textContent = "This browser does not support the Web Speech API. Try a recent Chrome, Edge or Safari.";
+        status.textContent = QT.t("This browser does not support the Web Speech API. Try a recent Chrome, Edge or Safari.");
         el.appendChild(status);
         return;
       }
@@ -2413,7 +2413,7 @@
       if (typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
         window.speechSynthesis.onvoiceschanged = loadVoices;
       }
-      rate.addEventListener("input", function () { rateLabel.textContent = rate.value + "×"; });
+      rate.addEventListener("input", function () { rateLabel.textContent = rate.value + QT.t("×"); });
       pitch.addEventListener("input", function () { pitchLabel.textContent = pitch.value; });
 
       el.appendChild(F("Text to read", text, "Up to 20,000 characters are sent to the voice engine on your device."));
@@ -2424,9 +2424,9 @@
       ));
       el.appendChild(E("div", { class: "tool-actions" },
         E("button", { type: "button", class: "btn primary", onclick: speak }, "Speak"),
-        E("button", { type: "button", class: "btn", onclick: function () { window.speechSynthesis.pause(); status.textContent = "Paused."; } }, "Pause"),
-        E("button", { type: "button", class: "btn", onclick: function () { window.speechSynthesis.resume(); status.textContent = "Resumed."; } }, "Resume"),
-        E("button", { type: "button", class: "btn", onclick: function () { window.speechSynthesis.cancel(); status.textContent = "Stopped."; } }, "Stop")
+        E("button", { type: "button", class: "btn", onclick: function () { window.speechSynthesis.pause(); status.textContent = QT.t("Paused."); } }, "Pause"),
+        E("button", { type: "button", class: "btn", onclick: function () { window.speechSynthesis.resume(); status.textContent = QT.t("Resumed."); } }, "Resume"),
+        E("button", { type: "button", class: "btn", onclick: function () { window.speechSynthesis.cancel(); status.textContent = QT.t("Stopped."); } }, "Stop")
       ));
       el.appendChild(status);
     }

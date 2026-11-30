@@ -4,8 +4,12 @@
 const fs = require("fs");
 const path = require("path");
 const { QT_LOCALES, QT_LOCALE_ORDER } = require("../locales.js");
+const TOOL_TRANSLATIONS = require("../tool-translations.js");
+const loadRegistry = require("./load.js");
 
 const ROOT = path.resolve(__dirname, "..");
+const sourceRegistry = loadRegistry(ROOT);
+const sourceTools = sourceRegistry.tools;
 const cfg = JSON.parse(
   fs.readFileSync(path.join(ROOT, "site.json"), "utf8").replace(/^\uFEFF/, "")
 );
@@ -20,7 +24,7 @@ const base = String(
 
 const runtime = [
   "style.css", "theme.js", "ui.js", "app.js", "page.js", "content.js",
-  "registry.js", "tools.js", "tools2.js", "tools3.js", "locales.js",
+  "registry.js", "tools.js", "tools2.js", "tools3.js", "locales.js", "tool-translations.js",
   "consent.js", "manifest.webmanifest", ".nojekyll"
 ];
 
@@ -91,6 +95,52 @@ function phraseMap(locale) {
     "Try a shorter word, or clear the filters.": l.ui.clear,
     "Language": l.nav.language
   };
+
+  /* Translate tool names and descriptions in generated cards and tool pages. */
+  const toolLocale = TOOL_TRANSLATIONS[locale] || {};
+  const translatedTools = toolLocale.tools || {};
+  for (const tool of sourceTools) {
+    const translated = translatedTools[tool.id];
+    if (!translated) continue;
+    map[tool.name] = translated[0];
+    map[tool.desc] = translated[1];
+    if (tool.intro) map[tool.intro] = translated[1];
+    /* HTML escapes ampersands and quotes in page copy and metadata. */
+    map[esc(tool.name)] = esc(translated[0]);
+    map[esc(tool.desc)] = esc(translated[1]);
+    if (tool.intro) map[esc(tool.intro)] = esc(translated[1]);
+  }
+
+  /* Common editorial labels on every tool detail page. */
+  if (locale === "ar") {
+    Object.assign(map, {
+      "How to use it": "طريقة الاستخدام",
+      "Who it helps": "لمن تفيد هذه الأداة",
+      "Worked example": "مثال عملي",
+      "Limitations": "القيود",
+      "Privacy": "الخصوصية",
+      "FAQ": "الأسئلة الشائعة",
+      "Quick facts": "معلومات سريعة",
+      "Related tools": "أدوات ذات صلة",
+      "More tools for the same kind of job.": "أدوات أخرى لمهام مشابهة.",
+      "Category": "التصنيف",
+      "Works on": "تعمل على",
+      "Phone, tablet and desktop": "الهاتف والجهاز اللوحي والكمبيوتر",
+      "Account": "الحساب",
+      "Not required": "غير مطلوب",
+      "Price": "السعر",
+      "Free": "مجانية",
+      "Data": "البيانات",
+      "Stays on your device": "تبقى على جهازك",
+      "Updated": "آخر تحديث",
+      "Loading the tool…": "جارٍ تحميل الأداة…",
+      "This tool needs JavaScript. Everything still runs on your device.": "تحتاج هذه الأداة إلى JavaScript. وتتم المعالجة على جهازك.",
+      "Skip to content": "انتقل إلى المحتوى",
+      "Free Online Tool": "أداة مجانية عبر الإنترنت",
+      "No sign-up": "لا يتطلب التسجيل",
+      "Runs on your device": "تعمل على جهازك"
+    });
+  }
 
   /* Translate the Arabic source category labels into the selected locale. */
   const categorySource = {

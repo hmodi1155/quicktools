@@ -11,6 +11,29 @@
   var QT = (window.QT = window.QT || {});
   QT.version = "3.0.0";
 
+  /* Shared translation lookup for the selected tool-page locale. */
+  var locale = String(
+    document.documentElement.getAttribute("data-locale") ||
+    document.documentElement.getAttribute("lang") || "en"
+  ).toLowerCase().split("-")[0];
+  var localeCatalog = (window.QT_TOOL_TRANSLATIONS || {})[locale] || {};
+  var uiTranslations = localeCatalog.ui || {};
+  QT.locale = locale;
+  QT.t = function (value) {
+    var source = String(value == null ? "" : value);
+    if (Object.prototype.hasOwnProperty.call(uiTranslations, source)) {
+      return uiTranslations[source];
+    }
+    /* Keep whitespace around fragments used in composed status messages. */
+    var leading = (source.match(/^\\s*/) || [""])[0];
+    var trailing = (source.match(/\\s*$/) || [""])[0];
+    var trimmed = source.slice(leading.length, source.length - trailing.length);
+    if (trimmed && Object.prototype.hasOwnProperty.call(uiTranslations, trimmed)) {
+      return leading + uiTranslations[trimmed] + trailing;
+    }
+    return source;
+  };
+
   /* ------------------------------------------------------------------ *
    * الأقسام
    * ------------------------------------------------------------------ */
@@ -110,7 +133,7 @@
       } else if (isNode(child)) {
         parent.appendChild(child);
       } else {
-        parent.appendChild(document.createTextNode(String(child)));
+        parent.appendChild(document.createTextNode(QT.t(String(child))));
       }
     }
   }
@@ -128,7 +151,7 @@
         if (key === "class") {
           el.className = value;
         } else if (key === "text") {
-          el.textContent = value;
+          el.textContent = QT.t(value);
         } else if (key === "dataset") {
           Object.keys(value).forEach(function (dataKey) {
             el.dataset[dataKey] = value[dataKey];
@@ -142,7 +165,9 @@
         } else if (value === true) {
           el.setAttribute(key, "");
         } else {
-          el.setAttribute(key, value);
+          var translatedValue = /^(placeholder|aria-label|aria-description|title|alt)$/.test(key)
+            ? QT.t(value) : value;
+          el.setAttribute(key, translatedValue);
         }
       });
     }
@@ -294,7 +319,7 @@
 
   function M(out, text, kind) {
     out.className = "out" + (kind ? " msg " + kind : "");
-    out.textContent = text;
+    out.textContent = QT.t(text);
     return out;
   }
 
@@ -352,7 +377,7 @@
       toastEl = E("div", { class: "toast", role: "status", "aria-live": "polite" });
       document.body.appendChild(toastEl);
     }
-    toastEl.textContent = message;
+    toastEl.textContent = QT.t(message);
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () {

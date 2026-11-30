@@ -10,7 +10,7 @@ const path = require("path");
 const vm = require("vm");
 const crypto = require("crypto");
 
-const MODULES = ["registry.js", "tools.js", "tools2.js", "tools3.js", "content.js", "pages.js"];
+const MODULES = ["tool-translations.js", "registry.js", "tools.js", "tools2.js", "tools3.js", "content.js", "pages.js"];
 
 function elementStub() {
   return {
@@ -121,6 +121,7 @@ module.exports = function load(root) {
     pages: sandbox.QT_PAGES || {},
     cats: sandbox.QT_CATS || {},
     catInfo: (sandbox.QT && sandbox.QT.cats) || {},
+    translations: sandbox.QT_TOOL_TRANSLATIONS || {},
     origin,
     sizes,
     missing

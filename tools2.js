@@ -340,7 +340,7 @@
       function key(line) { return ignoreCase.checked ? line.toLowerCase() : line; }
       function write(result) {
         output.value = result.join("\n");
-        info.textContent = lines().length + " lines in → " + result.length + " lines out";
+        info.textContent = lines().length + QT.t(" lines in → ") + result.length + QT.t(" lines out");
       }
       var actions = [
         ["Remove duplicates", function (list) {
@@ -570,7 +570,7 @@
         var expected = verify.value.trim().toLowerCase().replace(/^sha-?256[:=]\s*/i, "");
         if (!expected) { verdict.textContent = ""; verdict.className = "hint"; return; }
         var match = current && expected === current.toLowerCase();
-        verdict.textContent = match ? "✓ The SHA-256 hash matches." : "✗ The SHA-256 hash does not match.";
+        verdict.textContent = match ? QT.t("✓ The SHA-256 hash matches.") : QT.t("✗ The SHA-256 hash does not match.");
         verdict.className = "msg " + (match ? "ok" : "er");
       }
 
@@ -656,7 +656,7 @@
         wrap.textContent = "";
         var needle = search.value.trim().toLowerCase();
         if (!rows.length) {
-          info.textContent = "No rows yet.";
+          info.textContent = QT.t("No rows yet.");
           return;
         }
         var headerRow = header.checked ? rows[0] : null;
@@ -687,7 +687,7 @@
       file.addEventListener("change", function () {
         var selected = file.files && file.files[0];
         if (!selected) return;
-        if (selected.size > 20 * 1024 * 1024) { info.textContent = "Files over 20 MB are not supported here."; return; }
+        if (selected.size > 20 * 1024 * 1024) { info.textContent = QT.t("Files over 20 MB are not supported here."); return; }
         QT.readFile(selected).then(function (content) { text.value = content; load(content); });
       });
       delimiter.addEventListener("change", function () { if (text.value) load(text.value); });
@@ -764,7 +764,7 @@
           if (!text.value.trim()) throw new Error("Paste some data first.");
           output.value = direction === "json" ? toJson(text.value) : toCsv(text.value);
           format = direction === "json" ? "json" : "csv";
-          message.textContent = "Converted " + (direction === "json" ? "CSV to JSON" : "JSON to CSV") + " · " + output.value.split("\n").length + " lines.";
+          message.textContent = QT.t("Converted ") + (direction === QT.t("json") ? QT.t("CSV to JSON") : QT.t("JSON to CSV")) + QT.t(" · ") + output.value.split(QT.t("\n")).length + QT.t(" lines.");
           message.className = "hint";
         } catch (err) {
           output.value = "";
@@ -779,7 +779,7 @@
         E("button", { type: "button", class: "btn", onclick: function () { run("csv"); } }, "JSON → CSV"),
         copyButton(function () { return output.value; }),
         E("button", { type: "button", class: "btn", onclick: function () {
-          if (!output.value) { message.textContent = "Nothing to download yet."; message.className = "msg er"; return; }
+          if (!output.value) { message.textContent = QT.t("Nothing to download yet."); message.className = "msg er"; return; }
           dl(new Blob([output.value], { type: format === "json" ? "application/json" : "text/csv" }), "converted." + format);
         } }, "Download")
       ));
@@ -1017,7 +1017,7 @@
         if (remaining <= 0) {
           clearInterval(countTicker);
           countTicker = 0;
-          countdown.textContent = "Time is up";
+          countdown.textContent = QT.t("Time is up");
           countdown.classList.add("done");
           beep();
           return;
@@ -1027,7 +1027,7 @@
       function startCountdown() {
         clearInterval(countTicker);
         var total = (parseInt(minutes.value, 10) || 0) * 60 + (parseInt(seconds.value, 10) || 0);
-        if (total <= 0) { countdown.textContent = "Set a time above 0"; return; }
+        if (total <= 0) { countdown.textContent = QT.t("Set a time above 0"); return; }
         countdown.classList.remove("done");
         endsAt = Date.now() + total * 1000;
         countTicker = setInterval(countTick, 100);
@@ -1038,7 +1038,7 @@
         countTicker = 0;
         endsAt = 0;
         countdown.classList.remove("done");
-        countdown.textContent = "00:00.0";
+        countdown.textContent = QT.t("00:00.0");
       }
 
       el.appendChild(E("section", { class: "subtool" },
@@ -1114,7 +1114,7 @@
         var done = items.filter(function (item) { return item.d; }).length;
         var percent = items.length ? Math.round(done / items.length * 100) : 0;
         progress.firstChild.style.width = percent + "%";
-        summary.textContent = items.length ? done + " of " + items.length + " done (" + percent + "%)" : "No tasks yet — add the first one above.";
+        summary.textContent = items.length ? done + QT.t(" of ") + items.length + QT.t(" done (") + percent + QT.t("%)") : QT.t("No tasks yet — add the first one above.");
       }
       function add() {
         var value = input.value.trim();
@@ -1470,7 +1470,7 @@
 
       [size, opacity, angle].forEach(function (node, index) {
         node.addEventListener("input", function () {
-          [sizeLabel, opacityLabel, angleLabel][index].textContent = node.value + (index === 2 ? "°" : "%");
+          [sizeLabel, opacityLabel, angleLabel][index].textContent = node.value + (index === 2 ? QT.t("°") : QT.t("%"));
         });
       });
 
@@ -1703,7 +1703,7 @@
 
       input.addEventListener("change", function () {
         var files = Array.prototype.slice.call(input.files || []);
-        list.textContent = files.length ? files.length + " image" + (files.length === 1 ? "" : "s") + " selected: " + files.map(function (f) { return f.name; }).join(", ") : "";
+        list.textContent = files.length ? files.length + QT.t(" image") + (files.length === 1 ? "" : QT.t("s")) + QT.t(" selected: ") + files.map(function (f) { return f.name; }).join(", ") : "";
       });
 
       function loadImage(file) {
