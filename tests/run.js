@@ -300,7 +300,7 @@ check("sitemap and robots are consistent", () => {
   return locs.length + " URLs";
 });
 
-check("only complete English and Arabic versions are indexable", () => {
+check("only complete English, Arabic and Spanish versions are indexable", () => {
   if (!exists("sitemap.xml")) return "skipped (no base URL)";
   const cfg = JSON.parse(read("site.json"));
   const base = String(cfg.baseUrl || "").replace(/\/+$/, "");
@@ -308,11 +308,38 @@ check("only complete English and Arabic versions are indexable", () => {
   const locs = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)).map(match => match[1]);
   assert(!exists("en/index.html"), "duplicate /en/ route still exists");
   assert(locs.every(loc => loc.indexOf(base + "/fr/") !== 0 && loc.indexOf(base + "/de/") !== 0), "incomplete locales are in the sitemap");
+  assert(locs.some(loc => loc === base + "/es/"), "Spanish homepage is missing from sitemap");
   for (const locale of QT_LOCALE_ORDER.filter(code => !QT_SEO_LOCALE_ORDER.includes(code))) {
     const html = read(locale + "/tools/word-counter/index.html");
     assert(/name="robots" content="noindex,follow"/.test(html), locale + " should be noindex until fully translated");
   }
   return locs.length + " indexable URLs; incomplete locales remain accessible but noindex";
+});
+
+check("Spanish editorial translations cover every public tool", () => {
+  const catalog = contentTranslations.es || {};
+  const metadata = require("../tool-translations.js").es.tools || {};
+  const missing = tools.filter((tool) => {
+    const source = content[tool.id];
+    const target = catalog[tool.id];
+    return !metadata[tool.id] || !target || !Array.isArray(target.how) ||
+      target.how.length !== String(source.how).split("|").length ||
+      !["who", "ex", "lim"].every((key) => typeof target[key] === "string" && target[key].length > 20) ||
+      !Array.isArray(target.faq) || target.faq.length !== source.faq.length ||
+      target.faq.some((pair) => !Array.isArray(pair) || pair.length !== 2 || !pair[0] || !pair[1]);
+  });
+  assert(missing.length === 0, "missing or incomplete Spanish translations: " + missing.map((tool) => tool.id).join(", "));
+  return tools.length + " Spanish tool pages have metadata and editorial content";
+});
+
+check("Spanish static pages are translated and generated", () => {
+  const registry = load(ROOT);
+  assert(Object.keys(registry.pagesEs || {}).length >= 8, "Spanish static page definitions are incomplete");
+  const about = read("es/pages/about/index.html");
+  assert(/<html lang="es"/.test(about), "Spanish about page has wrong html language");
+  assert(about.includes("<h1>Acerca de QuickTools</h1>"), "Spanish about heading is missing");
+  assert(about.includes("QuickTools es una colección gratuita"), "Spanish about content is missing");
+  return Object.keys(registry.pagesEs).length + " Spanish static pages";
 });
 
 check("English and Arabic static pages have matching language content", () => {
@@ -332,7 +359,8 @@ check("canonical and hreflang point to the root English and Arabic equivalents",
   const base = String(cfg.baseUrl || "").replace(/\/+$/, "");
   const pairs = [
     ["index.html", base + "/"],
-    ["ar/index.html", base + "/ar/"]
+    ["ar/index.html", base + "/ar/"],
+    ["es/index.html", base + "/es/"]
   ];
   for (const [file, expectedCanonical] of pairs) {
     const html = read(file);
@@ -340,6 +368,7 @@ check("canonical and hreflang point to the root English and Arabic equivalents",
     assert(canonical && canonical[1] === expectedCanonical, file + " canonical mismatch: " + (canonical ? canonical[1] : "missing"));
     assert(html.indexOf('hreflang="en" href="' + base + '/"') !== -1, file + " missing English alternate");
     assert(html.indexOf('hreflang="ar" href="' + base + '/ar/"') !== -1, file + " missing Arabic alternate");
+    assert(html.indexOf('hreflang="es" href="' + base + '/es/"') !== -1, file + " missing Spanish alternate");
     assert(html.indexOf('hreflang="x-default" href="' + base + '/"') !== -1, file + " missing x-default");
   }
   return "reciprocal language alternates and self-canonicals";
