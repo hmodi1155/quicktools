@@ -97,6 +97,24 @@ check("Arabic translations cover every public tool", () => {
   return Object.keys(catalog).length + " translated tool entries";
 });
 
+check("all literal form labels have Arabic translations", () => {
+  const ui = (translations.ar && translations.ar.ui) || {};
+  const sourceFiles = ["tools.js", "tools2.js", "tools3.js"];
+  const missing = [];
+  for (const file of sourceFiles) {
+    const source = read(file);
+    const labels = /\\b(?:F|btn|ck|radioGroup)\\(\\s*(["'])(.*?)\\1/g;
+    for (const match of source.matchAll(labels)) {
+      const phrase = match[2];
+      if (/[A-Za-z]/.test(phrase) && !Object.prototype.hasOwnProperty.call(ui, phrase)) {
+        missing.push(file + ": " + phrase);
+      }
+    }
+  }
+  assert(missing.length === 0, "untranslated labels: " + missing.slice(0, 12).join(", "));
+  return "all literal labels covered";
+});
+
 check("Arabic interface catalog contains common controls and messages", () => {
   const ui = (translations.ar && translations.ar.ui) || {};
   for (const phrase of ["Output format", "Copy result", "Choose an image first.", "Processing…", "Start date"]) {
