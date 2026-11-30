@@ -292,6 +292,42 @@ function localize(html, locale, rel) {
       '<meta property="og:url" content="' + esc(canonical) + '">'
     );
 
+  /* Apply per-tool editorial translations before the shared phrase map.
+     This avoids collisions when two tools happen to share an English sentence. */
+  const editorialRoute = /^tools\/([^/]+)\/index\.html$/.exec(rel);
+  if (editorialRoute) {
+    const id = editorialRoute[1];
+    const source = (sourceRegistry.content || {})[id];
+    const target = ((CONTENT_TRANSLATIONS[locale] || {})[id]) || null;
+    if (source && target) {
+      const exactPairs = [];
+      const sourceSteps = String(source.how || "").split("|");
+      const targetSteps = Array.isArray(target.how) ? target.how : [];
+      if (sourceSteps.length === targetSteps.length) {
+        sourceSteps.forEach((from, index) => exactPairs.push([from, targetSteps[index]]));
+      }
+      ["who", "ex", "lim"].forEach(key => {
+        if (source[key] && target[key]) exactPairs.push([source[key], target[key]]);
+      });
+      const sourceFaq = Array.isArray(source.faq) ? source.faq : [];
+      const targetFaq = Array.isArray(target.faq) ? target.faq : [];
+      if (sourceFaq.length === targetFaq.length) {
+        sourceFaq.forEach((pair, index) => {
+          if (Array.isArray(pair) && Array.isArray(targetFaq[index])) {
+            exactPairs.push([pair[0], targetFaq[index][0]]);
+            exactPairs.push([pair[1], targetFaq[index][1]]);
+          }
+        });
+      }
+      exactPairs.sort((a, b) => String(b[0]).length - String(a[0]).length);
+      for (const [from, to] of exactPairs) {
+        if (!from || to == null) continue;
+        out = out.split(esc(String(from))).join(esc(String(to)));
+        out = out.split(String(from)).join(String(to));
+      }
+    }
+  }
+
   const replacements = phraseMap(locale);
   const sortedEntries = Object.entries(replacements).sort((a, b) => b[0].length - a[0].length);
 
