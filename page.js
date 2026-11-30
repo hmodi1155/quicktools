@@ -5,6 +5,24 @@
   var mount = document.getElementById("tool-mount");
   if (!mount) return;
 
+  var docEl = document.documentElement;
+  var langAttr = (docEl.getAttribute("data-locale") || docEl.getAttribute("lang") || "en").toLowerCase();
+  var isAr = langAttr.indexOf("ar") === 0;
+
+  var MESSAGES = isAr
+    ? {
+        notFound: "تعذر العثور على هذه الأداة. أعد تحميل الصفحة أو ارجع إلى دليل الأدوات.",
+        failedPrefix: "تعذر تشغيل هذه الأداة: ",
+        unknownError: "خطأ غير معروف",
+        failedSuffix: ". أعد تحميل الصفحة وحاول مرة أخرى."
+      }
+    : {
+        notFound: "This tool could not be found. Reload the page, or return to the tool directory.",
+        failedPrefix: "This tool failed to start: ",
+        unknownError: "unknown error",
+        failedSuffix: ". Reload the page and try again."
+      };
+
   var id = document.body.getAttribute("data-tool");
   var tools = (window.QT && window.QT.tools) || [];
   var tool = tools.filter(function (item) { return item.id === id; })[0];
@@ -18,7 +36,7 @@
   }
 
   if (!tool) {
-    fail("This tool could not be found. Reload the page, or return to the tool directory.");
+    fail(MESSAGES.notFound);
     return;
   }
 
@@ -27,7 +45,8 @@
     tool.render(mount);
     mount.setAttribute("data-ready", "true");
   } catch (err) {
-    fail("This tool failed to start: " + (err && err.message ? err.message : "unknown error") + ". Reload the page and try again.");
+    var reason = err && err.message ? err.message : MESSAGES.unknownError;
+    fail(MESSAGES.failedPrefix + reason + MESSAGES.failedSuffix);
     if (window.console && console.error) console.error(err);
   }
 })();
