@@ -946,7 +946,7 @@
     "Reset settings": "ترتیبات ری سیٹ کریں"
   }
 };
-  Object.assign(EXTRA_UI, {
+  var EXTRA_UI_MORE = {
   "fr": {"Loading…":"Chargement…","Please wait…":"Veuillez patienter…","Try again":"Réessayer","Select an option":"Sélectionner une option","Enter a value":"Saisir une valeur","Required field":"Champ obligatoire","Invalid file type":"Type de fichier invalide","File too large":"Fichier trop volumineux","Start":"Démarrer","Stop":"Arrêter"},
   "es": {"Loading…":"Cargando…","Please wait…":"Espera…","Try again":"Intentar de nuevo","Select an option":"Selecciona una opción","Enter a value":"Introduce un valor","Required field":"Campo obligatorio","Invalid file type":"Tipo de archivo no válido","File too large":"Archivo demasiado grande","Start":"Iniciar","Stop":"Detener"},
   "de": {"Loading…":"Wird geladen…","Please wait…":"Bitte warten…","Try again":"Erneut versuchen","Select an option":"Option auswählen","Enter a value":"Wert eingeben","Required field":"Pflichtfeld","Invalid file type":"Ungültiger Dateityp","File too large":"Datei zu groß","Start":"Starten","Stop":"Anhalten"},
@@ -960,6 +960,9 @@
   "id": {"Loading…":"Memuat…","Please wait…":"Harap tunggu…","Try again":"Coba lagi","Select an option":"Pilih opsi","Enter a value":"Masukkan nilai","Required field":"Kolom wajib diisi","Invalid file type":"Jenis berkas tidak valid","File too large":"Berkas terlalu besar","Start":"Mulai","Stop":"Berhenti"},
   "bn": {"Loading…":"লোড হচ্ছে…","Please wait…":"অনুগ্রহ করে অপেক্ষা করুন…","Try again":"আবার চেষ্টা করুন","Select an option":"একটি বিকল্প বেছে নিন","Enter a value":"মান লিখুন","Required field":"আবশ্যক ক্ষেত্র","Invalid file type":"অবৈধ ফাইলের ধরন","File too large":"ফাইলটি খুব বড়","Start":"শুরু","Stop":"থামুন"},
   "ur": {"Loading…":"لوڈ ہو رہا ہے…","Please wait…":"براہ کرم انتظار کریں…","Try again":"دوبارہ کوشش کریں","Select an option":"ایک اختیار منتخب کریں","Enter a value":"قدر درج کریں","Required field":"ضروری خانہ","Invalid file type":"غلط فائل کی قسم","File too large":"فائل بہت بڑی ہے","Start":"شروع کریں","Stop":"روکیں"},
+    };
+  Object.keys(EXTRA_UI_MORE).forEach(function (locale) {
+    EXTRA_UI[locale] = Object.assign({}, EXTRA_UI[locale] || {}, EXTRA_UI_MORE[locale]);
   });
 
   Object.keys(EXTRA_UI).forEach(function (locale) {
