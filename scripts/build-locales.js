@@ -92,6 +92,28 @@ function phraseMap(locale) {
     "Language": l.nav.language
   };
 
+  /* Translate the Arabic source category labels into the selected locale. */
+  const categorySource = {
+    text: ["أدوات النصوص", "النصوص"],
+    dev: ["أدوات المطورين", "المطورون"],
+    calc: ["الحاسبات", "الحسابات"],
+    conv: ["محولات الوحدات", "التحويل"],
+    time: ["أدوات التاريخ والوقت", "التاريخ والوقت"],
+    design: ["أدوات الألوان والتصميم", "التصميم"],
+    image: ["أدوات الصور", "الصور"],
+    pdf: ["أدوات PDF", "PDF"],
+    data: ["أدوات البيانات وCSV", "البيانات"],
+    life: ["أدوات يومية", "يوميّات"],
+    productivity: ["أدوات الإنتاجية", "الإنتاجية"]
+  };
+  const categoryLabels = l.categories || {};
+  Object.keys(categorySource).forEach(function (key) {
+    const translated = categoryLabels[key];
+    if (!translated) return;
+    map[categorySource[key][0]] = translated.name;
+    map[categorySource[key][1]] = translated.short;
+  });
+
   if (locale === "ar") {
     Object.assign(map, {
       "Summary:": "الملخص:",

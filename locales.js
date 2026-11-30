@@ -18,6 +18,114 @@
     bn: { label: "Bengali", native: "বাংলা", dir: "ltr", homeTitle: "দৈনন্দিন টুল। কোনো আপলোড নয়।", homeDesc: "টেক্সট, ছবি, PDF, ডেটা এবং হিসাবের জন্য বিনামূল্যের ব্রাউজার টুল। আপনার ফাইল ডিভাইসেই থাকে।", nav: { all: "সব টুল", categories: "বিভাগ", about: "সম্পর্কে", contact: "যোগাযোগ", privacy: "গোপনীয়তা", language: "ভাষা" }, ui: { search: "টুল খুঁজুন", favourites: "শুধু পছন্দের", sort: "সাজান", newest: "নতুন আগে", noMatch: "মিল পাওয়া যায়নি।", clear: "ছোট শব্দ চেষ্টা করুন বা ফিল্টার মুছে দিন।" } },
     ur: { label: "Urdu", native: "اردو", dir: "rtl", homeTitle: "روزمرہ کے ٹولز، کوئی اپ لوڈ نہیں۔", homeDesc: "متن، تصاویر، PDF، ڈیٹا اور حساب کے لیے مفت براؤزر ٹولز۔ آپ کی فائلیں آپ کے آلے پر رہتی ہیں۔", nav: { all: "تمام ٹولز", categories: "زمرے", about: "تعارف", contact: "رابطہ", privacy: "رازداری", language: "زبان" }, ui: { search: "ٹولز تلاش کریں", favourites: "صرف پسندیدہ", sort: "ترتیب", newest: "نئے پہلے", noMatch: "کوئی مطابقت رکھنے والا ٹول نہیں۔", clear: "مختصر لفظ آزمائیں یا فلٹر صاف کریں۔" } }
   };
+
+
+/* Category labels are localized independently from the tool implementation. */
+const QT_CATEGORY_LABELS = {
+  en: {
+    text: ["Text Tools", "Text"], dev: ["Developer Tools", "Developer"], calc: ["Calculators", "Calculations"],
+    conv: ["Unit Converters", "Converters"], time: ["Date & Time Tools", "Date & Time"], design: ["Color & Design Tools", "Design"],
+    image: ["Image Tools", "Images"], pdf: ["PDF Tools", "PDF"], data: ["Data & CSV Tools", "Data"],
+    life: ["Everyday Tools", "Everyday"], productivity: ["Productivity Tools", "Productivity"]
+  },
+  ar: {
+    text: ["أدوات النصوص", "النصوص"], dev: ["أدوات المطورين", "المطورون"], calc: ["الحاسبات", "الحسابات"],
+    conv: ["محولات الوحدات", "التحويل"], time: ["أدوات التاريخ والوقت", "التاريخ والوقت"], design: ["أدوات الألوان والتصميم", "التصميم"],
+    image: ["أدوات الصور", "الصور"], pdf: ["أدوات PDF", "PDF"], data: ["أدوات البيانات وCSV", "البيانات"],
+    life: ["أدوات يومية", "يوميّات"], productivity: ["أدوات الإنتاجية", "الإنتاجية"]
+  },
+  fr: {
+    text: ["Outils de texte", "Texte"], dev: ["Outils pour développeurs", "Développeur"], calc: ["Calculatrices", "Calculs"],
+    conv: ["Convertisseurs d’unités", "Conversion"], time: ["Outils de date et d’heure", "Date et heure"], design: ["Outils couleur et design", "Design"],
+    image: ["Outils d’image", "Images"], pdf: ["Outils PDF", "PDF"], data: ["Outils de données et CSV", "Données"],
+    life: ["Outils du quotidien", "Quotidien"], productivity: ["Outils de productivité", "Productivité"]
+  },
+  es: {
+    text: ["Herramientas de texto", "Texto"], dev: ["Herramientas para desarrolladores", "Desarrollo"], calc: ["Calculadoras", "Cálculos"],
+    conv: ["Convertidores de unidades", "Conversión"], time: ["Herramientas de fecha y hora", "Fecha y hora"], design: ["Herramientas de color y diseño", "Diseño"],
+    image: ["Herramientas de imagen", "Imágenes"], pdf: ["Herramientas PDF", "PDF"], data: ["Herramientas de datos y CSV", "Datos"],
+    life: ["Herramientas cotidianas", "Diario"], productivity: ["Herramientas de productividad", "Productividad"]
+  },
+  de: {
+    text: ["Textwerkzeuge", "Text"], dev: ["Entwicklerwerkzeuge", "Entwicklung"], calc: ["Rechner", "Berechnungen"],
+    conv: ["Einheitenumrechner", "Umrechnung"], time: ["Datums- und Zeitwerkzeuge", "Datum & Zeit"], design: ["Farb- und Designwerkzeuge", "Design"],
+    image: ["Bildwerkzeuge", "Bilder"], pdf: ["PDF-Werkzeuge", "PDF"], data: ["Daten- und CSV-Werkzeuge", "Daten"],
+    life: ["Alltagswerkzeuge", "Alltag"], productivity: ["Produktivitätswerkzeuge", "Produktivität"]
+  },
+  pt: {
+    text: ["Ferramentas de texto", "Texto"], dev: ["Ferramentas para desenvolvedores", "Desenvolvimento"], calc: ["Calculadoras", "Cálculos"],
+    conv: ["Conversores de unidades", "Conversão"], time: ["Ferramentas de data e hora", "Data e hora"], design: ["Ferramentas de cor e design", "Design"],
+    image: ["Ferramentas de imagem", "Imagens"], pdf: ["Ferramentas de PDF", "PDF"], data: ["Ferramentas de dados e CSV", "Dados"],
+    life: ["Ferramentas do dia a dia", "Cotidiano"], productivity: ["Ferramentas de produtividade", "Produtividade"]
+  },
+  tr: {
+    text: ["Metin Araçları", "Metin"], dev: ["Geliştirici Araçları", "Geliştirici"], calc: ["Hesap Makineleri", "Hesaplama"],
+    conv: ["Birim Dönüştürücüler", "Dönüştürme"], time: ["Tarih ve Saat Araçları", "Tarih ve Saat"], design: ["Renk ve Tasarım Araçları", "Tasarım"],
+    image: ["Görsel Araçları", "Görseller"], pdf: ["PDF Araçları", "PDF"], data: ["Veri ve CSV Araçları", "Veri"],
+    life: ["Günlük Araçlar", "Günlük"], productivity: ["Verimlilik Araçları", "Verimlilik"]
+  },
+  hi: {
+    text: ["टेक्स्ट टूल", "टेक्स्ट"], dev: ["डेवलपर टूल", "डेवलपर"], calc: ["कैलकुलेटर", "गणना"],
+    conv: ["इकाई कन्वर्टर", "रूपांतरण"], time: ["तिथि और समय टूल", "तिथि और समय"], design: ["रंग और डिज़ाइन टूल", "डिज़ाइन"],
+    image: ["इमेज टूल", "इमेज"], pdf: ["PDF टूल", "PDF"], data: ["डेटा और CSV टूल", "डेटा"],
+    life: ["रोज़मर्रा के टूल", "दैनिक"], productivity: ["उत्पादकता टूल", "उत्पादकता"]
+  },
+  zh: {
+    text: ["文本工具", "文本"], dev: ["开发者工具", "开发"], calc: ["计算器", "计算"],
+    conv: ["单位转换器", "转换"], time: ["日期和时间工具", "日期与时间"], design: ["颜色与设计工具", "设计"],
+    image: ["图像工具", "图像"], pdf: ["PDF 工具", "PDF"], data: ["数据与 CSV 工具", "数据"],
+    life: ["日常工具", "日常"], productivity: ["效率工具", "效率"]
+  },
+  ja: {
+    text: ["テキストツール", "テキスト"], dev: ["開発者ツール", "開発"], calc: ["計算ツール", "計算"],
+    conv: ["単位変換ツール", "変換"], time: ["日付と時刻のツール", "日付と時刻"], design: ["色とデザインのツール", "デザイン"],
+    image: ["画像ツール", "画像"], pdf: ["PDFツール", "PDF"], data: ["データ・CSVツール", "データ"],
+    life: ["日常ツール", "日常"], productivity: ["生産性ツール", "生産性"]
+  },
+  ko: {
+    text: ["텍스트 도구", "텍스트"], dev: ["개발자 도구", "개발"], calc: ["계산기", "계산"],
+    conv: ["단위 변환기", "변환"], time: ["날짜 및 시간 도구", "날짜 및 시간"], design: ["색상 및 디자인 도구", "디자인"],
+    image: ["이미지 도구", "이미지"], pdf: ["PDF 도구", "PDF"], data: ["데이터 및 CSV 도구", "데이터"],
+    life: ["일상 도구", "일상"], productivity: ["생산성 도구", "생산성"]
+  },
+  ru: {
+    text: ["Инструменты для текста", "Текст"], dev: ["Инструменты разработчика", "Разработка"], calc: ["Калькуляторы", "Расчёты"],
+    conv: ["Конвертеры единиц", "Конвертация"], time: ["Инструменты даты и времени", "Дата и время"], design: ["Инструменты цвета и дизайна", "Дизайн"],
+    image: ["Инструменты для изображений", "Изображения"], pdf: ["Инструменты PDF", "PDF"], data: ["Инструменты данных и CSV", "Данные"],
+    life: ["Повседневные инструменты", "На каждый день"], productivity: ["Инструменты продуктивности", "Продуктивность"]
+  },
+  id: {
+    text: ["Alat Teks", "Teks"], dev: ["Alat Pengembang", "Pengembang"], calc: ["Kalkulator", "Perhitungan"],
+    conv: ["Konverter Satuan", "Konversi"], time: ["Alat Tanggal dan Waktu", "Tanggal dan Waktu"], design: ["Alat Warna dan Desain", "Desain"],
+    image: ["Alat Gambar", "Gambar"], pdf: ["Alat PDF", "PDF"], data: ["Alat Data dan CSV", "Data"],
+    life: ["Alat Sehari-hari", "Sehari-hari"], productivity: ["Alat Produktivitas", "Produktivitas"]
+  },
+  bn: {
+    text: ["টেক্সট টুল", "টেক্সট"], dev: ["ডেভেলপার টুল", "ডেভেলপার"], calc: ["ক্যালকুলেটর", "হিসাব"],
+    conv: ["একক রূপান্তরক", "রূপান্তর"], time: ["তারিখ ও সময়ের টুল", "তারিখ ও সময়"], design: ["রং ও ডিজাইন টুল", "ডিজাইন"],
+    image: ["ছবির টুল", "ছবি"], pdf: ["PDF টুল", "PDF"], data: ["ডেটা ও CSV টুল", "ডেটা"],
+    life: ["দৈনন্দিন টুল", "দৈনন্দিন"], productivity: ["উৎপাদনশীলতার টুল", "উৎপাদনশীলতা"]
+  },
+  ur: {
+    text: ["متن کے ٹولز", "متن"], dev: ["ڈیولپر ٹولز", "ڈیولپر"], calc: ["کیلکولیٹرز", "حساب"],
+    conv: ["اکائیوں کے کنورٹرز", "تبدیلی"], time: ["تاریخ اور وقت کے ٹولز", "تاریخ اور وقت"], design: ["رنگ اور ڈیزائن کے ٹولز", "ڈیزائن"],
+    image: ["تصاویر کے ٹولز", "تصاویر"], pdf: ["PDF ٹولز", "PDF"], data: ["ڈیٹا اور CSV ٹولز", "ڈیٹا"],
+    life: ["روزمرہ کے ٹولز", "روزمرہ"], productivity: ["پیداواری صلاحیت کے ٹولز", "پیداواری صلاحیت"]
+  }
+};
+
+Object.keys(root.QT_LOCALES).forEach(function (locale) {
+  const labels = QT_CATEGORY_LABELS[locale];
+  if (!labels) return;
+  root.QT_LOCALES[locale].categories = {};
+  Object.keys(labels).forEach(function (key) {
+    root.QT_LOCALES[locale].categories[key] = {
+      name: labels[key][0],
+      short: labels[key][1]
+    };
+  });
+});
+
   root.QT_LOCALE_ORDER = ["en","ar","fr","es","de","pt","tr","hi","zh","ja","ko","ru","id","bn","ur"];
 })(typeof window !== "undefined" ? window : globalThis);
 if (typeof module !== "undefined" && module.exports) module.exports = { QT_LOCALES: globalThis.QT_LOCALES, QT_LOCALE_ORDER: globalThis.QT_LOCALE_ORDER };

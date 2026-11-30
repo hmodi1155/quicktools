@@ -5,7 +5,29 @@
   var root = document.documentElement;
   var header = document.querySelector("header.site");
   var currentLocale = root.getAttribute("data-locale") || root.getAttribute("lang") || "en";
-  var isAr = currentLocale.toLowerCase().indexOf("ar") === 0;
+  var locale = currentLocale.toLowerCase().split("-")[0];
+  var rtl = locale === "ar" || locale === "ur";
+  root.setAttribute("dir", rtl ? "rtl" : "ltr");
+  root.setAttribute("lang", locale);
+
+  var THEME_LABELS = {
+    en:["Switch to light theme","Switch to dark theme"],
+    ar:["التبديل إلى الوضع الفاتح","التبديل إلى الوضع الداكن"],
+    fr:["Passer au thème clair","Passer au thème sombre"],
+    es:["Cambiar al tema claro","Cambiar al tema oscuro"],
+    de:["Zum hellen Design wechseln","Zum dunklen Design wechseln"],
+    pt:["Mudar para o tema claro","Mudar para o tema escuro"],
+    tr:["Açık temaya geç","Koyu temaya geç"],
+    hi:["हल्की थीम पर जाएँ","गहरी थीम पर जाएँ"],
+    zh:["切换到浅色主题","切换到深色主题"],
+    ja:["ライトテーマに切り替え","ダークテーマに切り替え"],
+    ko:["밝은 테마로 전환","어두운 테마로 전환"],
+    ru:["Переключить на светлую тему","Переключить на тёмную тему"],
+    id:["Beralih ke tema terang","Beralih ke tema gelap"],
+    bn:["হালকা থিমে পরিবর্তন করুন","গাঢ় থিমে পরিবর্তন করুন"],
+    ur:["ہلکی تھیم پر جائیں","گہری تھیم پر جائیں"]
+  };
+  var themeWords = THEME_LABELS[locale] || THEME_LABELS.en;
 
   function localeRoot(code) {
     var path = window.location.pathname.replace(/\\/g, "/");
@@ -78,10 +100,7 @@
   }
 
   function themeLabel(mode) {
-    if (isAr) {
-      return mode === "dark" ? "التبديل إلى الوضع الفاتح" : "التبديل إلى الوضع الداكن";
-    }
-    return mode === "dark" ? "Switch to light theme" : "Switch to dark theme";
+    return mode === "dark" ? themeWords[0] : themeWords[1];
   }
 
   var toggle = document.getElementById("theme-toggle");
