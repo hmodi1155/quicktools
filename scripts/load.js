@@ -10,7 +10,7 @@ const path = require("path");
 const vm = require("vm");
 const crypto = require("crypto");
 
-const MODULES = ["registry.js", "tools.js", "tools2.js", "tools3.js", "content.js", "pages.js"];
+const MODULES = ["tool-translations.js", "registry.js", "tools.js", "tools2.js", "tools3.js", "content.js", "pages.js"];
 
 function elementStub() {
   return {
