@@ -611,8 +611,8 @@ function build(options) {
     const address = String(cfg.address || "").trim();
     const mail = email ? '<a href="mailto:' + esc(email) + '">' + esc(email) + "</a>" : "";
     const contactBlock = email
-      ? "<p>For questions, bug reports or tool suggestions, email " + mail + "." + (address ? " Postal address: " + esc(address) + "." : "") + "</p>"
-      : "<p>No contact address has been published yet. This page will be updated when one is available.</p>";
+      ? "For questions, bug reports or tool suggestions, email " + mail + "." + (address ? " Postal address: " + esc(address) + "." : "")
+      : "No contact address has been published yet. This page will be updated when one is available.";
     return String(html)
       .split("{{OPERATOR}}").join(operator ? esc(operator) : "the owner of this website")
       .split("{{EMAIL_REF}}").join(email ? mail : "the contact details on this page")
