@@ -15,9 +15,8 @@
     if (current === code) return null;
     if (localeIndex !== -1) parts[localeIndex] = code;
     else {
-      var insertAt = window.location.hostname.indexOf("github.io") !== -1 ? 1 : 1;
-      parts.splice(insertAt, 0, code);
-    }
+     var insertAt = window.location.hostname.indexOf("github.io") !== -1 ? 2 : 1;
+parts.splice(insertAt, 0, code);
     return parts.join("/");
   }
 
