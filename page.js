@@ -46,6 +46,17 @@
     return;
   }
 
+  /* Apply localized tool metadata before rendering the interactive controls. */
+  var translations = window.QT_TOOL_TRANSLATIONS || {};
+  var localizedLocale = translations[locale] || {};
+  var localizedTool = (localizedLocale.tools || {})[id];
+  if (localizedTool) {
+    if (localizedTool.name) tool.name = localizedTool.name;
+    if (localizedTool.desc) tool.desc = localizedTool.desc;
+    if (localizedTool.intro) tool.intro = localizedTool.intro;
+    else if (localizedTool.desc) tool.intro = localizedTool.desc;
+  }
+
   mount.textContent = "";
   try {
     tool.render(mount);
