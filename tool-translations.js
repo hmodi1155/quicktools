@@ -946,6 +946,22 @@
     "Reset settings": "ترتیبات ری سیٹ کریں"
   }
 };
+  Object.assign(EXTRA_UI, {
+  "fr": {"Loading…":"Chargement…","Please wait…":"Veuillez patienter…","Try again":"Réessayer","Select an option":"Sélectionner une option","Enter a value":"Saisir une valeur","Required field":"Champ obligatoire","Invalid file type":"Type de fichier invalide","File too large":"Fichier trop volumineux","Start":"Démarrer","Stop":"Arrêter"},
+  "es": {"Loading…":"Cargando…","Please wait…":"Espera…","Try again":"Intentar de nuevo","Select an option":"Selecciona una opción","Enter a value":"Introduce un valor","Required field":"Campo obligatorio","Invalid file type":"Tipo de archivo no válido","File too large":"Archivo demasiado grande","Start":"Iniciar","Stop":"Detener"},
+  "de": {"Loading…":"Wird geladen…","Please wait…":"Bitte warten…","Try again":"Erneut versuchen","Select an option":"Option auswählen","Enter a value":"Wert eingeben","Required field":"Pflichtfeld","Invalid file type":"Ungültiger Dateityp","File too large":"Datei zu groß","Start":"Starten","Stop":"Anhalten"},
+  "pt": {"Loading…":"Carregando…","Please wait…":"Aguarde…","Try again":"Tentar novamente","Select an option":"Selecione uma opção","Enter a value":"Digite um valor","Required field":"Campo obrigatório","Invalid file type":"Tipo de arquivo inválido","File too large":"Arquivo muito grande","Start":"Iniciar","Stop":"Parar"},
+  "tr": {"Loading…":"Yükleniyor…","Please wait…":"Lütfen bekleyin…","Try again":"Tekrar deneyin","Select an option":"Bir seçenek belirleyin","Enter a value":"Bir değer girin","Required field":"Zorunlu alan","Invalid file type":"Geçersiz dosya türü","File too large":"Dosya çok büyük","Start":"Başlat","Stop":"Durdur"},
+  "hi": {"Loading…":"लोड हो रहा है…","Please wait…":"कृपया प्रतीक्षा करें…","Try again":"फिर से कोशिश करें","Select an option":"एक विकल्प चुनें","Enter a value":"मान दर्ज करें","Required field":"आवश्यक फ़ील्ड","Invalid file type":"अमान्य फ़ाइल प्रकार","File too large":"फ़ाइल बहुत बड़ी है","Start":"शुरू करें","Stop":"रोकें"},
+  "zh": {"Loading…":"正在加载…","Please wait…":"请稍候…","Try again":"重试","Select an option":"选择一个选项","Enter a value":"输入数值","Required field":"必填项","Invalid file type":"文件类型无效","File too large":"文件过大","Start":"开始","Stop":"停止"},
+  "ja": {"Loading…":"読み込み中…","Please wait…":"お待ちください…","Try again":"再試行","Select an option":"項目を選択","Enter a value":"値を入力","Required field":"必須項目","Invalid file type":"無効なファイル形式","File too large":"ファイルが大きすぎます","Start":"開始","Stop":"停止"},
+  "ko": {"Loading…":"불러오는 중…","Please wait…":"잠시 기다려 주세요…","Try again":"다시 시도","Select an option":"옵션 선택","Enter a value":"값 입력","Required field":"필수 항목","Invalid file type":"잘못된 파일 형식","File too large":"파일이 너무 큽니다","Start":"시작","Stop":"중지"},
+  "ru": {"Loading…":"Загрузка…","Please wait…":"Пожалуйста, подождите…","Try again":"Повторить","Select an option":"Выберите вариант","Enter a value":"Введите значение","Required field":"Обязательное поле","Invalid file type":"Недопустимый тип файла","File too large":"Файл слишком большой","Start":"Начать","Stop":"Остановить"},
+  "id": {"Loading…":"Memuat…","Please wait…":"Harap tunggu…","Try again":"Coba lagi","Select an option":"Pilih opsi","Enter a value":"Masukkan nilai","Required field":"Kolom wajib diisi","Invalid file type":"Jenis berkas tidak valid","File too large":"Berkas terlalu besar","Start":"Mulai","Stop":"Berhenti"},
+  "bn": {"Loading…":"লোড হচ্ছে…","Please wait…":"অনুগ্রহ করে অপেক্ষা করুন…","Try again":"আবার চেষ্টা করুন","Select an option":"একটি বিকল্প বেছে নিন","Enter a value":"মান লিখুন","Required field":"আবশ্যক ক্ষেত্র","Invalid file type":"অবৈধ ফাইলের ধরন","File too large":"ফাইলটি খুব বড়","Start":"শুরু","Stop":"থামুন"},
+  "ur": {"Loading…":"لوڈ ہو رہا ہے…","Please wait…":"براہ کرم انتظار کریں…","Try again":"دوبارہ کوشش کریں","Select an option":"ایک اختیار منتخب کریں","Enter a value":"قدر درج کریں","Required field":"ضروری خانہ","Invalid file type":"غلط فائل کی قسم","File too large":"فائل بہت بڑی ہے","Start":"شروع کریں","Stop":"روکیں"},
+  });
+
   Object.keys(EXTRA_UI).forEach(function (locale) {
     DATA[locale] = DATA[locale] || {};
     DATA[locale].ui = Object.assign({}, DATA[locale].ui || {}, EXTRA_UI[locale]);
