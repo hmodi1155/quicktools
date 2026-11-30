@@ -1,10 +1,11 @@
-
 /* Shared interface behaviour: theme toggle, mobile menu, language selection, footer year. */
 (function () {
   "use strict";
 
   var root = document.documentElement;
   var header = document.querySelector("header.site");
+  var currentLocale = root.getAttribute("data-locale") || root.getAttribute("lang") || "en";
+  var isAr = currentLocale.toLowerCase().indexOf("ar") === 0;
 
   function localeRoot(code) {
     var path = window.location.pathname.replace(/\\/g, "/");
@@ -30,7 +31,6 @@
   }
 
   var localeSelect = document.getElementById("locale-select");
-  var currentLocale = root.getAttribute("data-locale") || "en";
 
   if (localeSelect) {
     localeSelect.value = currentLocale;
@@ -77,6 +77,13 @@
     } catch (err) {}
   }
 
+  function themeLabel(mode) {
+    if (isAr) {
+      return mode === "dark" ? "التبديل إلى الوضع الفاتح" : "التبديل إلى الوضع الداكن";
+    }
+    return mode === "dark" ? "Switch to light theme" : "Switch to dark theme";
+  }
+
   var toggle = document.getElementById("theme-toggle");
 
   if (toggle) {
@@ -86,10 +93,7 @@
       root.setAttribute("data-theme", next);
       store("qt-theme", next);
 
-      toggle.setAttribute(
-        "aria-label",
-        next === "dark" ? "Switch to light theme" : "Switch to dark theme"
-      );
+      toggle.setAttribute("aria-label", themeLabel(next));
 
       var meta = document.querySelector('meta[name="theme-color"]');
 
