@@ -169,6 +169,9 @@
         "Unit": "الوحدة", "Verify a SHA-256 checksum": "التحقق من بصمة SHA-256",
         "Voice": "الصوت", "Weeks": "الأسابيع", "Weight (kg)": "الوزن (كجم)", "Weight (lb)": "الوزن (رطل)",
         "Years": "السنوات", "Your list": "قائمتك", "Your text": "نصك", "…or hash a file": "…أو أنشئ بصمة لملف",
+        "HTML": "HTML", "JSON": "JSON", "Paste a data URI": "الصق رابط بيانات",
+        "Text to read": "النص المراد نطقه", "Timestamp or date": "الطابع الزمني أو التاريخ",
+        "Tip %": "نسبة الإكرامية %", "Title or phrase": "العنوان أو العبارة",
         "Loading…": "جارٍ التحميل…"
         "(arbitrary precision)": "(دقة حسابية غير محدودة)",
         "(stopped at 2,000)": "(توقف عند 2,000)",
