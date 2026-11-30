@@ -16,7 +16,7 @@ const fs = require("fs");
 const path = require("path");
 const load = require("../scripts/load.js");
 const contentTranslations = require("../content-translations.js");
-const { QT_LOCALE_ORDER } = require("../locales.js");
+const { QT_LOCALE_ORDER, QT_SEO_LOCALE_ORDER } = require("../locales.js");
 const browserTests = require("./browser.js");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -282,13 +282,13 @@ check("sitemap and robots are consistent", () => {
   assert(sitemap.indexOf("<urlset") !== -1, "sitemap has no urlset");
   const locs = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)).map((match) => match[1]);
   const expected = 1 + tools.length + catKeys.length + 1 + Object.keys(pages).length;
-  const expectedWithLocales = expected * (QT_LOCALE_ORDER.length + 1);
+  const expectedWithLocales = expected * QT_SEO_LOCALE_ORDER.length;
   assert(locs.length === expectedWithLocales, locs.length + " URLs instead of " + expectedWithLocales);
   assert(new Set(locs).size === locs.length, "duplicate URLs in sitemap");
   for (const loc of locs) assert(/^https:\/\//.test(loc), "non-absolute URL: " + loc);
   for (const tool of tools) {
     assert(locs.some((loc) => loc.endsWith("/tools/" + tool.id + "/")), "sitemap misses " + tool.id);
-    for (const locale of QT_LOCALE_ORDER) {
+    for (const locale of QT_SEO_LOCALE_ORDER.filter((code) => code !== "en")) {
       assert(
         locs.some((loc) => loc.includes("/" + locale + "/tools/" + tool.id + "/")),
         "sitemap misses " + locale + " translation of " + tool.id
@@ -298,6 +298,51 @@ check("sitemap and robots are consistent", () => {
   const robots = read("robots.txt");
   assert(/Sitemap: https:\/\//.test(robots), "robots.txt has no sitemap line");
   return locs.length + " URLs";
+});
+
+check("only complete English and Arabic versions are indexable", () => {
+  if (!exists("sitemap.xml")) return "skipped (no base URL)";
+  const cfg = JSON.parse(read("site.json"));
+  const base = String(cfg.baseUrl || "").replace(/\\/+$/, "");
+  const sitemap = read("sitemap.xml");
+  const locs = Array.from(sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)).map(match => match[1]);
+  assert(!exists("en/index.html"), "duplicate /en/ route still exists");
+  assert(locs.every(loc => loc.indexOf(base + "/fr/") !== 0 && loc.indexOf(base + "/de/") !== 0), "incomplete locales are in the sitemap");
+  for (const locale of QT_LOCALE_ORDER.filter(code => !QT_SEO_LOCALE_ORDER.includes(code))) {
+    const html = read(locale + "/tools/word-counter/index.html");
+    assert(/name="robots" content="noindex,follow"/.test(html), locale + " should be noindex until fully translated");
+  }
+  return locs.length + " indexable URLs; incomplete locales remain accessible but noindex";
+});
+
+check("English and Arabic static pages have matching language content", () => {
+  const english = read("pages/about/index.html");
+  const arabic = read("ar/pages/about/index.html");
+  assert(/<html lang="en"/.test(english), "English about page has wrong html language");
+  assert(english.indexOf("<h1>About QuickTools</h1>") !== -1, "English about page heading is not English");
+  assert(english.indexOf("QuickTools is a free collection") !== -1, "English about copy is missing");
+  assert(/<html lang="ar"/.test(arabic), "Arabic about page has wrong html language");
+  assert(arabic.indexOf("<h1>عن QuickTools</h1>") !== -1, "Arabic about page heading is missing");
+  assert(arabic.indexOf("مجموعة من الأدوات المجانية") !== -1, "Arabic about copy is missing");
+  return "English and Arabic copy, headings and language attributes match";
+});
+
+check("canonical and hreflang point to the root English and Arabic equivalents", () => {
+  const cfg = JSON.parse(read("site.json"));
+  const base = String(cfg.baseUrl || "").replace(/\\/+$/, "");
+  const pairs = [
+    ["index.html", base + "/", base + "/ar/"],
+    ["ar/index.html", base + "/ar/", base + "/"]
+  ];
+  for (const [file, englishUrl, arabicUrl] of pairs) {
+    const html = read(file);
+    const canonical = /<link rel="canonical" href="([^"]+)">/.exec(html);
+    assert(canonical && canonical[1] === (file === "index.html" ? englishUrl : arabicUrl), file + " canonical mismatch");
+    assert(html.indexOf('hreflang="en" href="' + englishUrl + '"') !== -1, file + " missing English alternate");
+    assert(html.indexOf('hreflang="ar" href="' + arabicUrl + '"') !== -1, file + " missing Arabic alternate");
+    assert(html.indexOf('hreflang="x-default" href="' + englishUrl + '"') !== -1, file + " missing x-default");
+  }
+  return "reciprocal language alternates and self-canonicals";
 });
 
 /* ------------------------------------------------------------------ *
@@ -364,6 +409,26 @@ check("Arabic tool pages use localized names and descriptions", () => {
   }
   assert(problems.length === 0, problems.slice(0, 8).join("; "));
   return tools.length + " localized tool pages";
+});
+
+check("Arabic SEO metadata and structured data match every translated tool", () => {
+  const catalog = (translations.ar && translations.ar.tools) || {};
+  const problems = [];
+  for (const tool of tools) {
+    const entry = catalog[tool.id];
+    const html = read("ar/tools/" + tool.id + "/index.html");
+    if (!entry) {
+      problems.push(tool.id + ": missing translation catalog entry");
+      continue;
+    }
+    if (html.indexOf("<title>" + entry[0] + " | QuickTools</title>") === -1) problems.push(tool.id + ": title is not localized");
+    if (html.indexOf('<meta name="description" content="' + escapeHtml(entry[1]) + '">') === -1) problems.push(tool.id + ": meta description is not localized");
+    const blocks = Array.from(html.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/g));
+    const app = blocks.map(match => JSON.parse(match[1])).find(node => node["@type"] === "WebApplication");
+    if (!app || app.inLanguage !== "ar" || app.name !== entry[0] || app.description !== entry[1]) problems.push(tool.id + ": WebApplication schema is not localized");
+  }
+  assert(problems.length === 0, problems.slice(0, 10).join("; "));
+  return tools.length + " Arabic titles, descriptions and WebApplication schema blocks";
 });
 
 check("tool pages carry the right schema and mount point", () => {
