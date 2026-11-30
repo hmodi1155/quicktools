@@ -79,7 +79,7 @@ function urlFor(locale, rel) {
 
 function relativeHome(rel) {
   const depth = rel.split("/").length - 1;
-  return "../".repeat(depth + 1);
+  return "../".repeat(depth);
 }
 
 function phraseMap(locale) {
