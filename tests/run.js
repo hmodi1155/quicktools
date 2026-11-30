@@ -16,7 +16,7 @@ const fs = require("fs");
 const path = require("path");
 const load = require("../scripts/load.js");
 const contentTranslations = require("../content-translations.js");
-const { QT_LOCALE_ORDER, QT_SEO_LOCALE_ORDER } = require("../locales.js");
+const { QT_LOCALE_ORDER, QT_SEO_LOCALE_ORDER, QT_LOCALES } = require("../locales.js");
 const browserTests = require("./browser.js");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -395,6 +395,41 @@ check("structured data is valid JSON-LD", () => {
   }
   assert(problems.length === 0, problems.slice(0, 6).join("; "));
   return blocks + " blocks";
+});
+
+check("English and Arabic homepage titles and descriptions target relevant searches", () => {
+  const cases = [
+    ["index.html", "en"],
+    ["ar/index.html", "ar"]
+  ];
+  const problems = [];
+  for (const [file, locale] of cases) {
+    const html = read(file);
+    const expectedTitle = QT_LOCALES[locale].homeTitle + " | QuickTools";
+    const expectedDescription = QT_LOCALES[locale].homeDesc;
+    if (html.indexOf("<title>" + escapeHtml(expectedTitle) + "</title>") === -1) problems.push(file + ": title");
+    if (html.indexOf('<meta name="description" content="' + escapeHtml(expectedDescription) + '">') === -1) problems.push(file + ": description");
+  }
+  assert(problems.length === 0, problems.join(", "));
+  return "homepage title and meta description localized";
+});
+
+check("English category pages have localized titles and unique descriptions", () => {
+  const problems = [];
+  for (const key of catKeys) {
+    const info = QT_LOCALES.en.categories[key];
+    const html = read("categories/" + key + "/index.html");
+    const desc = /<meta name="description" content="([^"]*)">/.exec(html);
+    if (!info || !info.blurb) {
+      problems.push(key + ": missing English category copy");
+      continue;
+    }
+    if (html.indexOf("<h1>" + escapeHtml(info.name) + "</h1>") === -1) problems.push(key + ": heading");
+    if (html.indexOf(escapeHtml(info.blurb)) === -1) problems.push(key + ": category explanation");
+    if (!desc || desc[1].indexOf(info.blurb) === -1) problems.push(key + ": meta description");
+  }
+  assert(problems.length === 0, problems.slice(0, 10).join("; "));
+  return catKeys.length + " English category pages";
 });
 
 check("Arabic tool pages use localized names and descriptions", () => {
