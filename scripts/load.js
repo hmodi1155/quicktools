@@ -106,7 +106,11 @@ module.exports = function load(root) {
     const code = fs.readFileSync(full, "utf8");
     sizes[file] = Buffer.byteLength(code);
     const before = sandbox.QT && Array.isArray(sandbox.QT.tools) ? sandbox.QT.tools.length : 0;
-    vm.runInContext(code, sandbox, { filename: file, displayErrors: true });
+    try {
+      vm.runInContext(code, sandbox, { filename: file, displayErrors: true });
+    } catch (err) {
+      throw new Error(file + ": " + err.message);
+    }
     if (file.indexOf("tools") === 0 && sandbox.QT && Array.isArray(sandbox.QT.tools)) {
       for (let i = before; i < sandbox.QT.tools.length; i += 1) {
         origin[sandbox.QT.tools[i].id] = file;
