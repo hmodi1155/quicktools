@@ -711,360 +711,70 @@
   }
 };
   var TOOL_METADATA_EXTRA = {
-  "es": {
-    "word-counter": [
-      "Contador de palabras y caracteres",
-      "Cuenta palabras, caracteres, frases y párrafos, y calcula el tiempo de lectura."
-    ],
-    "password-generator": [
-      "Generador de contraseñas",
-      "Crea contraseñas aleatorias y seguras localmente en tu navegador."
-    ],
-    "json-formatter": [
-      "Formateador y validador JSON",
-      "Da formato a JSON, valida su estructura y detecta errores."
-    ],
-    "image-tool": [
-      "Comprimir, redimensionar y convertir imágenes",
-      "Comprime imágenes, cambia sus dimensiones y conviértelas a JPG, PNG o WebP."
-    ],
-    "pdf-merge": [
-      "Unir archivos PDF",
-      "Combina varios archivos PDF en un único documento en el orden elegido."
-    ],
-    "qr-code-generator": [
-      "Generador de códigos QR",
-      "Crea un código QR para un enlace o texto y descárgalo como PNG o SVG."
-    ],
-    "unit-converter": [
-      "Conversor de unidades",
-      "Convierte unidades de longitud, masa, temperatura, área, volumen, velocidad y más."
-    ],
-    "age-calculator": [
-      "Calculadora de edad",
-      "Calcula la edad en años, meses y días, y consulta la fecha del próximo cumpleaños."
-    ]
-  },
-    "case-converter": [
-      "Convertidor de mayúsculas y minúsculas",
-      "Convierte texto a mayúsculas, minúsculas, formato de título y otros estilos."
-    ],
-    "text-diff": [
-      "Comparador de textos",
-      "Compara dos textos y resalta las diferencias entre ellos."
-    ],
-    "base64": [
-      "Codificador y decodificador Base64",
-      "Codifica y decodifica texto y datos con formato Base64."
-    ],
-    "url-codec": [
-      "Codificador y decodificador de URL",
-      "Codifica o decodifica caracteres especiales en direcciones URL."
-    ],
-    "percentage-calculator": [
-      "Calculadora de porcentajes",
-      "Calcula porcentajes, aumentos, disminuciones y diferencias porcentuales."
-    ],
-    "date-calculator": [
-      "Calculadora de fechas",
-      "Suma o resta días a una fecha y calcula la diferencia entre fechas."
-    ],
-    "color-converter": [
-      "Conversor de colores",
-      "Convierte colores entre HEX, RGB, HSL y otros formatos."
-    ],
-    "discount-calculator": [
-      "Calculadora de descuentos",
-      "Calcula el precio final y el ahorro después de aplicar un descuento."
-    ],
-    "sales-tax-calculator": [
-      "Calculadora de impuestos sobre ventas",
-      "Calcula el impuesto sobre las ventas y el precio total."
-    ],
-    "tip-calculator": [
-      "Calculadora de propinas",
-      "Calcula la propina y divide la cuenta entre varias personas."
-    ],
-    "loan-calculator": [
-      "Calculadora de préstamos",
-      "Estima las cuotas, los intereses y el coste total de un préstamo."
-    ],
-    "compound-interest-calculator": [
-      "Calculadora de interés compuesto",
-      "Calcula cómo crecen los ahorros con interés compuesto."
-    ],
-    "line-tools": [
-      "Herramientas de líneas de texto",
-      "Ordena, elimina duplicados y procesa líneas de texto."
-    ],
-    "text-cleaner": [
-      "Limpiador de texto",
-      "Elimina espacios sobrantes y limpia el formato del texto."
-    ],
-    "uuid-generator": [
-      "Generador de UUID",
-      "Genera identificadores únicos universales al instante."
-    ],
-    "hash-generator": [
-      "Generador de hashes",
-      "Calcula hashes de texto con algoritmos compatibles."
-    ],
-    "csv-viewer": [
-      "Visor de archivos CSV",
-      "Abre y consulta datos CSV en una tabla."
-    ],
-    "csv-json-converter": [
-      "Conversor de CSV a JSON",
-      "Convierte datos entre formatos CSV y JSON."
-    ],
-    "contrast-checker": [
-      "Comprobador de contraste",
-      "Comprueba el contraste entre colores para mejorar la accesibilidad."
-    ],
-    "palette-generator": [
-      "Generador de paletas de colores",
-      "Crea paletas de colores para tus proyectos."
-    ],
-    "stopwatch-timer": [
-      "Cronómetro y temporizador",
-      "Mide el tiempo o configura una cuenta atrás."
-    ],
-    "checklist": [
-      "Lista de tareas",
-      "Crea una lista sencilla de tareas y marca los elementos completados."
-    ],
-    "time-zone-converter": [
-      "Conversor de zonas horarias",
-      "Compara y convierte horas entre distintas zonas horarias."
-    ],
-    "image-crop-rotate": [
-      "Recortar y girar imágenes",
-      "Recorta, gira y ajusta imágenes directamente en el navegador."
-    ],
-    "image-watermark": [
-      "Añadir marca de agua a imágenes",
-      "Añade texto como marca de agua a tus imágenes."
-    ],
-    "pdf-extract-pages": [
-      "Extraer páginas de PDF",
-      "Extrae páginas seleccionadas de un documento PDF."
-    ],
-    "images-to-pdf": [
-      "Convertir imágenes a PDF",
-      "Combina imágenes en un documento PDF."
-    ],
-    "lorem-ipsum-generator": [
-      "Generador de texto Lorem Ipsum",
-      "Genera texto de relleno para diseños y maquetas."
-    ],
-    "slug-generator": [
-      "Generador de slugs",
-      "Convierte títulos en direcciones URL legibles."
-    ],
-    "find-replace": [
-      "Buscar y reemplazar texto",
-      "Busca palabras o frases y reemplázalas en el texto."
-    ],
-    "markdown-preview": [
-      "Vista previa de Markdown",
-      "Escribe Markdown y visualiza el resultado formateado."
-    ],
-    "word-frequency": [
-      "Analizador de frecuencia de palabras",
-      "Cuenta la frecuencia de las palabras en un texto."
-    ],
-    "regex-tester": [
-      "Probador de expresiones regulares",
-      "Prueba expresiones regulares con texto de ejemplo."
-    ],
-    "jwt-decoder": [
-      "Decodificador JWT",
-      "Decodifica y muestra el contenido de tokens JWT."
-    ],
-    "html-entities": [
-      "Codificador y decodificador de entidades HTML",
-      "Convierte caracteres especiales a entidades HTML y viceversa."
-    ],
-    "timestamp-converter": [
-      "Conversor de marcas de tiempo",
-      "Convierte marcas de tiempo Unix a fechas y horas."
-    ],
-    "url-parser": [
-      "Analizador de URL",
-      "Desglosa una URL en sus componentes principales."
-    ],
-    "number-base-converter": [
-      "Conversor de bases numéricas",
-      "Convierte números entre bases binarias, octales, decimales y hexadecimales."
-    ],
-    "bmi-calculator": [
-      "Calculadora de índice de masa corporal",
-      "Calcula el IMC a partir de la altura y el peso."
-    ],
-    "statistics-calculator": [
-      "Calculadora de estadísticas",
-      "Calcula media, mediana, moda y otras estadísticas."
-    ],
-    "fraction-calculator": [
-      "Calculadora de fracciones",
-      "Realiza operaciones matemáticas con fracciones."
-    ],
-    "random-number-generator": [
-      "Generador de números aleatorios",
-      "Genera números aleatorios dentro del intervalo elegido."
-    ],
-    "scientific-calculator": [
-      "Calculadora científica",
-      "Realiza operaciones matemáticas y funciones científicas."
-    ],
-    "days-until": [
-      "Calculadora de días restantes",
-      "Calcula cuántos días faltan para una fecha."
-    ],
-    "business-days": [
-      "Calculadora de días laborables",
-      "Cuenta los días laborables entre dos fechas."
-    ],
-    "gradient-generator": [
-      "Generador de degradados CSS",
-      "Crea degradados de color y copia el código CSS."
-    ],
-    "box-shadow-generator": [
-      "Generador de sombras CSS",
-      "Diseña sombras de cajas y copia el código CSS."
-    ],
-    "image-filters": [
-      "Filtros de imagen",
-      "Aplica filtros visuales a tus imágenes."
-    ],
-    "image-to-base64": [
-      "Convertidor de imagen a Base64",
-      "Convierte una imagen a una cadena de datos Base64."
-    ],
-    "pdf-rotate": [
-      "Rotar páginas de PDF",
-      "Gira las páginas de un documento PDF y guarda el resultado."
-    ],
-    "password-strength": [
-      "Comprobador de seguridad de contraseñas",
-      "Evalúa la fortaleza estimada de una contraseña."
-    ],
-    "random-picker": [
-      "Selector aleatorio",
-      "Elige elementos al azar de una lista."
-    ],
-    "text-to-speech": [
-      "Conversor de texto a voz",
-      "Escucha texto con las voces disponibles en tu navegador."
-    ],
-  "fr": {
-    "word-counter": [
-      "Compteur de mots et de caractères",
-      "Comptez les mots, caractères, phrases et paragraphes, et estimez le temps de lecture."
-    ],
-    "password-generator": [
-      "Générateur de mots de passe",
-      "Créez localement dans votre navigateur des mots de passe aléatoires et robustes."
-    ],
-    "json-formatter": [
-      "Formateur et validateur JSON",
-      "Formatez le JSON, vérifiez sa validité et repérez les erreurs."
-    ],
-    "image-tool": [
-      "Compresser, redimensionner et convertir des images",
-      "Compressez les images, modifiez leurs dimensions et convertissez-les en JPG, PNG ou WebP."
-    ],
-    "pdf-merge": [
-      "Fusionner des fichiers PDF",
-      "Réunissez plusieurs fichiers PDF en un seul document dans l’ordre choisi."
-    ],
-    "qr-code-generator": [
-      "Générateur de codes QR",
-      "Créez un code QR pour un lien ou un texte et téléchargez-le en PNG ou SVG."
-    ],
-    "unit-converter": [
-      "Convertisseur d’unités",
-      "Convertissez les unités de longueur, masse, température, surface, volume, vitesse et plus."
-    ],
-    "age-calculator": [
-      "Calculateur d’âge",
-      "Calculez votre âge en années, mois et jours, ainsi que la date du prochain anniversaire."
-    ]
-  },
-  "de": {
-    "word-counter": [
-      "Wort- und Zeichenzähler",
-      "Zählt Wörter, Zeichen, Sätze und Absätze und schätzt die Lesezeit."
-    ],
-    "password-generator": [
-      "Passwortgenerator",
-      "Erstellt sichere Zufallspasswörter direkt und lokal im Browser."
-    ],
-    "json-formatter": [
-      "JSON-Formatierer und -Validator",
-      "Formatiert JSON, prüft die Gültigkeit und zeigt Fehler an."
-    ],
-    "image-tool": [
-      "Bilder komprimieren, skalieren und konvertieren",
-      "Komprimiert Bilder, ändert ihre Größe und konvertiert sie in JPG, PNG oder WebP."
-    ],
-    "pdf-merge": [
-      "PDF-Dateien zusammenführen",
-      "Fügt mehrere PDF-Dateien in der gewünschten Reihenfolge zu einer Datei zusammen."
-    ],
-    "qr-code-generator": [
-      "QR-Code-Generator",
-      "Erstellt einen QR-Code für einen Link oder Text und lädt ihn als PNG oder SVG herunter."
-    ],
-    "unit-converter": [
-      "Einheitenumrechner",
-      "Rechnet Einheiten für Länge, Masse, Temperatur, Fläche, Volumen, Geschwindigkeit und mehr um."
-    ],
-    "age-calculator": [
-      "Altersrechner",
-      "Berechnet das Alter in Jahren, Monaten und Tagen sowie den nächsten Geburtstag."
-    ]
-  },
-  "pt": {
-    "word-counter": [
-      "Contador de palavras e caracteres",
-      "Conta palavras, caracteres, frases e parágrafos e estima o tempo de leitura."
-    ],
-    "password-generator": [
-      "Gerador de senhas",
-      "Cria senhas aleatórias e seguras localmente no navegador."
-    ],
-    "json-formatter": [
-      "Formatador e validador JSON",
-      "Formata JSON, verifica sua validade e identifica erros."
-    ],
-    "image-tool": [
-      "Comprimir, redimensionar e converter imagens",
-      "Comprime imagens, altera suas dimensões e converte para JPG, PNG ou WebP."
-    ],
-    "pdf-merge": [
-      "Mesclar arquivos PDF",
-      "Combina vários arquivos PDF em um único documento na ordem escolhida."
-    ],
-    "qr-code-generator": [
-      "Gerador de códigos QR",
-      "Cria um código QR para um link ou texto e permite baixá-lo em PNG ou SVG."
-    ],
-    "unit-converter": [
-      "Conversor de unidades",
-      "Converte unidades de comprimento, massa, temperatura, área, volume, velocidade e mais."
-    ],
-    "age-calculator": [
-      "Calculadora de idade",
-      "Calcula a idade em anos, meses e dias e informa a data do próximo aniversário."
-    ]
-  }
-};
-  Object.keys(TOOL_METADATA_EXTRA).forEach(function (locale) {
-    DATA[locale] = DATA[locale] || {};
-    DATA[locale].tools = Object.assign({}, DATA[locale].tools || {}, TOOL_METADATA_EXTRA[locale]);
-  });
-
+    es: {
+      "word-counter": ["Contador de palabras y caracteres","Cuenta palabras, caracteres, frases y párrafos, y estima el tiempo de lectura."],
+      "case-converter": ["Convertidor de mayúsculas y minúsculas","Convierte texto a mayúsculas, minúsculas, formato de título, camelCase y otros estilos."],
+      "text-diff": ["Comparador de textos","Compara dos textos y resalta las diferencias entre ellos."],
+      "json-formatter": ["Formateador y validador JSON","Da formato a datos JSON, valida su estructura y ayuda a localizar errores."],
+      "base64": ["Codificador y decodificador Base64","Codifica y decodifica texto y datos en formato Base64."],
+      "url-codec": ["Codificador y decodificador de URL","Codifica y decodifica caracteres especiales en direcciones URL."],
+      "password-generator": ["Generador de contraseñas","Crea contraseñas aleatorias y seguras localmente en tu navegador."],
+      "percentage-calculator": ["Calculadora de porcentajes","Calcula porcentajes, aumentos, disminuciones y cambios porcentuales."],
+      "age-calculator": ["Calculadora de edad","Calcula la edad en años, meses y días, y consulta el próximo cumpleaños."],
+      "date-calculator": ["Calculadora de fechas","Suma o resta días a una fecha y calcula la diferencia entre dos fechas."],
+      "unit-converter": ["Conversor de unidades","Convierte unidades de longitud, masa, temperatura, área, volumen, velocidad y más."],
+      "color-converter": ["Conversor de colores","Convierte colores entre formatos HEX, RGB, HSL y otros sistemas."],
+      "image-tool": ["Comprimir, redimensionar y convertir imágenes","Comprime imágenes, cambia sus dimensiones y conviértelas a formatos compatibles."],
+      "discount-calculator": ["Calculadora de descuentos","Calcula el precio final y el ahorro después de aplicar un descuento."],
+      "sales-tax-calculator": ["Calculadora de impuestos sobre ventas","Calcula el impuesto sobre las ventas y el precio total."],
+      "tip-calculator": ["Calculadora de propinas","Calcula la propina y divide la cuenta entre varias personas."],
+      "loan-calculator": ["Calculadora de préstamos","Estima las cuotas, los intereses y el coste total de un préstamo."],
+      "compound-interest-calculator": ["Calculadora de interés compuesto","Calcula cómo pueden crecer los ahorros con interés compuesto."],
+      "line-tools": ["Herramientas para líneas de texto","Ordena, filtra y procesa líneas de texto."],
+      "text-cleaner": ["Limpiador de texto","Elimina espacios sobrantes y limpia el formato del texto."],
+      "uuid-generator": ["Generador de UUID","Genera identificadores únicos universales."],
+      "hash-generator": ["Generador de hashes","Calcula hashes de texto con los algoritmos disponibles."],
+      "csv-viewer": ["Visor de archivos CSV","Abre y consulta datos CSV en una tabla."],
+      "csv-json-converter": ["Convertidor de CSV a JSON","Convierte datos entre los formatos CSV y JSON."],
+      "contrast-checker": ["Comprobador de contraste","Comprueba el contraste entre colores para mejorar la legibilidad."],
+      "palette-generator": ["Generador de paletas de colores","Crea paletas de colores para tus proyectos."],
+      "stopwatch-timer": ["Cronómetro y temporizador","Mide el tiempo transcurrido o configura una cuenta atrás."],
+      "checklist": ["Lista de tareas","Crea una lista de tareas y marca los elementos completados."],
+      "time-zone-converter": ["Conversor de zonas horarias","Compara y convierte horas entre distintas zonas horarias."],
+      "image-crop-rotate": ["Recortar y girar imágenes","Recorta y gira imágenes directamente en el navegador."],
+      "image-watermark": ["Añadir marca de agua a imágenes","Añade una marca de agua de texto a tus imágenes."],
+      "pdf-merge": ["Unir archivos PDF","Combina varios archivos PDF en un único documento."],
+      "pdf-extract-pages": ["Extraer páginas de PDF","Extrae las páginas seleccionadas de un documento PDF."],
+      "images-to-pdf": ["Convertir imágenes a PDF","Combina imágenes en un documento PDF."],
+      "lorem-ipsum-generator": ["Generador de texto Lorem Ipsum","Genera texto de relleno para diseños y maquetas."],
+      "slug-generator": ["Generador de slugs","Convierte títulos en direcciones URL legibles."],
+      "find-replace": ["Buscar y reemplazar texto","Busca palabras o frases y reemplázalas en el texto."],
+      "markdown-preview": ["Vista previa de Markdown","Escribe Markdown y visualiza el resultado formateado."],
+      "word-frequency": ["Analizador de frecuencia de palabras","Cuenta la frecuencia de las palabras en un texto."],
+      "regex-tester": ["Probador de expresiones regulares","Prueba expresiones regulares con texto de ejemplo."],
+      "jwt-decoder": ["Decodificador JWT","Decodifica y muestra el contenido de tokens JWT."],
+      "html-entities": ["Codificador y decodificador de entidades HTML","Convierte caracteres especiales a entidades HTML y viceversa."],
+      "timestamp-converter": ["Conversor de marcas de tiempo","Convierte marcas de tiempo Unix a fechas y horas."],
+      "url-parser": ["Analizador de URL","Desglosa una dirección URL en sus componentes."],
+      "number-base-converter": ["Conversor de bases numéricas","Convierte números entre bases binarias, octales, decimales y hexadecimales."],
+      "qr-code-generator": ["Generador de códigos QR","Crea códigos QR para texto o enlaces y descarga el resultado."],
+      "bmi-calculator": ["Calculadora de índice de masa corporal","Calcula el índice de masa corporal a partir de la altura y el peso."],
+      "statistics-calculator": ["Calculadora de estadísticas","Calcula la media, la mediana, la moda y otras estadísticas."],
+      "fraction-calculator": ["Calculadora de fracciones","Realiza operaciones matemáticas con fracciones."],
+      "random-number-generator": ["Generador de números aleatorios","Genera números aleatorios dentro del intervalo elegido."],
+      "scientific-calculator": ["Calculadora científica","Realiza operaciones matemáticas y funciones científicas."],
+      "days-until": ["Calculadora de días restantes","Calcula cuántos días faltan para una fecha determinada."],
+      "business-days": ["Calculadora de días laborables","Cuenta los días laborables entre dos fechas."],
+      "gradient-generator": ["Generador de degradados CSS","Crea degradados de color y copia el código CSS."],
+      "box-shadow-generator": ["Generador de sombras CSS","Diseña sombras de cajas y copia el código CSS."],
+      "image-filters": ["Filtros de imagen","Aplica filtros visuales a tus imágenes."],
+      "image-to-base64": ["Convertidor de imagen a Base64","Convierte una imagen en una cadena de datos Base64."],
+      "pdf-rotate": ["Girar páginas de PDF","Gira las páginas de un documento PDF y guarda el resultado."],
+      "password-strength": ["Comprobador de seguridad de contraseñas","Evalúa la fortaleza estimada de una contraseña."],
+      "random-picker": ["Selector aleatorio","Elige elementos al azar de una lista."],
+      "text-to-speech": ["Conversor de texto a voz","Escucha texto con las voces disponibles en tu navegador."]
+    }
+  };
   var EXTRA_UI = {
   "fr": {
     "Cancel": "Annuler",
