@@ -1,4 +1,3 @@
-
 #!/usr/bin/env node
 "use strict";
 
@@ -171,8 +170,9 @@ function localize(html, locale, rel) {
     );
 
   const replacements = phraseMap(locale);
+  const sortedEntries = Object.entries(replacements).sort((a, b) => b[0].length - a[0].length);
 
-  for (const [from, to] of Object.entries(replacements)) {
+  for (const [from, to] of sortedEntries) {
     out = out.split(from).join(to);
   }
 
