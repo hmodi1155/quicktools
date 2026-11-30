@@ -947,6 +947,7 @@
   }
 };
   Object.keys(EXTRA_UI).forEach(function (locale) {
+    DATA[locale] = DATA[locale] || {};
     DATA[locale].ui = Object.assign({}, DATA[locale].ui || {}, EXTRA_UI[locale]);
   });
 
