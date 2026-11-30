@@ -331,16 +331,16 @@ check("canonical and hreflang point to the root English and Arabic equivalents",
   const cfg = JSON.parse(read("site.json"));
   const base = String(cfg.baseUrl || "").replace(/\/+$/, "");
   const pairs = [
-    ["index.html", base + "/", base + "/ar/"],
-    ["ar/index.html", base + "/ar/", base + "/"]
+    ["index.html", base + "/"],
+    ["ar/index.html", base + "/ar/"]
   ];
-  for (const [file, englishUrl, arabicUrl] of pairs) {
+  for (const [file, expectedCanonical] of pairs) {
     const html = read(file);
     const canonical = /<link rel="canonical" href="([^"]+)">/.exec(html);
-    assert(canonical && canonical[1] === (file === "index.html" ? englishUrl : arabicUrl), file + " canonical mismatch: " + (canonical ? canonical[1] : "missing"));
-    assert(html.indexOf('hreflang="en" href="' + englishUrl + '"') !== -1, file + " missing English alternate");
-    assert(html.indexOf('hreflang="ar" href="' + arabicUrl + '"') !== -1, file + " missing Arabic alternate");
-    assert(html.indexOf('hreflang="x-default" href="' + englishUrl + '"') !== -1, file + " missing x-default");
+    assert(canonical && canonical[1] === expectedCanonical, file + " canonical mismatch: " + (canonical ? canonical[1] : "missing"));
+    assert(html.indexOf('hreflang="en" href="' + base + '/"') !== -1, file + " missing English alternate");
+    assert(html.indexOf('hreflang="ar" href="' + base + '/ar/"') !== -1, file + " missing Arabic alternate");
+    assert(html.indexOf('hreflang="x-default" href="' + base + '/"') !== -1, file + " missing x-default");
   }
   return "reciprocal language alternates and self-canonicals";
 });
