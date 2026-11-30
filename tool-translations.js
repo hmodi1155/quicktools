@@ -265,6 +265,196 @@
       }
     }
   };
+  /* Common controls translated for every non-English tool locale. */
+  const COMMON_UI = {
+  "fr": {
+    "Copy": "Copier",
+    "Download": "Télécharger",
+    "Clear": "Effacer",
+    "Reset": "Réinitialiser",
+    "Generate": "Générer",
+    "Convert": "Convertir",
+    "Input": "Entrée",
+    "Output": "Sortie",
+    "Result": "Résultat",
+    "Choose file": "Choisir un fichier",
+    "Paste": "Coller",
+    "Calculate": "Calculer"
+  },
+  "es": {
+    "Copy": "Copiar",
+    "Download": "Descargar",
+    "Clear": "Borrar",
+    "Reset": "Restablecer",
+    "Generate": "Generar",
+    "Convert": "Convertir",
+    "Input": "Entrada",
+    "Output": "Salida",
+    "Result": "Resultado",
+    "Choose file": "Elegir archivo",
+    "Paste": "Pegar",
+    "Calculate": "Calcular"
+  },
+  "de": {
+    "Copy": "Kopieren",
+    "Download": "Herunterladen",
+    "Clear": "Löschen",
+    "Reset": "Zurücksetzen",
+    "Generate": "Erstellen",
+    "Convert": "Umwandeln",
+    "Input": "Eingabe",
+    "Output": "Ausgabe",
+    "Result": "Ergebnis",
+    "Choose file": "Datei auswählen",
+    "Paste": "Einfügen",
+    "Calculate": "Berechnen"
+  },
+  "pt": {
+    "Copy": "Copiar",
+    "Download": "Transferir",
+    "Clear": "Limpar",
+    "Reset": "Redefinir",
+    "Generate": "Gerar",
+    "Convert": "Converter",
+    "Input": "Entrada",
+    "Output": "Saída",
+    "Result": "Resultado",
+    "Choose file": "Escolher ficheiro",
+    "Paste": "Colar",
+    "Calculate": "Calcular"
+  },
+  "tr": {
+    "Copy": "Kopyala",
+    "Download": "İndir",
+    "Clear": "Temizle",
+    "Reset": "Sıfırla",
+    "Generate": "Oluştur",
+    "Convert": "Dönüştür",
+    "Input": "Girdi",
+    "Output": "Çıktı",
+    "Result": "Sonuç",
+    "Choose file": "Dosya seç",
+    "Paste": "Yapıştır",
+    "Calculate": "Hesapla"
+  },
+  "hi": {
+    "Copy": "कॉपी करें",
+    "Download": "डाउनलोड करें",
+    "Clear": "मिटाएँ",
+    "Reset": "रीसेट करें",
+    "Generate": "बनाएँ",
+    "Convert": "बदलें",
+    "Input": "इनपुट",
+    "Output": "आउटपुट",
+    "Result": "परिणाम",
+    "Choose file": "फ़ाइल चुनें",
+    "Paste": "पेस्ट करें",
+    "Calculate": "गणना करें"
+  },
+  "zh": {
+    "Copy": "复制",
+    "Download": "下载",
+    "Clear": "清除",
+    "Reset": "重置",
+    "Generate": "生成",
+    "Convert": "转换",
+    "Input": "输入",
+    "Output": "输出",
+    "Result": "结果",
+    "Choose file": "选择文件",
+    "Paste": "粘贴",
+    "Calculate": "计算"
+  },
+  "ja": {
+    "Copy": "コピー",
+    "Download": "ダウンロード",
+    "Clear": "クリア",
+    "Reset": "リセット",
+    "Generate": "生成",
+    "Convert": "変換",
+    "Input": "入力",
+    "Output": "出力",
+    "Result": "結果",
+    "Choose file": "ファイルを選択",
+    "Paste": "貼り付け",
+    "Calculate": "計算"
+  },
+  "ko": {
+    "Copy": "복사",
+    "Download": "다운로드",
+    "Clear": "지우기",
+    "Reset": "초기화",
+    "Generate": "생성",
+    "Convert": "변환",
+    "Input": "입력",
+    "Output": "출력",
+    "Result": "결과",
+    "Choose file": "파일 선택",
+    "Paste": "붙여넣기",
+    "Calculate": "계산"
+  },
+  "ru": {
+    "Copy": "Копировать",
+    "Download": "Скачать",
+    "Clear": "Очистить",
+    "Reset": "Сбросить",
+    "Generate": "Создать",
+    "Convert": "Преобразовать",
+    "Input": "Ввод",
+    "Output": "Вывод",
+    "Result": "Результат",
+    "Choose file": "Выбрать файл",
+    "Paste": "Вставить",
+    "Calculate": "Рассчитать"
+  },
+  "id": {
+    "Copy": "Salin",
+    "Download": "Unduh",
+    "Clear": "Bersihkan",
+    "Reset": "Atur ulang",
+    "Generate": "Buat",
+    "Convert": "Konversi",
+    "Input": "Masukan",
+    "Output": "Keluaran",
+    "Result": "Hasil",
+    "Choose file": "Pilih berkas",
+    "Paste": "Tempel",
+    "Calculate": "Hitung"
+  },
+  "bn": {
+    "Copy": "কপি",
+    "Download": "ডাউনলোড",
+    "Clear": "মুছুন",
+    "Reset": "রিসেট",
+    "Generate": "তৈরি করুন",
+    "Convert": "রূপান্তর",
+    "Input": "ইনপুট",
+    "Output": "আউটপুট",
+    "Result": "ফলাফল",
+    "Choose file": "ফাইল বেছে নিন",
+    "Paste": "পেস্ট",
+    "Calculate": "হিসাব করুন"
+  },
+  "ur": {
+    "Copy": "کاپی کریں",
+    "Download": "ڈاؤن لوڈ",
+    "Clear": "صاف کریں",
+    "Reset": "ری سیٹ",
+    "Generate": "بنائیں",
+    "Convert": "تبدیل کریں",
+    "Input": "ان پٹ",
+    "Output": "آؤٹ پٹ",
+    "Result": "نتیجہ",
+    "Choose file": "فائل منتخب کریں",
+    "Paste": "پیسٹ کریں",
+    "Calculate": "حساب کریں"
+  }
+};
+  Object.keys(COMMON_UI).forEach(function (locale) {
+    DATA[locale] = DATA[locale] || {};
+    DATA[locale].ui = Object.assign({}, DATA[locale].ui || {}, COMMON_UI[locale]);
+  });
+
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
   root.QT_TOOL_TRANSLATIONS = DATA;
 })(typeof window !== "undefined" ? window : this);
