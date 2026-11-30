@@ -3,7 +3,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const { QT_LOCALES, QT_LOCALE_ORDER } = require("../locales.js");
+const { QT_LOCALES, QT_LOCALE_ORDER, QT_SEO_LOCALE_ORDER } = require("../locales.js");
 const TOOL_TRANSLATIONS = require("../tool-translations.js");
 const CONTENT_TRANSLATIONS = require("../content-translations.js");
 const loadRegistry = require("./load.js");
@@ -58,6 +58,9 @@ function walk(dir) {
 
 walk(ROOT);
 
+/* Preserve source HTML so the English and translated versions are built from the same originals. */
+const sourceHtml = new Map(htmlFiles.map(rel => [rel, fs.readFileSync(path.join(ROOT, rel), "utf8")]));
+
 function esc(s) {
   return String(s).replace(/[&<>"']/g, ch => ({
     "&": "&amp;",
@@ -69,9 +72,9 @@ function esc(s) {
 }
 
 function urlFor(locale, rel) {
-  return base
-    ? base + "/" + locale + "/" + rel.replace(/index\.html$/, "")
-    : "./";
+  const route = rel.replace(/index\.html$/, "");
+  const prefix = locale === "en" ? "" : locale + "/";
+  return base ? base + "/" + prefix + route : "./";
 }
 
 function relativeHome(rel) {
@@ -210,15 +213,41 @@ function phraseMap(locale) {
     productivity: ["أدوات الإنتاجية", "الإنتاجية"]
   };
   const categoryLabels = l.categories || {};
+  const categoryBlurbsSource = {
+    text: "عدّ النصوص ونظّفها وحوّلها وقارن بينها وحلّلها بسهولة.",
+    dev: "أدوات JSON وBase64 والتجزئة والتعبيرات النمطية والروابط والطوابع الزمنية.",
+    calc: "حاسبات النسب المئوية والمال والصحة والإحصائيات مع توضيح خطوات الحساب.",
+    conv: "حوّل وحدات الطول والكتلة والحرارة والبيانات والطاقة وغيرها بدقة.",
+    time: "احسب الأعمار وفروق التواريخ والمناطق الزمنية وأيام العمل والعد التنازلي.",
+    design: "حوّل الألوان وأنشئ لوحات لونية وتدرجات وظلال CSS.",
+    image: "اضغط الصور وغيّر أحجامها واقصصها وعدّلها وحوّل صيغها على جهازك.",
+    pdf: "ادمج ملفات PDF وقسّمها ودوّر صفحاتها وأنشئ ملفات PDF من المتصفح.",
+    data: "استعرض ملفات CSV وحوّل البيانات بين CSV وJSON.",
+    life: "أنشئ كلمات مرور ورموز QR واختيارات عشوائية واستخدم النطق في المتصفح.",
+    productivity: "مؤقتات وقوائم مهام تساعدك على التركيز وإنجاز أعمالك."
+  };
   Object.keys(categorySource).forEach(function (key) {
     const translated = categoryLabels[key];
     if (!translated) return;
     map[categorySource[key][0]] = translated.name;
     map[categorySource[key][1]] = translated.short;
+    if (translated.blurb && categoryBlurbsSource[key]) map[categoryBlurbsSource[key]] = translated.blurb;
   });
 
   if (locale === "ar") {
     Object.assign(map, {
+      "Are all the tools free?": "هل جميع الأدوات مجانية؟",
+      "Yes. Every tool is free to use, with no account, no trial and no paywall. There is nothing to install.": "نعم. جميع الأدوات مجانية، ولا تحتاج إلى حساب أو تجربة أو اشتراك مدفوع، ولا يلزم تثبيت أي شيء.",
+      "Are my files uploaded to a server?": "هل تُرفع ملفاتي إلى خادم؟",
+      "No. Text, images and PDFs are processed by JavaScript in your browser. The PDF and QR engines are served from this site, not from a third-party CDN, and there is no upload endpoint.": "لا. تتم معالجة النصوص والصور وملفات PDF باستخدام JavaScript داخل متصفحك. وتُحمّل محركات PDF ورموز QR من الموقع نفسه، ولا توجد نقطة لرفع الملفات.",
+      "Do the tools work on a phone or tablet?": "هل تعمل الأدوات على الهاتف والجهاز اللوحي؟",
+      "Yes. Every page is responsive and the controls are touch friendly. Very large images may take longer on older phones because all processing happens on the device.": "نعم. صفحات الموقع متجاوبة وأزرارها مناسبة للمس. وقد تستغرق الصور الكبيرة وقتًا أطول على الهواتف القديمة لأن المعالجة تتم على الجهاز.",
+      "Do I need an account?": "هل أحتاج إلى حساب؟",
+      "No. There is no sign-up, no login and no email required. Preferences such as the theme and favourites are stored only in your browser.": "لا. لا يلزم التسجيل أو تسجيل الدخول أو إدخال بريد إلكتروني. وتُحفظ تفضيلات مثل المظهر والأدوات المفضلة في متصفحك فقط.",
+      "Can I use the output commercially?": "هل يمكنني استخدام النتائج لأغراض تجارية؟",
+      "The text and files you create are yours to use. Make sure you have the rights to the material you put in, especially images, fonts and documents.": "يمكنك استخدام النصوص والملفات التي تنشئها. تأكد من امتلاكك حقوق المواد التي تدخلها، خصوصًا الصور والخطوط والمستندات.",
+      "Why do the tools need JavaScript?": "لماذا تحتاج الأدوات إلى JavaScript؟",
+      "All processing happens in your browser, so JavaScript is the engine. Without it the pages remain readable, but the interactive tools cannot run.": "تتم جميع عمليات المعالجة داخل متصفحك، لذا تُعد JavaScript المحرك الأساسي. من دونها تبقى الصفحات قابلة للقراءة، لكن الأدوات التفاعلية لن تعمل.",
       "Summary:": "الملخص:",
       "the tools run in your browser. Your text, images and PDFs are not uploaded to QuickTools. There are no accounts, no analytics, no advertising and no cookies set by this site at the time of publication.":
         "تعمل الأدوات في متصفحك. لا تُرفع النصوص أو الصور أو ملفات PDF إلى QuickTools. لا توجد حسابات أو أدوات تحليل أو إعلانات أو ملفات تعريف ارتباط يضعها الموقع وقت نشر هذه السياسة.",
@@ -264,21 +293,42 @@ function phraseMap(locale) {
   return map;
 }
 
+function clampText(value, max) {
+  const text = String(value || "").replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim();
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const space = cut.lastIndexOf(" ");
+  return (space > max * 0.55 ? cut.slice(0, space) : cut).replace(/[,;:.\\-–—]$/, "") + "…";
+}
+
+function renderArabicPage(html) {
+  const email = String(cfg.contactEmail || "").trim();
+  const operator = String(cfg.operatorName || "").trim();
+  const address = String(cfg.address || "").trim();
+  const mail = email ? '<a href="mailto:' + esc(email) + '">' + esc(email) + "</a>" : "";
+  const contactBlock = email
+    ? "<p>For questions, bug reports or tool suggestions, email " + mail + "." + (address ? " Postal address: " + esc(address) + "." : "") + "</p>"
+    : "<p>No contact address has been published yet. This page will be updated when one is available.</p>";
+  return String(html)
+    .split("{{OPERATOR}}").join(operator ? esc(operator) : "the owner of this website")
+    .split("{{EMAIL_REF}}").join(email ? mail : "the contact details on this page")
+    .split("{{CONTACT_BLOCK}}").join(contactBlock);
+}
+
 function localize(html, locale, rel) {
   const l = QT_LOCALES[locale];
   const depthRoot = relativeHome(rel);
   const canonical = urlFor(locale, rel);
-
   const alternates =
-    QT_LOCALE_ORDER.map(code =>
+    QT_SEO_LOCALE_ORDER.map(code =>
       '<link rel="alternate" hreflang="' + code + '" href="' +
       esc(urlFor(code, rel)) + '">'
-    ).join("\n") +
+    ).join("\\n") +
     '<link rel="alternate" hreflang="x-default" href="' +
     esc(urlFor("en", rel)) + '">';
 
   let out = html
-    .replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]*">\n?/g, "")
+    .replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]*">\\n?/g, "")
     .replace(
       /<html lang="en" dir="ltr" class="no-js" data-locale="en" data-root="[^"]*">/,
       '<html lang="' + esc(locale) + '" dir="' + esc(l.dir) +
@@ -286,17 +336,21 @@ function localize(html, locale, rel) {
       '" data-root="' + esc(depthRoot) + '">'
     )
     .replace(
+      /<meta name="robots" content="[^"]*">/,
+      '<meta name="robots" content="' + (QT_SEO_LOCALE_ORDER.includes(locale) ? "index,follow,max-image-preview:large,max-snippet:-1" : "noindex,follow") + '">'
+    )
+    .replace(
       /<link rel="canonical" href="[^"]*">/,
-      '<link rel="canonical" href="' + esc(canonical) + '">\n' + alternates
+      '<link rel="canonical" href="' + esc(canonical) + '">' + "\\n" + alternates
     )
     .replace(
       /<meta property="og:url" content="[^"]*">/,
       '<meta property="og:url" content="' + esc(canonical) + '">'
     );
 
-  /* Apply per-tool editorial translations before the shared phrase map.
-     This avoids collisions when two tools happen to share an English sentence. */
-  const editorialRoute = /^tools\/([^/]+)\/index\.html$/.exec(rel);
+  /* Apply page-specific editorial text before shared phrase replacements. */
+  const editorialRoute = /^tools\\/([^/]+)\\/index\\.html$/.exec(rel);
+  const toolRoute = editorialRoute;
   if (editorialRoute) {
     const id = editorialRoute[1];
     const source = (sourceRegistry.content || {})[id];
@@ -332,48 +386,112 @@ function localize(html, locale, rel) {
 
   const replacements = phraseMap(locale);
   const sortedEntries = Object.entries(replacements).sort((a, b) => b[0].length - a[0].length);
+  for (const [from, to] of sortedEntries) out = out.split(from).join(to);
 
-  for (const [from, to] of sortedEntries) {
-    out = out.split(from).join(to);
-  }
-
-  /* Ensure the visible lead paragraph and SEO description on each tool route
-     use that tool's own translated metadata, even when a phrase overlaps a
-     different replacement elsewhere in the HTML. */
-  const toolRoute = /^tools\/([^/]+)\/index\.html$/.exec(rel);
+  /* Set translated titles and descriptions only when a real translation exists. */
+  let localizedTool = null;
   if (toolRoute) {
-    const sourceTool = sourceTools.find(function (item) { return item.id === toolRoute[1]; });
-    const localizedToolCatalog = (TOOL_TRANSLATIONS[locale] || {}).tools || {};
-    const translatedTool = sourceTool && localizedToolCatalog[sourceTool.id];
-    if (sourceTool && translatedTool) {
-      const localizedDescription = esc(translatedTool[1]);
-      out = out.replace(
-        /(<p class="lede">)[\s\S]*?(<\/p>)/,
-        "$1" + localizedDescription + "$2"
-      );
-      out = out.replace(
-        /(<meta name="description" content=")[^"]*(")/,
-        "$1" + localizedDescription + " | QuickTools — مجاني ويعمل على جهازك$2"
-      );
+    const sourceTool = sourceTools.find(item => item.id === toolRoute[1]);
+    const catalog = (TOOL_TRANSLATIONS[locale] || {}).tools || {};
+    localizedTool = sourceTool && catalog[sourceTool.id];
+    if (localizedTool) {
+      const title = localizedTool[0] + " | QuickTools";
+      const description = localizedTool[1];
+      out = out
+        .replace(/<title>[\\s\\S]*?<\\/title>/, "<title>" + esc(title) + "</title>")
+        .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(description) + '">')
+        .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(title) + '">')
+        .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(description) + '">')
+        .replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="' + esc(title) + '">')
+        .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(description) + '">')
+        .replace(/(<p class="lede">)[\\s\\S]*?(<\\/p>)/, "$1" + esc(description) + "$2");
     }
   }
 
+  /* English is served from the root URL, not from a duplicate /en/ tree. */
   if (rel === "index.html") {
+    const title = l.homeTitle + " | QuickTools";
     out = out
-      .replace(
-        /<title>[^<]*<\/title>/,
-        "<title>" + esc(l.homeTitle) + " | QuickTools</title>"
-      )
-      .replace(
-        /<meta name="description" content="[^"]*">/,
-        '<meta name="description" content="' + esc(l.homeDesc) + '">'
-      );
+      .replace(/<title>[\\s\\S]*?<\\/title>/, "<title>" + esc(title) + "</title>")
+      .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(l.homeDesc) + '">')
+      .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(title) + '">')
+      .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(l.homeDesc) + '">')
+      .replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="' + esc(title) + '">')
+      .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(l.homeDesc) + '">');
   }
 
-  out = out.replace(
-    /<script src="([^"]*?)ui\.js/g,
-    '<script src="$1ui.js'
-  );
+  /* Use the original Arabic static-page copy on the dedicated /ar/ routes. */
+  const staticRoute = /^pages\\/([^/]+)\\/index\\.html$/.exec(rel);
+  if (locale === "ar" && staticRoute) {
+    const entry = sourceRegistry.pages && sourceRegistry.pages[staticRoute[1]];
+    if (Array.isArray(entry) && entry.length >= 2) {
+      const title = String(entry[0]) + " | QuickTools";
+      const body = renderArabicPage(entry[1]);
+      const description = clampText(body, 158);
+      out = out
+        .replace(/<title>[\\s\\S]*?<\\/title>/, "<title>" + esc(title) + "</title>")
+        .replace(/<h1>[\\s\\S]*?<\\/h1>/, "<h1>" + esc(entry[0]) + "</h1>")
+        .replace(/<article class="prose">[\\s\\S]*?<\\/article>/, '<article class="prose">' + body + "</article>")
+        .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(description) + '">')
+        .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(title) + '">')
+        .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(description) + '">')
+        .replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="' + esc(title) + '">')
+        .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(description) + '">');
+    }
+  }
+
+  /* Match structured-data language, URL and localized tool content to the HTML. */
+  const editorialForSchema = toolRoute && ((CONTENT_TRANSLATIONS[locale] || {})[toolRoute[1]]);
+  out = out.replace(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/g, function (whole, raw) {
+    try {
+      const data = JSON.parse(raw);
+      const nodes = Array.isArray(data) ? data : [data];
+      nodes.forEach(function (node) {
+        if (!node || typeof node !== "object") return;
+        if (node.inLanguage) node.inLanguage = locale;
+        if (node["@type"] === "WebSite" && rel === "index.html") {
+          node.description = l.homeDesc;
+          node.url = urlFor(locale, rel);
+        }
+        if (toolRoute && node["@type"] === "WebApplication" && localizedTool) {
+          node.name = localizedTool[0];
+          node.description = localizedTool[1];
+          node.url = urlFor(locale, rel);
+        }
+        if (toolRoute && node["@type"] === "HowTo" && editorialForSchema) {
+          node.name = (locale === "ar" ? "طريقة استخدام " : "How to use ") + (localizedTool ? localizedTool[0] : toolRoute[1]);
+          if (Array.isArray(editorialForSchema.how)) {
+            node.step = editorialForSchema.how.map(function (step, index) {
+              return { "@type": "HowToStep", position: index + 1, text: step };
+            });
+          }
+        }
+        if (toolRoute && node["@type"] === "FAQPage" && editorialForSchema && Array.isArray(editorialForSchema.faq)) {
+          node.mainEntity = editorialForSchema.faq.map(function (pair) {
+            return { "@type": "Question", name: pair[0], acceptedAnswer: { "@type": "Answer", text: pair[1] } };
+          });
+        }
+        if (staticRoute && locale === "ar" && node["@type"] === "WebPage") {
+          const pageEntry = sourceRegistry.pages[staticRoute[1]];
+          if (pageEntry) {
+            node.name = pageEntry[0];
+            node.description = clampText(renderArabicPage(pageEntry[1]), 158);
+            node.url = urlFor(locale, rel);
+          }
+        }
+        if (node["@type"] === "BreadcrumbList" && base && locale !== "en" && Array.isArray(node.itemListElement)) {
+          node.itemListElement.forEach(function (crumb) {
+            if (crumb && typeof crumb.item === "string" && crumb.item.indexOf(base + "/") === 0) {
+              crumb.item = base + "/" + locale + "/" + crumb.item.slice(base.length + 1);
+            }
+          });
+        }
+      });
+      return '<script type="application/ld+json">' + JSON.stringify(data) + "</script>";
+    } catch (error) {
+      return whole;
+    }
+  });
 
   return out;
 }
@@ -385,8 +503,15 @@ function copyFile(src, dest) {
 
 for (const locale of QT_LOCALE_ORDER) {
   const dir = path.join(ROOT, locale);
-
   fs.rmSync(dir, { recursive: true, force: true });
+
+  if (locale === "en") {
+    /* Localize English in place at the canonical root URLs. */
+    for (const rel of htmlFiles) {
+      fs.writeFileSync(path.join(ROOT, rel), localize(sourceHtml.get(rel), locale, rel), "utf8");
+    }
+    continue;
+  }
 
   for (const file of runtime) {
     if (fs.existsSync(path.join(ROOT, file))) {
@@ -396,25 +521,14 @@ for (const locale of QT_LOCALE_ORDER) {
 
   for (const folder of roots) {
     if (fs.existsSync(path.join(ROOT, folder))) {
-      fs.cpSync(
-        path.join(ROOT, folder),
-        path.join(dir, folder),
-        { recursive: true }
-      );
+      fs.cpSync(path.join(ROOT, folder), path.join(dir, folder), { recursive: true });
     }
   }
 
   for (const rel of htmlFiles) {
-    const src = path.join(ROOT, rel);
     const dest = path.join(dir, rel);
-
     fs.mkdirSync(path.dirname(dest), { recursive: true });
-
-    fs.writeFileSync(
-      dest,
-      localize(fs.readFileSync(src, "utf8"), locale, rel),
-      "utf8"
-    );
+    fs.writeFileSync(dest, localize(sourceHtml.get(rel), locale, rel), "utf8");
   }
 }
 
@@ -438,7 +552,7 @@ if (base) {
   const lastmod = new Date().toISOString().slice(0, 10);
   const translatedBlocks = [];
 
-  for (const locale of QT_LOCALE_ORDER) {
+  for (const locale of QT_SEO_LOCALE_ORDER) {
     for (const rel of pageFiles) {
       const loc = urlFor(locale, rel);
       if (existingLocs.has(loc)) continue;
@@ -460,6 +574,6 @@ if (base) {
   );
 }
 console.log(
-  "Generated " + QT_LOCALE_ORDER.length +
-  " locale trees with independent HTML routes and hreflang links."
+  "Generated " + (QT_LOCALE_ORDER.length - 1) +
+  " localized language trees; indexable languages: " + QT_SEO_LOCALE_ORDER.join(", ") + "."
 );
