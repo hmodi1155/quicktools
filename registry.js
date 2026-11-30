@@ -21,9 +21,17 @@
   QT.locale = locale;
   QT.t = function (value) {
     var source = String(value == null ? "" : value);
-    return Object.prototype.hasOwnProperty.call(uiTranslations, source)
-      ? uiTranslations[source]
-      : source;
+    if (Object.prototype.hasOwnProperty.call(uiTranslations, source)) {
+      return uiTranslations[source];
+    }
+    /* Keep whitespace around fragments used in composed status messages. */
+    var leading = (source.match(/^\\s*/) || [""])[0];
+    var trailing = (source.match(/\\s*$/) || [""])[0];
+    var trimmed = source.slice(leading.length, source.length - trailing.length);
+    if (trimmed && Object.prototype.hasOwnProperty.call(uiTranslations, trimmed)) {
+      return leading + uiTranslations[trimmed] + trailing;
+    }
+    return source;
   };
 
   /* ------------------------------------------------------------------ *
