@@ -474,7 +474,7 @@ function localize(html, locale, rel) {
           node.url = urlFor(locale, rel);
         }
         if (toolRoute && node["@type"] === "HowTo" && editorialForSchema) {
-          node.name = (locale === "ar" ? "طريقة استخدام " : "How to use ") + (localizedTool ? localizedTool[0] : toolRoute[1]);
+          node.name = (locale === "ar" ? "طريقة استخدام " : locale === "es" ? "Cómo utilizar " : "How to use ") + (localizedTool ? localizedTool[0] : toolRoute[1]);
           if (Array.isArray(editorialForSchema.how)) {
             node.step = editorialForSchema.how.map(function (step, index) {
               return { "@type": "HowToStep", position: index + 1, text: step };
@@ -486,11 +486,13 @@ function localize(html, locale, rel) {
             return { "@type": "Question", name: pair[0], acceptedAnswer: { "@type": "Answer", text: pair[1] } };
           });
         }
-        if (staticRoute && locale === "ar" && node["@type"] === "WebPage") {
-          const pageEntry = sourceRegistry.pages[staticRoute[1]];
+        if (staticRoute && (locale === "ar" || locale === "es") && node["@type"] === "WebPage") {
+          const pageEntry = locale === "ar"
+            ? sourceRegistry.pages[staticRoute[1]]
+            : sourceRegistry.pagesEs[staticRoute[1]];
           if (pageEntry) {
             node.name = pageEntry[0];
-            node.description = clampText(renderArabicPage(pageEntry[1]), 158);
+            node.description = clampText(locale === "ar" ? renderArabicPage(pageEntry[1]) : renderSpanishPage(pageEntry[1]), 158);
             node.url = urlFor(locale, rel);
           }
         }
