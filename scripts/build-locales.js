@@ -248,6 +248,26 @@ function localize(html, locale, rel) {
     out = out.split(from).join(to);
   }
 
+  /* Ensure the visible lead paragraph and SEO description on each tool route
+     use that tool's own translated metadata, even when a phrase overlaps a
+     different replacement elsewhere in the HTML. */
+  const toolRoute = /^tools\/([^/]+)\/index\\.html$/.exec(rel);
+  if (toolRoute) {
+    const sourceTool = sourceTools.find(function (item) { return item.id === toolRoute[1]; });
+    const translatedTool = sourceTool && translatedTools[sourceTool.id];
+    if (sourceTool && translatedTool) {
+      const localizedDescription = esc(translatedTool[1]);
+      out = out.replace(
+        /(<p class="lede">)[\\s\\S]*?(<\\/p>)/,
+        "$1" + localizedDescription + "$2"
+      );
+      out = out.replace(
+        /(<meta name="description" content=")[^"]*(")/,
+        "$1" + localizedDescription + " | QuickTools — مجاني ويعمل على جهازك$2"
+      );
+    }
+  }
+
   if (rel === "index.html") {
     out = out
       .replace(
