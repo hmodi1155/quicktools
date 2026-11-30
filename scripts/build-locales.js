@@ -254,7 +254,8 @@ function localize(html, locale, rel) {
   const toolRoute = /^tools\/([^/]+)\/index\.html$/.exec(rel);
   if (toolRoute) {
     const sourceTool = sourceTools.find(function (item) { return item.id === toolRoute[1]; });
-    const translatedTool = sourceTool && translatedTools[sourceTool.id];
+    const localizedToolCatalog = (TOOL_TRANSLATIONS[locale] || {}).tools || {};
+    const translatedTool = sourceTool && localizedToolCatalog[sourceTool.id];
     if (sourceTool && translatedTool) {
       const localizedDescription = esc(translatedTool[1]);
       out = out.replace(
