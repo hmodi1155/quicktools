@@ -324,7 +324,7 @@
         while (i < n) { line("del", "−", a[i], i + 1); removed += 1; i += 1; }
         while (j < m) { line("add", "+", b[j], j + 1); added += 1; j += 1; }
         out.appendChild(fragment);
-        summary.textContent = added + " added · " + removed + " removed · " + same + " unchanged";
+        summary.textContent = added + QT.t(" added · ") + removed + QT.t(" removed · ") + same + QT.t(" unchanged");
       }
 
       [original, changed, ignoreCase, ignoreSpace, onlyChanges].forEach(function (node) {
@@ -416,7 +416,7 @@
         var text = action === "minify" ? JSON.stringify(value) : JSON.stringify(value, null, indent.value === "\t" ? "\t" : parseInt(indent.value, 10));
         input.value = text;
         M(out, text, "ok");
-        info.textContent = "Valid JSON · " + describe(result.value) + " · " + bytes(new Blob([text]).size);
+        info.textContent = QT.t("Valid JSON · ") + describe(result.value) + QT.t(" · ") + bytes(new Blob([text]).size);
       }
 
       function validate() {
@@ -482,15 +482,15 @@
             var encoded = QT.bytesToBase64(new TextEncoder().encode(value));
             if (urlSafe.checked) encoded = encoded.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
             output.value = encoded;
-            message.textContent = "Encoded " + value.length + " characters into " + encoded.length + " Base64 characters.";
+            message.textContent = QT.t("Encoded ") + value.length + QT.t(" characters into ") + encoded.length + QT.t(" Base64 characters.");
           } else {
             var bytesArray = QT.base64ToBytes(value);
             output.value = new TextDecoder("utf-8", { fatal: true }).decode(bytesArray);
-            message.textContent = "Decoded " + bytesArray.length + " bytes.";
+            message.textContent = QT.t("Decoded ") + bytesArray.length + QT.t(" bytes.");
           }
         } catch (err) {
           output.value = "";
-          message.textContent = "That is not valid Base64 for this mode. Check for missing characters or padding.";
+          message.textContent = QT.t("That is not valid Base64 for this mode. Check for missing characters or padding.");
         }
       }
 
@@ -545,14 +545,14 @@
         try {
           if (action === "encode") {
             output.value = full.checked ? encodeURI(input.value) : encodeURIComponent(input.value);
-            message.textContent = full.checked ? "Full URL mode keeps : / ? # & = intact." : "Component mode escapes every reserved character.";
+            message.textContent = full.checked ? QT.t("Full URL mode keeps : / ? # & = intact.") : QT.t("Component mode escapes every reserved character.");
           } else {
             output.value = decodeURIComponent(input.value.replace(/\+/g, " "));
-            message.textContent = "Decoded. A plus sign is treated as a space, as in form data.";
+            message.textContent = QT.t("Decoded. A plus sign is treated as a space, as in form data.");
           }
         } catch (err) {
           output.value = "";
-          message.textContent = "That text contains malformed percent-encoding (for example a lone % or an incomplete %XX).";
+          message.textContent = QT.t("That text contains malformed percent-encoding (for example a lone % or an incomplete %XX).");
         }
       }
 
@@ -627,7 +627,7 @@
         list.textContent = "";
         meter.textContent = "";
         if (!selected.length) {
-          meterText.textContent = "Select at least one character type.";
+          meterText.textContent = QT.t("Select at least one character type.");
           return;
         }
         var pools = selected.map(function (label) {
@@ -636,7 +636,7 @@
           return pool;
         }).filter(Boolean);
         if (!pools.length) {
-          meterText.textContent = "Select at least one character type.";
+          meterText.textContent = QT.t("Select at least one character type.");
           return;
         }
         var all = pools.join("");
@@ -662,7 +662,7 @@
         var label = bits < 50 ? "Weak" : bits < 80 ? "Fair" : bits < 112 ? "Strong" : "Very strong";
         var tone = bits < 50 ? "bad" : bits < 80 ? "warn" : "good";
         meter.appendChild(E("span", { class: "meter-bar " + tone, style: "width:" + Math.min(100, (bits / 128) * 100) + "%" }));
-        meterText.textContent = "About " + bits + " bits of entropy · " + label + " · " + all.length + " possible characters per position.";
+        meterText.textContent = QT.t("About ") + bits + QT.t(" bits of entropy · ") + label + QT.t(" · ") + all.length + QT.t(" possible characters per position.");
       }
 
       length.addEventListener("input", function () {
@@ -718,7 +718,7 @@
         var result = E("p", { class: "result", "aria-live": "polite" }, "—");
         function update() {
           var x = num(a.value), y = num(b.value);
-          if (x === null || y === null) { result.textContent = "Enter both numbers"; result.className = "result muted"; return; }
+          if (x === null || y === null) { result.textContent = QT.t("Enter both numbers"); result.className = "result muted"; return; }
           var output = compute(x, y);
           result.textContent = output;
           result.className = "result";
@@ -1063,17 +1063,17 @@
         var cat = category.value;
         message.textContent = "";
         if (v === null) {
-          result.textContent = "Enter a number";
+          result.textContent = QT.t("Enter a number");
           table.textContent = "";
           return;
         }
         if (cat === "Fuel economy" && from.value === "L/100 km" && v === 0) {
-          result.textContent = "0 L/100 km means no fuel used";
+          result.textContent = QT.t("0 L/100 km means no fuel used");
           table.textContent = "";
           return;
         }
         var converted = convert(cat, from.value, to.value, v);
-        result.textContent = format(v) + " " + from.value + " = " + format(converted) + " " + to.value;
+        result.textContent = format(v) + QT.t(" ") + from.value + QT.t(" = ") + format(converted) + QT.t(" ") + to.value;
         table.textContent = "";
         var rows = Object.keys(UNITS[cat]).map(function (unit) {
           return E("tr", {}, E("td", {}, unit), E("td", {}, format(convert(cat, from.value, unit, v))));
@@ -1352,7 +1352,7 @@
         });
       }
 
-      quality.addEventListener("input", function () { qualityLabel.textContent = quality.value + "%"; });
+      quality.addEventListener("input", function () { qualityLabel.textContent = quality.value + QT.t("%"); });
       format.addEventListener("change", function () {
         var lossy = format.value !== "image/png";
         quality.disabled = !lossy;
