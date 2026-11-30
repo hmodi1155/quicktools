@@ -43,13 +43,17 @@
     }
 
     if (localeIndex !== -1) {
-      parts[localeIndex] = code;
-    } else {
+      if (code === "en") {
+        parts.splice(localeIndex, 1);
+      } else {
+        parts[localeIndex] = code;
+      }
+    } else if (code !== "en") {
       var insertAt = window.location.hostname.indexOf("github.io") !== -1 ? 2 : 1;
       parts.splice(insertAt, 0, code);
     }
 
-    return parts.join("/");
+    return parts.join("/") || "/";
   }
 
   var localeSelect = document.getElementById("locale-select");
