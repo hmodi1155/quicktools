@@ -140,7 +140,7 @@ function detectBase(cfg) {
 }
 
 function hashes() {
-  const files = ["style.css", "theme.js", "ui.js", "app.js", "page.js", "registry.js", "tools.js", "tools2.js", "tools3.js", "locales.js", "consent.js"];
+  const files = ["style.css", "theme.js", "ui.js", "app.js", "page.js", "registry.js", "tools.js", "tools2.js", "tools3.js", "locales.js", "tool-translations.js", "consent.js"];
   const out = {};
   for (const file of files) {
     const full = path.join(ROOT, file);
@@ -596,7 +596,8 @@ function build(options) {
       path: urlPath,
       ld,
       body,
-      scripts: '<script src="' + root + "registry.js" + v("registry.js") + '"></script>' +
+      scripts: '<script src="' + root + "tool-translations.js" + v("tool-translations.js") + '"></script>' +
+        '<script src="' + root + "registry.js" + v("registry.js") + '"></script>' +
         '<script src="' + root + origin[tool.id] + v(origin[tool.id]) + '"></script>' +
         '<script src="' + root + "page.js" + v("page.js") + '"></script>'
     });
