@@ -121,6 +121,7 @@ module.exports = function load(root) {
     pages: sandbox.QT_PAGES || {},
     cats: sandbox.QT_CATS || {},
     catInfo: (sandbox.QT && sandbox.QT.cats) || {},
+    translations: sandbox.QT_TOOL_TRANSLATIONS || {},
     origin,
     sizes,
     missing
