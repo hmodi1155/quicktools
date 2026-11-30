@@ -1,122 +1,123 @@
+
 /*!
  * Static pages. The build substitutes {{OPERATOR}}, {{EMAIL_REF}} and
  * {{CONTACT_BLOCK}} from site.json, so no contact detail is ever invented.
  */
 window.QT_PAGES = {
-  about: ["About QuickTools", [
-    "<p>QuickTools is a collection of free, browser-based utilities for text, images, PDFs, data, dates and everyday calculations. It exists to answer a simple question: why upload a private file to an unknown server just to resize it or count its words?</p>",
-    "<h2>How the tools work</h2>",
-    "<p>Every tool is plain HTML, CSS and JavaScript. Text is processed in memory, images are drawn on a canvas, PDFs are edited by an open-source engine that ships with the site, and nothing you type or select is sent to QuickTools. There is no account, no upload endpoint and no database of user files.</p>",
-    "<h2>What we will not do</h2>",
-    "<ul><li>We will not ask you to sign up to use a tool.</li><li>We will not put a download behind a countdown, an email form or a paywall.</li><li>We will not claim a tool is private if it sends data somewhere.</li><li>We will not publish a tool we have not tested.</li></ul>",
-    "<h2>Editorial approach</h2>",
-    "<p>Each tool page explains what the tool does, how to use it, who it helps, a worked example and where it falls short. The limitations section is not decoration: it is there so you can judge whether the result is good enough for your purpose. If a tool cannot do something, the page says so.</p>",
-    "<h2>Cost and advertising</h2>",
-    "<p>QuickTools is free and currently shows no advertising and runs no analytics. If Google AdSense is added later, this page and the privacy and cookie pages will be updated before any ad code is deployed, and ads will never block a tool or a download.</p>",
-    "<h2>Who runs it</h2>",
-    "<p>QuickTools is operated by {{OPERATOR}}. Questions, bug reports and suggestions are welcome through the contact page.</p>"
+  about: ["عن QuickTools", [
+    "<p>QuickTools مجموعة من الأدوات المجانية التي تعمل مباشرة في المتصفح، لمعالجة النصوص والصور وملفات PDF والبيانات والتواريخ وإجراء الحسابات اليومية. أنشأنا الموقع للإجابة عن سؤال بسيط: لماذا ترفع ملفًا خاصًا إلى خادم غير معروف لمجرد تغيير حجمه أو حساب عدد كلماته؟</p>",
+    "<h2>كيف تعمل الأدوات؟</h2>",
+    "<p>كل أداة مبنية باستخدام HTML وCSS وJavaScript. تتم معالجة النصوص في الذاكرة، وتُعرض الصور على لوحة رسم، وتُعدّل ملفات PDF باستخدام محرك مفتوح المصدر مرفق بالموقع. لا نرسل ما تكتبه أو تختاره إلى QuickTools. لا توجد حسابات مستخدمين أو نقطة لرفع الملفات أو قاعدة بيانات لملفات المستخدمين.</p>",
+    "<h2>ما لن نفعله</h2>",
+    "<ul><li>لن نطلب منك التسجيل لاستخدام أي أداة.</li><li>لن نضع التنزيلات خلف عدّ تنازلي أو نموذج بريد إلكتروني أو اشتراك مدفوع.</li><li>لن ندّعي أن الأداة تحافظ على الخصوصية إذا كانت ترسل البيانات إلى جهة أخرى.</li><li>لن ننشر أداة لم نختبرها.</li></ul>",
+    "<h2>منهجية المحتوى</h2>",
+    "<p>تشرح صفحة كل أداة وظيفتها وطريقة استخدامها والفئات التي تستفيد منها، مع مثال عملي وبيان للقيود. قسم القيود ليس مجرد إضافة شكلية، بل يساعدك على معرفة ما إذا كانت النتيجة مناسبة لغرضك. وإذا كانت الأداة لا تستطيع تنفيذ شيء معين، فسنوضح ذلك.</p>",
+    "<h2>التكلفة والإعلانات</h2>",
+    "<p>QuickTools مجاني ولا يعرض حاليًا أي إعلانات ولا يستخدم أدوات التحليل. إذا أضفنا Google AdSense مستقبلًا، فسنحدّث هذه الصفحة وصفحتي الخصوصية وملفات تعريف الارتباط قبل نشر أي شيفرة إعلانية. ولن تمنع الإعلانات استخدام أي أداة أو تنزيل أي ملف.</p>",
+    "<h2>القائم على الموقع</h2>",
+    "<p>يدير QuickTools {{OPERATOR}}. نرحب بالأسئلة وبلاغات الأخطاء والاقتراحات من خلال صفحة التواصل.</p>"
   ].join("")],
 
-  contact: ["Contact", [
+  contact: ["اتصل بنا", [
     "<p>{{CONTACT_BLOCK}}</p>",
-    "<h2>Reporting a bug</h2>",
-    "<p>A useful report includes the tool name, your browser and operating system, the steps that led to the problem, and what you expected to happen. If a file triggers the bug, describe its type and size rather than sending the file itself.</p>",
-    "<h2>Suggesting a tool</h2>",
-    "<p>Suggestions are welcome. The most useful ones describe the task you are trying to finish, not just the name of a tool you have seen elsewhere, because the goal is a tool that actually solves the problem.</p>",
-    "<h2>Privacy of messages</h2>",
-    "<p>If you send an email, it will be used to answer you and nothing else. Do not send passwords, private keys, identity documents or confidential files.</p>"
+    "<h2>الإبلاغ عن مشكلة</h2>",
+    "<p>يساعدنا البلاغ الجيد إذا تضمن اسم الأداة والمتصفح ونظام التشغيل والخطوات التي أدت إلى المشكلة وما كنت تتوقع حدوثه. إذا كان ملف معين يسبب المشكلة، فيكفي وصف نوعه وحجمه بدلًا من إرسال الملف نفسه.</p>",
+    "<h2>اقتراح أداة جديدة</h2>",
+    "<p>نرحب باقتراحاتكم. أفضل الاقتراحات هي التي تشرح المهمة التي تريد إنجازها، وليس مجرد اسم أداة شاهدتها في مكان آخر، لأن هدفنا هو توفير أداة تحل المشكلة فعلًا.</p>",
+    "<h2>خصوصية الرسائل</h2>",
+    "<p>إذا أرسلت بريدًا إلكترونيًا، فسيُستخدم للرد عليك فقط. لا ترسل كلمات مرور أو مفاتيح خاصة أو وثائق هوية أو ملفات سرية.</p>"
   ].join("")],
 
-  privacy: ["Privacy Policy", [
-    "<p><b>Summary:</b> the tools run in your browser. Your text, images and PDFs are not uploaded to QuickTools. There are no accounts, no analytics, no advertising and no cookies set by this site at the time of publication.</p>",
-    "<h2>Files and text you use in a tool</h2>",
-    "<p>Text is processed in memory by JavaScript in the page. Images are decoded by your browser and redrawn on a canvas. PDFs are read with an open-source engine that is served from this site, not from a third party. None of these operations sends the content to a server operated by QuickTools, because no such upload endpoint exists.</p>",
-    "<h2>Data stored on your device</h2>",
-    "<p>QuickTools uses your browser's local storage for a small number of preferences:</p>",
-    "<ul><li><code>qt-theme</code> — whether you chose the light or dark theme.</li><li><code>qt-fav</code> — the list of tools you marked as favourites.</li><li><code>qt-checklist</code> — the tasks in the checklist tool, if you use it.</li></ul>",
-    "<p>These values stay on your device. They are not transmitted, not synced and not linked to an identity. You can remove them at any time by clearing site data for this domain in your browser settings.</p>",
-    "<h2>Cookies</h2>",
-    "<p>QuickTools does not set cookies. If that changes, this page and the cookie policy will be updated before the change goes live.</p>",
-    "<h2>Advertising and Google AdSense</h2>",
-    "<p>Advertising is currently disabled. If Google AdSense is enabled in a future release, Google and its advertising partners may process device or usage information and may use cookies or similar local storage for ad delivery, frequency capping, measurement or personalization. Personalized ads use previous activity or inferred interests; non-personalized ads use contextual information but may still require cookies or local storage for frequency capping and aggregated reporting.</p>",
-    "<p>For visitors in the European Economic Area, the United Kingdom and Switzerland, advertising will not be enabled until an appropriate consent flow is configured. A Google-certified consent management platform integrated with the applicable IAB Europe Transparency and Consent Framework may be required for relevant Google ad serving options. This project does not claim that its static placeholder is a certified CMP.</p>",
-    "<h2>Third-party requests</h2>",
-    "<p>The site loads its own CSS, JavaScript and the bundled PDF and QR engines from the same origin. It does not use a CDN, web fonts, analytics scripts, tracking pixels or social embeds. The only third party involved in a normal visit is the hosting provider (for example GitHub Pages), which may keep standard server logs such as IP addresses for security and abuse prevention.</p>",
-    "<h2>Clipboard and downloads</h2>",
-    "<p>Copy buttons use the Clipboard API only after you click them. Downloads are created from a temporary in-memory URL on your device and are not routed through a server.</p>",
-    "<h2>Children</h2>",
-    "<p>The site is a general-purpose utility and is not directed at children. It collects no personal information from anyone.</p>",
-    "<h2>Your rights</h2>",
-    "<p>Because QuickTools holds no personal data on a server, there is no server-side profile to access, correct or delete. The data described above is under your control in your browser and can be erased by clearing site data.</p>",
-    "<h2>Changes</h2>",
-    "<p>If the way the site handles data changes, this page will be updated and the change will be described in the project changelog. The date below reflects the last revision.</p>",
-    "<h2>Contact</h2>",
-    "<p>Questions about privacy can be sent to {{EMAIL_REF}}.</p>"
+  privacy: ["سياسة الخصوصية", [
+    "<p><b>الملخص:</b> تعمل الأدوات مباشرة في متصفحك. لا تُرفع النصوص أو الصور أو ملفات PDF إلى QuickTools. لا توجد حسابات أو أدوات تحليل أو إعلانات أو ملفات تعريف ارتباط ينشئها الموقع وقت نشر هذه السياسة.</p>",
+    "<h2>الملفات والنصوص التي تستخدمها في الأدوات</h2>",
+    "<p>تتم معالجة النصوص في ذاكرة JavaScript داخل الصفحة. ويفك متصفحك ترميز الصور ثم يعيد رسمها على لوحة رسم (Canvas). وتُقرأ ملفات PDF باستخدام محرك مفتوح المصدر مستضاف في هذا الموقع، وليس لدى جهة خارجية. لا ترسل أي من هذه العمليات المحتوى إلى خادم تديره QuickTools، لأنه لا توجد نقطة مخصصة لرفع الملفات.</p>",
+    "<h2>البيانات المخزنة على جهازك</h2>",
+    "<p>تستخدم QuickTools مساحة التخزين المحلية في متصفحك لحفظ عدد محدود من التفضيلات:</p>",
+    "<ul><li><code>qt-theme</code> — اختيارك للمظهر الفاتح أو الداكن.</li><li><code>qt-fav</code> — قائمة الأدوات التي أضفتها إلى المفضلة.</li><li><code>qt-checklist</code> — المهام الموجودة في أداة قائمة التحقق، إذا كنت تستخدمها.</li></ul>",
+    "<p>تبقى هذه البيانات على جهازك. ولا يتم إرسالها أو مزامنتها أو ربطها بهويتك. ويمكنك حذفها في أي وقت من خلال مسح بيانات هذا الموقع من إعدادات المتصفح.</p>",
+    "<h2>ملفات تعريف الارتباط</h2>",
+    "<p>لا تقوم QuickTools بإنشاء ملفات تعريف ارتباط. وإذا تغير ذلك، فسيتم تحديث هذه الصفحة وسياسة ملفات تعريف الارتباط قبل تطبيق التغيير.</p>",
+    "<h2>الإعلانات وGoogle AdSense</h2>",
+    "<p>الإعلانات معطلة حاليًا. إذا تمت إضافة Google AdSense في إصدار مستقبلي، فقد تعالج Google وشركاؤها الإعلانيون معلومات الجهاز أو الاستخدام، وقد يستخدمون ملفات تعريف الارتباط أو مساحة تخزين محلية مشابهة لعرض الإعلانات وتحديد معدل تكرار ظهورها وقياس أدائها أو تخصيصها. تعتمد الإعلانات المخصصة على النشاط السابق أو الاهتمامات المستنتجة، بينما تعتمد الإعلانات غير المخصصة على سياق الصفحة، ولكنها قد تحتاج أيضًا إلى ملفات تعريف الارتباط أو التخزين المحلي لتحديد التكرار وإعداد التقارير المجمعة.</p>",
+    "<p>بالنسبة للزوار في المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا، لن يتم تفعيل الإعلانات حتى إعداد آلية مناسبة للحصول على الموافقة. وقد تتطلب بعض خيارات عرض إعلانات Google استخدام منصة معتمدة لإدارة الموافقة ومتكاملة مع إطار الشفافية والموافقة المعمول به لدى IAB Europe. ولا يدّعي هذا المشروع أن نموذج الموافقة الثابت الموجود فيه منصة معتمدة لإدارة الموافقة.</p>",
+    "<h2>طلبات الجهات الخارجية</h2>",
+    "<p>يحمّل الموقع ملفات CSS وJavaScript ومحركات PDF وQR المضمنة فيه من نفس المصدر. ولا يستخدم شبكة توصيل محتوى (CDN)، أو خطوط ويب، أو نصوصًا برمجية للتحليلات، أو وحدات تتبع، أو محتوى مضمّنًا من الشبكات الاجتماعية. الجهة الخارجية الوحيدة المشاركة في الزيارة العادية هي مزود الاستضافة، مثل GitHub Pages، الذي قد يحتفظ بسجلات الخادم المعتادة، مثل عناوين IP، لأغراض الأمان ومنع إساءة الاستخدام.</p>",
+    "<h2>الحافظة والتنزيلات</h2>",
+    "<p>لا تستخدم أزرار النسخ واجهة الحافظة (Clipboard API) إلا بعد النقر عليها. ويتم إنشاء الملفات التي تنزّلها باستخدام رابط مؤقت في ذاكرة جهازك، ولا تمر عبر أي خادم.</p>",
+    "<h2>الأطفال</h2>",
+    "<p>الموقع عبارة عن مجموعة أدوات للاستخدام العام، وليس موجهًا للأطفال. ولا يجمع أي معلومات شخصية من أي مستخدم.</p>",
+    "<h2>حقوقك</h2>",
+    "<p>نظرًا لأن QuickTools لا يحتفظ بأي بيانات شخصية على خادم، فلا يوجد ملف شخصي على الخادم يمكنك الوصول إليه أو تصحيحه أو حذفه. وتبقى البيانات الموضحة أعلاه تحت سيطرتك في متصفحك، ويمكنك حذفها بمسح بيانات الموقع.</p>",
+    "<h2>التغييرات</h2>",
+    "<p>إذا تغيرت طريقة تعامل الموقع مع البيانات، فسيتم تحديث هذه الصفحة وتوضيح التغيير في سجل تحديثات المشروع. ويشير التاريخ أدناه إلى آخر مراجعة للسياسة.</p>",
+    "<h2>التواصل</h2>",
+    "<p>للاستفسارات المتعلقة بالخصوصية، يمكنك مراسلتنا عبر {{EMAIL_REF}}.</p>"
   ].join("")],
 
-  terms: ["Terms of Use", [
-    "<p>By using QuickTools you agree to these terms. If you do not agree, please do not use the site.</p>",
-    "<h2>What you may do</h2>",
-    "<p>You may use the tools for personal, educational and commercial work at no cost. You may not use the site to break the law, to infringe someone else's rights, to distribute malware, or to attempt to disrupt the service or other users.</p>",
-    "<h2>No warranty</h2>",
-    "<p>The tools are provided “as is” and “as available”, without warranties of any kind, express or implied, including fitness for a particular purpose and accuracy. Calculations, conversions and file operations can contain errors. Check important results before relying on them.</p>",
-    "<h2>Your files remain yours</h2>",
-    "<p>You keep all rights to the content you process. QuickTools claims no licence over your text, images or documents, and cannot access them because they are not uploaded.</p>",
-    "<h2>Limitation of liability</h2>",
-    "<p>To the extent permitted by law, the operator is not liable for indirect or consequential loss, loss of data, or loss of profit arising from the use of the site. Nothing in these terms limits rights that cannot be excluded under applicable consumer law.</p>",
-    "<h2>Availability and changes</h2>",
-    "<p>Tools may be added, changed or removed at any time. The site may be unavailable during maintenance or hosting outages. These terms may be updated; the current version is always on this page.</p>",
-    "<h2>Intellectual property</h2>",
-    "<p>The QuickTools name, design and original code are protected by copyright. Open-source components retain their own licences, which are included with the files in the project repository.</p>",
-    "<h2>Contact</h2>",
-    "<p>Questions about these terms can be sent to {{EMAIL_REF}}.</p>"
+  terms: ["شروط الاستخدام", [
+    "<p>باستخدامك QuickTools فإنك توافق على هذه الشروط. إذا لم توافق عليها، يرجى عدم استخدام الموقع.</p>",
+    "<h2>ما الذي يمكنك فعله؟</h2>",
+    "<p>يمكنك استخدام الأدوات للأعمال الشخصية والتعليمية والتجارية مجانًا. لا يجوز لك استخدام الموقع لمخالفة القانون أو انتهاك حقوق الآخرين أو توزيع البرامج الضارة أو محاولة تعطيل الخدمة أو التأثير على المستخدمين الآخرين.</p>",
+    "<h2>عدم تقديم ضمان</h2>",
+    "<p>تُقدم الأدوات كما هي وحسب توفرها، دون أي ضمانات صريحة أو ضمنية، بما في ذلك الملاءمة لغرض معين ودقة النتائج. قد تحتوي العمليات الحسابية والتحويلات ومعالجة الملفات على أخطاء. تحقق من النتائج المهمة قبل الاعتماد عليها.</p>",
+    "<h2>ملفاتك ملكك</h2>",
+    "<p>تحتفظ بجميع حقوق المحتوى الذي تعالجه. لا تطالب QuickTools بأي ترخيص على نصوصك أو صورك أو مستنداتك، ولا يمكنها الوصول إليها لأنها لا تُرفع إلى الموقع.</p>",
+    "<h2>حدود المسؤولية</h2>",
+    "<p>إلى الحد الذي يسمح به القانون، لا يتحمل مشغل الموقع المسؤولية عن الخسائر غير المباشرة أو التبعية أو فقدان البيانات أو الأرباح الناتجة عن استخدام الموقع. ولا تحد هذه الشروط من الحقوق التي لا يمكن استبعادها بموجب قوانين حماية المستهلك المعمول بها.</p>",
+    "<h2>التوفر والتغييرات</h2>",
+    "<p>قد تتم إضافة الأدوات أو تعديلها أو إزالتها في أي وقت. وقد يتوقف الموقع مؤقتًا بسبب الصيانة أو انقطاع الاستضافة. ويمكن تحديث هذه الشروط، وتكون النسخة الحالية متاحة دائمًا في هذه الصفحة.</p>",
+    "<h2>الملكية الفكرية</h2>",
+    "<p>اسم QuickTools وتصميمه والشفرة البرمجية الأصلية محمية بحقوق النشر. وتحتفظ المكونات مفتوحة المصدر بتراخيصها الخاصة المرفقة مع الملفات في مستودع المشروع.</p>",
+    "<h2>التواصل</h2>",
+    "<p>يمكن إرسال الأسئلة المتعلقة بهذه الشروط إلى {{EMAIL_REF}}.</p>"
   ].join("")],
 
-  disclaimer: ["Disclaimer", [
-    "<p>QuickTools provides general-purpose utilities for everyday tasks. The information and results on this site are not professional advice.</p>",
-    "<h2>Financial calculators</h2>",
-    "<p>Loan, interest, discount, tax and tip calculators are estimates for planning. They assume the inputs you provide and simplified conditions such as a fixed rate and no fees. They are not a loan offer, a tax return or financial advice. Confirm figures with your lender, accountant or tax authority.</p>",
-    "<h2>Health calculators</h2>",
-    "<p>BMI and similar tools are screening aids, not diagnoses. They do not account for muscle mass, age, pregnancy or medical conditions. Speak to a qualified clinician about your health.</p>",
-    "<h2>Files and conversions</h2>",
-    "<p>Keep a backup of original files before converting, compressing or editing them. Some operations are lossy, and a PDF may not preserve every feature of the source document. QuickTools cannot recover a file that your browser or device has discarded.</p>",
-    "<h2>Dates and time zones</h2>",
-    "<p>Date calculations use the calendar rules described on each page. Time-zone conversion relies on the database built into your browser, which may lag behind the latest official changes.</p>",
-    "<h2>External links</h2>",
-    "<p>Where the site links to another website, that site's content and privacy practices are its own responsibility.</p>"
+  disclaimer: ["إخلاء المسؤولية", [
+    "<p>يوفر QuickTools أدوات عامة للمهام اليومية. ولا تُعد المعلومات والنتائج الموجودة في الموقع استشارة مهنية.</p>",
+    "<h2>الحاسبات المالية</h2>",
+    "<p>تقدم حاسبات القروض والفوائد والخصومات والضرائب والإكراميات تقديرات لأغراض التخطيط. وتعتمد على البيانات التي تدخلها وافتراضات مبسطة، مثل ثبات النسبة وعدم وجود رسوم. وهي ليست عرض قرض أو إقرارًا ضريبيًا أو استشارة مالية. تحقق من الأرقام مع الجهة الممولة أو المحاسب أو هيئة الضرائب.</p>",
+    "<h2>الحاسبات الصحية</h2>",
+    "<p>مؤشر كتلة الجسم والأدوات المشابهة وسائل مساعدة للفحص وليست تشخيصًا طبيًا. ولا تأخذ في الاعتبار الكتلة العضلية أو العمر أو الحمل أو الحالات الطبية. استشر مختصًا صحيًا مؤهلًا بشأن صحتك.</p>",
+    "<h2>الملفات والتحويلات</h2>",
+    "<p>احتفظ بنسخة احتياطية من ملفاتك الأصلية قبل تحويلها أو ضغطها أو تعديلها. قد تؤدي بعض العمليات إلى فقدان جزء من الجودة، وقد لا يحتفظ ملف PDF بكل خصائص المستند الأصلي. لا يستطيع QuickTools استعادة ملف حذفه المتصفح أو الجهاز.</p>",
+    "<h2>التواريخ والمناطق الزمنية</h2>",
+    "<p>تستخدم حسابات التواريخ قواعد التقويم الموضحة في كل صفحة. ويعتمد تحويل المناطق الزمنية على قاعدة البيانات المدمجة في متصفحك، والتي قد لا تتضمن أحدث التغييرات الرسمية.</p>",
+    "<h2>الروابط الخارجية</h2>",
+    "<p>عندما يضع الموقع رابطًا إلى موقع آخر، فإن محتوى ذلك الموقع وممارسات الخصوصية الخاصة به تقع ضمن مسؤوليته.</p>"
   ].join("")],
 
-  cookies: ["Cookie Policy", [
-    "<p><b>QuickTools does not set cookies.</b> There is no cookie banner while the site has no advertising or analytics cookies.</p>",
-    "<h2>What is stored instead</h2>",
-    "<p>The site uses local storage, which is similar to a cookie but is never sent to a server. It holds your theme choice, your favourite tools and any checklist items you create. These values are readable only by this site in your browser.</p>",
-    "<h2>How to remove it</h2>",
-    "<p>In most browsers, open the site settings (the padlock or information icon next to the address), find “Cookies and site data”, and choose to clear it. You can also use a private window, where local storage is discarded when the window closes.</p>",
-    "<h2>If advertising is added</h2>",
-    "<p>QuickTools currently has no advertising and no analytics. If Google AdSense is added, advertising partners may set cookies or use local storage for personalization, frequency capping and measurement. Non-personalized ads are contextual but can still require storage for frequency capping and reporting. The operator must publish the selected providers, update the privacy notice, and configure an appropriate Google-certified CMP where required before serving ads to users in the EEA, UK or Switzerland.</p>",
-    "<h2>Third parties</h2>",
-    "<p>No third-party scripts are loaded by the site. The hosting provider may keep standard access logs independently of cookies.</p>"
+  cookies: ["سياسة ملفات تعريف الارتباط", [
+    "<p><b>لا تقوم QuickTools بإنشاء ملفات تعريف ارتباط.</b> لذلك لا يظهر إشعار ملفات تعريف الارتباط ما دام الموقع لا يستخدم ملفات تعريف ارتباط للإعلانات أو التحليلات.</p>",
+    "<h2>ما الذي يتم تخزينه بدلًا من ذلك؟</h2>",
+    "<p>يستخدم الموقع مساحة التخزين المحلية (Local Storage)، وهي تشبه ملفات تعريف الارتباط لكنها لا تُرسل إلى الخادم. وتحتفظ باختيارك للمظهر والأدوات المفضلة وعناصر قائمة التحقق التي تنشئها. ولا يمكن قراءة هذه البيانات إلا من خلال هذا الموقع في متصفحك.</p>",
+    "<h2>كيفية حذف البيانات</h2>",
+    "<p>في معظم المتصفحات، افتح إعدادات الموقع من رمز القفل أو المعلومات بجانب العنوان، ثم ابحث عن ملفات تعريف الارتباط وبيانات الموقع واختر مسحها. ويمكنك أيضًا استخدام نافذة التصفح الخاص، حيث تُحذف مساحة التخزين المحلية عند إغلاق النافذة.</p>",
+    "<h2>إذا تمت إضافة الإعلانات</h2>",
+    "<p>لا يعرض QuickTools حاليًا إعلانات ولا يستخدم أدوات التحليل. إذا تمت إضافة Google AdSense، فقد يضع الشركاء الإعلانيون ملفات تعريف ارتباط أو يستخدمون التخزين المحلي لأغراض التخصيص وتحديد تكرار الإعلانات وقياس أدائها. وتعتمد الإعلانات غير المخصصة على سياق الصفحة، لكنها قد تحتاج أيضًا إلى التخزين لتحديد التكرار وإعداد التقارير. يجب على مشغل الموقع نشر أسماء الجهات المختارة وتحديث إشعار الخصوصية وإعداد منصة معتمدة لإدارة الموافقة من Google عند الحاجة، قبل عرض الإعلانات للمستخدمين في المنطقة الاقتصادية الأوروبية أو المملكة المتحدة أو سويسرا.</p>",
+    "<h2>الجهات الخارجية</h2>",
+    "<p>لا يحمّل الموقع نصوصًا برمجية من جهات خارجية. وقد يحتفظ مزود الاستضافة بسجلات الوصول المعتادة بشكل مستقل عن ملفات تعريف الارتباط.</p>"
   ].join("")],
 
-  accessibility: ["Accessibility", [
-    "<p>QuickTools aims to be usable with a keyboard, a screen reader and a range of screen sizes. This page describes what has been done and where the limits are.</p>",
-    "<h2>What is in place</h2>",
-    "<ul><li>A skip link to the main content on every page.</li><li>Visible focus outlines and full keyboard operation of forms and buttons.</li><li>Labels for every input, and live regions for results that change.</li><li>Colour contrast checked against WCAG AA for the interface, plus a contrast checker tool.</li><li>Support for the operating system's reduced-motion setting: transitions are disabled when it is on.</li><li>Semantic headings, landmarks and a breadcrumb trail on tool pages.</li></ul>",
-    "<h2>Known limitations</h2>",
-    "<ul><li>Some tools draw results on a canvas (image previews and QR codes). The result is described in text, but the canvas itself is not readable by a screen reader.</li><li>Drag interactions are avoided, but a few tools depend on a colour picker, which is harder to use without a mouse.</li><li>Voice availability in the text-to-speech tool depends on the operating system.</li></ul>",
-    "<h2>Feedback</h2>",
-    "<p>If something blocks you, please report it through the contact page with the tool name and the assistive technology you use. Accessibility bugs are treated as bugs, not feature requests.</p>"
+  accessibility: ["إمكانية الوصول", [
+    "<p>يهدف QuickTools إلى أن يكون سهل الاستخدام عبر لوحة المفاتيح وقارئات الشاشة ومختلف أحجام الشاشات. توضح هذه الصفحة الإجراءات المتخذة والقيود المعروفة.</p>",
+    "<h2>ما الذي نوفره؟</h2>",
+    "<ul><li>رابط لتجاوز القوائم والانتقال مباشرة إلى المحتوى الرئيسي في كل صفحة.</li><li>مؤشرات واضحة لموضع التركيز ودعم كامل لاستخدام النماذج والأزرار بلوحة المفاتيح.</li><li>تسميات لكل حقل إدخال ومناطق حية للنتائج التي تتغير.</li><li>فحص تباين الألوان وفق معيار WCAG AA للواجهة، بالإضافة إلى أداة لفحص التباين.</li><li>دعم إعداد تقليل الحركة في نظام التشغيل، حيث يتم تعطيل الانتقالات عند تفعيله.</li><li>عناوين دلالية وأقسام واضحة ومسار تنقل في صفحات الأدوات.</li></ul>",
+    "<h2>القيود المعروفة</h2>",
+    "<ul><li>ترسم بعض الأدوات النتائج على لوحة رسم (Canvas)، مثل معاينات الصور ورموز QR. يتم وصف النتيجة نصيًا، لكن قارئ الشاشة لا يستطيع قراءة لوحة الرسم نفسها.</li><li>نتجنب التفاعلات التي تعتمد على السحب، لكن بعض الأدوات تستخدم منتقي الألوان الذي قد يكون أصعب في الاستخدام دون فأرة.</li><li>يعتمد توفر الأصوات في أداة تحويل النص إلى كلام على نظام التشغيل.</li></ul>",
+    "<h2>ملاحظاتك واقتراحاتك</h2>",
+    "<p>إذا واجهت عائقًا، يرجى الإبلاغ عنه من خلال صفحة التواصل مع ذكر اسم الأداة والتقنية المساعدة التي تستخدمها. نتعامل مع مشكلات إمكانية الوصول باعتبارها أخطاء يجب إصلاحها.</p>"
   ].join("")],
 
-  editorial: ["How We Build and Test Tools", [
-    "<p>This page explains the standard a tool has to meet before it appears on QuickTools. It is published so you can judge how much weight to give a result.</p>",
-    "<h2>Build process</h2>",
-    "<p>Each tool is written in plain JavaScript with no framework and no paid API. The project has an automated build that generates every page, validates the tool registry, checks that each tool has content, and fails if a link points to a page that does not exist. A test suite runs the same build and exercises the shared helpers and every tool's initialisation.</p>",
-    "<h2>What is tested</h2>",
-    "<ul><li>Every tool page loads and its interface is created without a JavaScript error.</li><li>Internal links, canonical URLs and structured data are generated consistently.</li><li>Number parsing, CSV parsing, hashing helpers, colour conversion and date arithmetic have unit tests.</li><li>File limits and error messages are checked by hand with real files.</li></ul>",
-    "<h2>What is not claimed</h2>",
-    "<p>No tool is claimed to be certified, audited or endorsed by a standards body. Where a calculation follows a published rule, the rule is named on the page (for example WCAG contrast thresholds or the WHO BMI categories). Where a result is an estimate, the page says so.</p>",
-    "<h2>Corrections</h2>",
-    "<p>If a result is wrong, the page is corrected and the update date changes. Reports are welcome through the contact page.</p>"
+  editorial: ["كيف نبني الأدوات ونختبرها", [
+    "<p>تشرح هذه الصفحة المعايير التي يجب أن تحققها الأداة قبل نشرها على QuickTools. ننشر هذه المعلومات لتتمكن من تقييم مدى الاعتماد على النتائج.</p>",
+    "<h2>عملية التطوير</h2>",
+    "<p>تُكتب كل أداة باستخدام JavaScript دون إطار عمل أو واجهة برمجية مدفوعة. يحتوي المشروع على عملية بناء آلية تنشئ جميع الصفحات وتتحقق من سجل الأدوات وتتأكد من وجود محتوى لكل أداة، وتتوقف عند وجود رابط يشير إلى صفحة غير موجودة. كما تنفذ مجموعة الاختبارات عملية البناء نفسها وتختبر الأدوات والمكونات المشتركة.</p>",
+    "<h2>ما الذي يتم اختباره؟</h2>",
+    "<ul><li>تحميل كل صفحة أداة وإنشاء واجهتها دون أخطاء JavaScript.</li><li>إنشاء الروابط الداخلية والعناوين الأساسية والبيانات المنظمة بشكل متناسق.</li><li>اختبارات لوحدات تحليل الأرقام وملفات CSV وأدوات التشفير وتحويل الألوان وحساب التواريخ.</li><li>فحص حدود الملفات ورسائل الخطأ يدويًا باستخدام ملفات حقيقية.</li></ul>",
+    "<h2>ما الذي لا ندّعيه؟</h2>",
+    "<p>لا ندّعي أن أي أداة معتمدة أو مدققة أو موصى بها من جهة معايير رسمية. عندما يعتمد الحساب على قاعدة منشورة، نذكر اسمها في الصفحة، مثل حدود تباين WCAG أو فئات مؤشر كتلة الجسم لدى منظمة الصحة العالمية. وعندما تكون النتيجة تقديرية، نوضح ذلك.</p>",
+    "<h2>تصحيح الأخطاء</h2>",
+    "<p>إذا كانت إحدى النتائج غير صحيحة، فسنصحح الصفحة ونحدّث تاريخ التعديل. نرحب بالبلاغات من خلال صفحة التواصل.</p>"
   ].join("")]
 };
