@@ -23,16 +23,16 @@
 /* Category labels are localized independently from the tool implementation. */
 const QT_CATEGORY_LABELS = {
   en: {
-    text: ["Text Tools", "Text"], dev: ["Developer Tools", "Developer"], calc: ["Calculators", "Calculations"],
-    conv: ["Unit Converters", "Converters"], time: ["Date & Time Tools", "Date & Time"], design: ["Color & Design Tools", "Design"],
-    image: ["Image Tools", "Images"], pdf: ["PDF Tools", "PDF"], data: ["Data & CSV Tools", "Data"],
-    life: ["Everyday Tools", "Everyday"], productivity: ["Productivity Tools", "Productivity"]
+    text: ["Text Tools", "Text", "Count, clean, convert, compare and analyse text with focused browser tools."], dev: ["Developer Tools", "Developer", "Format and validate JSON, encode Base64, calculate hashes, test regular expressions and inspect URLs and timestamps."], calc: ["Calculators", "Calculations", "Calculate percentages, prices, loan payments and common statistics with clear inputs and results."],
+    conv: ["Unit Converters", "Converters", "Convert length, mass, temperature, data, energy and other common units."], time: ["Date & Time Tools", "Date & Time", "Calculate ages, date differences, time zones, working days and countdowns."], design: ["Color & Design Tools", "Design", "Convert colours and create palettes, gradients and CSS box shadows."],
+    image: ["Image Tools", "Images", "Compress, resize, crop, edit and convert image formats on your device."], pdf: ["PDF Tools", "PDF", "Merge PDF files, extract or rotate pages and create PDFs in your browser."], data: ["Data & CSV Tools", "Data", "View CSV files and convert structured data between CSV and JSON."],
+    life: ["Everyday Tools", "Everyday", "Generate passwords and QR codes, make random picks and use browser speech."], productivity: ["Productivity Tools", "Productivity", "Use timers and checklists to stay focused and organise everyday tasks."]
   },
   ar: {
-    text: ["أدوات النصوص", "النصوص"], dev: ["أدوات المطورين", "المطورون"], calc: ["الحاسبات", "الحسابات"],
-    conv: ["محولات الوحدات", "التحويل"], time: ["أدوات التاريخ والوقت", "التاريخ والوقت"], design: ["أدوات الألوان والتصميم", "التصميم"],
-    image: ["أدوات الصور", "الصور"], pdf: ["أدوات PDF", "PDF"], data: ["أدوات البيانات وCSV", "البيانات"],
-    life: ["أدوات يومية", "يوميّات"], productivity: ["أدوات الإنتاجية", "الإنتاجية"]
+    text: ["أدوات النصوص", "النصوص", "عدّ النصوص ونظّفها وحوّلها وقارن بينها وحلّلها بسهولة."], dev: ["أدوات المطورين", "المطورون", "أدوات JSON وBase64 والتجزئة والتعبيرات النمطية والروابط والطوابع الزمنية."], calc: ["الحاسبات", "الحسابات", "حاسبات النسب المئوية والمال والصحة والإحصائيات مع توضيح خطوات الحساب."],
+    conv: ["محولات الوحدات", "التحويل", "حوّل وحدات الطول والكتلة والحرارة والبيانات والطاقة وغيرها بدقة."], time: ["أدوات التاريخ والوقت", "التاريخ والوقت", "احسب الأعمار وفروق التواريخ والمناطق الزمنية وأيام العمل والعد التنازلي."], design: ["أدوات الألوان والتصميم", "التصميم", "حوّل الألوان وأنشئ لوحات لونية وتدرجات وظلال CSS."],
+    image: ["أدوات الصور", "الصور", "اضغط الصور وغيّر أحجامها واقصصها وعدّلها وحوّل صيغها على جهازك."], pdf: ["أدوات PDF", "PDF", "ادمج ملفات PDF وقسّمها ودوّر صفحاتها وأنشئ ملفات PDF من المتصفح."], data: ["أدوات البيانات وCSV", "البيانات", "استعرض ملفات CSV وحوّل البيانات بين CSV وJSON."],
+    life: ["أدوات يومية", "يوميّات", "أنشئ كلمات مرور ورموز QR واختيارات عشوائية واستخدم النطق في المتصفح."], productivity: ["أدوات الإنتاجية", "الإنتاجية", "مؤقتات وقوائم مهام تساعدك على التركيز وإنجاز أعمالك."]
   },
   fr: {
     text: ["Outils de texte", "Texte"], dev: ["Outils pour développeurs", "Développeur"], calc: ["Calculatrices", "Calculs"],
@@ -127,5 +127,7 @@ Object.keys(root.QT_LOCALES).forEach(function (locale) {
 });
 
   root.QT_LOCALE_ORDER = ["en","ar","fr","es","de","pt","tr","hi","zh","ja","ko","ru","id","bn","ur"];
+  /* Only languages with complete, reviewed page content are currently indexable. */
+  root.QT_SEO_LOCALE_ORDER = ["en", "ar"];
 })(typeof window !== "undefined" ? window : globalThis);
-if (typeof module !== "undefined" && module.exports) module.exports = { QT_LOCALES: globalThis.QT_LOCALES, QT_LOCALE_ORDER: globalThis.QT_LOCALE_ORDER };
+if (typeof module !== "undefined" && module.exports) module.exports = { QT_LOCALES: globalThis.QT_LOCALES, QT_LOCALE_ORDER: globalThis.QT_LOCALE_ORDER, QT_SEO_LOCALE_ORDER: globalThis.QT_SEO_LOCALE_ORDER };
