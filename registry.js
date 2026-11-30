@@ -1,7 +1,9 @@
+
 /*!
- * QuickTools core runtime
- * Shared helpers used by every tool. No dependencies, no network requests.
- * Loaded before the tool modules on tool pages; not loaded on the homepage.
+ * QuickTools - محرك التشغيل الأساسي
+ * أدوات مساعدة مشتركة لجميع الأدوات.
+ * بدون مكتبات خارجية أو طلبات شبكة.
+ * يتم تحميله قبل وحدات الأدوات في صفحات الأدوات فقط.
  */
 (function () {
   "use strict";
@@ -10,63 +12,63 @@
   QT.version = "3.0.0";
 
   /* ------------------------------------------------------------------ *
-   * Categories
+   * الأقسام
    * ------------------------------------------------------------------ */
   var CATS = {
     text: {
-      name: "Text tools",
-      short: "Text",
-      blurb: "Count, clean, convert, compare and analyse text without sending it anywhere."
+      name: "أدوات النصوص",
+      short: "النصوص",
+      blurb: "عدّ النصوص ونظّفها وحوّلها وقارن بينها وحلّلها بسهولة."
     },
     dev: {
-      name: "Developer tools",
-      short: "Developer",
-      blurb: "JSON, Base64, hashes, regex, URLs, timestamps and other everyday developer chores."
+      name: "أدوات المطورين",
+      short: "المطورون",
+      blurb: "أدوات JSON وBase64 والتجزئة والتعبيرات النمطية والروابط والطوابع الزمنية."
     },
     calc: {
-      name: "Calculators",
-      short: "Calculators",
-      blurb: "Percentages, money, health and statistics calculators that show their working."
+      name: "الحاسبات",
+      short: "الحسابات",
+      blurb: "حاسبات النسب المئوية والمال والصحة والإحصائيات مع توضيح خطوات الحساب."
     },
     conv: {
-      name: "Unit converters",
-      short: "Converters",
-      blurb: "Length, mass, temperature, data, energy and many more units, converted exactly."
+      name: "محولات الوحدات",
+      short: "التحويل",
+      blurb: "حوّل وحدات الطول والكتلة والحرارة والبيانات والطاقة وغيرها بدقة."
     },
     time: {
-      name: "Date & time tools",
-      short: "Date & time",
-      blurb: "Ages, date differences, time zones, working days and countdowns."
+      name: "أدوات التاريخ والوقت",
+      short: "التاريخ والوقت",
+      blurb: "احسب الأعمار وفروق التواريخ والمناطق الزمنية وأيام العمل والعد التنازلي."
     },
     design: {
-      name: "Color & design tools",
-      short: "Design",
-      blurb: "Colour conversion, palettes, contrast, gradients and CSS shadows."
+      name: "أدوات الألوان والتصميم",
+      short: "التصميم",
+      blurb: "حوّل الألوان وأنشئ لوحات لونية وتدرجات وظلال CSS."
     },
     image: {
-      name: "Image tools",
-      short: "Images",
-      blurb: "Compress, resize, crop, filter and convert images entirely on your device."
+      name: "أدوات الصور",
+      short: "الصور",
+      blurb: "اضغط الصور وغيّر أحجامها واقصصها وعدّلها وحوّل صيغها على جهازك."
     },
     pdf: {
-      name: "PDF tools",
+      name: "أدوات PDF",
       short: "PDF",
-      blurb: "Merge, split, rotate and build PDF files in the browser."
+      blurb: "ادمج ملفات PDF وقسّمها ودوّر صفحاتها وأنشئ ملفات PDF من المتصفح."
     },
     data: {
-      name: "Data & CSV tools",
-      short: "Data",
-      blurb: "Inspect CSV files and convert between CSV and JSON."
+      name: "أدوات البيانات وCSV",
+      short: "البيانات",
+      blurb: "استعرض ملفات CSV وحوّل البيانات بين CSV وJSON."
     },
     life: {
-      name: "Everyday tools",
-      short: "Everyday",
-      blurb: "Passwords, QR codes, random picks and browser speech."
+      name: "أدوات يومية",
+      short: "يوميّات",
+      blurb: "أنشئ كلمات مرور ورموز QR واختيارات عشوائية واستخدم النطق في المتصفح."
     },
     productivity: {
-      name: "Productivity tools",
-      short: "Productivity",
-      blurb: "Timers and checklists that keep working while you stay focused."
+      name: "أدوات الإنتاجية",
+      short: "الإنتاجية",
+      blurb: "مؤقتات وقوائم مهام تساعدك على التركيز وإنجاز أعمالك."
     }
   };
 
@@ -77,7 +79,7 @@
   }, {});
 
   /* ------------------------------------------------------------------ *
-   * Registry
+   * سجل الأدوات
    * ------------------------------------------------------------------ */
   QT.tools = QT.tools || [];
   QT.add = function (tool) {
@@ -87,7 +89,7 @@
   window.QT_TOOLS = QT.tools;
 
   /* ------------------------------------------------------------------ *
-   * Small utilities
+   * أدوات مساعدة
    * ------------------------------------------------------------------ */
   var uid = 0;
   function nextId(prefix) {
@@ -114,8 +116,8 @@
   }
 
   /**
-   * Create an element.
-   * E("div", { class: "card", onclick: fn }, "text", childNode)
+   * إنشاء عنصر.
+   * E("div", { class: "card", onclick: fn }, "نص", childNode)
    */
   function E(tag, attrs) {
     var el = document.createElement(tag);
@@ -206,14 +208,14 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Numbers
+   * الأرقام
    * ------------------------------------------------------------------ */
   function num(value) {
     if (typeof value === "number") return isFinite(value) ? value : null;
     if (value === null || value === undefined) return null;
     var text = String(value).trim();
     if (!text) return null;
-    // Accept "1,000" and "1 000" but not "1,5" (which is a decimal comma).
+    // يقبل "1,000" و"1 000"، ولا يقبل "1,5" كفاصل عشري.
     if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(text)) text = text.replace(/,/g, "");
     text = text.replace(/\s+/g, "");
     if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(text)) return null;
@@ -255,7 +257,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Form building blocks
+   * عناصر إنشاء النماذج
    * ------------------------------------------------------------------ */
   function F(label, input, hint) {
     if (!input.id) input.id = nextId("field");
@@ -340,7 +342,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Clipboard, downloads, toasts
+   * الحافظة والتنزيلات والإشعارات
    * ------------------------------------------------------------------ */
   var toastEl = null;
   var toastTimer = 0;
@@ -361,12 +363,12 @@
   function copy(text, message) {
     var value = String(text == null ? "" : text);
     var done = function () {
-      toast(message || "Copied to clipboard");
+      toast(message || "تم النسخ إلى الحافظة");
       return true;
     };
     if (navigator.clipboard && window.isSecureContext !== false) {
       return navigator.clipboard.writeText(value).then(done).catch(function () {
-        return legacyCopy(value) ? done() : (toast("Copy failed — select the text manually"), false);
+        return legacyCopy(value) ? done() : (toast("تعذر النسخ — حدد النص وانسخه يدويًا"), false);
       });
     }
     return Promise.resolve(legacyCopy(value) ? done() : false);
@@ -395,12 +397,12 @@
       onclick: function () {
         var value = typeof getText === "function" ? getText() : getText;
         if (!value) {
-          toast("Nothing to copy yet");
+          toast("لا يوجد شيء لنسخه حتى الآن");
           return;
         }
         copy(value);
       }
-    }, label || "Copy");
+    }, label || "نسخ");
   }
 
   function dl(blob, name) {
@@ -419,7 +421,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Asset loading (vendored libraries only — no third-party requests)
+   * تحميل الملفات المرفقة محليًا
    * ------------------------------------------------------------------ */
   function rootPath() {
     var root = document.documentElement && document.documentElement.dataset
@@ -438,10 +440,10 @@
       var script = E("script", { src: src, defer: "" });
       script.onload = function () {
         if (window[globalName]) resolve(window[globalName]);
-        else reject(new Error(label + " could not start."));
+        else reject(new Error(label + " تعذر تشغيله."));
       };
       script.onerror = function () {
-        reject(new Error(label + " could not be loaded."));
+        reject(new Error(label + " تعذر تحميله."));
       };
       document.head.appendChild(script);
     });
@@ -451,7 +453,7 @@
   function PDFL() {
     if (window.PDFLib) return Promise.resolve(window.PDFLib);
     if (!pdfPromise) {
-      pdfPromise = loadScript(asset("vendor/pdf-lib.min.js"), "PDFLib", "The PDF engine").catch(function (err) {
+      pdfPromise = loadScript(asset("vendor/pdf-lib.min.js"), "PDFLib", "محرك PDF").catch(function (err) {
         pdfPromise = null;
         throw err;
       });
@@ -463,7 +465,7 @@
   function QRL() {
     if (window.qrcode) return Promise.resolve(window.qrcode);
     if (!qrPromise) {
-      qrPromise = loadScript(asset("vendor/qrcode.js"), "qrcode", "The QR encoder").catch(function (err) {
+      qrPromise = loadScript(asset("vendor/qrcode.js"), "qrcode", "مولّد رمز QR").catch(function (err) {
         qrPromise = null;
         throw err;
       });
@@ -472,7 +474,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Images
+   * الصور
    * ------------------------------------------------------------------ */
   function IMG(options) {
     options = options || {};
@@ -494,7 +496,7 @@
       var file = input.files && input.files[0];
       if (!file) return;
       if (file.size > maxMB * 1e6) {
-        if (options.onerror) options.onerror("That file is larger than " + maxMB + " MB.");
+        if (options.onerror) options.onerror("حجم الملف أكبر من " + maxMB + " ميجابايت.");
         return;
       }
       var url = URL.createObjectURL(file);
@@ -502,7 +504,7 @@
       img.onload = function () {
         URL.revokeObjectURL(url);
         if (img.naturalWidth * img.naturalHeight > maxMP * 1e6) {
-          if (options.onerror) options.onerror("That image is over " + maxMP + " megapixels.");
+          if (options.onerror) options.onerror("الصورة تتجاوز " + maxMP + " ميجابكسل.");
           return;
         }
         image = img;
@@ -512,7 +514,7 @@
       };
       img.onerror = function () {
         URL.revokeObjectURL(url);
-        if (options.onerror) options.onerror("That image could not be read. Try a PNG, JPEG or WebP file.");
+        if (options.onerror) options.onerror("تعذرت قراءة الصورة. جرّب ملف PNG أو JPEG أو WebP.");
       };
       img.src = url;
     });
@@ -535,10 +537,10 @@
   function showImage(blob, out, preview, name, extra) {
     var url = URL.createObjectURL(blob);
     preview.textContent = "";
-    var img = E("img", { class: "preview", alt: "Preview of the generated image", src: url });
+    var img = E("img", { class: "preview", alt: "معاينة الصورة الناتجة", src: url });
     img.addEventListener("load", function () { URL.revokeObjectURL(url); });
     preview.appendChild(img);
-    if (out) M(out, "Ready: " + bytes(blob.size) + (extra ? " · " + extra : ""), "ok");
+    if (out) M(out, "جاهز: " + bytes(blob.size) + (extra ? " · " + extra : ""), "ok");
     if (name) dl(blob, name);
     return img;
   }
@@ -557,7 +559,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * CSV
+   * ملفات CSV
    * ------------------------------------------------------------------ */
   function detectDelimiter(text) {
     var line = String(text).split(/\r?\n/).filter(function (l) { return l.trim(); })[0] || "";
@@ -631,7 +633,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Colour
+   * الألوان
    * ------------------------------------------------------------------ */
   function normalizeHex(value) {
     var hex = String(value || "").trim().replace(/^#/, "");
@@ -709,7 +711,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Base64 / ranges / misc
+   * Base64 والنطاقات وأدوات متنوعة
    * ------------------------------------------------------------------ */
   function bytesToBase64(bytesArray) {
     var binary = "";
@@ -724,7 +726,7 @@
     var pad = value.length % 4;
     if (pad === 2) value += "==";
     else if (pad === 3) value += "=";
-    else if (pad === 1) throw new Error("Invalid Base64 length");
+    else if (pad === 1) throw new Error("طول Base64 غير صالح");
     var binary = atob(value);
     var out = new Uint8Array(binary.length);
     for (var i = 0; i < binary.length; i++) out[i] = binary.charCodeAt(i);
@@ -759,7 +761,7 @@
     return new Promise(function (resolve, reject) {
       var reader = new FileReader();
       reader.onload = function () { resolve(reader.result); };
-      reader.onerror = function () { reject(new Error("The file could not be read.")); };
+      reader.onerror = function () { reject(new Error("تعذرت قراءة الملف.")); };
       if (mode === "buffer") reader.readAsArrayBuffer(file);
       else if (mode === "dataurl") reader.readAsDataURL(file);
       else reader.readAsText(file);
@@ -780,7 +782,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Export
+   * تصدير الوظائف
    * ------------------------------------------------------------------ */
   QT.E = E;
   QT.$q = $q;
