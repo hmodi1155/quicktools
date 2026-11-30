@@ -47,9 +47,7 @@ function walk(dir) {
     if (ent.isDirectory()) {
       walk(full);
     } else if (ent.name.endsWith(".html")) {
-      htmlFiles.push(
-        path.relative(ROOT, full).replace(/\\/g, "/")
-      );
+      htmlFiles.push(path.relative(ROOT, full).replace(/\\/g, "/"));
     }
   }
 }
@@ -98,74 +96,42 @@ function phraseMap(locale) {
   if (locale === "ar") {
     Object.assign(map, {
       "Summary:": "الملخص:",
-
       "the tools run in your browser. Your text, images and PDFs are not uploaded to QuickTools. There are no accounts, no analytics, no advertising and no cookies set by this site at the time of publication.":
         "تعمل الأدوات في متصفحك. لا تُرفع النصوص أو الصور أو ملفات PDF إلى QuickTools. لا توجد حسابات أو أدوات تحليل أو إعلانات أو ملفات تعريف ارتباط يضعها الموقع وقت نشر هذه السياسة.",
-
-      "Files and text you use in a tool":
-        "الملفات والنصوص التي تستخدمها في إحدى الأدوات",
-
+      "Files and text you use in a tool": "الملفات والنصوص التي تستخدمها في إحدى الأدوات",
       "Text is processed in memory by JavaScript in the page. Images are decoded by your browser and redrawn on a canvas. PDFs are read with an open-source engine that is served from this site, not from a third party. None of these operations sends the content to a server operated by QuickTools, because no such upload endpoint exists.":
         "تُعالَج النصوص في ذاكرة JavaScript داخل الصفحة. ويفك متصفحك ترميز الصور ثم يعيد رسمها على لوحة رسم (Canvas). وتُقرأ ملفات PDF باستخدام محرك مفتوح المصدر مستضاف في هذا الموقع، وليس لدى جهة خارجية. لا ترسل أي من هذه العمليات المحتوى إلى خادم تديره QuickTools، لأنه لا توجد نقطة مخصصة لرفع الملفات.",
-
-      "Data stored on your device":
-        "البيانات المخزنة على جهازك",
-
+      "Data stored on your device": "البيانات المخزنة على جهازك",
       "QuickTools uses your browser's local storage for a small number of preferences:":
         "تستخدم QuickTools مساحة التخزين المحلية في متصفحك لحفظ عدد محدود من التفضيلات:",
-
-      "whether you chose the light or dark theme.":
-        "ما إذا كنت قد اخترت المظهر الفاتح أو الداكن.",
-
-      "the list of tools you marked as favourites.":
-        "قائمة الأدوات التي أضفتها إلى المفضلة.",
-
-      "the tasks in the checklist tool, if you use it.":
-        "المهام الموجودة في أداة قائمة التحقق، إذا كنت تستخدمها.",
-
+      "whether you chose the light or dark theme.": "ما إذا كنت قد اخترت المظهر الفاتح أو الداكن.",
+      "the list of tools you marked as favourites.": "قائمة الأدوات التي أضفتها إلى المفضلة.",
+      "the tasks in the checklist tool, if you use it.": "المهام الموجودة في أداة قائمة التحقق، إذا كنت تستخدمها.",
       "These values stay on your device. They are not transmitted, not synced and not linked to an identity. You can remove them at any time by clearing site data for this domain in your browser settings.":
         "تبقى هذه البيانات على جهازك. ولا يتم إرسالها أو مزامنتها أو ربطها بهويتك. ويمكنك حذفها في أي وقت من خلال مسح بيانات هذا الموقع من إعدادات المتصفح.",
-
       "Cookies": "ملفات تعريف الارتباط",
-
       "QuickTools does not set cookies. If that changes, this page and the cookie policy will be updated before the change goes live.":
         "لا تقوم QuickTools بإنشاء ملفات تعريف ارتباط. وإذا تغير ذلك، فسيتم تحديث هذه الصفحة وسياسة ملفات تعريف الارتباط قبل تطبيق التغيير.",
-
-      "Advertising and Google AdSense":
-        "الإعلانات وGoogle AdSense",
-
+      "Advertising and Google AdSense": "الإعلانات وGoogle AdSense",
       "Advertising is currently disabled. If Google AdSense is enabled in a future release, Google and its advertising partners may process device or usage information and may use cookies or similar local storage for ad delivery, frequency capping, measurement or personalization. Personalized ads use previous activity or inferred interests; non-personalized ads use contextual information but may still require cookies or local storage for frequency capping and aggregated reporting.":
         "الإعلانات معطلة حاليًا. إذا تمت إضافة Google AdSense في إصدار مستقبلي، فقد تعالج Google وشركاؤها الإعلانيون معلومات الجهاز أو الاستخدام، وقد يستخدمون ملفات تعريف الارتباط أو مساحة تخزين محلية مشابهة لعرض الإعلانات وتحديد معدل تكرار ظهورها وقياس أدائها أو تخصيصها. تعتمد الإعلانات المخصصة على النشاط السابق أو الاهتمامات المستنتجة، بينما تعتمد الإعلانات غير المخصصة على سياق الصفحة، ولكنها قد تحتاج أيضًا إلى ملفات تعريف الارتباط أو التخزين المحلي لتحديد التكرار وإعداد التقارير المجمعة.",
-
       "For visitors in the European Economic Area, the United Kingdom and Switzerland, advertising will not be enabled until an appropriate consent flow is configured. A Google-certified consent management platform integrated with the applicable IAB Europe Transparency and Consent Framework may be required for relevant Google ad serving options. This project does not claim that its static placeholder is a certified CMP.":
         "بالنسبة للزوار في المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا، لن يتم تفعيل الإعلانات حتى إعداد آلية مناسبة للحصول على الموافقة. وقد تتطلب بعض خيارات عرض إعلانات Google استخدام منصة معتمدة لإدارة الموافقة، ومتكاملة مع إطار الشفافية والموافقة المعمول به لدى IAB Europe. ولا يدّعي هذا المشروع أن نموذج الموافقة الثابت الموجود فيه منصة معتمدة لإدارة الموافقة.",
-
       "Third-party requests": "طلبات الجهات الخارجية",
-
       "The site loads its own CSS, JavaScript and the bundled PDF and QR engines from the same origin. It does not use a CDN, web fonts, analytics scripts, tracking pixels or social embeds. The only third party involved in a normal visit is the hosting provider (for example GitHub Pages), which may keep standard server logs such as IP addresses for security and abuse prevention.":
         "يحمّل الموقع ملفات CSS وJavaScript ومحركات PDF وQR المضمنة فيه من نفس المصدر. ولا يستخدم شبكة توصيل محتوى (CDN)، أو خطوط ويب، أو نصوصًا برمجية للتحليلات، أو وحدات تتبع، أو محتوى مضمّنًا من الشبكات الاجتماعية. الجهة الخارجية الوحيدة المشاركة في الزيارة العادية هي مزود الاستضافة، مثل GitHub Pages، الذي قد يحتفظ بسجلات الخادم المعتادة، مثل عناوين IP، لأغراض الأمان ومنع إساءة الاستخدام.",
-
-      "Clipboard and downloads":
-        "الحافظة والتنزيلات",
-
+      "Clipboard and downloads": "الحافظة والتنزيلات",
       "Copy buttons use the Clipboard API only after you click them. Downloads are created from a temporary in-memory URL on your device and are not routed through a server.":
         "لا تستخدم أزرار النسخ واجهة الحافظة (Clipboard API) إلا بعد النقر عليها. ويتم إنشاء الملفات التي تنزّلها باستخدام رابط مؤقت في ذاكرة جهازك، ولا تمر عبر أي خادم.",
-
       "Children": "الأطفال",
-
       "The site is a general-purpose utility and is not directed at children. It collects no personal information from anyone.":
         "الموقع عبارة عن مجموعة أدوات للاستخدام العام، وليس موجهًا للأطفال. ولا يجمع أي معلومات شخصية من أي مستخدم.",
-
       "Your rights": "حقوقك",
-
       "Because QuickTools holds no personal data on a server, there is no server-side profile to access, correct or delete. The data described above is under your control in your browser and can be erased by clearing site data.":
         "نظرًا لأن QuickTools لا يحتفظ بأي بيانات شخصية على خادم، فلا يوجد ملف شخصي على الخادم يمكنك الوصول إليه أو تصحيحه أو حذفه. وتبقى البيانات الموضحة أعلاه تحت سيطرتك في متصفحك، ويمكنك حذفها بمسح بيانات الموقع.",
-
       "Changes": "التغييرات",
-
       "If the way the site handles data changes, this page will be updated and the change will be described in the project changelog. The date below reflects the last revision.":
         "إذا تغيرت طريقة تعامل الموقع مع البيانات، فسيتم تحديث هذه الصفحة وتوضيح التغيير في سجل تحديثات المشروع. ويشير التاريخ أدناه إلى آخر مراجعة للسياسة.",
-
       "Questions about privacy can be sent to {{EMAIL_REF}}.":
         "للاستفسارات المتعلقة بالخصوصية، يمكنك مراسلتنا عبر {{EMAIL_REF}}."
     });
@@ -242,10 +208,7 @@ for (const locale of QT_LOCALE_ORDER) {
 
   for (const file of runtime) {
     if (fs.existsSync(path.join(ROOT, file))) {
-      copyFile(
-        path.join(ROOT, file),
-        path.join(dir, file)
-      );
+      copyFile(path.join(ROOT, file), path.join(dir, file));
     }
   }
 
