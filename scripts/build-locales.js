@@ -301,6 +301,19 @@ function clampText(value, max) {
   return (space > max * 0.55 ? cut.slice(0, space) : cut).replace(/[,;:.\-–—]$/, "") + "…";
 }
 
+function renderSpanishPage(html) {
+  const email = String(cfg.contactEmail || "").trim();
+  const operator = String(cfg.operatorName || "").trim();
+  const mail = email ? '<a href="mailto:' + esc(email) + '">' + esc(email) + "</a>" : "";
+  const contactBlock = email
+    ? "Para consultas, informar de un problema o sugerir una herramienta, escríbenos a " + mail + "."
+    : "Los datos de contacto se publicarán en esta página cuando estén disponibles.";
+  return String(html)
+    .split("{{OPERATOR}}").join(operator ? esc(operator) : "el responsable de este sitio web")
+    .split("{{EMAIL_REF}}").join(email ? mail : "los datos de contacto de esta página")
+    .split("{{CONTACT_BLOCK}}").join(contactBlock);
+}
+
 function renderArabicPage(html) {
   const email = String(cfg.contactEmail || "").trim();
   const operator = String(cfg.operatorName || "").trim();
@@ -422,11 +435,13 @@ function localize(html, locale, rel) {
 
   /* Use the original Arabic static-page copy on the dedicated /ar/ routes. */
   const staticRoute = /^pages\/([^/]+)\/index\.html$/.exec(rel);
-  if (locale === "ar" && staticRoute) {
-    const entry = sourceRegistry.pages && sourceRegistry.pages[staticRoute[1]];
+  if ((locale === "ar" || locale === "es") && staticRoute) {
+    const entry = locale === "ar"
+      ? (sourceRegistry.pages && sourceRegistry.pages[staticRoute[1]])
+      : (sourceRegistry.pagesEs && sourceRegistry.pagesEs[staticRoute[1]]);
     if (Array.isArray(entry) && entry.length >= 2) {
       const title = String(entry[0]) + " | QuickTools";
-      const body = renderArabicPage(entry[1]);
+      const body = locale === "ar" ? renderArabicPage(entry[1]) : renderSpanishPage(entry[1]);
       const description = clampText(body, 158);
       out = out
         .replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(title) + "</title>")
