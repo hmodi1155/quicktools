@@ -172,7 +172,7 @@
         "HTML": "HTML", "JSON": "JSON", "json": "JSON", "image": "صورة", "name": "اسم", "Paste a data URI": "الصق رابط بيانات",
         "Text to read": "النص المراد نطقه", "Timestamp or date": "الطابع الزمني أو التاريخ",
         "Tip %": "نسبة الإكرامية %", "Title or phrase": "العنوان أو العبارة",
-        "Loading…": "جارٍ التحميل…"
+        "Loading…": "جارٍ التحميل…",
         "(arbitrary precision)": "(دقة حسابية غير محدودة)",
         "(stopped at 2,000)": "(توقف عند 2,000)",
         "0 L/100 km means no fuel used": "0 لتر/100 كم تعني عدم استهلاك الوقود",
