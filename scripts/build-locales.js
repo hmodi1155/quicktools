@@ -423,14 +423,15 @@ if (base) {
   const sitemapPath = path.join(ROOT, "sitemap.xml");
   const existing = fs.existsSync(sitemapPath)
     ? fs.readFileSync(sitemapPath, "utf8")
-    : '<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n</urlset>\\n';
-  const existingBlocks = existing.match(/<url>[\\s\\S]*?<\\/url>/g) || [];
+    : "";
+  const existingBlocks = existing.match(/<url>[\s\S]*?<\/url>/g) || [];
   const existingLocs = new Set(
     existingBlocks.map(block => {
-      const match = block.match(/<loc>([\\s\\S]*?)<\\/loc>/);
+      const match = block.match(/<loc>([\s\S]*?)<\/loc>/);
       return match ? match[1] : "";
     })
   );
+
   const pageFiles = htmlFiles.filter(rel =>
     rel !== "404.html" && rel.endsWith("index.html")
   );
@@ -449,16 +450,15 @@ if (base) {
     }
   }
 
-  const header = '<?xml version="1.0" encoding="UTF-8"?>\\n' +
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n';
+  const header = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
   fs.writeFileSync(
     sitemapPath,
-    header + existingBlocks.concat(translatedBlocks).join("\\n") +
-    "\\n</urlset>\\n",
+    header + existingBlocks.concat(translatedBlocks).join("\n") +
+    "\n</urlset>\n",
     "utf8"
   );
 }
-
 console.log(
   "Generated " + QT_LOCALE_ORDER.length +
   " locale trees with independent HTML routes and hreflang links."
