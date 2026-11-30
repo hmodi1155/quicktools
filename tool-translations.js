@@ -775,6 +775,11 @@
       "text-to-speech": ["Conversor de texto a voz","Escucha texto con las voces disponibles en tu navegador."]
     }
   };
+  Object.keys(TOOL_METADATA_EXTRA).forEach(function (locale) {
+    DATA[locale] = DATA[locale] || {};
+    DATA[locale].tools = Object.assign({}, DATA[locale].tools || {}, TOOL_METADATA_EXTRA[locale]);
+  });
+
   var EXTRA_UI = {
   "fr": {
     "Cancel": "Annuler",
