@@ -53,6 +53,12 @@ function textOf(html) {
   return String(html || "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
 }
 
+function escapeHtml(value) {
+  return String(value == null ? "" : value).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+
 /* URLs the browser actually loads. Canonical/alternate links are metadata, not requests. */
 function resourceUrls(html) {
   const urls = [];
@@ -176,7 +182,7 @@ check("Arabic tool pages display translated editorial content", () => {
     const translated = (contentTranslations.ar || {})[tool.id];
     if (!html.includes("طريقة الاستخدام")) missing.push(tool.id + ": heading");
     if (translated && translated.how && translated.how[0] && !html.includes(translated.how[0])) missing.push(tool.id + ": first step");
-    if (translated && translated.who && !html.includes(translated.who)) missing.push(tool.id + ": audience");
+    if (translated && translated.who && !html.includes(escapeHtml(translated.who))) missing.push(tool.id + ": audience");
   }
   assert(missing.length === 0, missing.slice(0, 12).join("; "));
   return tools.length + " localized detail pages";
