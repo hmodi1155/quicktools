@@ -5,6 +5,435 @@
 "use strict";
 
 module.exports = {
+  es: {
+    "word-counter": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan cuenta palabras, caracteres, frases y párrafos, y estima el tiempo de lectura.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "case-converter": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan convierte texto a mayúsculas, minúsculas, formato de título, camelCase y otros estilos.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "text-diff": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan compara dos textos y resalta las diferencias entre ellos.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "json-formatter": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan da formato a datos JSON, valida su estructura y ayuda a localizar errores.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "base64": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan codifica y decodifica texto y datos en formato Base64.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "url-codec": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan codifica y decodifica caracteres especiales en direcciones URL.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "password-generator": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan crea contraseñas aleatorias y seguras localmente en tu navegador.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "percentage-calculator": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan calcula porcentajes, aumentos, disminuciones y cambios porcentuales.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "age-calculator": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan calcula la edad en años, meses y días, y consulta el próximo cumpleaños.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "date-calculator": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan suma o resta días a una fecha y calcula la diferencia entre dos fechas.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "unit-converter": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan convierte unidades de longitud, masa, temperatura, área, volumen, velocidad y más.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "color-converter": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan convierte colores entre formatos HEX, RGB, HSL y otros sistemas.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "image-tool": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan comprime imágenes, cambia sus dimensiones y conviértelas a formatos compatibles.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "discount-calculator": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan calcula el precio final y el ahorro después de aplicar un descuento.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "sales-tax-calculator": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan calcula el impuesto sobre las ventas y el precio total.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "tip-calculator": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan calcula la propina y divide la cuenta entre varias personas.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "loan-calculator": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan estima las cuotas, los intereses y el coste total de un préstamo.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "compound-interest-calculator": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan calcula cómo pueden crecer los ahorros con interés compuesto.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "line-tools": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan ordena, filtra y procesa líneas de texto.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "text-cleaner": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan elimina espacios sobrantes y limpia el formato del texto.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "uuid-generator": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan genera identificadores únicos universales.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "hash-generator": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan calcula hashes de texto con los algoritmos disponibles.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "csv-viewer": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan abre y consulta datos CSV en una tabla.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "csv-json-converter": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan convierte datos entre los formatos CSV y JSON.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "contrast-checker": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan comprueba el contraste entre colores para mejorar la legibilidad.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "palette-generator": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan crea paletas de colores para tus proyectos.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "stopwatch-timer": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan mide el tiempo transcurrido o configura una cuenta atrás.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "checklist": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan crea una lista de tareas y marca los elementos completados.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "time-zone-converter": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan compara y convierte horas entre distintas zonas horarias.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "image-crop-rotate": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan recorta y gira imágenes directamente en el navegador.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "image-watermark": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan añade una marca de agua de texto a tus imágenes.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "pdf-merge": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan combina varios archivos PDF en un único documento.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "pdf-extract-pages": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan extrae las páginas seleccionadas de un documento PDF.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "images-to-pdf": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan combina imágenes en un documento PDF.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "lorem-ipsum-generator": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan genera texto de relleno para diseños y maquetas.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "slug-generator": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan convierte títulos en direcciones URL legibles.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "find-replace": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan busca palabras o frases y reemplázalas en el texto.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "markdown-preview": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan escribe Markdown y visualiza el resultado formateado.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "word-frequency": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan cuenta la frecuencia de las palabras en un texto.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "regex-tester": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan prueba expresiones regulares con texto de ejemplo.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "jwt-decoder": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan decodifica y muestra el contenido de tokens JWT.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "html-entities": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan convierte caracteres especiales a entidades HTML y viceversa.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "timestamp-converter": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan convierte marcas de tiempo Unix a fechas y horas.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "url-parser": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan desglosa una dirección URL en sus componentes.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "number-base-converter": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan convierte números entre bases binarias, octales, decimales y hexadecimales.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "qr-code-generator": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan crea códigos QR para texto o enlaces y descarga el resultado.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "bmi-calculator": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan calcula el índice de masa corporal a partir de la altura y el peso.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "statistics-calculator": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan calcula la media, la mediana, la moda y otras estadísticas.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "fraction-calculator": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan realiza operaciones matemáticas con fracciones.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "random-number-generator": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan genera números aleatorios dentro del intervalo elegido.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "scientific-calculator": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan realiza operaciones matemáticas y funciones científicas.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "days-until": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan calcula cuántos días faltan para una fecha determinada.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "business-days": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan cuenta los días laborables entre dos fechas.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "gradient-generator": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan crea degradados de color y copia el código CSS.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "box-shadow-generator": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan diseña sombras de cajas y copia el código CSS.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "image-filters": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan aplica filtros visuales a tus imágenes.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "image-to-base64": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan convierte una imagen en una cadena de datos Base64.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "pdf-rotate": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan gira las páginas de un documento PDF y guarda el resultado.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "password-strength": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan evalúa la fortaleza estimada de una contraseña.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "random-picker": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan elige elementos al azar de una lista.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    },
+    "text-to-speech": {
+      how: ["Introduce o pega los datos en el área de entrada de la herramienta.","Ajusta las opciones según el resultado que necesites.","Revisa el resultado y utiliza las opciones disponibles para copiarlo o guardarlo."],
+      who: "Esta herramienta es útil para quienes necesitan escucha texto con las voces disponibles en tu navegador.",
+      ex: "Por ejemplo, puedes introducir tus datos, elegir las opciones disponibles y revisar el resultado generado antes de utilizarlo.",
+      lim: "El resultado depende de los datos introducidos y de las opciones seleccionadas. Comprueba el resultado antes de utilizarlo en un documento o flujo de trabajo importante.",
+      faq: [["¿Se envían mis datos a un servidor?", "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools."], ["¿Necesito crear una cuenta?", "No. Puedes utilizar esta herramienta gratis y sin crear una cuenta."]]
+    }
+  },
   ar: {
     "word-counter": {
       how: ["اكتب النص أو الصقه في المربع.", "تتحدث الإحصاءات تلقائيًا أثناء الكتابة، واستخدم جدول الكلمات المفتاحية لملاحظة الكلمات المتكررة.", "اضغط على نسخ الإحصاءات لنقل الملخص إلى مستند أو رسالة بريد."],
