@@ -303,9 +303,9 @@ check("sitemap and robots are consistent", () => {
 check("only complete English and Arabic versions are indexable", () => {
   if (!exists("sitemap.xml")) return "skipped (no base URL)";
   const cfg = JSON.parse(read("site.json"));
-  const base = String(cfg.baseUrl || "").replace(/\\/+$/, "");
+  const base = String(cfg.baseUrl || "").replace(/\/+$/, "");
   const sitemap = read("sitemap.xml");
-  const locs = Array.from(sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)).map(match => match[1]);
+  const locs = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)).map(match => match[1]);
   assert(!exists("en/index.html"), "duplicate /en/ route still exists");
   assert(locs.every(loc => loc.indexOf(base + "/fr/") !== 0 && loc.indexOf(base + "/de/") !== 0), "incomplete locales are in the sitemap");
   for (const locale of QT_LOCALE_ORDER.filter(code => !QT_SEO_LOCALE_ORDER.includes(code))) {
@@ -329,7 +329,7 @@ check("English and Arabic static pages have matching language content", () => {
 
 check("canonical and hreflang point to the root English and Arabic equivalents", () => {
   const cfg = JSON.parse(read("site.json"));
-  const base = String(cfg.baseUrl || "").replace(/\\/+$/, "");
+  const base = String(cfg.baseUrl || "").replace(/\/+$/, "");
   const pairs = [
     ["index.html", base + "/", base + "/ar/"],
     ["ar/index.html", base + "/ar/", base + "/"]
@@ -423,7 +423,7 @@ check("Arabic SEO metadata and structured data match every translated tool", () 
     }
     if (html.indexOf("<title>" + entry[0] + " | QuickTools</title>") === -1) problems.push(tool.id + ": title is not localized");
     if (html.indexOf('<meta name="description" content="' + escapeHtml(entry[1]) + '">') === -1) problems.push(tool.id + ": meta description is not localized");
-    const blocks = Array.from(html.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/g));
+    const blocks = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g));
     const app = blocks.map(match => JSON.parse(match[1])).find(node => node["@type"] === "WebApplication");
     if (!app || app.inLanguage !== "ar" || app.name !== entry[0] || app.description !== entry[1]) problems.push(tool.id + ": WebApplication schema is not localized");
   }
