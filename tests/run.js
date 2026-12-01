@@ -232,11 +232,11 @@ check("every tool page has optimized SEO metadata, long-form copy and five FAQs"
     for (const tool of tools) {
       const file = (locale === "en" ? "" : locale + "/") + "tools/" + tool.id + "/index.html";
       const html = read(file);
-      const title = (html.match(/<title>([\\s\\S]*?)<\\/title>/) || [])[1] || "";
+      const title = (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "";
       const description = (html.match(/<meta name="description" content="([^"]*)">/) || [])[1] || "";
-      const intro = (html.match(/<p data-seo-intro>([\\s\\S]*?)<\\/p>/) || [])[1] || "";
-      const faq = (html.match(/<div class="faq">([\\s\\S]*?)<\\/div>/) || [])[1] || "";
-      const countWords = value => value.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").trim().split(/\\s+/).filter(Boolean).length;
+      const intro = (html.match(/<p data-seo-intro>([\s\S]*?)<\/p>/) || [])[1] || "";
+      const faq = (html.match(/<div class="faq">([\s\S]*?)<\/div>/) || [])[1] || "";
+      const countWords = value => value.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").trim().split(/\s+/).filter(Boolean).length;
       assert(title.length >= 55 && title.length <= 60, locale + " title length for " + tool.id + ": " + title.length);
       assert(description.length >= 145 && description.length <= 155, locale + " description length for " + tool.id + ": " + description.length);
       assert(countWords(intro) >= 100 && countWords(intro) <= 150, locale + " SEO paragraph word count for " + tool.id + ": " + countWords(intro));
