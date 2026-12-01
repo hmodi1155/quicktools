@@ -274,7 +274,7 @@
         var s = num(start.value), c = num(monthly.value), a = num(rate.value), y = num(years.value);
         out.textContent = "";
         if (s === null || c === null || a === null || y === null) { out.appendChild(E("p", { class: "hint" }, "Fill in every field.")); return; }
-        if (s < 0 || c < 0 || a < 0 || y <= 0 || y > 80) { out.appendChild(E("p", { class: "msg er" }, "Use non-negative amounts and a term between 1 and 80 years.")); return; }
+        if (s < 0 || c < 0 || a < 0 || y < 1 || y > 80 || !Number.isInteger(y)) { out.appendChild(E("p", { class: "msg er" }, "Use non-negative amounts and a whole-number term between 1 and 80 years.")); return; }
         var periods = parseInt(freq.value, 10);
         var monthlyRate = Math.pow(1 + a / 100 / periods, periods / 12) - 1;
         var balance = s;
