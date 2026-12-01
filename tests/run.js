@@ -441,6 +441,9 @@ check("privacy pages accurately disclose analytics and avoid blanket no-data cla
   assert(spanish.includes("Google Analytics no se carga ni envía datos antes de que selecciones"), "Spanish privacy page does not explain analytics consent");
   assert(!arabic.includes("ولا يجمع أي معلومات شخصية من أي مستخدم"), "Arabic privacy page contains an inaccurate blanket data-collection claim");
   assert(arabic.includes("قد تعالج Google Analytics معلومات تقنية عن الزيارة والجهاز بعد موافقتك"), "Arabic privacy page omits analytics data disclosure");
+  assert(english.includes("qt-analytics-consent-v1"), "English privacy page omits the stored analytics choice");
+  assert(arabic.includes("qt-analytics-consent-v1"), "Arabic privacy page omits the stored analytics choice");
+  assert(spanish.includes("qt-analytics-consent-v1"), "Spanish privacy page omits the stored analytics choice");
   return "English, Arabic and Spanish privacy disclosures checked";
 });
 
