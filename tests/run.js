@@ -484,6 +484,24 @@ check("Arabic and Spanish category pages have unique localized editorial content
   return "22 localized category pages with distinct metadata";
 });
 
+check("Arabic and Spanish PDF pages translate privacy, FAQs, footer and update dates", () => {
+  const problems = [];
+  const samples = ["pdf-merge", "pdf-extract-pages", "pdf-rotate"];
+  for (const id of samples) {
+    const ar = read("ar/tools/" + id + "/index.html");
+    const es = read("es/tools/" + id + "/index.html");
+    if (!ar.includes("يقرأ متصفحك الملفات التي تفتحها ويعالجها على هذا الجهاز")) problems.push("ar/" + id + ": privacy paragraph remains untranslated");
+    if (!ar.includes("أدوات شائعة") || !ar.includes("شروط الاستخدام")) problems.push("ar/" + id + ": footer remains untranslated");
+    if (!es.includes("Tu navegador lee los archivos que abres y los procesa en este dispositivo")) problems.push("es/" + id + ": privacy paragraph remains untranslated");
+    if (!es.includes("Herramientas populares") || !es.includes("Términos de uso")) problems.push("es/" + id + ": footer remains untranslated");
+    if (/30 November 2026/.test(ar) || /30 November 2026/.test(es)) problems.push(id + ": update date remains in English");
+  }
+  const arExtract = read("ar/tools/pdf-extract-pages/index.html");
+  if (arExtract.includes("¿Se envían mis datos a un servidor?")) problems.push("Arabic PDF FAQ contains Spanish text");
+  assert(problems.length === 0, problems.join("; "));
+  return "6 PDF pages checked across Arabic and Spanish";
+});
+
 check("Arabic tool pages use localized names and descriptions", () => {
   const catalog = (translations.ar && translations.ar.tools) || {};
   const problems = [];
