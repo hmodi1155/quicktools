@@ -70,6 +70,19 @@
         "text-to-speech": ["تحويل النص إلى كلام", "اقرأ النص بصوت مسموع باستخدام أصوات المتصفح مع التحكم في السرعة ودرجة الصوت."]
       },
       ui: {
+        "Website URL": "رابط الموقع الإلكتروني", "Plain text": "نص عادي", "Wi-Fi network": "شبكة Wi-Fi",
+        "Email": "البريد الإلكتروني", "Phone number": "رقم الهاتف", "SMS message": "رسالة SMS",
+        "Contact card (vCard)": "بطاقة اتصال (vCard)", "Website URL or text": "رابط الموقع أو النص",
+        "Additional detail": "تفصيل إضافي", "Optional detail": "تفصيل اختياري", "QR code type": "نوع رمز QR",
+        "Text to encode": "النص المراد تحويله", "Wi-Fi network name (SSID)": "اسم شبكة Wi-Fi (SSID)",
+        "Wi-Fi password": "كلمة مرور Wi-Fi", "Security (WPA, WEP or nopass)": "نوع الحماية (WPA أو WEP أو بدون كلمة مرور)",
+        "Hidden network? Enter true or false": "هل الشبكة مخفية؟ اكتب true أو false",
+        "Email address": "عنوان البريد الإلكتروني", "Email subject": "موضوع البريد", "Email message": "نص البريد",
+        "Contact name": "اسم جهة الاتصال", "Organisation (optional)": "الجهة أو الشركة (اختياري)",
+        "Enter the information for your QR code.": "أدخل بيانات رمز QR.",
+        "QR code ready": "رمز QR جاهز", "Generate QR code": "إنشاء رمز QR",
+        "This content is too long for this QR setting. Shorten it or choose a lower error-correction level.": "المحتوى طويل جدًا لهذا الإعداد. اختصره أو اختر مستوى أقل لتصحيح الأخطاء.",
+
         "Type or paste your text here…": "اكتب النص هنا أو الصقه…",
         "Text to analyse": "النص المراد تحليله",
         "Hide common English words in the keyword list": "إخفاء الكلمات الإنجليزية الشائعة من قائمة الكلمات المفتاحية",
