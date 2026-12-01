@@ -1193,11 +1193,11 @@
     "Difference:": "الفرق:",
     "was": "مضى",
     "is in": "متبقٍ",
-    "Please enter a positive amount, a non-negative rate and extra payment, and a whole number of years between 1 and 100.": "أدخل مبلغًا موجبًا ومعدلًا ودفعة إضافية غير سالبين، وعددًا صحيحًا من السنوات بين 1 و100.",
+    "Please enter a positive amount, a non-negative rate and extra payment, and a whole number of years between 1 and 100.": "أدخل مبلغًا موجبًا، ومعدل فائدة غير سالب، ودفعة إضافية غير سالبة، وعددًا صحيحًا من السنوات بين 1 و100.",
     "Use non-negative amounts and a whole-number term between 1 and 80 years.": "استخدم مبالغ غير سالبة ومدة صحيحة من سنة إلى 80 سنة.",
     "This local time does not exist in the selected zone because clocks move forward. Choose another time.": "هذا الوقت المحلي غير موجود في المنطقة الزمنية المحددة بسبب تقديم الساعة. اختر وقتًا آخر.",
-    "There are only ": "لا يوجد سوى ",
-    " different numbers in that range.": " عددًا مختلفًا في هذا النطاق."
+    "There are only ": "هذا النطاق لا يحتوي إلا على ",
+    " different numbers in that range.": " أرقام مختلفة."
   });
   DATA.es.ui = Object.assign({}, DATA.es.ui || {}, {
     "Today 🎉": "Hoy 🎉",
