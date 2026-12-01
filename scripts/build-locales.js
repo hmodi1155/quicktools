@@ -358,6 +358,57 @@ function phraseMap(locale) {
     });
   }
 
+  if (locale === "ar") {
+    Object.assign(map, {
+      "Home": "الرئيسية",
+      "Categories": "التصنيفات",
+      "All categories": "جميع التصنيفات",
+      "Popular tools": "أدوات شائعة",
+      "Site": "الموقع",
+      "Terms of use": "شروط الاستخدام",
+      "Cookie policy": "سياسة ملفات تعريف الارتباط",
+      "Accessibility": "إمكانية الوصول",
+      "Disclaimer": "إخلاء المسؤولية",
+      "Editorial policy": "السياسة التحريرية",
+      "Free, browser-based tools for text, files, data and everyday calculations. No accounts and no uploads.": "أدوات مجانية تعمل في المتصفح للنصوص والملفات والبيانات والحسابات اليومية، دون حسابات أو رفع للملفات.",
+      "100% client-side": "تعمل بالكامل على جهازك",
+      "Free to use. Not affiliated with Google.": "مجانية الاستخدام. ولسنا تابعين لشركة Google.",
+      "Built with plain HTML, CSS and JavaScript.": "مبنيّة باستخدام HTML وCSS وJavaScript.",
+      "Files you open are read by your browser and processed on this device. They are not uploaded to QuickTools or to any third party. Closing the tab discards them.": "يقرأ متصفحك الملفات التي تفتحها ويعالجها على هذا الجهاز. لا تُرفع الملفات إلى QuickTools أو إلى أي جهة خارجية. عند إغلاق علامة التبويب تُزال الملفات من ذاكرة المعالجة.",
+      "What you type or paste is processed in memory in this tab. It is not sent to a server, and nothing is saved after you close the page unless the tool says otherwise.": "تتم معالجة ما تكتبه أو تلصقه في ذاكرة علامة التبويب الحالية. لا يُرسل إلى أي خادم، ولا يُحفظ بعد إغلاق الصفحة إلا إذا أوضحت الأداة خلاف ذلك.",
+      "¿Se envían mis datos a un servidor?": "هل تُرسل بياناتي إلى خادم؟",
+      "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools.": "تتم معالجة البيانات في متصفحك. ولا يُرفع المحتوى الذي تدخله إلى خوادم QuickTools.",
+      "Are my PDFs uploaded?": "هل تُرفع ملفات PDF الخاصة بي؟",
+      "No. The PDF engine is bundled with the site and runs in your browser.": "لا. محرك PDF مضمّن في الموقع ويعمل داخل متصفحك.",
+      "Can I reorder pages?": "هل يمكنني إعادة ترتيب الصفحات؟",
+      "This tool keeps the order you list. To rearrange pages, extract them in the order you want or merge the parts afterwards.": "تحافظ الأداة على الترتيب الذي تحدده. لإعادة ترتيب الصفحات، استخرجها بالترتيب المطلوب أو ادمج الأجزاء بعد ذلك."
+    });
+  }
+
+  if (locale === "es") {
+    Object.assign(map, {
+      "Home": "Inicio",
+      "Categories": "Categorías",
+      "All categories": "Todas las categorías",
+      "Popular tools": "Herramientas populares",
+      "Site": "Sitio",
+      "Terms of use": "Términos de uso",
+      "Cookie policy": "Política de cookies",
+      "Accessibility": "Accesibilidad",
+      "Disclaimer": "Aviso legal",
+      "Editorial policy": "Política editorial",
+      "Free, browser-based tools for text, files, data and everyday calculations. No accounts and no uploads.": "Herramientas gratuitas en el navegador para texto, archivos, datos y cálculos diarios. Sin cuentas ni cargas.",
+      "100% client-side": "100 % en tu dispositivo",
+      "Free to use. Not affiliated with Google.": "Uso gratuito. No estamos afiliados a Google.",
+      "Built with plain HTML, CSS and JavaScript.": "Creado con HTML, CSS y JavaScript.",
+      "Files you open are read by your browser and processed on this device. They are not uploaded to QuickTools or to any third party. Closing the tab discards them.": "Tu navegador lee los archivos que abres y los procesa en este dispositivo. No se suben a QuickTools ni a terceros. Al cerrar la pestaña, se descartan.",
+      "What you type or paste is processed in memory in this tab. It is not sent to a server, and nothing is saved after you close the page unless the tool says otherwise.": "Lo que escribes o pegas se procesa en la memoria de esta pestaña. No se envía a un servidor y no se guarda al cerrar la página, salvo que la herramienta indique lo contrario.",
+      "Terms of use": "Términos de uso",
+      "¿Se envían mis datos a un servidor?": "¿Se envían mis datos a un servidor?",
+      "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools.": "El procesamiento se realiza en tu navegador. El contenido que introduces no se sube a los servidores de QuickTools."
+    });
+  }
+
   return map;
 }
 
