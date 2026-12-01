@@ -446,8 +446,8 @@ function localizedSeoParagraph(locale, name, description, editorial) {
   } else {
     value = "Use " + name + " to " + description + ". This free online tool performs the task in your browser without a separate installation or a Quicktoolls account. " + who + " For example, " + example + " Keep these limitations in mind: " + limits + " Your input is processed in the browser and is not uploaded to Quicktoolls. The page works in modern desktop, tablet and mobile browsers; speed may vary with device capabilities and data size. Review the result before using it for important work, and keep an original copy of files when needed. Continue your workflow with the related tools listed below.";
   }
-  if (value.trim().split(/\\s+/).filter(Boolean).length < 100) value += locale === "ar" ? " يمكنك تعديل المدخلات وإعادة المحاولة للوصول إلى النتيجة المطلوبة، كما تساعدك التعليمات والملاحظات التقنية على اختيار الإعدادات المناسبة." : locale === "es" ? " Puedes cambiar los datos y repetir el proceso; las instrucciones y notas te ayudan a elegir las opciones adecuadas." : " You can adjust the input and repeat the process; the instructions and notes help you choose suitable settings.";
-  return value.trim().split(/\\s+/).slice(0, 145).join(" ");
+  if (value.trim().split(/\s+/).filter(Boolean).length < 100) value += locale === "ar" ? " يمكنك تعديل المدخلات وإعادة المحاولة للوصول إلى النتيجة المطلوبة، كما تساعدك التعليمات والملاحظات التقنية على اختيار الإعدادات المناسبة." : locale === "es" ? " Puedes cambiar los datos y repetir el proceso; las instrucciones y notas te ayudan a elegir las opciones adecuadas." : " You can adjust the input and repeat the process; the instructions and notes help you choose suitable settings.";
+  return value.trim().split(/\s+/).slice(0, 145).join(" ");
 }
 function clampText(value, max) {
   const text = String(value || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
@@ -636,14 +636,14 @@ function localize(html, locale, rel) {
       const editorial = ((CONTENT_TRANSLATIONS[locale] || {})[toolRoute[1]]) || {};
       const seoIntro = localizedSeoParagraph(locale, localizedTool[0], localizedTool[1], editorial);
       out = out
-        .replace(/<title>[\\s\\S]*?<\\/title>/, "<title>" + esc(title) + "</title>")
+        .replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(title) + "</title>")
         .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(description) + '">')
         .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(title) + '">')
         .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(description) + '">')
         .replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="' + esc(title) + '">')
         .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(description) + '">')
-        .replace(/(<p class="lede">)[\\s\\S]*?(<\\/p>)/, "$1" + esc(description) + "$2")
-        .replace(/<p data-seo-intro>[\\s\\S]*?<\\/p>/, '<p data-seo-intro>' + esc(seoIntro) + '</p>');
+        .replace(/(<p class="lede">)[\s\S]*?(<\/p>)/, "$1" + esc(description) + "$2")
+        .replace(/<p data-seo-intro>[\s\S]*?<\/p>/, '<p data-seo-intro>' + esc(seoIntro) + '</p>');
     }
   }
   /* English is served from the root URL, not from a duplicate /en/ tree. */
