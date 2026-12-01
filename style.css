@@ -1215,3 +1215,55 @@ html { scroll-padding-top: calc(var(--header, 64px) + 14px); }
     radial-gradient(circle at 28% 20%, rgba(255,255,255,.16), transparent 42%),
     linear-gradient(145deg, color-mix(in srgb, var(--tile-a, var(--primary)) 34%, var(--surface)), color-mix(in srgb, var(--tile-b, var(--accent)) 20%, var(--surface)));
 }
+
+
+/* Quicktoolls Studio — premium workspace layout */
+.studio-page { padding-bottom: 56px; }
+.studio-hero { padding: 28px 0 34px; }
+.studio-hero .badge { display: inline-flex; margin-bottom: 12px; }
+.studio-hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); letter-spacing: -.045em; }
+.studio-panel {
+  margin: 18px 0;
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--surface) 95%, var(--primary-soft)), var(--surface));
+  box-shadow: var(--shadow-sm);
+}
+.studio-panel .section-head { margin-bottom: 20px; }
+.studio-panel h3 { margin: 0 0 12px; }
+.studio-columns, .studio-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.studio-link-list { display: grid; gap: 8px; }
+.studio-link-list a, .studio-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--surface);
+  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.studio-link-list a:hover, .studio-feature:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+.studio-feature b { font-size: .98rem; }
+.studio-feature span, .studio-result span { color: var(--muted); font-size: .86rem; line-height: 1.5; }
+.studio-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 16px; }
+.studio-result { display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); overflow-wrap: anywhere; }
+.studio-result a { font-weight: 700; }
+.studio-guide { padding: 16px 0; border-top: 1px solid var(--border); }
+.studio-guide p { max-width: 78ch; color: var(--muted); line-height: 1.7; }
+.studio-privacy-note { padding: 18px; border-radius: 14px; background: var(--primary-soft); color: var(--text-soft); line-height: 1.65; }
+@media (max-width: 680px) {
+  .studio-columns, .studio-feature-grid { grid-template-columns: 1fr; }
+  .studio-panel { border-radius: 17px; padding: 17px; }
+}
