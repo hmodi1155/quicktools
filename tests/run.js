@@ -150,6 +150,19 @@ check("every tool has a known category and a render function", () => {
   return Object.keys(cats).length + " categories";
 });
 
+check("tool metadata dates are valid and update dates do not predate creation", () => {
+  const isoDate = /^\d{4}-\d{2}-\d{2}$/;
+  for (const tool of tools) {
+    for (const key of ["added", "updated"]) {
+      assert(isoDate.test(tool[key] || ""), tool.id + " has an invalid " + key + " date");
+      const parsed = new Date(tool[key] + "T00:00:00Z");
+      assert(!Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === tool[key], tool.id + " has an impossible " + key + " date");
+    }
+    assert(tool.updated >= tool.added, tool.id + " was updated before it was added");
+  }
+  return tools.length + " tools with valid chronological dates";
+});
+
 check("Arabic editorial translations cover every public tool", () => {
   const catalog = contentTranslations.ar || {};
   const missing = tools.filter((tool) => {
@@ -255,6 +268,28 @@ check("home page exists with every tool card", () => {
   assert(cards === tools.length, cards + " cards instead of " + tools.length);
   assert(html.indexOf('id="tool-search"') !== -1, "search input is missing");
   return cards + " cards";
+});
+
+check("tool cards use localized accessible SVG icons and consistent names", () => {
+  const metadata = require("../tool-translations.js");
+  for (const locale of ["en", "ar", "es"]) {
+    const file = locale === "en" ? "index.html" : locale + "/index.html";
+    const html = read(file);
+    assert(html.includes('<html lang="' + locale + '" dir="' + (locale === "ar" ? "rtl" : "ltr") + '"'), file + " has the wrong language direction");
+    const cards = html.match(/<article class="card"[\s\S]*?<\/article>/g) || [];
+    assert(cards.length === tools.length, locale + " has " + cards.length + " cards instead of " + tools.length);
+    for (const tool of tools) {
+      const card = cards.find(item => item.includes('data-id="' + tool.id + '"'));
+      assert(card, locale + " is missing card for " + tool.id);
+      const expected = locale === "en" ? tool.name : metadata[locale].tools[tool.id] && metadata[locale].tools[tool.id][0];
+      assert(expected, locale + " is missing a translated title for " + tool.id);
+      const escaped = escapeHtml(expected);
+      assert(card.includes('role="img" aria-label="' + escaped + '"'), locale + " card icon has no translated accessible label for " + tool.id);
+      assert(card.includes("<title>" + escaped + "</title>"), locale + " card SVG title is inconsistent for " + tool.id);
+      assert(card.includes(">" + escaped + "</a>"), locale + " card title differs from metadata for " + tool.id);
+    }
+  }
+  return tools.length + " tools × 3 locales with consistent accessible icon names";
 });
 
 check("every tool page has optimized SEO metadata, long-form copy and five FAQs", () => {

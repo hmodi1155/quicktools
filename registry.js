@@ -18,7 +18,18 @@
   ).toLowerCase().split("-")[0];
   var localeCatalog = (window.QT_TOOL_TRANSLATIONS || {})[locale] || {};
   var uiTranslations = localeCatalog.ui || {};
+  var unitTranslations = localeCatalog.units || {};
+  var numberLocale = locale === "ar" ? "ar-u-nu-arab" : locale === "es" ? "es-ES" : locale;
+  var dateLocale = locale === "ar" ? "ar-u-ca-gregory-nu-arab" : locale === "es" ? "es-ES" : locale;
   QT.locale = locale;
+  QT.numberLocale = numberLocale;
+  QT.dateLocale = dateLocale;
+  QT.formatDate = function (value, options) {
+    return new Intl.DateTimeFormat(dateLocale, options || {}).format(value);
+  };
+  QT.formatDateTime = function (value, options) {
+    return new Intl.DateTimeFormat(dateLocale, options || {}).format(value);
+  };
   QT.t = function (value) {
     var source = String(value == null ? "" : value);
     if (Object.prototype.hasOwnProperty.call(uiTranslations, source)) {
@@ -255,7 +266,7 @@
 
   function nf(value, digits) {
     if (!isFinite(value)) return "—";
-    return Number(value).toLocaleString("en-US", {
+    return Number(value).toLocaleString(numberLocale, {
       minimumFractionDigits: 0,
       maximumFractionDigits: digits === undefined ? 4 : digits
     });
@@ -263,11 +274,35 @@
 
   function mny(value) {
     if (!isFinite(value)) return "—";
-    return Number(value).toLocaleString("en-US", {
+    return Number(value).toLocaleString(numberLocale, {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
     });
   }
+
+  function quantity(value, unit) {
+    if (!isFinite(value)) return "—";
+    var category = "other";
+    try { category = new Intl.PluralRules(locale).select(value); } catch (err) {}
+    var forms = unitTranslations[unit] || {};
+    var fallback = {
+      year: { one: "year", other: "years" },
+      month: { one: "month", other: "months" },
+      week: { one: "week", other: "weeks" },
+      day: { one: "day", other: "days" },
+      businessDay: { one: "business day", other: "business days" },
+      hour: { one: "hour", other: "hours" },
+      minute: { one: "minute", other: "minutes" },
+      second: { one: "second", other: "seconds" }
+    }[unit] || { other: unit };
+    var label = forms[category] || forms.other || forms.one || fallback[category] || fallback.other || fallback.one || unit;
+    return nf(value, Number.isInteger(value) ? 0 : 2) + " " + label;
+  }
+  QT.quantity = quantity;
+  QT.futureQuantity = function (value, unit) {
+    var amount = quantity(value, unit);
+    return locale === "ar" ? "بعد " + amount : locale === "es" ? "en " + amount : "in " + amount;
+  };
 
   function bytes(value) {
     if (!isFinite(value) || value < 0) return "—";
@@ -278,7 +313,8 @@
       n /= 1024;
       i += 1;
     }
-    return (i === 0 ? Math.round(n) : n.toFixed(n >= 100 ? 0 : n >= 10 ? 1 : 2)) + " " + units[i];
+    var digits = i === 0 || n >= 100 ? 0 : n >= 10 ? 1 : 2;
+    return nf(i === 0 ? Math.round(n) : n, digits) + " " + units[i];
   }
 
   /* ------------------------------------------------------------------ *

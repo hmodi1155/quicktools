@@ -334,7 +334,7 @@ function build(options) {
     const cat = cats[tool.cat];
     return '<article class="card" data-tool-card data-id="' + tool.id + '" data-cat="' + tool.cat + '" data-name="' + esc(tool.name) +
       '" data-desc="' + esc(tool.desc) + '" data-kw="' + esc(tool.kw || "") + '" data-added="' + esc(tool.added || "") + '">' +
-      '<span class="ic" aria-hidden="true">' + esc(tool.icon || "•") + "</span>" +
+      '<span class="ic"><svg viewBox="0 0 48 48" role="img" aria-label="' + esc(tool.name) + '" focusable="false"><title>' + esc(tool.name) + '</title><text x="24" y="31" text-anchor="middle" font-size="22" font-family="system-ui, sans-serif">' + esc(tool.icon || "•") + '</text></svg></span>' +
       '<a class="title" href="' + root + "tools/" + tool.id + '/">' + esc(tool.name) + "</a>" +
       "<p>" + esc(tool.desc) + "</p>" +
       '<div class="meta"><span>' + esc(cat.short) + '</span><span aria-hidden="true">→</span></div>' +

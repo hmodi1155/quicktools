@@ -70,9 +70,10 @@
       }
 
       function minutes(value) {
-        if (!value) return "0 min";
-        if (value < 1) return Math.max(1, Math.round(value * 60)) + " sec";
-        return (value < 10 ? value.toFixed(1).replace(/\.0$/, "") : Math.round(value)) + " min";
+        if (!value) return QT.quantity(0, "minute");
+        if (value < 1) return QT.quantity(Math.max(1, Math.round(value * 60)), "second");
+        var amount = value < 10 ? Math.round(value * 10) / 10 : Math.round(value);
+        return QT.quantity(amount, "minute");
       }
 
       function renderDensity(result) {
@@ -90,7 +91,7 @@
           E("thead", {}, E("tr", {}, E("th", {}, "Word"), E("th", {}, "Count"), E("th", {}, "Share"))),
           E("tbody", {}, entries.map(function (entry) {
             var share = result.words ? (entry[1] / result.words) * 100 : 0;
-            return E("tr", {}, E("td", {}, entry[0]), E("td", {}, String(entry[1])), E("td", {}, share.toFixed(1) + "%"));
+            return E("tr", {}, E("td", {}, entry[0]), E("td", {}, String(entry[1])), E("td", {}, nf(share, 1) + "%"));
           }))
         );
         density.appendChild(table);
@@ -117,7 +118,7 @@
           "Sentences: " + result.sentences,
           "Paragraphs: " + result.paragraphs,
           "Unique words: " + result.unique,
-          "Average word length: " + result.avg.toFixed(1) + " characters",
+          "Average word length: " + nf(result.avg, 1) + " characters",
           "Reading time: " + minutes(result.reading),
           "Speaking time: " + minutes(result.speaking)
         ].join("\n");
@@ -785,7 +786,7 @@
         return new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
       }
       function format(d) {
-        return new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(d);
+        return QT.formatDate(d, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
       }
 
       function calculate() {
@@ -818,14 +819,14 @@
         }
         var untilBirthday = Math.round((next - n.getTime()) / 86400000);
 
-        out.appendChild(E("p", { class: "big-result" }, years + " years, " + months + " months, " + days + " days"));
+        out.appendChild(E("p", { class: "big-result" }, QT.quantity(years, "year") + ", " + QT.quantity(months, "month") + ", " + QT.quantity(days, "day")));
         out.appendChild(stats([
           ["Total days", nf(totalDays)],
           ["Total weeks", nf(Math.floor(totalDays / 7))],
           ["Total months", nf(years * 12 + months)],
           ["Total hours", nf(totalDays * 24)],
-          ["Next birthday", untilBirthday === 0 ? "Today 🎉" : "in " + untilBirthday + " days"],
-          ["Born on a", new Intl.DateTimeFormat("en-GB", { weekday: "long", timeZone: "UTC" }).format(b)]
+          ["Next birthday", untilBirthday === 0 ? QT.t("Today 🎉") : QT.futureQuantity(untilBirthday, "day")],
+          ["Born on a", QT.formatDate(b, { weekday: "long", timeZone: "UTC" })]
         ]));
         out.appendChild(kv([
           ["Date of birth", format(b)],
@@ -879,7 +880,7 @@
         return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null;
       }
       function long(d) {
-        return new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(d);
+        return QT.formatDate(d, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
       }
       function iso(d) {
         return d.toISOString().slice(0, 10);
@@ -900,7 +901,7 @@
         if (!a || !b) { gap.appendChild(E("p", { class: "hint" }, "Choose both dates.")); return; }
         var direction = b < a ? -1 : 1;
         var total = Math.round((b - a) / 86400000);
-        var count = Math.abs(total) + (inclusive.checked && total !== 0 ? 1 : 0);
+        var count = Math.abs(total) + (inclusive.checked ? 1 : 0);
         var early = direction > 0 ? a : b;
         var late = direction > 0 ? b : a;
         var y = late.getUTCFullYear() - early.getUTCFullYear();
@@ -1041,7 +1042,7 @@
         if (n === 0) return "0";
         var abs = Math.abs(n);
         if (abs < 1e-6 || abs >= 1e12) return n.toExponential(6);
-        return Number(n.toPrecision(12)).toLocaleString("en-US", { maximumSignificantDigits: 10 });
+        return nf(Number(n.toPrecision(12)), 10);
       }
       function convert(cat, unitFrom, unitTo, v) {
         if (cat === "Temperature") return fromCelsius(unitTo, toCelsius(unitFrom, v));
@@ -1204,7 +1205,7 @@
           var ratio = QT.contrastRatio(normal, pair[1]);
           contrast.appendChild(E("div", { class: "contrast-item" },
             E("span", { class: "dot", style: "background:" + normal + ";border-color:" + pair[1] }),
-            E("span", {}, pair[0] + ": " + ratio.toFixed(2) + ":1 " + (ratio >= 4.5 ? "✓ AA" : ratio >= 3 ? "✓ AA large" : "✗ fails AA"))
+            E("span", {}, pair[0] + ": " + nf(ratio, 2) + ":1 " + (ratio >= 4.5 ? "✓ AA" : ratio >= 3 ? "✓ AA large" : "✗ fails AA"))
           ));
         });
       }

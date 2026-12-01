@@ -435,7 +435,7 @@
             E("table", { class: "table" },
               E("thead", {}, E("tr", {}, E("th", {}, label), E("th", {}, "Count"), E("th", {}, "Share"))),
               E("tbody", {}, entries.map(function (entry) {
-                return E("tr", {}, E("td", {}, entry[0]), E("td", {}, String(entry[1])), E("td", {}, (entry[1] / Math.max(1, total) * 100).toFixed(1) + "%"));
+                return E("tr", {}, E("td", {}, entry[0]), E("td", {}, String(entry[1])), E("td", {}, nf(entry[1] / Math.max(1, total) * 100, 1) + "%"));
               }))
             )
           );
@@ -660,7 +660,7 @@
     id: "html-entities",
     name: "HTML Entity Encoder & Decoder",
     cat: "dev",
-    icon: "&lt;",
+    icon: "‹›",
     added: "2026-11-30",
     updated: "2026-11-30",
     kw: "html entities, escape html, encode html, decode entities, special characters",
@@ -758,13 +758,11 @@
         var diff = date.getTime() - Date.now();
         var abs = Math.abs(diff);
         var units = [[31557600000, "year"], [2629800000, "month"], [604800000, "week"], [86400000, "day"], [3600000, "hour"], [60000, "minute"], [1000, "second"]];
+        var formatter = new Intl.RelativeTimeFormat(QT.dateLocale, { numeric: "auto" });
         for (var i = 0; i < units.length; i++) {
-          if (abs >= units[i][0]) {
-            var value = Math.round(abs / units[i][0]);
-            return (diff >= 0 ? "in " : "") + value + " " + units[i][1] + (value === 1 ? "" : "s") + (diff < 0 ? " ago" : "");
-          }
+          if (abs >= units[i][0]) return formatter.format(Math.round(diff / units[i][0]), units[i][1]);
         }
-        return "just now";
+        return formatter.format(0, "second");
       }
 
       function convert() {
@@ -782,9 +780,9 @@
           ["Unix seconds", String(Math.floor(date.getTime() / 1000))],
           ["Unix milliseconds", String(date.getTime())],
           ["ISO 8601 (UTC)", date.toISOString()],
-          ["UTC", date.toUTCString()],
-          ["Local time", date.toLocaleString()],
-          ["Local date", date.toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" })],
+          ["UTC", QT.formatDateTime(date, { timeZone: "UTC", weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", timeZoneName: "short" })],
+          ["Local time", QT.formatDateTime(date)],
+          ["Local date", QT.formatDate(date, { weekday: "long", year: "numeric", month: "long", day: "numeric" })],
           ["Relative", relative(date)]
         ], "compact"));
       }
@@ -1125,12 +1123,12 @@
         var low = 18.5 * metres * metres;
         var high = 24.9 * metres * metres;
         out.textContent = "";
-        out.appendChild(E("p", { class: "big-result" }, bmi.toFixed(1)));
+        out.appendChild(E("p", { class: "big-result" }, nf(bmi, 1)));
         out.appendChild(E("p", { class: "pill " + tone }, category + " · WHO adult classification"));
         out.appendChild(kv([
-          ["Healthy weight range", (metric ? low.toFixed(1) + "–" + high.toFixed(1) + " kg" : (low / 0.45359237).toFixed(1) + "–" + (high / 0.45359237).toFixed(1) + " lb")],
-          ["Height used", metres.toFixed(2) + " m"],
-          ["Weight used", kg.toFixed(1) + " kg"]
+          ["Healthy weight range", (metric ? nf(low, 1) + "–" + nf(high, 1) + " kg" : nf(low / 0.45359237, 1) + "–" + nf(high / 0.45359237, 1) + " lb")],
+          ["Height used", nf(metres, 2) + " m"],
+          ["Weight used", nf(kg, 1) + " kg"]
         ], "compact"));
       }
 
@@ -1172,8 +1170,18 @@
 
       function calculate() {
         out.textContent = "";
-        var numbers = (input.value.match(/-?\d+(?:\.\d+)?(?:e[-+]?\d+)?/gi) || []).map(Number).filter(function (n) { return isFinite(n); });
-        if (!numbers.length) { note.textContent = QT.t("Enter at least one number."); return; }
+        var raw = input.value.trim()
+          .replace(/[٠-٩]/g, function (digit) { return String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)); })
+          .replace(/[۰-۹]/g, function (digit) { return String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)); })
+          .replace(/[٫]/g, ".").replace(/[٬]/g, "").replace(/[،]/g, ",");
+        var tokens = raw ? raw.split(/[;,\s]+/).filter(Boolean) : [];
+        var numberPattern = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
+        if (!tokens.length) { note.textContent = QT.t("Enter at least one number."); return; }
+        if (tokens.some(function (token) { return !numberPattern.test(token) || !isFinite(Number(token)); })) {
+          note.textContent = QT.t("Use valid numbers separated by commas, spaces or new lines. Use a dot for decimals.");
+          return;
+        }
+        var numbers = tokens.map(Number);
         var sorted = numbers.slice().sort(function (a, b) { return a - b; });
         var count = numbers.length;
         var sum = numbers.reduce(function (a, b) { return a + b; }, 0);
@@ -1194,7 +1202,7 @@
           ["Sum", nf(sum, 6)],
           ["Mean", nf(mean, 6)],
           ["Median", nf(median, 6)],
-          ["Mode", maxCount === 1 ? "none" : modes.join(", ")],
+          ["Mode", maxCount === 1 ? QT.t("none") : modes.map(function (value) { return nf(Number(value), 6); }).join(QT.t(", "))],
           ["Range", nf(sorted[count - 1] - sorted[0], 6)]
         ]));
         out.appendChild(kv([
@@ -1209,7 +1217,7 @@
           ["Sample standard deviation", nf(Math.sqrt(varianceSample), 6)],
           ["Outlier fence (1.5 × IQR)", nf(q1 - 1.5 * iqr, 4) + " to " + nf(q3 + 1.5 * iqr, 4)]
         ], "compact"));
-        note.textContent = QT.t("Sorted values: ") + sorted.join(QT.t(", "));
+        note.textContent = QT.t("Sorted values: ") + sorted.map(function (value) { return nf(value, 6); }).join(QT.t(", "));
       }
 
       input.addEventListener("input", QT.debounce(calculate, 200));
@@ -1259,8 +1267,8 @@
         var n1 = num(a.value), d1 = num(b.value), n2 = num(c.value), d2 = num(d.value);
         if (n1 === null || d1 === null || n2 === null || d2 === null) { out.appendChild(E("p", { class: "hint" }, "Fill in all four fields.")); return; }
         if (d1 === 0 || d2 === 0) { out.appendChild(E("p", { class: "msg er" }, "A denominator cannot be zero.")); return; }
-        if (!Number.isInteger(n1) || !Number.isInteger(d1) || !Number.isInteger(n2) || !Number.isInteger(d2)) {
-          out.appendChild(E("p", { class: "hint" }, "This calculator works with whole numerators and denominators."));
+        if (!Number.isSafeInteger(n1) || !Number.isSafeInteger(d1) || !Number.isSafeInteger(n2) || !Number.isSafeInteger(d2)) {
+          out.appendChild(E("p", { class: "hint" }, "Enter whole numbers within the safe integer range."));
           return;
         }
         var numerator, denominator;
@@ -1271,6 +1279,10 @@
           if (n2 === 0) { out.appendChild(E("p", { class: "msg er" }, "Cannot divide by a fraction whose numerator is zero.")); return; }
           numerator = n1 * d2; denominator = d1 * n2;
         }
+        if (!Number.isSafeInteger(numerator) || !Number.isSafeInteger(denominator)) {
+          out.appendChild(E("p", { class: "msg er" }, "The result is too large to calculate safely."));
+          return;
+        }
         if (denominator < 0) { numerator = -numerator; denominator = -denominator; }
         var divisor = gcd(numerator, denominator);
         var simpleNum = numerator / divisor;
@@ -1278,10 +1290,10 @@
         var decimal = simpleNum / simpleDen;
         var whole = Math.trunc(simpleNum / simpleDen);
         var remainder = Math.abs(simpleNum % simpleDen);
-        out.appendChild(E("p", { class: "big-result" }, simpleDen === 1 ? String(simpleNum) : simpleNum + "/" + simpleDen));
+        out.appendChild(E("p", { class: "big-result" }, simpleDen === 1 ? nf(simpleNum, 0) : nf(simpleNum, 0) + "/" + nf(simpleDen, 0)));
         out.appendChild(kv([
           ["Decimal", nf(decimal, 10)],
-          ["Mixed number", simpleDen === 1 ? String(simpleNum) : whole !== 0 ? whole + " " + remainder + "/" + simpleDen : simpleNum + "/" + simpleDen],
+          ["Mixed number", simpleDen === 1 ? nf(simpleNum, 0) : whole !== 0 ? nf(whole, 0) + " " + nf(remainder, 0) + "/" + nf(simpleDen, 0) : nf(simpleNum, 0) + "/" + nf(simpleDen, 0)],
           ["Percentage", nf(decimal * 100, 4) + "%"]
         ], "compact"));
       }
@@ -1325,7 +1337,7 @@
 
       function randomInt(low, high) {
         var range = high - low + 1;
-        if (range <= 0) return low;
+        if (!Number.isSafeInteger(low) || !Number.isSafeInteger(high) || !Number.isSafeInteger(range) || range < 1 || range > 4294967296) return null;
         var buffer = new Uint32Array(1);
         var limit = Math.floor(4294967296 / range) * range;
         var value;
@@ -1335,18 +1347,25 @@
 
       function generate() {
         out.textContent = "";
-        var low = Math.ceil(num(min.value)), high = Math.floor(num(max.value)), amount = parseInt(count.value, 10) || 1;
-        if (low === null || high === null || !isFinite(low) || !isFinite(high)) { out.appendChild(E("p", { class: "hint" }, "Enter a minimum and a maximum.")); return; }
+        var rawLow = num(min.value), rawHigh = num(max.value), amount = parseInt(count.value, 10) || 1;
+        if (rawLow === null || rawHigh === null) { out.appendChild(E("p", { class: "hint" }, "Enter a minimum and a maximum.")); return; }
+        var low = Math.ceil(rawLow), high = Math.floor(rawHigh);
+        if (!isFinite(low) || !isFinite(high)) { out.appendChild(E("p", { class: "hint" }, "Enter a minimum and a maximum.")); return; }
         if (high < low) { out.appendChild(E("p", { class: "msg er" }, "The maximum must be at least the minimum.")); return; }
+        if (!Number.isSafeInteger(low) || !Number.isSafeInteger(high) || high - low + 1 > 4294967296) {
+          out.appendChild(E("p", { class: "msg er" }, "Enter whole numbers within a range no larger than 4,294,967,296."));
+          return;
+        }
         if (amount < 1 || amount > 1000) { out.appendChild(E("p", { class: "msg er" }, "Choose between 1 and 1,000 numbers.")); return; }
         if (unique.checked && amount > high - low + 1) {
-          out.appendChild(E("p", { class: "msg er" }, "There are only " + (high - low + 1) + " different numbers in that range."));
+          out.appendChild(E("p", { class: "msg er" }, QT.t("There are only ") + nf(high - low + 1, 0) + QT.t(" different numbers in that range.")));
           return;
         }
         var result = [];
         var seen = {};
         while (result.length < amount) {
           var value = randomInt(low, high);
+          if (value === null) { out.appendChild(E("p", { class: "msg er" }, "The result is too large to calculate safely.")); return; }
           if (unique.checked) {
             if (seen[value]) continue;
             seen[value] = true;
@@ -1354,7 +1373,7 @@
           result.push(value);
         }
         if (sorted.checked) result.sort(function (x, y) { return x - y; });
-        result.forEach(function (value) { out.appendChild(E("span", { class: "number-chip" }, String(value))); });
+        result.forEach(function (value) { out.appendChild(E("span", { class: "number-chip" }, nf(value, 0))); });
       }
 
       [min, max, count, unique, sorted].forEach(function (node) {
@@ -1533,7 +1552,7 @@
           var pretty = Number(result.toPrecision(12));
           output.textContent = String(pretty);
           note.className = "hint";
-          note.textContent = QT.t("= ") + Number(result).toLocaleString(QT.t("en-US"), { maximumSignificantDigits: 12 });
+          note.textContent = QT.t("= ") + nf(Number(result), 12);
         } catch (err) {
           output.textContent = QT.t("—");
           note.className = "msg er";
@@ -1607,7 +1626,7 @@
       function targetTime() {
         var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date.value);
         if (!match) return null;
-        return new Date(+match[1], +match[2] - 1, +match[3], 0, 0, 0, 0).getTime();
+        return new Date(+match[1], +match[2] - 1, +match[3], 23, 59, 59, 999).getTime();
       }
 
       function render() {
@@ -1625,10 +1644,10 @@
         var minutes = Math.floor(abs / 60000) % 60;
         var seconds = Math.floor(abs / 1000) % 60;
 
-        out.appendChild(E("p", { class: "countdown-label" }, (label.value.trim() || "Target date") + (past ? " was" : " is in")));
+        out.appendChild(E("p", { class: "countdown-label" }, (label.value.trim() || QT.t("Target date")) + (past ? QT.t("was") : QT.t("is in"))));
         out.appendChild(E("div", { class: "countdown-grid" },
           [["Days", days], ["Hours", hours], ["Minutes", minutes], ["Seconds", seconds]].map(function (pair) {
-            return E("div", { class: "countdown-cell" }, E("span", { class: "countdown-value" }, String(pair[1])), E("span", { class: "countdown-unit" }, pair[0]));
+            return E("div", { class: "countdown-cell" }, E("span", { class: "countdown-value" }, nf(pair[1], 0)), E("span", { class: "countdown-unit" }, pair[0]));
           })
         ));
         var weekdays = 0;
@@ -1643,9 +1662,9 @@
         }
         detail.appendChild(kv([
           ["Total days", nf(days)],
-          ["Total weeks", nf(Math.floor(days / 7)) + " weeks " + (days % 7) + " days"],
+          ["Total weeks", QT.quantity(Math.floor(days / 7), "week") + " " + QT.quantity(days % 7, "day")],
           ["Weekdays remaining", nf(weekdays)],
-          ["Target date", new Date(target).toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" })]
+          ["Target date", QT.formatDate(new Date(target), { weekday: "long", year: "numeric", month: "long", day: "numeric" })]
         ], "compact"));
 
         timer = setInterval(function () {
@@ -1654,12 +1673,12 @@
           var value = Math.abs(remaining);
           var cells = out.querySelectorAll(".countdown-value");
           if (cells.length === 4) {
-            cells[0].textContent = String(Math.floor(value / 86400000));
-            cells[1].textContent = String(Math.floor(value / 3600000) % 24);
-            cells[2].textContent = String(Math.floor(value / 60000) % 60);
-            cells[3].textContent = String(Math.floor(value / 1000) % 60);
+            cells[0].textContent = nf(Math.floor(value / 86400000), 0);
+            cells[1].textContent = nf(Math.floor(value / 3600000) % 24, 0);
+            cells[2].textContent = nf(Math.floor(value / 60000) % 60, 0);
+            cells[3].textContent = nf(Math.floor(value / 1000) % 60, 0);
             var heading = out.querySelector(".countdown-label");
-            if (heading) heading.textContent = (label.value.trim() || QT.t("Target date")) + (negative ? QT.t(" was") : QT.t(" is in"));
+            if (heading) heading.textContent = (label.value.trim() || QT.t("Target date")) + (negative ? QT.t("was") : QT.t("is in"));
           }
         }, 1000);
       }
@@ -1726,13 +1745,13 @@
           else business += 1;
           cursor.setUTCDate(cursor.getUTCDate() + 1);
         }
-        out.appendChild(E("p", { class: "big-result" }, nf(business) + " business day" + (business === 1 ? "" : "s")));
+        out.appendChild(E("p", { class: "big-result" }, QT.quantity(business, "businessDay")));
         out.appendChild(kv([
           ["Calendar days counted", nf(total)],
           ["Weekend days", nf(weekend)],
           ["Holidays excluded", nf(holidayCount)],
-          ["Start", new Date(from).toLocaleDateString(undefined, { timeZone: "UTC", weekday: "long", year: "numeric", month: "long", day: "numeric" })],
-          ["End", new Date(to).toLocaleDateString(undefined, { timeZone: "UTC", weekday: "long", year: "numeric", month: "long", day: "numeric" })]
+          ["Start", QT.formatDate(new Date(from), { timeZone: "UTC", weekday: "long", year: "numeric", month: "long", day: "numeric" })],
+          ["End", QT.formatDate(new Date(to), { timeZone: "UTC", weekday: "long", year: "numeric", month: "long", day: "numeric" })]
         ], "compact"));
       }
 
@@ -2184,7 +2203,7 @@
         for (var i = 0; i < units.length; i++) {
           if (seconds >= units[i][0]) {
             var value = seconds / units[i][0];
-            var rounded = value >= 100 ? Math.round(value) : value >= 10 ? value.toFixed(1) : value.toFixed(2);
+            var rounded = value >= 100 ? nf(Math.round(value), 0) : value >= 10 ? nf(value, 1) : nf(value, 2);
             return rounded + " " + units[i][1] + (Number(rounded) === 1 ? "" : "s");
           }
         }
