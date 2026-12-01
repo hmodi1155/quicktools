@@ -549,6 +549,19 @@ function localize(html, locale, rel) {
   const sortedEntries = Object.entries(replacements).sort((a, b) => b[0].length - a[0].length);
   for (const [from, to] of sortedEntries) out = out.split(from).join(to);
 
+  /* Localize the human-readable update date in tool-page metadata. */
+  if (locale === "ar" || locale === "es") {
+    const months = locale === "ar"
+      ? ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]
+      : ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+    const monthNames = "January|February|March|April|May|June|July|August|September|October|November|December";
+    const monthIndex = Object.fromEntries(monthNames.split("|").map((name, index) => [name, index]));
+    out = out.replace(/\\b(\\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\\d{4})\\b/g,
+      function (_match, day, month, year) {
+        return locale === "ar" ? day + " " + months[monthIndex[month]] + " " + year : day + " de " + months[monthIndex[month]] + " de " + year;
+      });
+  }
+
   /* Localize category guide copy and keep metadata concise after translation. */
   const categoryRoute = /^categories\/([^/]+)\/index\.html$/.exec(rel);
   if (categoryRoute) {
