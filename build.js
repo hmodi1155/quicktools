@@ -435,7 +435,7 @@ function build(options) {
     "</section>" +
     '<section class="w section"><div class="section-head"><div><h2>Free online tools, built for privacy and speed</h2><p>Small, focused pages instead of an app you have to trust.</p></div></div>' +
     '<div class="cat-grid">' +
-    '<div class="cat-card"><span class="cat-icon" aria-hidden="true">' + SHIELD_SVG + "</span><h3>Private by design</h3><p>Text is processed in your browser\\'s memory, images are handled on a canvas, and PDF files use an engine served from this site. Your files are processed on your device, not uploaded to QuickTools.</p></div>" +
+    '<div class="cat-card"><span class="cat-icon" aria-hidden="true">' + SHIELD_SVG + "</span><h3>Private by design</h3><p>Text is processed in your browser\'s memory, images are handled on a canvas, and PDF files use an engine served from this site. Your files are processed on your device, not uploaded to QuickTools.</p></div>" +
     '<div class="cat-card"><span class="cat-icon" aria-hidden="true">' + BOLT_SVG + "</span><h3>No account. No daily quota.</h3><p>Open a tool and get started. No sign-up, email address or account is required, and there is no daily usage quota or countdown before downloads.</p></div>" +
     '<div class="cat-card"><span class="cat-icon" aria-hidden="true">' + DEVICE_SVG + "</span><h3>Fast on every screen</h3><p>Lightweight, static pages load quickly without a large app framework. Use QuickTools on your phone, tablet or desktop.</p></div>" +
     "</div></section>" +
