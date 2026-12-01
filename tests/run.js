@@ -469,7 +469,7 @@ check("Arabic and Spanish category pages have unique localized editorial content
     for (const key of catKeys) {
       const info = QT_LOCALES[locale].categories[key];
       const html = read(locale + "/categories/" + key + "/index.html");
-      const title = /<title>([\\s\\S]*?)<\\/title>/.exec(html);
+      const title = /<title>([\s\S]*?)<\/title>/.exec(html);
       const desc = /<meta name="description" content="([^"]*)">/.exec(html);
       if (!info || !info.blurb) problems.push(locale + "/" + key + ": missing translated category data");
       if (!html.includes('data-category-guide="' + key + '"')) problems.push(locale + "/" + key + ": missing category guide");
