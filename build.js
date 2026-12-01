@@ -334,7 +334,7 @@ function build(options) {
     const cat = cats[tool.cat];
     return '<article class="card" data-tool-card data-id="' + tool.id + '" data-cat="' + tool.cat + '" data-name="' + esc(tool.name) +
       '" data-desc="' + esc(tool.desc) + '" data-kw="' + esc(tool.kw || "") + '" data-added="' + esc(tool.added || "") + '">' +
-      '<div class="card-art" aria-hidden="true"><span class="art-orbit art-orbit-one"></span><span class="art-orbit art-orbit-two"></span><span class="ic"><svg viewBox="0 0 48 48" focusable="false"><text x="24" y="32" text-anchor="middle" font-size="25" font-family="system-ui, sans-serif">' + esc(tool.icon || "•") + '</text></svg></span><span class="art-label">' + esc(cat.short) + '</span><span class="art-spark art-spark-one">✦</span><span class="art-spark art-spark-two">✧</span></div>' +
+      '<div class="card-art" aria-hidden="true"><span class="art-orbit art-orbit-one"></span><span class="art-orbit art-orbit-two"></span><span class="ic"><svg viewBox="0 0 48 48" role="img" aria-label="' + esc(tool.name) + '" focusable="false"><title>' + esc(tool.name) + '</title><text x="24" y="32" text-anchor="middle" font-size="25" font-family="system-ui, sans-serif">' + esc(tool.icon || "•") + '</text></svg></span><span class="art-label">' + esc(cat.short) + '</span><span class="art-spark art-spark-one">✦</span><span class="art-spark art-spark-two">✧</span></div>' +
       '<a class="title" href="' + root + "tools/" + tool.id + '/">' + esc(tool.name) + "</a>" +
       "<p>" + esc(tool.desc) + "</p>" +
       '<div class="meta"><span>' + esc(cat.short) + '</span><span aria-hidden="true">→</span></div>' +
