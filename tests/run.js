@@ -450,6 +450,10 @@ check("only complete English, Arabic and Spanish versions are indexable", () => 
   const sitemap = read("sitemap.xml");
   const locs = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)).map(match => match[1]);
   assert(!exists("en/index.html"), "duplicate /en/ route still exists");
+  assert(QT_LOCALE_ORDER.join(",") === "en,ar,es", "only English, Arabic and Spanish should be active");
+  for (const locale of ["fr", "de", "pt", "tr", "hi", "zh", "ja", "ko", "ru", "id", "bn", "ur"]) {
+    assert(!exists(locale + "/index.html"), locale + " route should be disabled until its translation is complete");
+  }
   assert(locs.every(loc => loc.indexOf(base + "/fr/") !== 0 && loc.indexOf(base + "/de/") !== 0), "incomplete locales are in the sitemap");
   assert(locs.some(loc => loc === base + "/es/"), "Spanish homepage is missing from sitemap");
   for (const locale of QT_LOCALE_ORDER.filter(code => !QT_SEO_LOCALE_ORDER.includes(code))) {

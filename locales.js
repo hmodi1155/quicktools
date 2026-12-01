@@ -134,7 +134,7 @@ Object.keys(root.QT_LOCALES).forEach(function (locale) {
   });
 });
 
-  root.QT_LOCALE_ORDER = ["en","ar","fr","es","de","pt","tr","hi","zh","ja","ko","ru","id","bn","ur"];
+  root.QT_LOCALE_ORDER = ["en", "ar", "es"];
   /* Only languages with complete, reviewed page content are currently indexable. */
   root.QT_SEO_LOCALE_ORDER = ["en", "ar", "es"];
 })(typeof window !== "undefined" ? window : globalThis);
