@@ -19,7 +19,7 @@
     cat: "calc",
     icon: "🏷️",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "discount calculator, sale price, percent off, savings, original price",
     desc: "Work out the sale price and the amount saved, or find the original price from a sale price.",
     intro: "Enter a price and a percentage off to see how much you save and what you will actually pay. The reverse panel does the opposite: give it the reduced price and the discount, and it recovers the original price before the reduction.",
@@ -40,7 +40,7 @@
         if (p < 0 || d < 0 || d > 100) { first.appendChild(E("p", { class: "msg er" }, "Price must be 0 or more and the discount between 0 and 100%.")); return; }
         var saving = p * d / 100;
         first.appendChild(E("p", { class: "big-result" }, mny(p - saving)));
-        first.appendChild(kv([["You save", mny(saving)], ["Original price", mny(p)], ["Effective discount", d.toFixed(2) + "%"]], "compact"));
+        first.appendChild(kv([["You save", mny(saving)], ["Original price", mny(p)], ["Effective discount", nf(d, 2) + "%"]], "compact"));
       }
 
       function reverse() {
@@ -50,7 +50,7 @@
         if (s < 0 || d < 0 || d >= 100) { second.appendChild(E("p", { class: "msg er" }, "The discount must be below 100%.")); return; }
         var original = s / (1 - d / 100);
         second.appendChild(E("p", { class: "big-result" }, mny(original)));
-        second.appendChild(kv([["Sale price", mny(s)], ["Discount", d.toFixed(2) + "%"], ["Amount saved", mny(original - s)]], "compact"));
+        second.appendChild(kv([["Sale price", mny(s)], ["Discount", nf(d, 2) + "%"], ["Amount saved", mny(original - s)]], "compact"));
       }
 
       [price, percent].forEach(function (node) { node.addEventListener("input", calculate); });
@@ -80,7 +80,7 @@
     cat: "calc",
     icon: "🧾",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "sales tax calculator, vat calculator, gst, add tax, remove tax",
     desc: "Add a tax rate to a price, or extract the tax already included in a total.",
     intro: "Add a tax rate to a price to get the tax amount and the total, or work backwards from a total that already includes tax to find the price before tax. Works for sales tax, VAT, GST and similar percentage taxes.",
@@ -130,7 +130,7 @@
     cat: "calc",
     icon: "🍽️",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "tip calculator, bill splitter, restaurant tip, gratuity, split bill",
     desc: "Calculate a tip, split the bill between any number of people and round up if you like.",
     intro: "Enter the bill, a tip percentage and the number of diners to see the tip, the total and what each person pays. Rounding up shows the nearest whole amount per person so nobody has to hunt for coins.",
@@ -139,6 +139,7 @@
       var bill = E("input", { type: "number", min: "0", step: "0.01", value: "60", inputmode: "decimal" });
       var tip = E("input", { type: "number", min: "0", step: "1", value: "18", inputmode: "decimal" });
       var people = E("input", { type: "number", min: "1", step: "1", value: "2", inputmode: "numeric" });
+      var roundUp = E("input", { type: "checkbox", class: "checkbox" });
       var out = E("div", { class: "result-block", "aria-live": "polite" });
 
       function calculate() {
@@ -150,17 +151,19 @@
         var total = b + tipAmount;
         var each = total / n;
         var rounded = Math.ceil(each);
-        out.appendChild(E("p", { class: "big-result" }, mny(each) + " per person"));
-        out.appendChild(kv([
+        out.appendChild(E("p", { class: "big-result" }, mny(each) + " " + QT.t("per person")));
+        var rows = [
           ["Tip", mny(tipAmount)],
           ["Total", mny(total)],
-          ["Per person", mny(each)],
-          ["Rounded up per person", mny(rounded) + " (" + mny(rounded * n) + " total)"]
-        ], "compact"));
+          ["Per person", mny(each)]
+        ];
+        if (roundUp.checked) rows.push(["Rounded up per person", mny(rounded) + " (" + mny(rounded * n) + " total)"]);
+        out.appendChild(kv(rows, "compact"));
       }
 
-      [bill, tip, people].forEach(function (node) { node.addEventListener("input", calculate); });
+      [bill, tip, people, roundUp].forEach(function (node) { node.addEventListener("input", calculate); node.addEventListener("change", calculate); });
       el.appendChild(row(F("Bill amount", bill), F("Tip %", tip), F("People", people)));
+      el.appendChild(E("label", { class: "check" }, roundUp, E("span", {}, "Round up each person's share to the next whole unit")));
       el.appendChild(out);
       el.appendChild(E("div", { class: "tool-actions" }, copyButton(function () { return out.textContent; }, "Copy summary")));
       calculate();
@@ -176,7 +179,7 @@
     cat: "calc",
     icon: "🏦",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "loan calculator, mortgage payment, monthly payment, amortization, interest",
     desc: "Estimate the monthly payment, total interest and payoff time of a fixed-rate loan.",
     intro: "Enter the amount, the annual interest rate and the term to see the monthly payment and the total cost of borrowing. Add an optional extra monthly payment to see how much interest early repayment saves. This is an estimate for planning, not a loan offer.",
@@ -184,7 +187,7 @@
     render: function (el) {
       var amount = E("input", { type: "number", min: "0", step: "100", value: "10000", inputmode: "decimal" });
       var rate = E("input", { type: "number", min: "0", step: "0.01", value: "6", inputmode: "decimal" });
-      var years = E("input", { type: "number", min: "0", step: "1", value: "5", inputmode: "numeric" });
+      var years = E("input", { type: "number", min: "1", max: "100", step: "1", value: "5", inputmode: "numeric" });
       var extra = E("input", { type: "number", min: "0", step: "10", value: "0", inputmode: "decimal" });
       var out = E("div", { class: "result-block", "aria-live": "polite" });
 
@@ -192,18 +195,21 @@
         var P = num(amount.value), a = num(rate.value), y = num(years.value), x = num(extra.value) || 0;
         out.textContent = "";
         if (P === null || a === null || y === null) { out.appendChild(E("p", { class: "hint" }, "Fill in the loan amount, rate and term.")); return; }
-        if (P <= 0 || a < 0 || y <= 0) { out.appendChild(E("p", { class: "msg er" }, "The amount and term must be above zero; the rate cannot be negative.")); return; }
-        var months = Math.round(y * 12);
+        if (P <= 0 || a < 0 || y < 1 || y > 100 || !Number.isInteger(y) || x < 0) {
+          out.appendChild(E("p", { class: "msg er" }, "Please enter a positive amount, a non-negative rate and extra payment, and a whole number of years between 1 and 100."));
+          return;
+        }
+        var months = y * 12;
         var monthlyRate = a / 1200;
         var payment = monthlyRate ? P * monthlyRate / (1 - Math.pow(1 + monthlyRate, -months)) : P / months;
         var totalPaid = payment * months;
         out.appendChild(E("p", { class: "big-result" }, mny(payment) + " / month"));
         out.appendChild(kv([
           ["Loan amount", mny(P)],
-          ["Term", months + " months (" + y + " years)"],
+          ["Term", QT.quantity(months, "month") + " (" + QT.quantity(y, "year") + ")"],
           ["Total paid", mny(totalPaid)],
           ["Total interest", mny(totalPaid - P)],
-          ["Interest as % of loan", ((totalPaid - P) / P * 100).toFixed(1) + "%"]
+          ["Interest as % of loan", nf((totalPaid - P) / P * 100, 1) + "%"]
         ], "compact"));
 
         if (x > 0) {
@@ -220,8 +226,8 @@
           }
           out.appendChild(E("h3", {}, "With " + mny(x) + " extra each month"));
           out.appendChild(kv([
-            ["Paid off in", count + " months (" + (count / 12).toFixed(1) + " years)"],
-            ["Time saved", Math.max(0, months - count) + " months"],
+            ["Paid off in", QT.quantity(count, "month") + " (" + QT.quantity(count / 12, "year") + ")"],
+            ["Time saved", QT.quantity(Math.max(0, months - count), "month")],
             ["Total interest", mny(interestTotal)],
             ["Interest saved", mny((totalPaid - P) - interestTotal)]
           ], "compact"));
@@ -247,7 +253,7 @@
     cat: "calc",
     icon: "📈",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "compound interest, savings calculator, investment growth, monthly deposit",
     desc: "Project savings growth with compound interest and regular monthly deposits.",
     intro: "See how a starting balance grows when interest compounds and you add money every month. The table shows the balance at the end of each year, how much of it you contributed and how much is interest. It is a projection, not a promise of returns.",
@@ -287,7 +293,7 @@
           ["Starting balance", mny(s)],
           ["Your contributions", mny(contributed)],
           ["Interest earned", mny(balance - contributed)],
-          ["Growth", ((balance - contributed) / contributed * 100).toFixed(1) + "%"]
+          ["Growth", contributed > 0 ? nf((balance - contributed) / contributed * 100, 1) + "%" : "—"]
         ], "compact"));
         out.appendChild(E("details", { class: "details" },
           E("summary", {}, "Year-by-year projection"),
@@ -325,7 +331,7 @@
     cat: "text",
     icon: "≡",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "remove duplicate lines, sort lines, alphabetical sort, reverse lines, shuffle lines, number lines",
     desc: "Remove duplicate lines, sort A–Z or Z–A, reverse, shuffle, trim and number a list.",
     intro: "Paste a list with one item per line, then apply any combination of clean-up operations. Duplicates can be matched exactly or ignoring case, and sorting can be alphabetical, numeric or by line length.",
@@ -411,7 +417,7 @@
     cat: "text",
     icon: "🧹",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "clean text, remove extra spaces, strip html tags, remove line breaks, smart quotes",
     desc: "Tidy pasted text: trim lines, collapse spaces, strip HTML, straighten quotes and remove line breaks.",
     intro: "Text copied from PDFs, emails and web pages often carries stray spaces, hard line breaks, HTML tags and curly quotes. Tick the clean-up steps you need and the result updates as you type.",
@@ -469,7 +475,7 @@
     cat: "dev",
     icon: "#",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "uuid generator, guid generator, uuid v4, unique id",
     desc: "Generate random version 4 UUIDs, one or many at a time, with optional formatting.",
     intro: "A UUID v4 is a 128-bit random identifier. This generator uses crypto.getRandomValues, so the values are suitable for database keys and test fixtures. Generate up to 200 at once and copy them as a list.",
@@ -533,7 +539,7 @@
     cat: "dev",
     icon: "🔒",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "hash generator, sha256, sha1, sha512, checksum, file hash, verify hash",
     desc: "Compute SHA-1, SHA-256, SHA-384 and SHA-512 hashes of text or files, and verify a checksum.",
     intro: "Hashes are fingerprints: change one character and the result changes completely. Text and files are hashed with the browser's built-in Web Crypto API and never leave your device. Use the verify box to check a downloaded file against a published checksum.",
@@ -629,7 +635,7 @@
     cat: "data",
     icon: "▦",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "csv viewer, open csv, csv table, preview csv, search csv",
     desc: "Open a CSV file or paste CSV text and read it as a searchable table.",
     intro: "Drop in a CSV file or paste its text to see the rows as a table. Delimiters are detected automatically, quoted fields with commas or line breaks are handled correctly, and the search box filters rows without modifying the file.",
@@ -713,7 +719,7 @@
     cat: "data",
     icon: "⇆",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "csv to json, json to csv, converter, data export",
     desc: "Convert CSV to a JSON array of objects and back, with download and formula protection.",
     intro: "CSV → JSON treats the first row as column names and turns every following row into an object. JSON → CSV takes an array of flat objects and writes a header from the union of their keys. Exported CSV cells that start with =, +, - or @ are prefixed with an apostrophe to stop spreadsheet formula injection.",
@@ -797,7 +803,7 @@
     cat: "design",
     icon: "◑",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "contrast checker, wcag, accessibility, color contrast ratio, aa aaa",
     desc: "Check text and background contrast against WCAG AA and AAA, and fix colours that fail.",
     intro: "WCAG asks for a contrast ratio of at least 4.5:1 for normal text and 3:1 for large text. This checker shows the ratio, which levels pass, and can nudge the text colour lighter or darker until it passes AA.",
@@ -814,7 +820,7 @@
         sample.style.color = fg.value;
         sample.style.background = bg.value;
         out.textContent = "";
-        out.appendChild(E("p", { class: "big-result" }, ratio.toFixed(2) + " : 1"));
+        out.appendChild(E("p", { class: "big-result" }, nf(ratio, 2) + " : 1"));
         var checks = [
           ["Normal text — AA", 4.5],
           ["Normal text — AAA", 7],
@@ -867,7 +873,7 @@
     cat: "design",
     icon: "🌈",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "color palette, color scheme generator, complementary, analogous, triadic, css variables",
     desc: "Build complementary, analogous, triadic and split-complementary palettes from one colour.",
     intro: "Pick a base colour and get four classic harmonies, plus a tint-and-shade scale. Click any swatch to copy its HEX code, or copy the whole palette as CSS custom properties ready to paste into a stylesheet.",
@@ -931,7 +937,7 @@
     cat: "productivity",
     icon: "⏱️",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "stopwatch, countdown timer, online timer, lap timer, alarm",
     desc: "A precise stopwatch with laps and a countdown timer with presets and a beep.",
     intro: "Time a task with the stopwatch, record laps, or set a countdown in minutes and seconds. The timer keeps running while the tab is in the background and plays a short beep when it reaches zero.",
@@ -1079,7 +1085,7 @@
     cat: "productivity",
     icon: "✅",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "checklist, to do list, task list, shopping list, organizer",
     desc: "A private to-do and shopping checklist saved only in your own browser.",
     intro: "Add tasks, tick them off and clear the completed ones. The list is stored in this browser's local storage under a single key, so it survives a reload but is never uploaded. Use the export button to keep a copy before clearing browser data.",
@@ -1163,7 +1169,7 @@
     cat: "time",
     icon: "🌍",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "time zone converter, world clock, utc converter, meeting planner, daylight saving",
     desc: "Convert a date and time between any two time zones, with daylight saving handled.",
     intro: "Choose a date, a time and two time zones. The converter applies the daylight-saving rules that are in force on that date, so a summer meeting and a winter meeting give different offsets. It uses the IANA time-zone database built into your browser.",
@@ -1206,19 +1212,29 @@
       }
 
       function zonedToUtc(parts, zone) {
-        var guess = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute);
-        for (var i = 0; i < 3; i++) {
+        var wallClock = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute);
+        var guess = wallClock;
+        for (var i = 0; i < 4; i++) {
           var offset = offsetAt(guess, zone);
-          guess = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute) - offset;
+          guess = wallClock - offset;
         }
+        var check = new Intl.DateTimeFormat("en-US", {
+          timeZone: zone, hourCycle: "h23",
+          year: "numeric", month: "2-digit", day: "2-digit",
+          hour: "2-digit", minute: "2-digit"
+        }).formatToParts(guess);
+        var values = {};
+        check.forEach(function (part) { if (part.type !== "literal") values[part.type] = parseInt(part.value, 10); });
+        if (values.year !== parts.year || values.month !== parts.month || values.day !== parts.day ||
+            values.hour !== parts.hour || values.minute !== parts.minute) return null;
         return guess;
       }
 
       function format(utcMs, zone) {
-        return new Intl.DateTimeFormat("en-GB", {
+        return QT.formatDateTime(utcMs, {
           timeZone: zone, weekday: "short", day: "2-digit", month: "short", year: "numeric",
           hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZoneName: "short"
-        }).format(utcMs);
+        });
       }
 
       function convert() {
@@ -1228,6 +1244,10 @@
         var utc = zonedToUtc({
           year: +match[1], month: +match[2], day: +match[3], hour: +match[4], minute: +match[5]
         }, from.value);
+        if (utc === null) {
+          out.appendChild(E("p", { class: "msg er" }, "This local time does not exist in the selected zone because clocks move forward. Choose another time."));
+          return;
+        }
         out.appendChild(E("div", { class: "zone-row" },
           E("span", { class: "zone-name" }, from.value.replace(/_/g, " ")),
           E("span", { class: "zone-time" }, format(utc, from.value))
@@ -1237,7 +1257,7 @@
           E("span", { class: "zone-time" }, format(utc, to.value))
         ));
         var diff = (offsetAt(utc, to.value) - offsetAt(utc, from.value)) / 3600000;
-        out.appendChild(E("p", { class: "hint" }, "Difference: " + (diff >= 0 ? "+" : "") + diff + " hour" + (Math.abs(diff) === 1 ? "" : "s") + " · UTC " + new Date(utc).toISOString().slice(0, 16).replace("T", " ")));
+        out.appendChild(E("p", { class: "hint" }, QT.t("Difference:") + " " + (diff >= 0 ? "+" : "") + nf(Math.abs(diff), 2) + " " + QT.quantity(Math.abs(diff), "hour") + " · UTC " + new Date(utc).toISOString().slice(0, 16).replace("T", " ")));
       }
 
       [from, to, date].forEach(function (node) {
@@ -1272,7 +1292,7 @@
     cat: "image",
     icon: "✂️",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "crop image, rotate image, flip image, mirror photo, crop photo online",
     desc: "Crop to exact pixels, rotate in 90° steps and flip an image on your device.",
     intro: "Set the crop rectangle in pixels, rotate by 90°, 180° or 270°, and flip horizontally or vertically. The preview updates as you change the numbers, and the processed file is created locally without uploading the original.",
@@ -1384,7 +1404,7 @@
     cat: "image",
     icon: "💧",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "watermark image, add text to photo, copyright watermark, photo overlay",
     desc: "Stamp a semi-transparent text watermark on a photo, locally in your browser.",
     intro: "Add a name, a copyright line or a website address to a photo. Choose one of nine positions, adjust the size, opacity, colour and angle, or tile the text across the whole image. The photo never leaves your device.",
@@ -1501,7 +1521,7 @@
     cat: "pdf",
     icon: "📎",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "merge pdf, combine pdf, join pdf files, pdf merger",
     desc: "Combine several PDF files into one, in the order you choose.",
     intro: "Select two or more PDF files, arrange them with the arrow buttons, and merge them into a single document. The PDF engine is bundled with the site, so the files are processed on your device and are not uploaded.",
@@ -1585,7 +1605,7 @@
     cat: "pdf",
     icon: "🗂️",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "split pdf, extract pdf pages, pdf page range, separate pdf",
     desc: "Pull selected pages out of a PDF, or split it into equal parts, without uploading it.",
     intro: "Enter page numbers or ranges such as 1-3,7 to keep just those pages, or split the document every N pages and download the parts. Everything happens in your browser with the bundled PDF engine.",
@@ -1675,7 +1695,7 @@
     cat: "pdf",
     icon: "🖼️",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "images to pdf, jpg to pdf, png to pdf, photo to pdf, combine images",
     desc: "Turn JPG, PNG and WebP images into a single PDF, one image per page.",
     intro: "Combine photos, scans or screenshots into one PDF. Choose a page size, orientation and margin, and the images are scaled to fit without being stretched. The conversion happens locally with the bundled PDF engine.",
