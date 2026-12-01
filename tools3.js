@@ -1347,8 +1347,10 @@
 
       function generate() {
         out.textContent = "";
-        var low = Math.ceil(num(min.value)), high = Math.floor(num(max.value)), amount = parseInt(count.value, 10) || 1;
-        if (low === null || high === null || !isFinite(low) || !isFinite(high)) { out.appendChild(E("p", { class: "hint" }, "Enter a minimum and a maximum.")); return; }
+        var rawLow = num(min.value), rawHigh = num(max.value), amount = parseInt(count.value, 10) || 1;
+        if (rawLow === null || rawHigh === null) { out.appendChild(E("p", { class: "hint" }, "Enter a minimum and a maximum.")); return; }
+        var low = Math.ceil(rawLow), high = Math.floor(rawHigh);
+        if (!isFinite(low) || !isFinite(high)) { out.appendChild(E("p", { class: "hint" }, "Enter a minimum and a maximum.")); return; }
         if (high < low) { out.appendChild(E("p", { class: "msg er" }, "The maximum must be at least the minimum.")); return; }
         if (!Number.isSafeInteger(low) || !Number.isSafeInteger(high) || high - low + 1 > 4294967296) {
           out.appendChild(E("p", { class: "msg er" }, "Enter whole numbers within a range no larger than 4,294,967,296."));
@@ -1624,7 +1626,7 @@
       function targetTime() {
         var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date.value);
         if (!match) return null;
-        return new Date(+match[1], +match[2] - 1, +match[3], 0, 0, 0, 0).getTime();
+        return new Date(+match[1], +match[2] - 1, +match[3], 23, 59, 59, 999).getTime();
       }
 
       function render() {
@@ -1642,10 +1644,10 @@
         var minutes = Math.floor(abs / 60000) % 60;
         var seconds = Math.floor(abs / 1000) % 60;
 
-        out.appendChild(E("p", { class: "countdown-label" }, (label.value.trim() || "Target date") + (past ? " was" : " is in")));
+        out.appendChild(E("p", { class: "countdown-label" }, (label.value.trim() || QT.t("Target date")) + (past ? QT.t("was") : QT.t("is in"))));
         out.appendChild(E("div", { class: "countdown-grid" },
           [["Days", days], ["Hours", hours], ["Minutes", minutes], ["Seconds", seconds]].map(function (pair) {
-            return E("div", { class: "countdown-cell" }, E("span", { class: "countdown-value" }, String(pair[1])), E("span", { class: "countdown-unit" }, pair[0]));
+            return E("div", { class: "countdown-cell" }, E("span", { class: "countdown-value" }, nf(pair[1], 0)), E("span", { class: "countdown-unit" }, pair[0]));
           })
         ));
         var weekdays = 0;
@@ -1671,12 +1673,12 @@
           var value = Math.abs(remaining);
           var cells = out.querySelectorAll(".countdown-value");
           if (cells.length === 4) {
-            cells[0].textContent = String(Math.floor(value / 86400000));
-            cells[1].textContent = String(Math.floor(value / 3600000) % 24);
-            cells[2].textContent = String(Math.floor(value / 60000) % 60);
-            cells[3].textContent = String(Math.floor(value / 1000) % 60);
+            cells[0].textContent = nf(Math.floor(value / 86400000), 0);
+            cells[1].textContent = nf(Math.floor(value / 3600000) % 24, 0);
+            cells[2].textContent = nf(Math.floor(value / 60000) % 60, 0);
+            cells[3].textContent = nf(Math.floor(value / 1000) % 60, 0);
             var heading = out.querySelector(".countdown-label");
-            if (heading) heading.textContent = (label.value.trim() || QT.t("Target date")) + (negative ? QT.t(" was") : QT.t(" is in"));
+            if (heading) heading.textContent = (label.value.trim() || QT.t("Target date")) + (negative ? QT.t("was") : QT.t("is in"));
           }
         }, 1000);
       }
