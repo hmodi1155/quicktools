@@ -108,6 +108,31 @@ function phraseMap(locale) {
 
   map["About this tool"] = locale === "ar" ? "نبذة عن الأداة" : locale === "es" ? "Acerca de esta herramienta" : "About this tool";
 
+  /* Translate category names, descriptions and category-page interface copy. */
+  const sourceCategories = sourceRegistry.catInfo || {};
+  const targetCategories = l.categories || {};
+  for (const key of Object.keys(sourceCategories)) {
+    const source = sourceCategories[key] || {};
+    const target = targetCategories[key] || {};
+    [["name", "name"], ["short", "short"], ["blurb", "blurb"]].forEach(([fromKey, toKey]) => {
+      if (!source[fromKey] || !target[toKey]) return;
+      map[source[fromKey]] = target[toKey];
+      map[esc(source[fromKey])] = esc(target[toKey]);
+    });
+  }
+  const categoryPhrases = {
+    "Home": locale === "ar" ? "الرئيسية" : locale === "es" ? "Inicio" : "Home",
+    "Categories": locale === "ar" ? "التصنيفات" : locale === "es" ? "Categorías" : "Categories",
+    "All categories": locale === "ar" ? "جميع التصنيفات" : locale === "es" ? "Todas las categorías" : "All categories",
+    "Popular tasks": locale === "ar" ? "مهام شائعة" : locale === "es" ? "Tareas habituales" : "Popular tasks",
+    "Choosing the right tool": locale === "ar" ? "كيف تختار الأداة المناسبة؟" : locale === "es" ? "Cómo elegir la herramienta adecuada" : "Choosing the right tool",
+    "Other categories": locale === "ar" ? "تصنيفات أخرى" : locale === "es" ? "Otras categorías" : "Other categories",
+    "Jump to another group of tools.": locale === "ar" ? "انتقل إلى مجموعة أخرى من الأدوات." : locale === "es" ? "Explora otro grupo de herramientas." : "Jump to another group of tools.",
+    "tools": locale === "ar" ? "أدوات" : locale === "es" ? "herramientas" : "tools",
+    "tool": locale === "ar" ? "أداة" : locale === "es" ? "herramienta" : "tool"
+  };
+  Object.assign(map, categoryPhrases);
+
   /* Translate tool names and descriptions in generated cards and tool pages. */
   const toolLocale = TOOL_TRANSLATIONS[locale] || {};
   const translatedTools = toolLocale.tools || {};
@@ -629,6 +654,15 @@ function localize(html, locale, rel) {
     const category = (l.categories || {})[key];
     const guide = (categoryGuideTranslations[locale] || {})[key];
     if (category) {
+      if (locale === "ar") {
+        const countMatch = /<span class="badge">([0-9]+) tools?<\\/span>/.exec(out);
+        const count = countMatch ? Number(countMatch[1]) : 0;
+        const countText = new Intl.NumberFormat("ar").format(count) + (count === 1 ? " أداة" : " أدوات");
+        const header = '<header class="page-head"><span class="badge">' + countText + '</span><h1>' + esc(category.name) + '</h1><p class="lede">' + esc(category.blurb || "") + '</p></header>';
+        out = out.replace(/<header class="page-head">[\\s\\S]*?<\\/header>/, header);
+        out = out.replace(/<h2>Other categories<\\/h2>/, "<h2>تصنيفات أخرى</h2>")
+          .replace(/<p>Jump to another group of tools\\.<\\/p>/, "<p>انتقل إلى مجموعة أخرى من الأدوات.</p>");
+      }
       if (guide) {
         const guideHtml = '<section class="category-guide" data-category-guide="' + key + '"><p class="guide-intro">' + esc(category.blurb || "") + '</p><h2>' +
           (locale === "ar" ? "مهام شائعة" : "Tareas habituales") + '</h2><p class="guide-use">' + esc(guide[0]) + '</p><h2>' +
