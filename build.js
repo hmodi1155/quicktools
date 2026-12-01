@@ -265,7 +265,7 @@ function build(options) {
       '<script src="' + o.root + 'consent.js' + v("consent.js") + '"></script>\n' +
       '<script src="' + o.root + 'theme.js' + v("theme.js") + '"></script>\n' +
       '<script>(function(s){s.dataset.zone=\'12392213\',s.src=\'https://nap5k.com/tag.min.js\'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement(\'script\')))</script>\n' +
-      '<script>(function(s){s.dataset.zone=\\'12392303\\',s.src=\\'https://n6wxm.com/vignette.min.js\\'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement(\\'script\\')))</script>\\n' +
+      '<script>(function(s){s.dataset.zone=\'12392303\',s.src=\'https://n6wxm.com/vignette.min.js\'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement(\'script\')))</script>\n' +
       '<link rel="stylesheet" href="' + o.root + 'style.css' + v("style.css") + '">\n' +
       ld + "\n" +
       "</head>\n";
