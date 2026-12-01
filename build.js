@@ -403,12 +403,34 @@ function build(options) {
         "query-input": "required name=search_term_string"
       }
     } : {})
+  }, {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: homeTitle,
+    description: homeDesc,
+    inLanguage: "en",
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: POPULAR.filter((id) => byId[id]).map((id, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: byId[id].name,
+        url: base ? abs("tools/" + id + "/") : undefined
+      }))
+    }
   }, faqLd(HOME_FAQ)];
 
   const chips = '<a class="chip is-active" href="#directory" data-filter-cat="" aria-current="true">All <span class="count">' + tools.length + "</span></a>" +
     catKeys.filter((key) => catTools[key].length).map((key) =>
       '<a class="chip" href="categories/' + key + '/" data-filter-cat="' + key + '">' + esc(cats[key].short) + ' <span class="count">' + catTools[key].length + "</span></a>"
     ).join("");
+
+  const popularHomeLinks = POPULAR.filter((id) => byId[id]).map((id) =>
+    '<a class="chip" href="tools/' + id + '/">' + esc(byId[id].name) + '</a>'
+  ).join("");
+  const homeCategoryLinks = catKeys.filter((key) => catTools[key].length).map((key) =>
+    '<a href="categories/' + key + '/">' + esc(cats[key].name) + '</a>'
+  ).join("");
 
   const homeBody =
     '<section class="hero"><div class="w">' +
@@ -425,6 +447,7 @@ function build(options) {
     "<span>" + LOCK_SVG + "<b>0</b> accounts</span>" +
     "<span>" + DEVICE_SVG + "<b>11</b> categories</span>" +
     "</div></div></section>" +
+    '<section class="w section popular-home" aria-labelledby="popular-home-title"><div class="section-head"><div><h2 id="popular-home-title">Popular tools</h2><p>Quick links to useful free online tools.</p></div></div><nav class="chips" aria-label="Popular tools">' + popularHomeLinks + '</nav></section>' +
     '<section class="w section" id="directory">' +
     '<div class="section-head"><div><h2>Browse every tool</h2><p>Filter by category or search by name, task or keyword.</p></div></div>' +
     '<div class="chips">' + chips + "</div>" +
@@ -442,6 +465,9 @@ function build(options) {
     '<div class="cat-card"><span class="cat-icon" aria-hidden="true">' + BOLT_SVG + "</span><h3>No account. No daily quota.</h3><p>Open a tool and get started. No sign-up, email address or account is required, and there is no daily usage quota or countdown before downloads.</p></div>" +
     '<div class="cat-card"><span class="cat-icon" aria-hidden="true">' + DEVICE_SVG + "</span><h3>Fast on every screen</h3><p>Lightweight, static pages load quickly without a large app framework. Use Quicktoolls on your phone, tablet or desktop.</p></div>" +
     "</div></section>" +
+    '<section class="w section home-seo-copy"><div class="section-head"><div><h2>Free online tools for everyday tasks</h2><p>Find the right tool, learn what it does and move between related tasks.</p></div></div>' +
+    '<p>Quicktoolls brings together free online tools for text editing, developer utilities, calculators, unit conversion, date and time, image editing, PDF tasks and data conversion. Each tool has its own page with practical instructions, clear limitations and links to related tools. Processing takes place in your browser for supported tasks, so your files are not uploaded to Quicktoolls.</p>' +
+    '<p>Explore the <a href="categories/">all tool categories</a>: ' + homeCategoryLinks + '. You can also start with popular tools above, then follow the related-tool links on each tool page to complete the next step in your workflow.</p></section>' +
     '<section class="w section"><div class="section-head"><div><h2>Questions, answered</h2><p>The short version before you trust a tool with a file.</p></div></div>' + faqHtml(HOME_FAQ) + "</section>";
 
   const home = pageHtml({
