@@ -28,6 +28,11 @@
     ur:{save:"{name} کو پسندیدہ میں شامل کریں",zero:"کوئی ٹول نہیں",one:"ٹول",other:"ٹولز"}
   };
   var words = UI[locale] || UI.en;
+  var numberLocale = locale === "ar" ? "ar-u-nu-arab" : locale === "es" ? "es-ES" : locale;
+  function formatCountNumber(value) {
+    try { return new Intl.NumberFormat(numberLocale, { maximumFractionDigits: 0 }).format(value); }
+    catch (err) { return String(value); }
+  }
   function formatFavLabel(name) {
     return words.save.replace("{name}", name || "");
   }
