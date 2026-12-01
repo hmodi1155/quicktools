@@ -954,17 +954,32 @@
   QT.add({
     id: "qr-code-generator",
     name: "QR Code Generator",
-    cat: "dev",
+    cat: "life",
     icon: "▩",
     added: "2026-11-30",
-    updated: "2026-11-30",
-    kw: "qr code generator, create qr code, url qr code, wifi qr, download qr png svg",
-    desc: "Create a QR code for a link or text and download it as PNG or SVG.",
-    intro: "Type a URL, some text, a Wi-Fi login or contact details and get a QR code you can download for print or screenshots. The encoder is bundled with the site, so the content is never sent to a QR service.",
-    related: ["url-parser", "password-generator", "random-picker"],
+    updated: "2026-12-02",
+    kw: "qr code generator, free qr code generator, qr code generator online, create qr code, website qr code, wifi qr code, text to qr code, email qr code, phone qr code, vcard qr code, download qr code png, qr code svg",
+    desc: "Create free QR codes for websites, Wi-Fi, text, phone numbers and contacts. Customize colours and download PNG or SVG.",
+    intro: "Create a QR code online for a website link, plain text, Wi-Fi network, email, phone number, SMS or contact card. Customize its colours, size and error correction, then download a PNG or SVG. The generator runs in your browser, so the content you enter is not sent to a QR service.",
+    related: ["url-parser", "image-tool", "password-generator"],
     render: function (el) {
-      var text = E("textarea", { class: "area", placeholder: "https://example.com or any text…", "aria-label": "QR content" });
-      text.value = "https://example.com";
+      var mode = E("select", { "aria-label": "QR code type" },
+        E("option", { value: "url" }, QT.t("Website URL")),
+        E("option", { value: "text" }, QT.t("Plain text")),
+        E("option", { value: "wifi" }, QT.t("Wi-Fi network")),
+        E("option", { value: "email" }, QT.t("Email")),
+        E("option", { value: "phone" }, QT.t("Phone number")),
+        E("option", { value: "sms" }, QT.t("SMS message")),
+        E("option", { value: "vcard" }, QT.t("Contact card (vCard)"))
+      );
+      var primary = E("input", { type: "text", value: "https://example.com", "aria-label": "Main QR value" });
+      var secondary = E("input", { type: "text", "aria-label": "Additional QR value" });
+      var third = E("input", { type: "text", "aria-label": "Third QR value" });
+      var fourth = E("input", { type: "text", "aria-label": "Fourth QR value" });
+      var primaryWrap = F(QT.t("Website URL"), primary);
+      var secondaryWrap = F(QT.t("Additional detail"), secondary);
+      var thirdWrap = F(QT.t("Optional detail"), third);
+      var fourthWrap = F(QT.t("Optional detail"), fourth);
       var size = E("input", { type: "number", min: "128", max: "1024", value: "320", "aria-label": "Image size" });
       var level = E("select", { "aria-label": "Error correction" },
         E("option", { value: "L" }, "Low (7%)"),
@@ -980,12 +995,79 @@
       var downloads = E("div", { class: "tool-actions" });
       var matrix = null;
 
+      function field(wrap, input, label, placeholder, visible) {
+        wrap.style.display = visible ? "" : "none";
+        wrap.querySelector(".field-label").textContent = label;
+        input.placeholder = placeholder || "";
+        input.value = "";
+      }
+      function updateFields() {
+        var type = mode.value;
+        primary.value = type === "url" ? "https://example.com" : "";
+        if (type === "url") {
+          field(primaryWrap, primary, QT.t("Website URL"), "https://example.com", true);
+          field(secondaryWrap, secondary, QT.t("Additional detail"), "", false);
+          field(thirdWrap, third, QT.t("Optional detail"), "", false);
+          field(fourthWrap, fourth, QT.t("Optional detail"), "", false);
+        } else if (type === "text") {
+          field(primaryWrap, primary, QT.t("Text to encode"), "Enter any text", true);
+          field(secondaryWrap, secondary, QT.t("Additional detail"), "", false);
+          field(thirdWrap, third, QT.t("Optional detail"), "", false);
+          field(fourthWrap, fourth, QT.t("Optional detail"), "", false);
+        } else if (type === "wifi") {
+          field(primaryWrap, primary, QT.t("Wi-Fi network name (SSID)"), "Network name", true);
+          field(secondaryWrap, secondary, QT.t("Wi-Fi password"), "Password (leave blank for open network)", true);
+          field(thirdWrap, third, QT.t("Security (WPA, WEP or nopass)"), "WPA", true);
+          field(fourthWrap, fourth, QT.t("Hidden network? Enter true or false"), "false", true);
+        } else if (type === "email") {
+          field(primaryWrap, primary, QT.t("Email address"), "name@example.com", true);
+          field(secondaryWrap, secondary, QT.t("Email subject"), "Subject (optional)", true);
+          field(thirdWrap, third, QT.t("Email message"), "Message (optional)", true);
+          field(fourthWrap, fourth, QT.t("Optional detail"), "", false);
+        } else if (type === "phone") {
+          field(primaryWrap, primary, QT.t("Phone number"), "+15551234567", true);
+          field(secondaryWrap, secondary, QT.t("Additional detail"), "", false);
+          field(thirdWrap, third, QT.t("Optional detail"), "", false);
+          field(fourthWrap, fourth, QT.t("Optional detail"), "", false);
+        } else if (type === "sms") {
+          field(primaryWrap, primary, QT.t("Phone number"), "+15551234567", true);
+          field(secondaryWrap, secondary, QT.t("SMS message"), "Message (optional)", true);
+          field(thirdWrap, third, QT.t("Optional detail"), "", false);
+          field(fourthWrap, fourth, QT.t("Optional detail"), "", false);
+        } else {
+          field(primaryWrap, primary, QT.t("Contact name"), "Full name", true);
+          field(secondaryWrap, secondary, QT.t("Phone number"), "+15551234567", true);
+          field(thirdWrap, third, QT.t("Email address"), "name@example.com", true);
+          field(fourthWrap, fourth, QT.t("Organisation (optional)"), "Company or organisation", true);
+        }
+        render();
+      }
+      function escapeWifi(value) {
+        return String(value || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/:/g, "\\:");
+      }
+      function payload() {
+        var a = primary.value.trim(), b = secondary.value.trim(), c = third.value.trim(), d = fourth.value.trim();
+        if (!a) return "";
+        if (mode.value === "wifi") {
+          var security = (c || "WPA").toUpperCase();
+          if (!/^(WPA|WEP|NOPASS)$/.test(security)) security = "WPA";
+          return "WIFI:T:" + security + ";S:" + escapeWifi(a) + ";P:" + escapeWifi(b) + ";H:" + (/^true$/i.test(d) ? "true" : "false") + ";;";
+        }
+        if (mode.value === "email") return "mailto:" + a + (b || c ? "?subject=" + encodeURIComponent(b) + (c ? "&body=" + encodeURIComponent(c) : "") : "");
+        if (mode.value === "phone") return "tel:" + a;
+        if (mode.value === "sms") return "SMSTO:" + a + ":" + b;
+        if (mode.value === "vcard") {
+          function clean(v) { return String(v || "").replace(/[\r\n;]/g, " ").trim(); }
+          return ["BEGIN:VCARD", "VERSION:3.0", "FN:" + clean(a), b ? "TEL:" + clean(b) : "", c ? "EMAIL:" + clean(c) : "", d ? "ORG:" + clean(d) : "", "END:VCARD"].filter(Boolean).join("\r\n");
+        }
+        return a;
+      }
       function render() {
         downloads.textContent = "";
         matrix = null;
-        var content = text.value.trim();
-        if (!content) { M(out, "Enter a URL or some text.", "er"); return; }
-        if (content.length > 1200) { M(out, "Keep the content under 1,200 characters so the QR code stays readable.", "er"); return; }
+        var content = payload();
+        if (!content) { M(out, QT.t("Enter the information for your QR code."), "er"); return; }
+        if (content.length > 1200) { M(out, QT.t("Keep the content under 1,200 characters so the QR code stays readable."), "er"); return; }
         QT.QRL().then(function (qrcode) {
           try {
             var qr = qrcode(0, level.value);
@@ -1002,57 +1084,47 @@
             ctx.fillStyle = light.value;
             ctx.fillRect(0, 0, total, total);
             ctx.fillStyle = dark.value;
-            for (var row = 0; row < count; row++) {
-              for (var col = 0; col < count; col++) {
-                if (qr.isDark(row, col)) ctx.fillRect((col + quiet) * cell, (row + quiet) * cell, cell, cell);
-              }
+            for (var row = 0; row < count; row++) for (var col = 0; col < count; col++) {
+              if (qr.isDark(row, col)) ctx.fillRect((col + quiet) * cell, (row + quiet) * cell, cell, cell);
             }
-            matrix = { qr: qr, count: count, quiet: quiet, cell: cell };
-            M(out, "QR code ready · " + count + " × " + count + " modules · " + total + " px", "ok");
+            matrix = { qr: qr, count: count, quiet: quiet };
+            M(out, QT.t("QR code ready") + " · " + count + " × " + count + " · " + total + " px", "ok");
             downloads.appendChild(E("button", { type: "button", class: "btn primary", onclick: function () {
               canvas.toBlob(function (blob) { if (blob) dl(blob, "qr-code.png"); }, "image/png");
-            } }, "Download PNG"));
-            downloads.appendChild(E("button", { type: "button", class: "btn", onclick: downloadSvg }, "Download SVG"));
+            } }, QT.t("Download PNG")));
+            downloads.appendChild(E("button", { type: "button", class: "btn", onclick: downloadSvg }, QT.t("Download SVG")));
           } catch (err) {
-            M(out, "This content is too long for a QR code at that error-correction level. Shorten it or choose a lower level.", "er");
+            M(out, QT.t("This content is too long for this QR setting. Shorten it or choose a lower error-correction level."), "er");
           }
-        }).catch(function (err) {
-          M(out, err.message, "er");
-        });
+        }).catch(function (err) { M(out, err.message, "er"); });
       }
-
       function downloadSvg() {
         if (!matrix) return;
-        var qr = matrix.qr;
-        var count = matrix.count;
-        var quiet = matrix.quiet;
-        var sizeValue = count + quiet * 2;
-        var parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + sizeValue + " " + sizeValue + '" shape-rendering="crispEdges">'];
-        parts.push('<rect width="' + sizeValue + '" height="' + sizeValue + '" fill="' + light.value + '"/>');
+        var qr = matrix.qr, count = matrix.count, quiet = matrix.quiet, view = count + quiet * 2;
+        var parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + view + " " + view + '" shape-rendering="crispEdges">'];
+        parts.push('<rect width="' + view + '" height="' + view + '" fill="' + light.value + '"/>');
         parts.push('<path fill="' + dark.value + '" d="');
-        for (var row = 0; row < count; row++) {
-          for (var col = 0; col < count; col++) {
-            if (qr.isDark(row, col)) parts.push("M" + (col + quiet) + " " + (row + quiet) + "h1v1h-1z");
-          }
+        for (var row = 0; row < count; row++) for (var col = 0; col < count; col++) {
+          if (qr.isDark(row, col)) parts.push("M" + (col + quiet) + " " + (row + quiet) + "h1v1h-1z");
         }
         parts.push('"/></svg>');
         dl(new Blob([parts.join("")], { type: "image/svg+xml" }), "qr-code.svg");
       }
-
-      text.addEventListener("input", QT.debounce(render, 300));
+      mode.addEventListener("change", updateFields);
+      [primary, secondary, third, fourth].forEach(function (node) { node.addEventListener("input", QT.debounce(render, 300)); });
       [size, level, dark, light, margin].forEach(function (node) {
         node.addEventListener("input", QT.debounce(render, 200));
         node.addEventListener("change", render);
       });
-
-      el.appendChild(F("Content", text, "Up to 1,200 characters. Long text makes the code denser and harder to scan."));
-      el.appendChild(E("div", { class: "row four" }, F("Size (px)", size), F("Error correction", level), F("Foreground", dark), F("Background", light)));
-      el.appendChild(row(F("Quiet zone (modules)", margin)));
-      el.appendChild(E("div", { class: "tool-actions" }, E("button", { type: "button", class: "btn", onclick: render }, "Refresh QR code")));
+      el.appendChild(F(QT.t("QR code type"), mode));
+      el.appendChild(primaryWrap); el.appendChild(secondaryWrap); el.appendChild(thirdWrap); el.appendChild(fourthWrap);
+      el.appendChild(E("div", { class: "row four" }, F(QT.t("Size (px)"), size), F(QT.t("Error correction"), level), F(QT.t("Foreground"), dark), F(QT.t("Background"), light)));
+      el.appendChild(row(F(QT.t("Quiet zone (modules)"), margin)));
+      el.appendChild(E("div", { class: "tool-actions" }, E("button", { type: "button", class: "btn", onclick: render }, QT.t("Generate QR code"))));
       el.appendChild(out);
       el.appendChild(E("div", { class: "qr-wrap" }, canvas));
       el.appendChild(downloads);
-      render();
+      updateFields();
     }
   });
 })();
