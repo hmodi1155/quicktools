@@ -527,6 +527,7 @@ function build(options) {
             "@type": "ListItem",
             position: index + 1,
             name: tool.name,
+            identifier: tool.id,
             ...(base ? { url: abs("tools/" + tool.id + "/") } : {})
           }))
         }
