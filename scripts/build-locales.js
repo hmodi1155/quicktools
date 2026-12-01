@@ -24,7 +24,7 @@ const base = String(
 ).replace(/\/$/, "");
 
 const runtime = [
-  "style.css", "theme.js", "ui.js", "app.js", "page.js", "content.js",
+  "style.css", "theme.js", "ui.js", "app.js", "page.js", "content.js", "studio.js",
   "registry.js", "tools.js", "tools2.js", "tools3.js", "locales.js", "tool-translations.js",
   "consent.js", "manifest.webmanifest", ".nojekyll"
 ];
