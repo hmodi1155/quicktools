@@ -463,7 +463,7 @@ function phraseMap(locale) {
 
 function seoMetaTitle(name, locale, toolId) {
   if (toolId === "qr-code-generator") {
-    if (locale === "ar") return "مولد QR وباركود مجاني للروابط وWi-Fi والنصوص | Quicktoolls";
+    if (locale === "ar") return "مولّد رموز QR وباركود مجاني للروابط وWi-Fi | Quicktoolls";
     if (locale === "es") return "Generador de códigos QR gratis: Wi-Fi y URL | Quicktoolls";
   }
   const suffix = locale === "ar" ? " | مجاني وخاص | Quicktoolls" : locale === "es" ? " | Gratis y privado | Quicktoolls" : " | Free & Private | Quicktoolls";
