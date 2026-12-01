@@ -901,7 +901,7 @@
         if (!a || !b) { gap.appendChild(E("p", { class: "hint" }, "Choose both dates.")); return; }
         var direction = b < a ? -1 : 1;
         var total = Math.round((b - a) / 86400000);
-        var count = Math.abs(total) + (inclusive.checked && total !== 0 ? 1 : 0);
+        var count = Math.abs(total) + (inclusive.checked ? 1 : 0);
         var early = direction > 0 ? a : b;
         var late = direction > 0 ? b : a;
         var y = late.getUTCFullYear() - early.getUTCFullYear();
