@@ -51,7 +51,7 @@ function walk(dir) {
     if (ent.isDirectory()) {
       walk(full);
     } else if (ent.name.endsWith(".html")) {
-      htmlFiles.push(path.relative(ROOT, full).replace(/\\/g, "/"));
+      htmlFiles.push(path.relative(ROOT, full).replace(/\/g, "/"));
     }
   }
 }
@@ -655,13 +655,13 @@ function localize(html, locale, rel) {
     const guide = (categoryGuideTranslations[locale] || {})[key];
     if (category) {
       if (locale === "ar") {
-        const countMatch = /<span class="badge">([0-9]+) tools?<\\/span>/.exec(out);
+        const countMatch = /<span class="badge">([0-9]+) tools?<\/span>/.exec(out);
         const count = countMatch ? Number(countMatch[1]) : 0;
         const countText = new Intl.NumberFormat("ar").format(count) + (count === 1 ? " أداة" : " أدوات");
         const header = '<header class="page-head"><span class="badge">' + countText + '</span><h1>' + esc(category.name) + '</h1><p class="lede">' + esc(category.blurb || "") + '</p></header>';
-        out = out.replace(/<header class="page-head">[\\s\\S]*?<\\/header>/, header);
-        out = out.replace(/<h2>Other categories<\\/h2>/, "<h2>تصنيفات أخرى</h2>")
-          .replace(/<p>Jump to another group of tools\\.<\\/p>/, "<p>انتقل إلى مجموعة أخرى من الأدوات.</p>");
+        out = out.replace(/<header class="page-head">[\s\S]*?<\/header>/, header);
+        out = out.replace(/<h2>Other categories<\/h2>/, "<h2>تصنيفات أخرى</h2>")
+          .replace(/<p>Jump to another group of tools\.<\/p>/, "<p>انتقل إلى مجموعة أخرى من الأدوات.</p>");
       }
       if (guide) {
         const guideHtml = '<section class="category-guide" data-category-guide="' + key + '"><p class="guide-intro">' + esc(category.blurb || "") + '</p><h2>' +
