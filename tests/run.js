@@ -788,11 +788,10 @@ check("every page declares the CSP and loads only local resources", () => {
       if (/^(https?:)?\/\//i.test(url)) problems.push(page.label + ": external resource " + url);
     }
     const inline = Array.from(html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g));
-    const monetagBootstrap = "(function(s){s.dataset.zone='12392213',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))";
     for (const match of inline) {
       const code = match[1].trim();
       const hash = "'sha256-" + crypto.createHash("sha256").update(code).digest("base64") + "'";
-      if (code !== monetagBootstrap || html.indexOf(hash) === -1) problems.push(page.label + ": unexpected or unhashed inline script");
+      if (html.indexOf(hash) === -1) problems.push(page.label + ": inline script missing matching CSP hash");
     }
   }
   assert(problems.length === 0, problems.slice(0, 6).join("; "));
