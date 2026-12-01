@@ -585,6 +585,22 @@ function localize(html, locale, rel) {
       nodes.forEach(function (node) {
         if (!node || typeof node !== "object") return;
         if (node.inLanguage || (toolRoute && node["@type"] === "WebApplication")) node.inLanguage = locale;
+        if (categoryRoute && node["@type"] === "CollectionPage") {
+          const key = categoryRoute[1];
+          const category = (QT_LOCALES[locale].categories || {})[key];
+          const guide = (categoryGuideTranslations[locale] || {})[key];
+          if (category && guide) {
+            node.name = category.name;
+            node.description = category.blurb || guide[0];
+            node.url = urlFor(locale, rel);
+            if (node.mainEntity && Array.isArray(node.mainEntity.itemListElement)) {
+              node.mainEntity.itemListElement.forEach(function (item) {
+                if (!item || !item.identifier) return;
+                item.url = urlFor(locale, "tools/" + item.identifier + "/index.html");
+              });
+            }
+          }
+        }
         if (node["@type"] === "WebSite" && rel === "index.html") {
           node.description = l.homeDesc;
           node.url = urlFor(locale, rel);
