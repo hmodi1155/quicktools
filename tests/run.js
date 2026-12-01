@@ -292,6 +292,7 @@ check("home page includes useful internal links and CollectionPage schema", () =
   assert(html.includes('aria-label="Popular tools"'), "popular tools internal-link section is missing");
   assert(html.includes('href="categories/"'), "all-categories internal link is missing");
   assert(html.includes("home-seo-copy"), "homepage explanatory content is missing");
+  assert(html.includes('class="home-category-links"'), "homepage category links need a spaced, wrapping container");
   for (const id of ["word-counter", "json-formatter", "image-tool", "pdf-merge"]) {
     assert(html.includes('href="tools/' + id + '/"'), "missing popular tool link: " + id);
   }
