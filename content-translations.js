@@ -8,429 +8,429 @@ module.exports = {
   es: {
     "word-counter": {
       how: ["Pega o escribe el texto en el campo principal.","Consulta los recuentos de palabras, caracteres, frases y párrafos mientras escribes.","Revisa el tiempo estimado de lectura y copia las estadísticas cuando termines."],
-      who: "Pensada para quienes necesitan cuenta palabras, caracteres, frases y párrafos, y estima el tiempo de lectura.",
+      who: "Para redactores que deben cumplir un límite de palabras, estudiantes que revisan ensayos y personas que preparan discursos y necesitan estimar el tiempo de lectura.",
       ex: "Por ejemplo, puedes revisar un artículo antes de enviarlo y comprobar si respeta un límite de palabras o una duración de lectura aproximada.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Los tiempos de lectura y exposición son aproximados. La detección de frases depende de la puntuación; si el texto no tiene puntos, puede contarse como una sola frase.",
       faq: [["¿Cuenta los emojis como caracteres?","La longitud se cuenta según las unidades de código de JavaScript; por eso, un emoji formado por dos unidades puede contar como dos, aunque la mayoría de procesadores de texto lo muestran como un solo carácter."],["¿Se envía mi texto a un servidor?","No. El análisis se ejecuta en esta pestaña y el texto no se envía a ningún servidor."]]
     },
     "case-converter": {
       how: ["Escribe o pega el texto que quieres transformar.","Selecciona el estilo: mayúsculas, minúsculas, título, frase o una variante de programación.","Comprueba la vista previa y copia el texto convertido."],
-      who: "Pensada para quienes necesitan convierte texto a mayúsculas, minúsculas, formato de título, camelCase y otros estilos.",
+      who: "Para desarrolladores que convierten nombres a camelCase o snake_case, editores que ajustan titulares y quienes necesitan corregir el uso de mayúsculas.",
       ex: "Por ejemplo, transforma un encabezado a formato de título o convierte nombres de variables a camelCase antes de pegarlos en tu código.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "El formato de título pone en mayúscula cada palabra, incluso artículos cortos como «of» y «the». Los formatos de programación separan por espacios, puntuación y mayúsculas, por lo que pueden interpretar mal las siglas.",
       faq: [["¿Funciona con árabe u otros alfabetos no latinos?","Las mayúsculas y minúsculas solo existen en los alfabetos que las admiten. Los formatos de programación conservan letras de cualquier escritura, pero no realizan transliteración."]]
     },
     "text-diff": {
       how: ["Pega la versión original en el primer panel y la nueva en el segundo.","Ejecuta la comparación para identificar líneas añadidas, eliminadas o modificadas.","Revisa las diferencias resaltadas y copia el resultado si lo necesitas."],
-      who: "Pensada para quienes necesitan compara dos textos y resalta las diferencias entre ellos.",
+      who: "Para editores que comparan borradores, desarrolladores que revisan cambios de configuración y quienes necesitan detectar diferencias entre dos versiones de un documento.",
       ex: "Por ejemplo, compara dos versiones de un contrato o documento para localizar rápidamente las líneas que han cambiado.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "La comparación se realiza por líneas; si un párrafo se reorganiza en una sola línea, puede aparecer como un cambio grande. Cada texto admite aproximadamente 2.000 líneas para mantener ágil el navegador.",
       faq: [["¿Se envía la comparación a algún sitio?","No. El algoritmo de comparación se ejecuta localmente en JavaScript dentro de tu navegador."]]
     },
     "json-formatter": {
       how: ["Pega el objeto o arreglo JSON en el editor.","Elige dar formato, compactar o validar el contenido según tu objetivo.","Corrige los errores señalados y copia el JSON resultante."],
-      who: "Pensada para quienes necesitan da formato a datos JSON, valida su estructura y ayuda a localizar errores.",
+      who: "Para desarrolladores que depuran respuestas de API, analistas que revisan datos exportados y cualquiera que necesite ordenar un archivo JSON antes de compartirlo.",
       ex: "Por ejemplo, pega una respuesta de una API para indentarla y detectar una coma o una llave que falte.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Solo se admite JSON estándar. Los comentarios, las comas finales y las cadenas entre comillas simples no son válidos y se mostrarán como errores.",
       faq: [["¿El formato modifica los datos?","No. El formato solo cambia los espacios en blanco. Ordenar las claves cambia el orden de las propiedades del objeto; normalmente no importa, pero puede afectar a las firmas digitales."]]
     },
     "base64": {
       how: ["Introduce el texto que deseas codificar o pega la cadena Base64.","Selecciona codificar o decodificar según el sentido de la conversión.","Comprueba el resultado y cópialo; verifica especialmente los datos binarios o Unicode."],
-      who: "Pensada para quienes necesitan codifica y decodifica texto y datos en formato Base64.",
+      who: "Para desarrolladores que insertan datos en URL o URI de datos y para quienes necesitan decodificar cadenas Base64 de archivos de configuración o encabezados de correo.",
       ex: "Por ejemplo, codifica una cadena de texto para transportarla en un sistema que requiere Base64; no lo uses como método de cifrado.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Esta herramienta procesa texto. Para archivos binarios, utiliza el conversor de imágenes a Base64. Si la entrada no es Base64 válido, se rechaza en lugar de intentar adivinar el contenido.",
       faq: [["¿Base64 es cifrado?","No. Es una codificación reversible, no un secreto. Cualquier persona puede decodificarla."]]
     },
     "url-codec": {
       how: ["Pega la URL o el fragmento de texto que contiene caracteres especiales.","Elige codificar o decodificar componentes de URL.","Copia el resultado y comprueba que los parámetros y separadores se mantienen correctamente."],
-      who: "Pensada para quienes necesitan codifica y decodifica caracteres especiales en direcciones URL.",
+      who: "Para desarrolladores que crean cadenas de consulta, profesionales de marketing que corrigen enlaces de seguimiento y quienes reciben URL con caracteres codificados como %20 o %D8.",
       ex: "Por ejemplo, codifica un término de búsqueda que contiene espacios para usarlo correctamente en un parámetro de URL.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Al decodificar, el signo + se interpreta como espacio: es correcto para datos de formularios, pero no para todas las URL. Las secuencias porcentuales incorrectas generan un error en lugar de un resultado parcial.",
       faq: [["¿Cuál es la diferencia entre los dos modos?","El modo de componente escapa todos los caracteres reservados y es adecuado para un parámetro individual. El modo de URL completa conserva : / ? # & = para mantener la estructura del enlace."]]
     },
     "password-generator": {
       how: ["Elige la longitud y los tipos de caracteres que debe incluir la contraseña.","Genera una o varias contraseñas con las opciones seleccionadas.","Copia la contraseña elegida y guárdala en un gestor de contraseñas seguro."],
-      who: "Pensada para quienes necesitan crea contraseñas aleatorias y seguras localmente en tu navegador.",
+      who: "Para crear contraseñas nuevas para cuentas, generar credenciales de prueba y producir varias contraseñas robustas a la vez.",
       ex: "Por ejemplo, genera una contraseña larga y distinta para una cuenta nueva y guárdala en tu gestor de contraseñas.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Una contraseña robusta también debe guardarse de forma segura. Utiliza un gestor de contraseñas y no reutilices claves entre sitios. Las contraseñas se generan en memoria y no se guardan.",
       faq: [["¿Se utiliza Math.random?","No. El generador utiliza crypto.getRandomValues con muestreo por rechazo para que todos los caracteres tengan la misma probabilidad."],["¿Por qué se excluyen los caracteres parecidos?","Caracteres como I, l, 1, O y 0 se confunden fácilmente al leer una contraseña en voz alta o copiarla a mano."]]
     },
     "percentage-calculator": {
       how: ["Selecciona el tipo de cálculo: porcentaje de una cantidad, proporción o variación porcentual.","Introduce los valores solicitados en los campos numéricos.","Consulta el resultado y comprueba que el tipo de cálculo coincide con tu pregunta."],
-      who: "Pensada para quienes necesitan calcula porcentajes, aumentos, disminuciones y cambios porcentuales.",
+      who: "Para compradores que calculan descuentos, estudiantes que comprueban ejercicios y analistas que comparan cifras.",
       ex: "Por ejemplo, calcula cuánto representa un descuento del 15 % sobre un precio o qué porcentaje ha aumentado una cantidad.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Los porcentajes son exactos para los valores introducidos, pero los números muy grandes o pequeños se redondean al mostrarse. La calculadora no modela cambios compuestos durante varios periodos.",
       faq: [["¿Por qué se calcula el cambio porcentual usando el valor absoluto de A?","Así se conserva la dirección correcta del cambio cuando A es negativo, como ocurre con las pérdidas o los cambios de temperatura."]]
     },
     "age-calculator": {
       how: ["Introduce la fecha de nacimiento.","Selecciona la fecha de referencia si quieres calcular la edad en otro día.","Consulta la edad en años, meses y días y la fecha del próximo cumpleaños."],
-      who: "Pensada para quienes necesitan calcula la edad en años, meses y días, y consulta el próximo cumpleaños.",
+      who: "Para consultar la edad exacta en un formulario, seguir hitos de crecimiento de un niño o planificar un cumpleaños.",
       ex: "Por ejemplo, calcula la edad exacta en una fecha concreta para completar un formulario que solicita años, meses y días.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "La edad se calcula en UTC para evitar cambios por el horario de verano. Si el 29 de febrero no existe en el año correspondiente, el próximo cumpleaños se ajusta al último día válido del mes.",
       faq: [["¿Cuenta el propio día del nacimiento?","La edad exacta se calcula con años, meses y días completos; por eso, un bebé tiene 0 días el mismo día de su nacimiento."]]
     },
     "date-calculator": {
       how: ["Elige si quieres sumar o restar tiempo, o calcular la diferencia entre fechas.","Introduce la fecha inicial y los años, meses, semanas o días correspondientes.","Lee la fecha resultante o el intervalo calculado."],
-      who: "Pensada para quienes necesitan suma o resta días a una fecha y calcula la diferencia entre dos fechas.",
+      who: "Para planificar plazos de proyectos, comprobar periodos de visado y calcular qué fecha corresponde a un número determinado de días.",
       ex: "Por ejemplo, calcula la fecha que cae 45 días después de una fecha de inicio o el intervalo entre dos eventos.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Al sumar meses, la fecha se ajusta al último día válido: el 31 de enero más un mes da 28 o 29 de febrero, no 3 de marzo. Todos los cálculos utilizan fechas de calendario UTC.",
       faq: [["¿Se excluyen los fines de semana?","No en esta herramienta. Utiliza la calculadora de días laborables para contar de lunes a viernes."]]
     },
     "unit-converter": {
       how: ["Selecciona la categoría de unidades, como longitud, masa o temperatura.","Elige las unidades de origen y destino e introduce el valor.","Consulta la conversión y verifica las unidades antes de utilizar el resultado."],
-      who: "Pensada para quienes necesitan convierte unidades de longitud, masa, temperatura, área, volumen, velocidad y más.",
+      who: "Para cocineros que convierten tazas a mililitros, ingenieros que revisan presiones, viajeros que comparan millas y kilómetros y estudiantes.",
       ex: "Por ejemplo, convierte kilómetros a millas o grados Celsius a Fahrenheit antes de realizar una comparación.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Los factores utilizan definiciones internacionales. Los galones estadounidenses e imperiales son distintos, por lo que se especifica el tipo. Las conversiones de consumo de combustible son no lineales y se calculan por separado.",
       faq: [["¿Por qué 0 °C no equivale a 0 °F?","Las escalas de temperatura tienen puntos cero distintos, por lo que la conversión requiere fórmulas y no un único multiplicador."]]
     },
     "color-converter": {
       how: ["Introduce un color mediante su código o utiliza el selector de color.","Selecciona el formato de salida, por ejemplo HEX, RGB o HSL.","Copia el valor convertido y úsalo en tu diseño o proyecto."],
-      who: "Pensada para quienes necesitan convierte colores entre formatos HEX, RGB, HSL y otros sistemas.",
+      who: "Para diseñadores web que trasladan colores de marca entre herramientas, desarrolladores que escriben variables CSS y diseñadores de impresión que necesitan una aproximación CMYK.",
       ex: "Por ejemplo, convierte un color HEX a RGB para utilizarlo en una regla CSS o en un editor gráfico.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Los valores CMYK son una aproximación matemática, no una conversión con gestión de color. El resultado impreso depende de la máquina, la tinta y el papel.",
       faq: [["¿Admite transparencia?","El convertidor trabaja con colores HEX opacos de seis dígitos. No incluye canales alfa."]]
     },
     "image-tool": {
       how: ["Selecciona una imagen desde tu dispositivo.","Elige la operación: comprimir, cambiar tamaño o convertir el formato; ajusta las opciones disponibles.","Previsualiza el resultado y descarga la imagen procesada."],
-      who: "Pensada para quienes necesitan comprime imágenes, cambia sus dimensiones y conviértelas a formatos compatibles.",
+      who: "Para responsables de blogs que optimizan páginas, vendedores que preparan fotos de productos y quienes necesitan un JPG más ligero o una versión WebP de una captura.",
       ex: "Por ejemplo, reduce el tamaño de una fotografía para una página web y guarda una copia optimizada.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "PNG no pierde calidad, por lo que el control de calidad no se aplica. AVIF depende de la compatibilidad del navegador. Los GIF animados pierden la animación y solo se utiliza el primer fotograma.",
       faq: [["¿Se sube mi imagen a un servidor?","No. Tu navegador decodifica la imagen y la vuelve a dibujar en un lienzo Canvas de tu dispositivo."],["¿Por qué a veces no se alcanza el tamaño objetivo?","Si la imagen supera el tamaño indicado incluso con la calidad mínima, primero tendrás que reducir sus dimensiones. La herramienta te lo indicará."]]
     },
     "discount-calculator": {
       how: ["Introduce el precio original del producto o servicio.","Escribe el porcentaje de descuento aplicado.","Consulta el ahorro y el precio final después del descuento."],
-      who: "Pensada para quienes necesitan calcula el precio final y el ahorro después de aplicar un descuento.",
+      who: "Para comparar precios rebajados, comprobar descuentos en comercios y calcular descuentos para empleados.",
       ex: "Por ejemplo, calcula el precio de una compra después de aplicar un cupón del 20 %.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "La calculadora no acumula varios descuentos ni añade impuestos. Para obtener el importe final de compra, utiliza la calculadora de impuestos sobre ventas.",
       faq: [["¿Dos descuentos del 20 % equivalen a un 40 %?","No. Se aplican sucesivamente: 100 pasa a 80 y después a 64, lo que supone un descuento total del 36 %."]]
     },
     "sales-tax-calculator": {
       how: ["Introduce el precio antes de impuestos.","Escribe el porcentaje del impuesto sobre las ventas.","Consulta el importe del impuesto y el total; las tasas aplicables dependen de tu jurisdicción."],
-      who: "Pensada para quienes necesitan calcula el impuesto sobre las ventas y el precio total.",
+      who: "Para revisar recibos, preparar facturas como autónomo y separar el IVA de un total con impuestos incluidos.",
       ex: "Por ejemplo, estima el total de una compra al añadir una tasa de impuesto que tú mismo introduces.",
-      lim: "Las tasas de impuestos dependen del país, región, producto y fecha. Introduce la tasa correcta y confirma las obligaciones fiscales con una fuente oficial.",
+      lim: "Se aplica una única tasa fija. Los sistemas fiscales reales pueden incluir tipos reducidos, exenciones y reglas de redondeo que esta calculadora sencilla no contempla.",
       faq: [["¿Cómo puedo quitar el impuesto de un total?","Selecciona «El total incluye impuestos: extraerlos». La herramienta divide el total entre 1 + la tasa, en lugar de multiplicarlo."]]
     },
     "tip-calculator": {
       how: ["Introduce el importe de la cuenta.","Indica el porcentaje de propina y el número de personas que compartirán la cuenta.","Consulta la propina, el total y el importe aproximado por persona."],
-      who: "Pensada para quienes necesitan calcula la propina y divide la cuenta entre varias personas.",
+      who: "Para dividir la cuenta de un restaurante, calcular cargos por servicio durante un viaje o dejar propina a un repartidor.",
       ex: "Por ejemplo, divide una cuenta entre cuatro personas y calcula una propina del 10 % o del 15 %.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "La propina se calcula sobre el importe introducido, antes de cualquier impuesto o cargo de servicio que añadas por separado. Las costumbres varían según el país.",
       faq: [["¿Debo calcular la propina antes de impuestos?","Las costumbres varían. Muchas personas calculan la propina sobre el subtotal antes de impuestos; la calculadora utiliza el importe que introduzcas."]]
     },
     "loan-calculator": {
       how: ["Introduce el importe del préstamo, la tasa de interés y el plazo.","Selecciona la frecuencia de pago si la herramienta ofrece esa opción.","Consulta la cuota estimada y el coste total; contrasta las cifras con la oferta del prestamista."],
-      who: "Pensada para quienes necesitan estima las cuotas, los intereses y el coste total de un préstamo.",
+      who: "Para comparar hipotecas, revisar financiación de un vehículo y estimar el efecto de pagar cuotas adicionales.",
       ex: "Por ejemplo, compara cuotas estimadas para distintos plazos antes de revisar una oferta formal de préstamo.",
-      lim: "El resultado es una estimación matemática. Las comisiones, seguros, impuestos, tasas variables y condiciones del prestamista pueden cambiar el coste real.",
+      lim: "Se supone una tasa fija y pagos iguales, sin comisiones, seguros ni penalizaciones por amortización anticipada. Es una estimación, no una oferta de una entidad financiera.",
       faq: [["¿Cómo se calcula el pago mensual?","Se utiliza la fórmula estándar de amortización: P × r ÷ (1 − (1 + r)^−n), donde r es la tasa mensual y n el número de meses."]]
     },
     "compound-interest-calculator": {
       how: ["Introduce el capital inicial y la tasa de interés.","Indica la frecuencia de capitalización y el periodo de inversión o ahorro.","Añade las aportaciones periódicas si corresponde y revisa el crecimiento estimado."],
-      who: "Pensada para quienes necesitan calcula cómo pueden crecer los ahorros con interés compuesto.",
+      who: "Para proyectar el crecimiento de una cuenta de ahorro, explorar escenarios de inversión y aprender la diferencia entre interés simple y compuesto.",
       ex: "Por ejemplo, estima cómo podría crecer un ahorro inicial con aportaciones mensuales y una tasa hipotética.",
-      lim: "El cálculo supone una tasa y una frecuencia de capitalización determinadas. Los rendimientos reales pueden variar y no están garantizados.",
+      lim: "Se supone que el rendimiento permanece constante. Los mercados también pueden bajar; no se tienen en cuenta la inflación ni los impuestos. Es una proyección, no asesoramiento financiero.",
       faq: [["¿Cuándo se añaden los depósitos?","Se añaden al final de cada mes, después de calcular los intereses de ese mes."]]
     },
     "line-tools": {
       how: ["Pega el texto con una línea por elemento.","Selecciona la operación, como ordenar, eliminar duplicados o filtrar líneas.","Revisa las líneas procesadas y copia el resultado."],
-      who: "Pensada para quienes necesitan ordena, filtra y procesa líneas de texto.",
+      who: "Para desarrolladores que limpian listas de identificadores, profesionales de marketing que eliminan correos duplicados y quienes ordenan listas de compras o invitados.",
       ex: "Por ejemplo, ordena una lista alfabéticamente o elimina entradas repetidas de un conjunto de líneas.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Las operaciones se aplican una a una y sustituyen el contenido del cuadro de resultados. La entrada original se conserva para que puedas empezar de nuevo.",
       faq: [["¿Se pueden ignorar las mayúsculas al detectar duplicados?","Sí. Activa la opción para que «Apple» y «apple» se consideren la misma línea."]]
     },
     "text-cleaner": {
       how: ["Pega el texto que deseas limpiar.","Selecciona las reglas necesarias, como quitar espacios repetidos o líneas vacías.","Revisa el texto normalizado y copia la versión final."],
-      who: "Pensada para quienes necesitan elimina espacios sobrantes y limpia el formato del texto.",
+      who: "Para redactores que copian texto de PDF, desarrolladores que limpian registros y quienes corrigen saltos de línea o comillas tipográficas no deseados.",
       ex: "Por ejemplo, limpia texto copiado de un PDF que contiene saltos de línea y espacios duplicados.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "La unión de líneas es heurística y puede combinar líneas que debían permanecer separadas. Revisa el resultado antes de publicarlo.",
       faq: [["¿Eliminar HTML también quita los scripts?","Sí. Primero se eliminan los bloques script y style y, después, todas las etiquetas restantes."]]
     },
     "uuid-generator": {
       how: ["Selecciona la cantidad de identificadores que quieres crear, si está disponible.","Genera los UUID con el formato predeterminado.","Copia los identificadores y evita reutilizarlos cuando deban ser únicos."],
-      who: "Pensada para quienes necesitan genera identificadores únicos universales.",
+      who: "Para desarrolladores que preparan bases de datos, probadores que crean datos de prueba y quienes necesitan identificadores únicos sin usar un servidor.",
       ex: "Por ejemplo, genera identificadores para registros de prueba o elementos de una aplicación.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "UUID v4 es aleatorio, no secuencial, por lo que no es ideal como clave principal agrupada. Tampoco es un secreto y no debe utilizarse como token.",
       faq: [["¿Son valores UUID v4 reales?","Sí. Los bits de versión y variante se establecen según el estándar RFC 4122."]]
     },
     "hash-generator": {
       how: ["Introduce el texto que quieres resumir criptográficamente.","Selecciona el algoritmo de hash disponible.","Copia el valor generado; recuerda que un hash no cifra ni permite recuperar el texto original."],
-      who: "Pensada para quienes necesitan calcula hashes de texto con los algoritmos disponibles.",
+      who: "Para comprobar instaladores descargados, comparar versiones de archivos y verificar que un archivo no se haya dañado durante la transferencia.",
       ex: "Por ejemplo, calcula el hash de un texto de prueba para comparar si dos entradas producen el mismo resumen.",
-      lim: "Un hash no es cifrado y no se puede revertir para recuperar el texto. La seguridad depende del algoritmo y de su uso adecuado.",
+      lim: "SHA-1 se muestra por compatibilidad, pero ya no resiste colisiones y no debe utilizarse para firmas. Calcular el hash de un archivo requiere leerlo en memoria, por lo que los archivos muy grandes están limitados.",
       faq: [["¿Se puede revertir un hash?","No. El hash es un proceso unidireccional. Aun así, una contraseña corta o común puede adivinarse probando candidatos; por eso las contraseñas necesitan salt y una función hash lenta."],["¿Se sube el archivo?","No. El navegador lo lee localmente mediante la API File."]]
     },
     "csv-viewer": {
       how: ["Selecciona un archivo CSV de tu dispositivo.","Comprueba el delimitador y la codificación si los datos no aparecen en columnas correctas.","Revisa la tabla y utiliza la vista para localizar los registros que necesitas."],
-      who: "Pensada para quienes necesitan abre y consulta datos CSV en una tabla.",
+      who: "Para analistas que revisan una exportación antes de importarla, equipos de soporte que inspeccionan archivos CSV y quienes quieren consultar datos sin abrir una hoja de cálculo.",
       ex: "Por ejemplo, abre un archivo de exportación CSV y revisa sus columnas sin instalar una hoja de cálculo.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "El visor mantiene el archivo completo en memoria y muestra las primeras 500 filas coincidentes. Se rechazan archivos de más de 20 MB para proteger la pestaña.",
       faq: [["¿Admite comas dentro de campos entre comillas?","Sí. Los campos entre comillas dobles pueden contener el delimitador, saltos de línea y comillas escapadas."]]
     },
     "csv-json-converter": {
       how: ["Pega los datos o selecciona el archivo CSV o JSON de origen.","Elige la dirección de conversión y revisa el separador o la estructura de los campos.","Convierte el contenido y copia o descarga el resultado."],
-      who: "Pensada para quienes necesitan convierte datos entre los formatos CSV y JSON.",
+      who: "Para desarrolladores que importan datos de hojas de cálculo a una aplicación, analistas que convierten respuestas de API y quienes trasladan datos entre herramientas.",
       ex: "Por ejemplo, convierte una lista CSV de productos a JSON para utilizarla en una aplicación.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "La conversión de JSON a CSV espera una matriz plana de objetos. Los objetos anidados se escriben como texto JSON dentro de la celda. Las celdas que empiezan por =, +, - o @ llevan un apóstrofo para evitar la inyección de fórmulas en hojas de cálculo.",
       faq: [["¿Qué ocurre con los nombres de columna duplicados?","Se añade un sufijo como _2, _3 y así sucesivamente para no perder ningún dato."]]
     },
     "contrast-checker": {
       how: ["Introduce los colores de texto y fondo o selecciónalos visualmente.","Consulta la relación de contraste calculada.","Comprueba el resultado frente al nivel WCAG que necesitas; el contraste no garantiza por sí solo accesibilidad completa."],
-      who: "Pensada para quienes necesitan comprueba el contraste entre colores para mejorar la legibilidad.",
+      who: "Para diseñadores web que revisan la accesibilidad, desarrolladores que comprueban sistemas de diseño y autores que quieren mantener el texto legible.",
       ex: "Por ejemplo, comprueba si el texto gris sobre un fondo blanco tiene suficiente contraste para facilitar la lectura.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "El contraste WCAG es solo una parte de la accesibilidad. También importan el tamaño y el grosor de fuente, el daltonismo y el movimiento. El botón de corrección solo ajusta la luminosidad.",
       faq: [["¿Qué significan AA y AAA?","Son niveles de conformidad de WCAG. AA exige una relación de contraste de 4,5:1 para texto normal y 3:1 para texto grande; AAA eleva los valores a 7:1 y 4,5:1."]]
     },
     "palette-generator": {
       how: ["Elige un color inicial o introduce un código HEX.","Selecciona el tipo de armonía o generación de paleta.","Revisa los colores y copia los códigos para utilizarlos en tu diseño."],
-      who: "Pensada para quienes necesitan crea paletas de colores para tus proyectos.",
+      who: "Para diseñadores que crean una paleta de marca, desarrolladores que personalizan interfaces y estudiantes que aprenden teoría del color.",
       ex: "Por ejemplo, crea una paleta complementaria para mantener colores coherentes en una página web.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Las armonías se generan desplazando el tono en HSL y manteniendo la saturación y la luminosidad. Son un punto de partida, no una paleta accesible terminada; comprueba el contraste antes de usarla en texto.",
       faq: [["¿Puedo exportar la paleta?","Sí. Puedes copiar la lista HEX o un bloque CSS con propiedades personalizadas dentro de :root."]]
     },
     "stopwatch-timer": {
       how: ["Selecciona el modo cronómetro o temporizador.","Inicia, pausa o reinicia el contador según necesites.","Utiliza el tiempo mostrado como referencia; mantén la pestaña activa para una medición más fiable."],
-      who: "Pensada para quienes necesitan mide el tiempo transcurrido o configura una cuenta atrás.",
+      who: "Para medir entrenamientos, tiempos de cocina, presentaciones o sesiones de trabajo concentrado.",
       ex: "Por ejemplo, mide una tarea con el cronómetro o establece una cuenta atrás para una sesión de estudio.",
-      lim: "La precisión depende del navegador y del dispositivo; una pestaña suspendida o el ahorro de energía pueden afectar a la actualización visual.",
+      lim: "Los temporizadores funcionan en la página y el navegador puede ralentizarlos en una pestaña en segundo plano. El tiempo mostrado se corrige al volver a la pestaña. El sonido requiere que el navegador permita audio.",
       faq: [["¿El temporizador sigue funcionando si cambio de pestaña?","Sí. La cuenta atrás utiliza el reloj del sistema, por lo que sigue siendo precisa aunque el navegador reduzca la frecuencia de actualización en segundo plano."]]
     },
     "checklist": {
       how: ["Añade cada tarea como un elemento de la lista.","Marca las tareas a medida que las completes y reorganiza la lista si es necesario.","Revisa el progreso; las tareas pueden permanecer guardadas localmente en este navegador."],
-      who: "Pensada para quienes necesitan crea una lista de tareas y marca los elementos completados.",
+      who: "Para organizar viajes, compras, mudanzas o rutinas diarias sin instalar una aplicación.",
       ex: "Por ejemplo, crea una lista de pasos para preparar un viaje y marca cada tarea cuando esté terminada.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "La lista se guarda únicamente en este navegador. Si borras los datos del sitio, utilizas el modo privado o cambias de dispositivo, se perderá salvo que exportes una copia.",
       faq: [["¿Se sincroniza la lista de tareas?","No. No hay cuenta ni servidor de sincronización; los datos permanecen en el almacenamiento local de este dispositivo."]]
     },
     "time-zone-converter": {
       how: ["Selecciona la zona horaria de origen.","Elige la zona de destino e introduce la hora o fecha que deseas comparar.","Consulta la hora equivalente y ten en cuenta los cambios estacionales de horario."],
-      who: "Pensada para quienes necesitan compara y convierte horas entre distintas zonas horarias.",
+      who: "Para equipos remotos que programan reuniones, viajeros que comprueban llegadas y familias que se comunican desde distintos países.",
       ex: "Por ejemplo, encuentra la hora equivalente en Madrid cuando programas una reunión desde otra zona horaria.",
-      lim: "Las reglas de horario de verano y los cambios normativos pueden afectar a las equivalencias; verifica reuniones importantes con el calendario correspondiente.",
+      lim: "Utiliza la base de zonas horarias IANA integrada en el navegador. Los cambios de reglas muy antiguos o recientes pueden diferir de la base oficial. Algunas horas dentro del cambio al horario de verano pueden ser ambiguas.",
       faq: [["¿Por qué cambia la diferencia horaria según la fecha?","El horario de verano adelanta o retrasa los relojes durante parte del año, y las reglas varían según el país."]]
     },
     "image-crop-rotate": {
       how: ["Carga la imagen que quieres editar.","Ajusta el área de recorte y el ángulo de giro.","Previsualiza el encuadre y descarga la imagen modificada."],
-      who: "Pensada para quienes necesitan recorta y gira imágenes directamente en el navegador.",
+      who: "Para preparar fotos de perfil, recortar bordes de documentos escaneados o corregir imágenes tomadas de lado.",
       ex: "Por ejemplo, recorta una fotografía para ajustarla a una miniatura y corrige su orientación.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "El área de recorte se introduce con valores numéricos, no arrastrando el ratón. La animación GIF no se conserva y el resultado es una imagen fija PNG o JPG.",
       faq: [["¿Rotar la imagen reduce la calidad?","La rotación en pasos de 90 grados no pierde píxeles. Sin embargo, guardar como JPG vuelve a comprimir la imagen y puede introducir una pequeña pérdida de calidad."]]
     },
     "image-watermark": {
       how: ["Selecciona la imagen a la que quieres añadir una marca de agua.","Escribe el texto y ajusta su posición, tamaño, opacidad y estilo.","Previsualiza la imagen y descarga la versión con marca de agua."],
-      who: "Pensada para quienes necesitan añade una marca de agua de texto a tus imágenes.",
+      who: "Para fotógrafos que marcan pruebas, vendedores que protegen imágenes de productos y quienes añaden un aviso de derechos antes de compartir una foto.",
       ex: "Por ejemplo, añade el nombre de tu marca a una imagen antes de publicarla en tu sitio.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "La marca de agua dificulta la copia casual, pero no la impide. El resultado siempre es PNG, que puede ocupar mucho más que el JPEG original.",
       faq: [["¿Puedo repetir la marca de agua por toda la imagen?","Sí. Activa «Repetir por toda la imagen» para distribuir el texto con el ángulo elegido."]]
     },
     "pdf-merge": {
       how: ["Selecciona los archivos PDF que quieres combinar.","Comprueba el orden de los documentos antes de unirlos.","Genera el PDF combinado y descarga el archivo resultante."],
-      who: "Pensada para quienes necesitan combina varios archivos PDF en un único documento.",
+      who: "Para reunir páginas escaneadas, facturas, contratos o documentos de solicitud en un solo archivo.",
       ex: "Por ejemplo, combina varias facturas PDF en un solo archivo para archivarlas juntas.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "No se pueden leer PDF cifrados o protegidos con contraseña. Es posible que los campos de formulario y los marcadores no se conserven. Los archivos muy grandes están limitados para mantener el navegador ágil.",
       faq: [["¿Se suben mis PDF a un servidor?","No. El motor PDF está incluido en el sitio y se ejecuta en tu navegador."]]
     },
     "pdf-extract-pages": {
       how: ["Selecciona el documento PDF de origen.","Indica los números o intervalos de páginas que deseas extraer.","Genera el nuevo PDF y comprueba que contiene las páginas correctas."],
-      who: "Pensada para quienes necesitan extrae las páginas seleccionadas de un documento PDF.",
+      who: "Para extraer un capítulo de un informe, una página de un escaneo o dividir un PDF grande en archivos más pequeños para enviarlos por correo.",
       ex: "Por ejemplo, extrae las páginas 2 a 5 de un informe sin modificar el documento original.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "El texto sigue siendo seleccionable porque se copian las páginas en lugar de convertirlas en imágenes. Se rechazan los archivos cifrados y la división permite crear como máximo 50 partes cada vez.",
       faq: [["¿Puedo reordenar las páginas?","Esta herramienta conserva el orden que indiques. Para reorganizarlas, extrae las páginas en el orden deseado o combina los archivos después."]]
     },
     "images-to-pdf": {
       how: ["Selecciona las imágenes que quieres incluir en el documento.","Organiza el orden y ajusta las opciones de página disponibles.","Crea el PDF y abre el archivo descargado para comprobar el resultado."],
-      who: "Pensada para quienes necesitan combina imágenes en un documento PDF.",
+      who: "Para convertir fotos de documentos tomadas con el móvil en un PDF, preparar un portafolio o enviar recibos escaneados.",
       ex: "Por ejemplo, reúne varias fotografías escaneadas en un único PDF para compartirlas o archivarlas.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Cada imagen se convierte en una página. Las imágenes que no sean JPEG o PNG se vuelven a codificar como JPEG, lo que puede suavizar el texto pequeño. Cada archivo está limitado a 50 MB.",
       faq: [["¿Se estirarán las imágenes?","No. Se ajustan al tamaño de la página manteniendo su relación de aspecto."]]
     },
     "lorem-ipsum-generator": {
       how: ["Indica cuántos párrafos, frases o palabras necesitas.","Selecciona el formato o la cantidad disponible.","Genera y copia el texto de relleno para tu maqueta o prototipo."],
-      who: "Pensada para quienes necesitan genera texto de relleno para diseños y maquetas.",
+      who: "Para diseñadores que rellenan maquetas, desarrolladores que prueban tipografías y redactores que necesitan texto provisional antes del contenido definitivo.",
       ex: "Por ejemplo, crea párrafos de relleno para probar el diseño de una página antes de recibir el texto definitivo.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "El texto es relleno en latín y no tiene significado. No es una traducción y nunca debe publicarse como contenido real.",
       faq: [["¿Puedo obtener HTML?","Sí. Activa «Envolver los párrafos con etiquetas <p>» antes de generar el texto."]]
     },
     "slug-generator": {
       how: ["Introduce el título o texto que quieres convertir.","Revisa cómo se eliminan acentos, espacios y caracteres no compatibles.","Copia el slug y úsalo en la dirección de la página o publicación."],
-      who: "Pensada para quienes necesitan convierte títulos en direcciones URL legibles.",
+      who: "Para autores de blogs y usuarios de CMS que crean URL limpias, desarrolladores que construyen rutas y especialistas SEO que ordenan enlaces permanentes.",
       ex: "Por ejemplo, convierte «Guía práctica de fotografía» en un slug legible para la URL de un artículo.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "El slug se genera a partir del texto que proporcionas; la herramienta no puede comprobar si ya existe en tu sitio. Se conservan los alfabetos no latinos salvo que actives la opción de solo ASCII.",
       faq: [["¿Debo eliminar las palabras vacías?","Los slugs cortos son más fáciles de leer, pero eliminar palabras puede hacer que una URL resulte ambigua. Prueba ambas opciones y conserva la más clara."]]
     },
     "find-replace": {
       how: ["Pega el texto en el que quieres realizar cambios.","Introduce el término que deseas buscar y el texto de reemplazo.","Revisa las coincidencias y el resultado antes de copiarlo."],
-      who: "Pensada para quienes necesitan busca palabras o frases y reemplázalas en el texto.",
+      who: "Para reemplazar términos en un artículo, editar archivos de configuración y corregir errores tipográficos repetidos.",
       ex: "Por ejemplo, cambia el nombre de un producto en un texto largo sin editar cada aparición manualmente.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Las expresiones regulares utilizan la sintaxis de JavaScript. Un patrón problemático puede tardar mucho con textos enormes, así que conviene mantenerlos sencillos.",
       faq: [["¿Puedo utilizar grupos de captura?","Sí. En el modo de expresiones regulares, $1, $2 y los siguientes hacen referencia a los grupos capturados en el texto de reemplazo."]]
     },
     "markdown-preview": {
       how: ["Escribe o pega el contenido Markdown en el editor.","Añade títulos, listas, enlaces o bloques de código con la sintaxis Markdown.","Revisa la vista previa y copia el contenido fuente o el resultado según necesites."],
-      who: "Pensada para quienes necesitan escribe Markdown y visualiza el resultado formateado.",
+      who: "Para desarrolladores que redactan un README, blogueros que preparan una publicación y estudiantes que toman apuntes en Markdown.",
       ex: "Por ejemplo, redacta un README con títulos y listas y comprueba cómo se verá al publicarlo.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Admite un subconjunto práctico de Markdown. No se muestran tablas, notas al pie, listas de tareas ni HTML sin procesar; el HTML se muestra como texto por seguridad.",
       faq: [["¿Se sanea el HTML?","Sí. El código fuente se escapa antes de formatearlo y los enlaces se limitan a http, https, mailto y URL relativas."]]
     },
     "word-frequency": {
       how: ["Pega el texto que quieres analizar.","Ejecuta el recuento y revisa la lista de términos ordenados por frecuencia.","Utiliza los resultados para detectar repeticiones; las palabras comunes pueden influir en el orden."],
-      who: "Pensada para quienes necesitan cuenta la frecuencia de las palabras en un texto.",
+      who: "Para redactores que detectan palabras repetidas, especialistas SEO que revisan la distribución de términos y estudiantes que analizan textos.",
       ex: "Por ejemplo, analiza un borrador para detectar términos que se repiten con demasiada frecuencia.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Las palabras se detectan con un patrón compatible con Unicode y se convierten a minúsculas, por lo que «Run» y «run» se cuentan juntas. No se aplica lematización: «run» y «running» siguen siendo distintas.",
       faq: [["¿Qué se considera una palabra?","Una secuencia de letras o dígitos que puede contener un apóstrofo o un guion."]]
     },
     "regex-tester": {
       how: ["Introduce la expresión regular y selecciona sus modificadores.","Escribe el texto de prueba en el campo correspondiente.","Revisa las coincidencias resaltadas y ajusta el patrón hasta obtener el resultado esperado."],
-      who: "Pensada para quienes necesitan prueba expresiones regulares con texto de ejemplo.",
+      who: "Para desarrolladores que escriben reglas de validación, analistas que extraen datos de registros y personas que aprenden expresiones regulares.",
       ex: "Por ejemplo, prueba un patrón para localizar direcciones de correo dentro de un conjunto de texto ficticio.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Utiliza el motor de expresiones regulares de JavaScript, que difiere de PCRE y Python en algunas construcciones. La búsqueda se detiene tras 2.000 resultados para mantener la página ágil.",
       faq: [["¿Por qué la opción g está siempre activada?","El comprobador necesita una búsqueda global para resaltar todas las coincidencias. Tu patrón sigue funcionando del mismo modo."]]
     },
     "jwt-decoder": {
       how: ["Pega el token JWT completo en el campo de entrada.","Examina las secciones de encabezado y carga útil decodificadas.","No compartas tokens activos: decodificar un JWT no verifica su firma ni demuestra que sea auténtico."],
-      who: "Pensada para quienes necesitan decodifica y muestra el contenido de tokens JWT.",
+      who: "Para desarrolladores que depuran autenticación, equipos de soporte que leen las declaraciones de un token y revisores de seguridad que comprueban fechas de expiración.",
       ex: "Por ejemplo, inspecciona las declaraciones de un token de prueba; la herramienta no valida su firma.",
-      lim: "La decodificación solo muestra el contenido codificado del token. No verifica la firma, la identidad del emisor, la caducidad ni la validez del token.",
+      lim: "Decodificar no equivale a verificar. Esta herramienta no comprueba la firma, el emisor ni la audiencia, y no puede confirmar que un token sea auténtico. No pegues tokens de producción en ningún sitio web.",
       faq: [["¿Puede verificar una firma?","No. La verificación requiere la clave pública o el secreto del emisor, que nunca debe pegarse en una página web."]]
     },
     "html-entities": {
       how: ["Pega el texto o el fragmento HTML que quieres convertir.","Selecciona codificar caracteres especiales o decodificar entidades HTML.","Copia el resultado y comprueba cómo se mostrará en el contexto donde lo utilizarás."],
-      who: "Pensada para quienes necesitan convierte caracteres especiales a entidades HTML y viceversa.",
+      who: "Para desarrolladores que escapan entradas de usuario, redactores que corrigen caracteres especiales en un CMS y quienes necesitan representar un carácter como entidad HTML.",
       ex: "Por ejemplo, convierte el signo «&» en su entidad HTML para insertarlo de forma segura en un fragmento.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "La decodificación reconoce las entidades con nombre más comunes y todas las entidades numéricas. Las entidades menos habituales se dejan sin cambios en lugar de adivinarlas.",
       faq: [["¿La codificación protege el texto frente a XSS?","Hace que el texto sea seguro en un contexto de texto HTML. Los atributos, JavaScript y las URL requieren sus propias reglas de escape."]]
     },
     "timestamp-converter": {
       how: ["Introduce la marca de tiempo Unix en segundos o milisegundos, según corresponda.","Selecciona la conversión a fecha legible o el proceso inverso.","Comprueba la zona horaria indicada y copia el valor convertido."],
-      who: "Pensada para quienes necesitan convierte marcas de tiempo Unix a fechas y horas.",
+      who: "Para desarrolladores que leen respuestas de API, equipos de soporte que comprueban cuándo se creó un registro y quienes convierten valores epoch manualmente.",
       ex: "Por ejemplo, convierte una marca de tiempo Unix de un registro técnico en una fecha legible.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Los números ambiguos se interpretan por su magnitud: 10 dígitos como segundos y 13 como milisegundos. Las zonas horarias proceden del navegador, por lo que los valores locales dependen de la configuración del dispositivo.",
       faq: [["¿Qué es una marca de tiempo Unix?","Es el número de segundos transcurridos desde el 1 de enero de 1970 a las 00:00 UTC, sin contar los segundos intercalares."]]
     },
     "url-parser": {
       how: ["Pega la dirección URL completa en el campo de análisis.","Examina el protocolo, dominio, ruta, parámetros y fragmento identificados.","Copia el componente que necesitas y evita incluir credenciales privadas en una URL."],
-      who: "Pensada para quienes necesitan desglosa una dirección URL en sus componentes.",
+      who: "Para desarrolladores que depuran redirecciones, profesionales de marketing que revisan parámetros de seguimiento y quienes comprueban el destino real de un enlace.",
       ex: "Por ejemplo, separa el dominio, la ruta y los parámetros de una URL para depurar un enlace.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Utiliza el analizador URL del navegador, que normaliza algunos valores, como convertir el host a minúsculas. No sigue redirecciones ni descarga la página.",
       faq: [["¿Qué ocurre si omito https://?","La herramienta supone que se utiliza https:// y te indica que lo ha añadido."]]
     },
     "number-base-converter": {
       how: ["Introduce el número que deseas convertir.","Selecciona la base de origen y la base de destino.","Consulta el resultado y comprueba que el número de entrada sea válido para la base seleccionada."],
-      who: "Pensada para quienes necesitan convierte números entre bases binarias, octales, decimales y hexadecimales.",
+      who: "Para desarrolladores que trabajan con máscaras de bits, estudiantes que aprenden sistemas numéricos y quienes decodifican valores hexadecimales.",
       ex: "Por ejemplo, convierte el número decimal 255 a hexadecimal para trabajar con valores técnicos.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Solo admite números enteros. No admite fracciones ni bases negativas. Los valores muy largos se procesan con BigInt para no perder dígitos.",
       faq: [["¿Para qué sirve la base 36?","Permite representar números grandes mediante cadenas alfanuméricas cortas, algo útil para identificadores breves."]]
     },
     "qr-code-generator": {
       how: ["Introduce el enlace, texto o dato que quieres incluir en el código QR.","Ajusta el tamaño y las opciones visuales disponibles.","Genera el código y escanéalo con un dispositivo antes de compartirlo o imprimirlo."],
-      who: "Pensada para quienes necesitan crea códigos QR para texto o enlaces y descarga el resultado.",
+      who: "Para restaurantes que enlazan sus menús, organizadores de eventos que comparten formularios y quienes imprimen enlaces en carteles.",
       ex: "Por ejemplo, crea un código QR para abrir la dirección de tu página desde la cámara de un móvil.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "El contenido largo genera códigos más densos y difíciles de escanear desde lejos. Prueba siempre el código impreso con un teléfono real. El sitio no registra los escaneos.",
       faq: [["¿Para qué sirve la corrección de errores?","Un nivel más alto permite que el código QR resista más daños o manchas, pero reduce la cantidad de datos que puede almacenar. El nivel medio (15 %) es un buen valor predeterminado."],["¿Se envía el contenido a un servidor?","No. El codificador está incluido en el sitio y funciona localmente en tu navegador."]]
     },
     "bmi-calculator": {
       how: ["Introduce tu altura y peso en las unidades indicadas.","Comprueba que las unidades seleccionadas sean correctas.","Consulta el índice calculado; es una medida orientativa y no un diagnóstico médico."],
-      who: "Pensada para quienes necesitan calcula el índice de masa corporal a partir de la altura y el peso.",
+      who: "Para adultos que desean una referencia rápida y quienes quieren consultar el intervalo de peso orientativo según su estatura.",
       ex: "Por ejemplo, calcula el IMC a partir de la altura y el peso como referencia general, no como diagnóstico.",
-      lim: "El IMC es una medida de cribado general y no distingue entre masa muscular y grasa ni sustituye una evaluación sanitaria individual.",
+      lim: "El IMC no distingue entre músculo y grasa y no es válido para niños, embarazo ni algunos grupos étnicos. Es una herramienta de cribado, no un diagnóstico.",
       faq: [["¿Es preciso el IMC para deportistas?","No siempre. El músculo es más denso que la grasa, por lo que una persona musculosa puede tener un IMC alto y poca grasa corporal."]]
     },
     "statistics-calculator": {
       how: ["Introduce los valores numéricos separados según las instrucciones.","Ejecuta el cálculo estadístico.","Consulta medidas como media, mediana y dispersión cuando estén disponibles; revisa los datos atípicos."],
-      who: "Pensada para quienes necesitan calcula la media, la mediana, la moda y otras estadísticas.",
+      who: "Para estudiantes que revisan ejercicios, analistas que resumen conjuntos de datos pequeños y quienes comparan dos grupos de mediciones.",
       ex: "Por ejemplo, calcula la media y la mediana de una lista de resultados para resumir un conjunto de datos.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Trata los números como una muestra de forma predeterminada y muestra tanto la varianza muestral como la poblacional. No realiza pruebas de hipótesis ni admite datos ponderados.",
       faq: [["¿Qué desviación estándar debo utilizar?","Utiliza la versión muestral cuando tus datos sean una muestra de una población mayor, y la versión poblacional cuando incluyan toda la población."]]
     },
     "fraction-calculator": {
       how: ["Introduce el numerador y denominador de cada fracción.","Selecciona la operación matemática que deseas realizar.","Consulta el resultado simplificado y comprueba que ningún denominador sea cero."],
-      who: "Pensada para quienes necesitan realiza operaciones matemáticas con fracciones.",
+      who: "Para estudiantes que comprueban ejercicios de fracciones, cocineros que ajustan recetas y quienes trabajan con medidas en pulgadas.",
       ex: "Por ejemplo, suma 1/2 y 1/4 y revisa el resultado simplificado.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Solo admite numeradores y denominadores enteros. Permite fracciones negativas, pero los números mixtos deben introducirse como fracciones impropias: 1 1/2 se escribe 3/2.",
       faq: [["¿Cómo se simplifica el resultado?","El numerador y el denominador se dividen por su máximo común divisor; por eso, 6/8 se convierte en 3/4."]]
     },
     "random-number-generator": {
       how: ["Indica el valor mínimo y máximo del intervalo.","Selecciona cuántos números quieres generar y las opciones disponibles.","Genera los valores y vuelve a intentarlo si necesitas una nueva selección."],
-      who: "Pensada para quienes necesitan genera números aleatorios dentro del intervalo elegido.",
+      who: "Para docentes que eligen estudiantes, organizadores de sorteos y desarrolladores que generan datos de prueba.",
       ex: "Por ejemplo, genera un número entre 1 y 100 para una prueba o una selección informal.",
-      lim: "La herramienta está pensada para usos generales y pruebas, no para sorteos regulados, criptografía ni decisiones de alto riesgo.",
+      lim: "La aleatoriedad procede del generador criptográfico del navegador, pero un sorteo en línea no puede ser auditado por terceros. Para una lotería regulada, utiliza un procedimiento certificado.",
       faq: [["¿Puedo generar decimales?","No. El generador produce números enteros; utiliza la calculadora científica para obtener valores decimales."]]
     },
     "scientific-calculator": {
       how: ["Introduce la operación con los botones o el teclado compatible.","Utiliza las funciones científicas y paréntesis según la expresión.","Revisa el resultado y comprueba el modo angular cuando uses funciones trigonométricas."],
-      who: "Pensada para quienes necesitan realiza operaciones matemáticas y funciones científicas.",
+      who: "Para estudiantes que calculan trigonometría o logaritmos, ingenieros que realizan operaciones rápidas y desarrolladores que prueban fórmulas.",
       ex: "Por ejemplo, calcula potencias, raíces o funciones trigonométricas y revisa el modo angular.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Utiliza coma flotante de doble precisión, por lo que los valores extremadamente grandes o pequeños pierden precisión. Los factoriales superiores a 170 desbordan el rango. El analizador acepta un solo argumento por función.",
       faq: [["¿Se utiliza eval?","No. Un analizador pequeño lee la expresión y la calcula mediante reglas explícitas, por lo que el texto pegado no puede ejecutar código."],["¿Cómo funcionan los porcentajes?","Un signo % al final divide el número entre 100; por tanto, 50 % equivale a 0,5."]]
     },
     "days-until": {
       how: ["Selecciona la fecha futura que quieres alcanzar.","Comprueba la fecha de referencia utilizada por la calculadora.","Consulta los días restantes y ten en cuenta si el cálculo incluye o excluye el día actual."],
-      who: "Pensada para quienes necesitan calcula cuántos días faltan para una fecha determinada.",
+      who: "Para contar los días que faltan para unas vacaciones, una fecha límite, una boda o el lanzamiento de un producto.",
       ex: "Por ejemplo, consulta cuántos días faltan para una fecha de entrega o un evento.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "La cuenta atrás utiliza el reloj del dispositivo. Si cambias la hora del sistema, el resultado también cambia. El momento objetivo es la medianoche al inicio de la fecha elegida en tu zona horaria local.",
       faq: [["¿Incluye el día de hoy?","La cuenta atrás mide el tiempo exacto restante, por lo que hoy solo cuenta por las horas que quedan hasta la medianoche."]]
     },
     "business-days": {
       how: ["Introduce la fecha inicial y la fecha final del periodo.","Selecciona los días de la semana que cuentan como laborables, si la opción está disponible.","Consulta el total; los festivos locales solo se descuentan si se incluyen expresamente."],
-      who: "Pensada para quienes necesitan cuenta los días laborables entre dos fechas.",
+      who: "Para responsables de proyectos que estiman plazos de entrega, equipos de RR. HH. que calculan preavisos y autónomos que planifican alrededor de festivos.",
       ex: "Por ejemplo, calcula los días laborables entre dos fechas para estimar un plazo administrativo.",
-      lim: "Los festivos nacionales, regionales y locales no se descuentan automáticamente salvo que la herramienta indique lo contrario.",
+      lim: "Supone una semana laboral de lunes a viernes. No conoce los festivos de tu país, por lo que debes añadirlos manualmente.",
       faq: [["¿Se excluyen dos veces los festivos que caen en fin de semana?","No. Los festivos que coinciden con un fin de semana ya se excluyen como días de fin de semana y no se cuentan dos veces."]]
     },
     "gradient-generator": {
       how: ["Selecciona dos o más colores para el degradado.","Ajusta la dirección y el tipo de transición.","Previsualiza el resultado y copia la regla CSS generada."],
-      who: "Pensada para quienes necesitan crea degradados de color y copia el código CSS.",
+      who: "Para diseñadores web que crean secciones principales, desarrolladores que prueban temas y quienes necesitan un degradado sin abrir un programa de diseño.",
       ex: "Por ejemplo, crea un degradado de dos colores y copia el CSS para el fondo de una sección.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Genera degradados CSS estándar. Es posible que los navegadores antiguos no admitan degradados cónicos, y los degradados con muchos colores pueden mostrar bandas en pantallas de 8 bits.",
       faq: [["¿Puedo añadir más colores?","Sí, hasta cinco puntos de color. Arrastra el control de posición para decidir dónde aparece cada color."]]
     },
     "box-shadow-generator": {
       how: ["Ajusta los desplazamientos horizontal y vertical, el desenfoque y la expansión.","Elige el color, la opacidad y si la sombra es interior o exterior.","Previsualiza la sombra y copia el código CSS para tu hoja de estilos."],
-      who: "Pensada para quienes necesitan diseña sombras de cajas y copia el código CSS.",
+      who: "Para desarrolladores front-end que reproducen un diseño, diseñadores que exploran niveles de profundidad y quienes aprenden a utilizar sombras CSS.",
       ex: "Por ejemplo, diseña una sombra suave para una tarjeta y copia la declaración CSS resultante.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Genera una sola capa de sombra. Los diseños complejos pueden necesitar varias sombras separadas por comas, que puedes combinar manualmente.",
       faq: [["¿Qué hace la expansión Spread?","Aumenta o reduce la sombra antes del desenfoque. Un valor negativo mantiene la sombra más recogida bajo el elemento."]]
     },
     "image-filters": {
       how: ["Selecciona la imagen que quieres modificar.","Prueba los filtros y ajusta su intensidad cuando la herramienta lo permita.","Compara la vista previa con el original y descarga la imagen editada."],
-      who: "Pensada para quienes necesitan aplica filtros visuales a tus imágenes.",
+      who: "Para ajustar fotos rápidamente, probar filtros CSS o aclarar imágenes de productos antes de publicarlas.",
       ex: "Por ejemplo, aplica un filtro en escala de grises o ajusta el aspecto de una imagen antes de descargarla.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Utiliza la API de filtros de Canvas, compatible con las versiones actuales de Chrome, Edge, Firefox y Safari. Las imágenes muy grandes pueden tardar en volver a dibujarse.",
       faq: [["¿Modifica el archivo original?","No. El archivo original solo se lee; la descarga es una nueva imagen PNG."]]
     },
     "image-to-base64": {
       how: ["Selecciona una imagen desde tu dispositivo.","Espera a que el navegador convierta sus datos a Base64.","Copia la cadena generada; ten en cuenta que puede ser mucho más grande que el archivo original."],
-      who: "Pensada para quienes necesitan convierte una imagen en una cadena de datos Base64.",
+      who: "Para desarrolladores que insertan iconos pequeños en CSS, diseñadores de correo que incrustan logotipos y quienes decodifican URI de datos de una hoja de estilos.",
       ex: "Por ejemplo, convierte un pequeño icono a Base64 para incluirlo en un prototipo que admita URI de datos.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "Base64 ocupa aproximadamente un 33 % más que el archivo binario y no se puede almacenar en caché por separado; por eso conviene para iconos pequeños, no para fotografías. La entrada está limitada a 10 MB.",
       faq: [["¿Cuándo debería utilizar un Data URI?","Para recursos pequeños que cambian pocas veces, como iconos o un logotipo en un correo electrónico. Para archivos grandes, utiliza un archivo normal."]]
     },
     "pdf-rotate": {
       how: ["Selecciona el archivo PDF que quieres modificar.","Indica las páginas y el ángulo de giro que deseas aplicar.","Guarda el nuevo PDF y comprueba la orientación de las páginas."],
-      who: "Pensada para quienes necesitan gira las páginas de un documento PDF y guarda el resultado.",
+      who: "Para corregir escaneos girados, preparar documentos para imprimir y digitalizar formularios en una oficina.",
       ex: "Por ejemplo, gira una página escaneada que aparece de lado y guarda una copia corregida.",
-      lim: "La herramienta procesa los datos según las opciones disponibles en el navegador. Comprueba los valores de entrada, las unidades y el resultado antes de utilizarlo en un trabajo importante; no sustituye la validación de una fuente o profesional cuando sea necesaria.",
+      lim: "La herramienta gira la visualización de la página, no el contenido subyacente, tal como esperan los lectores de PDF. Se rechazan los archivos cifrados.",
       faq: [["¿Puedo girar solo una página?","Sí. Introduce el número de página en el campo correspondiente, por ejemplo, 4."]]
     },
     "password-strength": {
       how: ["Introduce una contraseña de ejemplo que no utilices en ninguna cuenta real.","Consulta la estimación y las recomendaciones que muestra el comprobador.","Crea una contraseña única y guárdala en un gestor; no compartas contraseñas reales."],
-      who: "Pensada para quienes necesitan evalúa la fortaleza estimada de una contraseña.",
+      who: "Para comprobar si una contraseña existente es adecuada y para equipos que revisan sus recomendaciones de seguridad.",
       ex: "Por ejemplo, evalúa una contraseña ficticia para entender cómo influyen la longitud y la variedad de caracteres.",
-      lim: "La estimación es orientativa y no puede conocer si una contraseña se ha reutilizado o filtrado. No introduzcas contraseñas reales o activas.",
+      lim: "La entropía es una estimación basada en la longitud y variedad de caracteres, no una simulación real de ataques. Una contraseña aparentemente fuerte puede seguir siendo débil si se reutiliza o se ha filtrado.",
       faq: [["¿Se envía mi contraseña a algún sitio?","No. La comprobación se ejecuta con JavaScript en esta pestaña."]]
     },
     "random-picker": {
       how: ["Introduce los elementos de la lista, uno por línea o según el formato indicado.","Selecciona cuántos elementos quieres elegir y las opciones disponibles.","Ejecuta la selección aleatoria y copia el resultado."],
-      who: "Pensada para quienes necesitan elige elementos al azar de una lista.",
+      who: "Para docentes que eligen alumnos, equipos que organizan sorteos y familias que deciden dónde comer.",
       ex: "Por ejemplo, elige al azar un nombre de una lista para realizar un sorteo informal.",
-      lim: "La selección es una ayuda informal y no sustituye un procedimiento auditado cuando se requiere un sorteo oficial o verificable.",
+      lim: "El sorteo es aleatorio, pero no puede auditarse de forma independiente. Para premios públicos o regulados, conserva la lista y utiliza un procedimiento transparente.",
       faq: [["¿Puedo tirar dados aquí?","Sí. La sección de dados admite d4 a d20 y también incluye un lanzamiento de moneda."]]
     },
     "text-to-speech": {
       how: ["Escribe o pega el texto que quieres escuchar.","Selecciona una voz y un idioma disponibles en tu navegador.","Pulsa reproducir y ajusta la velocidad o el tono si esas opciones están disponibles."],
-      who: "Pensada para quienes necesitan escucha texto con las voces disponibles en tu navegador.",
+      who: "Para revisar textos escuchándolos, personas que prefieren oír en lugar de leer y desarrolladores que prueban la salida de voz.",
       ex: "Por ejemplo, escucha un párrafo para revisar su fluidez o seguir el texto mientras realizas otra tarea.",
-      lim: "Las voces y los idiomas disponibles dependen del sistema operativo y del navegador. La pronunciación puede variar según la voz seleccionada.",
+      lim: "Las voces proceden del sistema operativo y del navegador; su disponibilidad varía y algunas requieren conexión de red desde el propio navegador. El texto está limitado a 20.000 caracteres.",
       faq: [["¿Por qué solo veo una voz?","Algunos navegadores cargan las voces de forma asíncrona o solo muestran la voz predeterminada del sistema. Instala más voces desde la configuración del sistema operativo."]]
     }
   },
