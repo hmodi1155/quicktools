@@ -293,7 +293,8 @@
       businessDay: { one: "business day", other: "business days" },
       hour: { one: "hour", other: "hours" },
       minute: { one: "minute", other: "minutes" },
-      second: { one: "second", other: "seconds" }
+      second: { one: "second", other: "seconds" },
+      page: { one: "page", other: "pages" }
     }[unit] || { other: unit };
     var label = forms[category] || forms.other || forms.one || fallback[category] || fallback.other || fallback.one || unit;
     return nf(value, Number.isInteger(value) ? 0 : 2) + " " + label;

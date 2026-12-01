@@ -1803,7 +1803,7 @@
           }
           var result = await doc.save();
           dl(new Blob([result], { type: "application/pdf" }), "images.pdf");
-          M(out, "Created a PDF with " + files.length + " page" + (files.length === 1 ? "" : "s") + " (" + bytes(result.byteLength) + ").", "ok");
+          M(out, QT.t("Created a PDF with") + " " + QT.quantity(files.length, "page") + " (" + bytes(result.byteLength) + ").", "ok");
         } catch (err) {
           M(out, err.message || "The PDF could not be created.", "er");
         }
