@@ -334,6 +334,30 @@ check("Spanish editorial translations cover every public tool", () => {
   return tools.length + " Spanish tool pages have metadata and editorial content";
 });
 
+check("Arabic and Spanish pages render every tool-specific translated FAQ", () => {
+  const problems = [];
+  for (const locale of ["ar", "es"]) {
+    const catalog = contentTranslations[locale] || {};
+    for (const tool of tools) {
+      const entry = catalog[tool.id];
+      const html = read(locale + "/tools/" + tool.id + "/index.html");
+      if (!entry || !Array.isArray(entry.faq) || entry.faq.length !== content[tool.id].faq.length) {
+        problems.push(locale + "/" + tool.id + ": FAQ count mismatch");
+        continue;
+      }
+      for (const pair of entry.faq) {
+        if (!html.includes(escapeHtml(pair[0]))) problems.push(locale + "/" + tool.id + ": translated FAQ question missing");
+        if (!html.includes(escapeHtml(pair[1]))) problems.push(locale + "/" + tool.id + ": translated FAQ answer missing");
+      }
+      if (locale === "ar" && /¿Se envían mis datos a un servidor\?|El procesamiento de esta herramienta se realiza en tu navegador/.test(html)) {
+        problems.push(locale + "/" + tool.id + ": Spanish FAQ leaked into Arabic page");
+      }
+    }
+  }
+  assert(problems.length === 0, problems.slice(0, 20).join("; "));
+  return "all tool-specific FAQ questions and answers rendered in both locales";
+});
+
 check("Spanish static pages are translated and generated", () => {
   const registry = load(ROOT);
   assert(Object.keys(registry.pagesEs || {}).length >= 8, "Spanish static page definitions are incomplete");
