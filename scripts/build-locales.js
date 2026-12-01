@@ -31,7 +31,7 @@ const runtime = [
 
 const roots = ["assets", "categories", "pages", "tools"];
 
-for (const stale of QT_LOCALE_ORDER) {
+for (const stale of Object.keys(QT_LOCALES)) {
   fs.rmSync(path.join(ROOT, stale), { recursive: true, force: true });
 }
 
@@ -41,7 +41,7 @@ function walk(dir) {
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, ent.name);
 
-    if (QT_LOCALE_ORDER.includes(ent.name) && dir === ROOT) continue;
+    if (Object.prototype.hasOwnProperty.call(QT_LOCALES, ent.name) && dir === ROOT) continue;
 
     if (
       ent.isDirectory() &&
