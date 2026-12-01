@@ -815,6 +815,13 @@ check("the 404 page is noindex and CSP protected", () => {
   return "noindex + CSP";
 });
 
+check("homepage keeps Studio in navigation without a duplicate button below search", () => {
+  const html = read("index.html");
+  assert(html.includes('href="pages/studio/">Studio</a>'), "Studio navigation link missing");
+  assert(!html.includes("hero-studio-cta"), "duplicate Studio button remains below search");
+  return "single Studio entry in navigation";
+});
+
 check("Quicktoolls Studio page and runtime are generated", () => {
   const html = read("pages/studio/index.html");
   const runtime = read("studio.js");
