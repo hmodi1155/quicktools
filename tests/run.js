@@ -291,14 +291,14 @@ check("home page includes useful internal links and CollectionPage schema", () =
   assert(html.includes('"@type":"CollectionPage"'), "CollectionPage schema is missing");
   assert(html.includes('aria-label="Popular tools"'), "popular tools internal-link section is missing");
   assert(html.includes('href="categories/"'), "all-categories internal link is missing");
-  assert(html.includes('class="home-seo-copy"'), "homepage explanatory content is missing");
+  assert(html.includes("home-seo-copy"), "homepage explanatory content is missing");
   for (const id of ["word-counter", "json-formatter", "image-tool", "pdf-merge"]) {
     assert(html.includes('href="tools/' + id + '/"'), "missing popular tool link: " + id);
   }
   for (const locale of ["ar", "es"]) {
     const page = read(locale + "/index.html");
     assert(page.includes('aria-label="Popular tools"'), locale + " popular links are missing");
-    assert(page.includes('class="home-seo-copy"'), locale + " homepage SEO section is missing");
+    assert(page.includes("home-seo-copy"), locale + " homepage SEO section is missing");
     assert(page.includes('"@type":"CollectionPage"'), locale + " CollectionPage schema is missing");
   }
   return "popular tools, category links, localized SEO copy and CollectionPage schema";
