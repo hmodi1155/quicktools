@@ -477,7 +477,8 @@ const htmlPages = [
   ...tools.map((tool) => ({ file: "tools/" + tool.id + "/index.html", label: tool.id, canonical: true, tool })),
   ...catKeys.map((key) => ({ file: "categories/" + key + "/index.html", label: "category:" + key, canonical: true })),
   { file: "categories/index.html", label: "categories", canonical: true },
-  ...Object.keys(pages).map((key) => ({ file: "pages/" + key + "/index.html", label: "page:" + key, canonical: true }))
+  ...Object.keys(pages).map((key) => ({ file: "pages/" + key + "/index.html", label: "page:" + key, canonical: true })),
+  { file: "pages/studio/index.html", label: "studio", canonical: true }
 ];
 
 check("every page has a title, description, canonical and one h1", () => {
