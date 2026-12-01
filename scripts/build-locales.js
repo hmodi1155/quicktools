@@ -125,6 +125,8 @@ function phraseMap(locale) {
     "Categories": locale === "ar" ? "التصنيفات" : locale === "es" ? "Categorías" : "Categories",
     "All categories": locale === "ar" ? "جميع التصنيفات" : locale === "es" ? "Todas las categorías" : "All categories",
     "Popular tasks": locale === "ar" ? "مهام شائعة" : locale === "es" ? "Tareas habituales" : "Popular tasks",
+    "Not sure where to start?": locale === "ar" ? "لست متأكدًا من أين تبدأ؟" : locale === "es" ? "¿No sabes por dónde empezar?" : "Not sure where to start?",
+    "These are the tools people open most often.": locale === "ar" ? "هذه أكثر الأدوات التي يستخدمها الزوار." : locale === "es" ? "Estas son las herramientas que más suelen utilizar los visitantes." : "These are the tools people open most often.",
     "Choosing the right tool": locale === "ar" ? "كيف تختار الأداة المناسبة؟" : locale === "es" ? "Cómo elegir la herramienta adecuada" : "Choosing the right tool",
     "Other categories": locale === "ar" ? "تصنيفات أخرى" : locale === "es" ? "Otras categorías" : "Other categories",
     "Jump to another group of tools.": locale === "ar" ? "انتقل إلى مجموعة أخرى من الأدوات." : locale === "es" ? "Explora otro grupo de herramientas." : "Jump to another group of tools."
