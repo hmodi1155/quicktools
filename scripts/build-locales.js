@@ -582,9 +582,16 @@ function localize(html, locale, rel) {
     }
   }
 
+  const ldBlocks = [];
+  out = out.replace(/<script type="application\\/ld\\+json">[\\s\\S]*?<\\/script>/g, block => {
+    const token = "__QT_LD_BLOCK_" + ldBlocks.length + "__";
+    ldBlocks.push(block);
+    return token;
+  });
   const replacements = phraseMap(locale);
   const sortedEntries = Object.entries(replacements).sort((a, b) => b[0].length - a[0].length);
   for (const [from, to] of sortedEntries) out = out.split(from).join(to);
+  out = out.replace(/__QT_LD_BLOCK_(\\d+)__/g, (_, index) => ldBlocks[Number(index)] || "");
 
   /* Localize the human-readable update date in tool-page metadata. */
   if (locale === "ar" || locale === "es") {
