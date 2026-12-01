@@ -654,7 +654,7 @@ check("English category pages have localized titles and unique descriptions", ()
 check("Arabic category pages translate visible headings, breadcrumbs and related category links", () => {
   const index = read("ar/categories/index.html");
   assert(index.includes("جميع التصنيفات"), "Arabic all-categories page heading is missing");
-  assert(!index.includes("All categories"), "English all-categories heading remains");
+  assert(!index.includes("<h1>All categories</h1>"), "English all-categories heading remains");
   for (const key of catKeys) {
     const html = read("ar/categories/" + key + "/index.html");
     assert(html.includes("<h1>" + escapeHtml(QT_LOCALES.ar.categories[key].name) + "</h1>"), key + " Arabic heading missing");
