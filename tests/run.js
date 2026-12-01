@@ -125,6 +125,22 @@ check("all literal form labels have Arabic and Spanish translations", () => {
   return "Arabic and Spanish labels covered";
 });
 
+check("images-to-PDF success message is translated with localized page counts", () => {
+  const source = read("tools2.js");
+  assert(source.includes('QT.t("Created a PDF with") + " " + QT.quantity(files.length, "page")'), "images-to-PDF success message is not built from translated phrases");
+  assert(!source.includes('"Created a PDF with " + files.length + " page"'), "legacy hard-coded English PDF success message remains");
+  for (const locale of ["ar", "es"]) {
+    const catalog = translations[locale] || {};
+    assert(catalog.ui && catalog.ui["Created a PDF with"], locale + " is missing the PDF success phrase");
+    assert(catalog.units && catalog.units.page, locale + " is missing translated page plurals");
+  }
+  assert(translations.ar.units.page.one === "صفحة", "Arabic singular page label is incorrect");
+  assert(translations.ar.units.page.two === "صفحتان", "Arabic dual page label is incorrect");
+  assert(translations.ar.units.page.few === "صفحات", "Arabic plural page label is incorrect");
+  assert(translations.es.units.page.one === "página" && translations.es.units.page.other === "páginas", "Spanish page plural labels are incorrect");
+  return "PDF success message and page counts are localized in Arabic and Spanish";
+});
+
 check("Arabic interface catalog contains common controls and messages", () => {
   const ui = (translations.ar && translations.ar.ui) || {};
   for (const phrase of ["Output format", "Copy result", "Choose an image first.", "Processing…", "Start date"]) {
