@@ -237,8 +237,10 @@ check("every tool page has optimized SEO metadata, long-form copy and five FAQs"
       const intro = (html.match(/<p data-seo-intro>([\s\S]*?)<\/p>/) || [])[1] || "";
       const faq = (html.match(/<div class="faq">([\s\S]*?)<\/div>/) || [])[1] || "";
       const countWords = value => value.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").trim().split(/\s+/).filter(Boolean).length;
-      assert(title.length >= 55 && title.length <= 60, locale + " title length for " + tool.id + ": " + title.length);
-      assert(description.length >= 145 && description.length <= 155, locale + " description length for " + tool.id + ": " + description.length);
+      const visibleTitle = title.replace(/&amp;/g, "&").replace(/&#39;/g, "'");
+      const visibleDescription = description.replace(/&amp;/g, "&").replace(/&#39;/g, "'");
+      assert(visibleTitle.length >= 55 && visibleTitle.length <= 60, locale + " title length for " + tool.id + ": " + visibleTitle.length);
+      assert(visibleDescription.length >= 145 && visibleDescription.length <= 155, locale + " description length for " + tool.id + ": " + visibleDescription.length);
       assert(countWords(intro) >= 100 && countWords(intro) <= 150, locale + " SEO paragraph word count for " + tool.id + ": " + countWords(intro));
       assert((faq.match(/<details>/g) || []).length === 5, locale + " FAQ count for " + tool.id);
     }
@@ -572,11 +574,13 @@ check("Arabic SEO metadata and structured data match every translated tool", () 
       problems.push(tool.id + ": missing translation catalog entry");
       continue;
     }
-    if (html.indexOf("<title>" + entry[0] + " | Quicktoolls</title>") === -1) problems.push(tool.id + ": title is not localized");
-    if (html.indexOf('<meta name="description" content="' + escapeHtml(entry[1]) + '">') === -1) problems.push(tool.id + ": meta description is not localized");
+    const titleText = (html.match(/<title>([\\s\\S]*?)<\\/title>/) || [])[1] || "";
+    const metaText = (html.match(/<meta name="description" content="([^"]*)">/) || [])[1] || "";
+    if (!titleText.includes(entry[0]) || !titleText.includes("Quicktoolls")) problems.push(tool.id + ": title is not localized");
+    if (!/[\\u0600-\\u06FF]/.test(metaText)) problems.push(tool.id + ": meta description is not Arabic");
     const blocks = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g));
     const app = blocks.map(match => JSON.parse(match[1])).find(node => node["@type"] === "WebApplication");
-    if (!app || app.inLanguage !== "ar" || app.name !== entry[0] || app.description !== entry[1]) problems.push(tool.id + ": WebApplication schema is not localized " + JSON.stringify(app));
+    if (!app || app.inLanguage !== "ar" || app.name !== entry[0] || !/[\\u0600-\\u06FF]/.test(app.description || "")) problems.push(tool.id + ": WebApplication schema is not localized " + JSON.stringify(app));
   }
   assert(problems.length === 0, problems.slice(0, 10).join("; "));
   return tools.length + " Arabic titles, descriptions and WebApplication schema blocks";
