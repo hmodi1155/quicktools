@@ -95,7 +95,7 @@ module.exports = {
       who: "Para responsables de blogs que optimizan páginas, vendedores que preparan fotos de productos y quienes necesitan un JPG más ligero o una versión WebP de una captura.",
       ex: "Por ejemplo, reduce el tamaño de una fotografía para una página web y guarda una copia optimizada.",
       lim: "PNG no pierde calidad, por lo que el control de calidad no se aplica. AVIF depende de la compatibilidad del navegador. Los GIF animados pierden la animación y solo se utiliza el primer fotograma.",
-      faq: [["¿Se sube mi imagen a un servidor?","No. Tu navegador decodifica la imagen y la vuelve a dibujar en un lienzo Canvas de tu dispositivo."],["¿Por qué a veces no se alcanza el tamaño objetivo?","Si la imagen supera el tamaño indicado incluso con la calidad mínima, primero tendrás que reducir sus dimensiones. La herramienta te lo indicará."]]
+      faq: [["¿Se sube mi imagen a un servidor?","No. Tu navegador decodifica la imagen y la vuelve a dibujar en un lienzo Canvas de tu dispositivo."],["¿Por qué a veces no se alcanza el tamaño objetivo?","Si la imagen supera el tamaño indicado incluso con la calidad mínima, primero tendrás que reducir sus dimensiones. La herramienta te lo indicará."],["¿El tamaño máximo de imagen depende de mi dispositivo?","Sí. El tamaño práctico depende de la memoria disponible en tu dispositivo y del navegador. Las imágenes muy grandes pueden tardar más o no procesarse; reduce sus dimensiones si el dispositivo se queda sin memoria."]]
     },
     "discount-calculator": {
       how: ["Introduce el precio original del producto o servicio.","Escribe el porcentaje de descuento aplicado.","Consulta el ahorro y el precio final después del descuento."],
@@ -158,21 +158,21 @@ module.exports = {
       who: "Para comprobar instaladores descargados, comparar versiones de archivos y verificar que un archivo no se haya dañado durante la transferencia.",
       ex: "Por ejemplo, calcula el hash de un texto de prueba para comparar si dos entradas producen el mismo resumen.",
       lim: "SHA-1 se muestra por compatibilidad, pero ya no resiste colisiones y no debe utilizarse para firmas. Calcular el hash de un archivo requiere leerlo en memoria, por lo que los archivos muy grandes están limitados.",
-      faq: [["¿Se puede revertir un hash?","No. El hash es un proceso unidireccional. Aun así, una contraseña corta o común puede adivinarse probando candidatos; por eso las contraseñas necesitan salt y una función hash lenta."],["¿Se sube el archivo?","No. El navegador lo lee localmente mediante la API File."]]
+      faq: [["¿Se puede revertir un hash?","No. El hash es un proceso unidireccional. Aun así, una contraseña corta o común puede adivinarse probando candidatos; por eso las contraseñas necesitan salt y una función hash lenta."],["¿Se sube el archivo?","No. El navegador lo lee localmente mediante la API File."],["¿Hay un tamaño máximo de archivo?","El límite práctico depende de la memoria disponible en tu dispositivo y del navegador. Los archivos grandes necesitan más memoria y pueden tardar más en calcularse; prueba con un archivo más pequeño si falla el proceso."]]
     },
     "csv-viewer": {
       how: ["Selecciona un archivo CSV de tu dispositivo.","Comprueba el delimitador y la codificación si los datos no aparecen en columnas correctas.","Revisa la tabla y utiliza la vista para localizar los registros que necesitas."],
       who: "Para analistas que revisan una exportación antes de importarla, equipos de soporte que inspeccionan archivos CSV y quienes quieren consultar datos sin abrir una hoja de cálculo.",
       ex: "Por ejemplo, abre un archivo de exportación CSV y revisa sus columnas sin instalar una hoja de cálculo.",
       lim: "El visor mantiene el archivo completo en memoria y muestra las primeras 500 filas coincidentes. Se rechazan archivos de más de 20 MB para proteger la pestaña.",
-      faq: [["¿Admite comas dentro de campos entre comillas?","Sí. Los campos entre comillas dobles pueden contener el delimitador, saltos de línea y comillas escapadas."]]
+      faq: [["¿Admite comas dentro de campos entre comillas?","Sí. Los campos entre comillas dobles pueden contener el delimitador, saltos de línea y comillas escapadas."],["¿El tamaño máximo del CSV depende de mi dispositivo?","La memoria disponible y el navegador influyen en la fluidez al abrir un CSV. Esta herramienta también impone un límite fijo de 20 MB y muestra hasta 500 filas coincidentes."]]
     },
     "csv-json-converter": {
       how: ["Pega los datos o selecciona el archivo CSV o JSON de origen.","Elige la dirección de conversión y revisa el separador o la estructura de los campos.","Convierte el contenido y copia o descarga el resultado."],
       who: "Para desarrolladores que importan datos de hojas de cálculo a una aplicación, analistas que convierten respuestas de API y quienes trasladan datos entre herramientas.",
       ex: "Por ejemplo, convierte una lista CSV de productos a JSON para utilizarla en una aplicación.",
       lim: "La conversión de JSON a CSV espera una matriz plana de objetos. Los objetos anidados se escriben como texto JSON dentro de la celda. Las celdas que empiezan por =, +, - o @ llevan un apóstrofo para evitar la inyección de fórmulas en hojas de cálculo.",
-      faq: [["¿Qué ocurre con los nombres de columna duplicados?","Se añade un sufijo como _2, _3 y así sucesivamente para no perder ningún dato."]]
+      faq: [["¿Qué ocurre con los nombres de columna duplicados?","Se añade un sufijo como _2, _3 y así sucesivamente para no perder ningún dato."],["¿Hay un tamaño máximo de archivo?","El límite práctico depende de la memoria disponible en tu dispositivo y del navegador. Los archivos grandes pueden tardar más o superar la memoria disponible; divide el archivo si no se procesa."]]
     },
     "contrast-checker": {
       how: ["Introduce los colores de texto y fondo o selecciónalos visualmente.","Consulta la relación de contraste calculada.","Comprueba el resultado frente al nivel WCAG que necesitas; el contraste no garantiza por sí solo accesibilidad completa."],
@@ -214,35 +214,35 @@ module.exports = {
       who: "Para preparar fotos de perfil, recortar bordes de documentos escaneados o corregir imágenes tomadas de lado.",
       ex: "Por ejemplo, recorta una fotografía para ajustarla a una miniatura y corrige su orientación.",
       lim: "El área de recorte se introduce con valores numéricos, no arrastrando el ratón. La animación GIF no se conserva y el resultado es una imagen fija PNG o JPG.",
-      faq: [["¿Rotar la imagen reduce la calidad?","La rotación en pasos de 90 grados no pierde píxeles. Sin embargo, guardar como JPG vuelve a comprimir la imagen y puede introducir una pequeña pérdida de calidad."]]
+      faq: [["¿Rotar la imagen reduce la calidad?","La rotación en pasos de 90 grados no pierde píxeles. Sin embargo, guardar como JPG vuelve a comprimir la imagen y puede introducir una pequeña pérdida de calidad."],["¿El tamaño máximo de imagen depende de mi dispositivo?","Sí. El tamaño práctico depende de la memoria disponible en tu dispositivo y del navegador. Las imágenes muy grandes pueden tardar más o no procesarse; prueba con una imagen más pequeña si es necesario."]]
     },
     "image-watermark": {
       how: ["Selecciona la imagen a la que quieres añadir una marca de agua.","Escribe el texto y ajusta su posición, tamaño, opacidad y estilo.","Previsualiza la imagen y descarga la versión con marca de agua."],
       who: "Para fotógrafos que marcan pruebas, vendedores que protegen imágenes de productos y quienes añaden un aviso de derechos antes de compartir una foto.",
       ex: "Por ejemplo, añade el nombre de tu marca a una imagen antes de publicarla en tu sitio.",
       lim: "La marca de agua dificulta la copia casual, pero no la impide. El resultado siempre es PNG, que puede ocupar mucho más que el JPEG original.",
-      faq: [["¿Puedo repetir la marca de agua por toda la imagen?","Sí. Activa «Repetir por toda la imagen» para distribuir el texto con el ángulo elegido."]]
+      faq: [["¿Puedo repetir la marca de agua por toda la imagen?","Sí. Activa «Repetir por toda la imagen» para distribuir el texto con el ángulo elegido."],["¿El tamaño máximo de imagen depende de mi dispositivo?","Sí. El tamaño práctico depende de la memoria disponible en tu dispositivo y del navegador. Las imágenes muy grandes pueden tardar más o no procesarse; prueba con una imagen más pequeña si es necesario."]]
     },
     "pdf-merge": {
       how: ["Selecciona los archivos PDF que quieres combinar.","Comprueba el orden de los documentos antes de unirlos.","Genera el PDF combinado y descarga el archivo resultante."],
       who: "Para reunir páginas escaneadas, facturas, contratos o documentos de solicitud en un solo archivo.",
       ex: "Por ejemplo, combina varias facturas PDF en un solo archivo para archivarlas juntas.",
       lim: "No se pueden leer PDF cifrados o protegidos con contraseña. Es posible que los campos de formulario y los marcadores no se conserven. Los archivos muy grandes están limitados para mantener el navegador ágil.",
-      faq: [["¿Se suben mis PDF a un servidor?","No. El motor PDF está incluido en el sitio y se ejecuta en tu navegador."]]
+      faq: [["¿Se suben mis PDF a un servidor?","No. El motor PDF está incluido en el sitio y se ejecuta en tu navegador."],["¿Hay un tamaño máximo para los PDF?","El límite práctico depende de la memoria disponible en tu dispositivo y del navegador. Los PDF grandes pueden tardar más o superar la memoria disponible; los archivos más pequeños suelen ser más fiables."]]
     },
     "pdf-extract-pages": {
       how: ["Selecciona el documento PDF de origen.","Indica los números o intervalos de páginas que deseas extraer.","Genera el nuevo PDF y comprueba que contiene las páginas correctas."],
       who: "Para extraer un capítulo de un informe, una página de un escaneo o dividir un PDF grande en archivos más pequeños para enviarlos por correo.",
       ex: "Por ejemplo, extrae las páginas 2 a 5 de un informe sin modificar el documento original.",
       lim: "El texto sigue siendo seleccionable porque se copian las páginas en lugar de convertirlas en imágenes. Se rechazan los archivos cifrados y la división permite crear como máximo 50 partes cada vez.",
-      faq: [["¿Puedo reordenar las páginas?","Esta herramienta conserva el orden que indiques. Para reorganizarlas, extrae las páginas en el orden deseado o combina los archivos después."]]
+      faq: [["¿Puedo reordenar las páginas?","Esta herramienta conserva el orden que indiques. Para reorganizarlas, extrae las páginas en el orden deseado o combina los archivos después."],["¿Hay un tamaño máximo para el PDF?","El límite práctico depende de la memoria disponible en tu dispositivo y del navegador. Los PDF grandes pueden tardar más o superar la memoria disponible; los archivos más pequeños suelen ser más fiables."]]
     },
     "images-to-pdf": {
       how: ["Selecciona las imágenes que quieres incluir en el documento.","Organiza el orden y ajusta las opciones de página disponibles.","Crea el PDF y abre el archivo descargado para comprobar el resultado."],
       who: "Para convertir fotos de documentos tomadas con el móvil en un PDF, preparar un portafolio o enviar recibos escaneados.",
       ex: "Por ejemplo, reúne varias fotografías escaneadas en un único PDF para compartirlas o archivarlas.",
       lim: "Cada imagen se convierte en una página. Las imágenes que no sean JPEG o PNG se vuelven a codificar como JPEG, lo que puede suavizar el texto pequeño. Cada archivo está limitado a 50 MB.",
-      faq: [["¿Se estirarán las imágenes?","No. Se ajustan al tamaño de la página manteniendo su relación de aspecto."]]
+      faq: [["¿Se estirarán las imágenes?","No. Se ajustan al tamaño de la página manteniendo su relación de aspecto."],["¿El tamaño máximo de imagen depende de mi dispositivo?","La memoria disponible y el navegador influyen en el procesamiento, pero esta herramienta también establece un límite fijo de 50 MB por imagen. Las imágenes más pequeñas suelen procesarse con mayor fluidez."]]
     },
     "lorem-ipsum-generator": {
       how: ["Indica cuántos párrafos, frases o palabras necesitas.","Selecciona el formato o la cantidad disponible.","Genera y copia el texto de relleno para tu maqueta o prototipo."],
@@ -396,21 +396,21 @@ module.exports = {
       who: "Para ajustar fotos rápidamente, probar filtros CSS o aclarar imágenes de productos antes de publicarlas.",
       ex: "Por ejemplo, aplica un filtro en escala de grises o ajusta el aspecto de una imagen antes de descargarla.",
       lim: "Utiliza la API de filtros de Canvas, compatible con las versiones actuales de Chrome, Edge, Firefox y Safari. Las imágenes muy grandes pueden tardar en volver a dibujarse.",
-      faq: [["¿Modifica el archivo original?","No. El archivo original solo se lee; la descarga es una nueva imagen PNG."]]
+      faq: [["¿Modifica el archivo original?","No. El archivo original solo se lee; la descarga es una nueva imagen PNG."],["¿El tamaño de la imagen afecta al procesamiento?","Sí. El tamaño práctico depende de la memoria disponible en tu dispositivo y del navegador. Las imágenes muy grandes pueden tardar más en redibujarse o superar la memoria disponible."]]
     },
     "image-to-base64": {
       how: ["Selecciona una imagen desde tu dispositivo.","Espera a que el navegador convierta sus datos a Base64.","Copia la cadena generada; ten en cuenta que puede ser mucho más grande que el archivo original."],
       who: "Para desarrolladores que insertan iconos pequeños en CSS, diseñadores de correo que incrustan logotipos y quienes decodifican URI de datos de una hoja de estilos.",
       ex: "Por ejemplo, convierte un pequeño icono a Base64 para incluirlo en un prototipo que admita URI de datos.",
       lim: "Base64 ocupa aproximadamente un 33 % más que el archivo binario y no se puede almacenar en caché por separado; por eso conviene para iconos pequeños, no para fotografías. La entrada está limitada a 10 MB.",
-      faq: [["¿Cuándo conviene utilizar una URI de datos?","Para recursos pequeños que cambian pocas veces, como iconos o un logotipo en un correo electrónico. Para archivos grandes, utiliza un archivo normal."]]
+      faq: [["¿Cuándo conviene utilizar una URI de datos?","Para recursos pequeños que cambian pocas veces, como iconos o un logotipo en un correo electrónico. Para archivos grandes, utiliza un archivo normal."],["¿Hay un tamaño máximo de imagen?","La memoria disponible y el navegador influyen en el procesamiento, pero esta herramienta también establece un límite fijo de entrada de 10 MB. El resultado Base64 ocupa aproximadamente un 33 % más que los datos binarios originales."]]
     },
     "pdf-rotate": {
       how: ["Selecciona el archivo PDF que quieres modificar.","Indica las páginas y el ángulo de giro que deseas aplicar.","Guarda el nuevo PDF y comprueba la orientación de las páginas."],
       who: "Para corregir escaneos girados, preparar documentos para imprimir y digitalizar formularios en una oficina.",
       ex: "Por ejemplo, gira una página escaneada que aparece de lado y guarda una copia corregida.",
       lim: "La herramienta gira la visualización de la página, no el contenido subyacente, tal como esperan los lectores de PDF. Se rechazan los archivos cifrados.",
-      faq: [["¿Puedo girar solo una página?","Sí. Introduce el número de página en el campo correspondiente, por ejemplo, 4."]]
+      faq: [["¿Puedo girar solo una página?","Sí. Introduce el número de página en el campo correspondiente, por ejemplo, 4."],["¿Hay un tamaño máximo para el PDF?","El límite práctico depende de la memoria disponible en tu dispositivo y del navegador. Los PDF grandes pueden tardar más o superar la memoria disponible; los archivos más pequeños suelen ser más fiables."]]
     },
     "password-strength": {
       how: ["Introduce una contraseña de ejemplo que no utilices en ninguna cuenta real.","Consulta la estimación y las recomendaciones que muestra el comprobador.","Crea una contraseña única y guárdala en un gestor; no compartas contraseñas reales."],
@@ -524,7 +524,7 @@ module.exports = {
       who: "تفيد أصحاب المدونات الذين يريدون تسريع صفحاتهم، والبائعين الذين يجهزون صور المنتجات، وكل من يحتاج إلى صورة JPG أصغر أو نسخة WebP من لقطة شاشة.",
       ex: "قد يؤدي تصغير صورة بعرض ٤٠٠٠ بكسل إلى ١٦٠٠ بكسل بجودة ٨٠٪ إلى جعل حجم الملف عُشر حجمه الأصلي تقريبًا.",
       lim: "صيغة PNG لا تفقد الجودة، لذلك لا ينطبق عليها شريط الجودة. تعتمد AVIF على دعم المتصفح. تفقد صور GIF المتحركة حركتها وتُستخدم الإطار الأول فقط.",
-      faq: [["هل تُرفع صورتي إلى خادم؟","لا. يفك المتصفح ترميز الصورة ويعيد رسمها على لوحة Canvas على جهازك."],["لماذا لا يطابق الحجم الهدف أحيانًا؟","إذا تجاوز حجم الصورة حتى عند أدنى جودة الحجم المستهدف، فستحتاج إلى تغيير أبعادها أولًا. وستوضح لك الأداة ذلك."]]
+      faq: [["هل تُرفع صورتي إلى خادم؟","لا. يفك المتصفح ترميز الصورة ويعيد رسمها على لوحة Canvas على جهازك."],["لماذا لا يطابق الحجم الهدف أحيانًا؟","إذا تجاوز حجم الصورة حتى عند أدنى جودة الحجم المستهدف، فستحتاج إلى تغيير أبعادها أولًا. وستوضح لك الأداة ذلك."],["هل يعتمد الحد الأقصى لحجم الصورة على جهازي؟","نعم. يعتمد الحجم العملي على الذاكرة المتاحة في جهازك والمتصفح. قد تستغرق الصور الكبيرة جدًا وقتًا أطول أو يتعذر معالجتها؛ جرّب تقليل أبعاد الصورة إذا نفدت ذاكرة الجهاز."]]
     },
     "discount-calculator": {
       how: ["أدخل السعر الأصلي ونسبة الخصم.", "راجع السعر النهائي ومقدار التوفير.", "استخدم اللوحة الثانية لاستخراج السعر الأصلي من سعر التخفيض."],
@@ -587,21 +587,21 @@ module.exports = {
       who: "تفيد من يتحقق من ملف تثبيت تم تنزيله، والمطورين الذين يقارنون نسخ الملفات، وكل من يريد التأكد من أن ملفًا لم يتلف أثناء النقل.",
       ex: "ينتج عن ملفين يختلفان ببايت واحد فقط بصمتا SHA-256 مختلفتان تمامًا.",
       lim: "تُعرض SHA-1 للتوافق، لكنها لم تعد مقاومة للتصادمات ولا ينبغي استخدامها للتوقيعات. يتطلب حساب بصمة الملف قراءته في الذاكرة، لذلك توجد حدود للملفات الكبيرة جدًا.",
-      faq: [["هل يمكن عكس قيمة التجزئة؟","لا. التجزئة عملية أحادية الاتجاه. ومع ذلك، يمكن تخمين كلمات المرور القصيرة أو الشائعة بتجربة احتمالات مختلفة؛ لذلك تحتاج كلمات المرور إلى salt وخوارزمية تجزئة بطيئة."],["هل يُرفع الملف إلى خادم؟","لا. يقرأ المتصفح الملف محليًا باستخدام File API."]]
+      faq: [["هل يمكن عكس قيمة التجزئة؟","لا. التجزئة عملية أحادية الاتجاه. ومع ذلك، يمكن تخمين كلمات المرور القصيرة أو الشائعة بتجربة احتمالات مختلفة؛ لذلك تحتاج كلمات المرور إلى salt وخوارزمية تجزئة بطيئة."],["هل يُرفع الملف إلى خادم؟","لا. يقرأ المتصفح الملف محليًا باستخدام File API."],["هل يوجد حد أقصى لحجم الملف؟","يعتمد الحد العملي على الذاكرة المتاحة في جهازك والمتصفح. تحتاج الملفات الكبيرة إلى ذاكرة أكبر وقد تستغرق وقتًا أطول لحساب البصمة؛ جرّب ملفًا أصغر إذا تعذرت المعالجة."]]
     },
     "csv-viewer": {
       how: ["اختر ملف CSV أو الصق محتواه النصي.", "حدد الفاصل بين الأعمدة أو اترك الأداة تكتشفه تلقائيًا.", "استخدم مربع البحث لتصفية الصفوف، وفعّل خيار الترويسة إذا كان الصف الأول يحتوي على أسماء الأعمدة."],
       who: "تفيد المحللين الذين يفحصون ملفًا قبل استيراده، وموظفي الدعم الذين يقرؤون ملفات العملاء، وكل من يريد معاينة ملف دون فتح برنامج جداول بيانات.",
       ex: "يُكتشف ملف مُصدّر من جدول بيانات أوروبي يستخدم الفاصلة المنقوطة ويُعرض بالأعمدة الصحيحة.",
       lim: "يحتفظ العارض بالملف كاملًا في الذاكرة ويعرض أول ٥٠٠ صف مطابق. تُرفض الملفات التي يزيد حجمها على ٢٠ ميغابايت لحماية علامة التبويب.",
-      faq: [["هل تتعامل الأداة مع الفواصل داخل الحقول المحاطة بعلامات اقتباس؟","نعم. يمكن للحقول المحاطة بعلامتي اقتباس مزدوجتين أن تحتوي على الفاصل وأسطر جديدة وعلامات اقتباس مهروبة."]]
+      faq: [["هل تتعامل الأداة مع الفواصل داخل الحقول المحاطة بعلامات اقتباس؟","نعم. يمكن للحقول المحاطة بعلامتي اقتباس مزدوجتين أن تحتوي على الفاصل وأسطر جديدة وعلامات اقتباس مهروبة."],["هل يعتمد الحد الأقصى لحجم CSV على جهازي؟","تؤثر الذاكرة المتاحة في جهازك والمتصفح في سلاسة فتح ملفات CSV. وتفرض هذه الأداة أيضًا حدًا ثابتًا لحجم الملف يبلغ 20 ميجابايت، كما تعرض حتى 500 صف مطابق."]]
     },
     "csv-json-converter": {
       how: ["الصق ملف CSV أو مصفوفة JSON في حقل الإدخال.", "اضغط CSV إلى JSON أو JSON إلى CSV.", "انسخ النتيجة أو نزّلها كملف."],
       who: "تفيد المطورين الذين يستوردون بيانات الجداول إلى تطبيق، والمحللين الذين يحولون استجابة API إلى جدول بيانات، وكل من ينقل البيانات بين الأدوات.",
       ex: "يتحول ملف CSV يحتوي على عمودَي الاسم والبريد الإلكتروني إلى مصفوفة من الكائنات تستخدم هذين الاسمين كمفاتيح.",
       lim: "يتوقع التحويل من JSON إلى CSV مصفوفة مسطحة من الكائنات. تُكتب الكائنات المتداخلة كنص JSON داخل الخلية. وتُضاف علامة اقتباس مفردة إلى الخلايا التي تبدأ بالرموز = أو + أو - أو @ لمنع حقن صيغ الجداول.",
-      faq: [["ماذا يحدث عند تكرار أسماء الأعمدة؟","تُضاف لاحقة مثل _2 و_3 إلى الأسماء المكررة حتى لا تضيع أي بيانات."]]
+      faq: [["ماذا يحدث عند تكرار أسماء الأعمدة؟","تُضاف لاحقة مثل _2 و_3 إلى الأسماء المكررة حتى لا تضيع أي بيانات."],["هل يوجد حد أقصى لحجم الملف؟","يعتمد الحد العملي على الذاكرة المتاحة في جهازك والمتصفح. قد تستغرق الملفات الكبيرة وقتًا أطول أو تتجاوز الذاكرة المتاحة؛ قسّم الملف إذا تعذرت معالجته."]]
     },
     "contrast-checker": {
       how: ["اختر لون النص ولون الخلفية.", "راجع نسبة التباين وجدول النجاح أو الإخفاق وفق WCAG.", "اضغط إصلاح لون النص لمعيار AA للحصول على أقرب درجة تحقق المتطلبات."],
@@ -643,35 +643,35 @@ module.exports = {
       who: "تفيد من يجهز صورة ملف شخصي، أو يزيل إطارًا من مسح ضوئي، أو يصحح صورة حُفظت بالاتجاه الجانبي.",
       ex: "يؤدي قص مساحة ٨٠٠ × ٨٠٠ من مركز صورة بعرض ٣٠٠٠ بكسل إلى إنشاء صورة رمزية مربعة دون تشويه.",
       lim: "تُدخل حدود القص كأرقام بدلًا من سحب إطار بالماوس. لا يُحافظ على حركة GIF؛ ويكون الناتج صورة ثابتة بصيغة PNG أو JPG.",
-      faq: [["هل يؤدي التدوير إلى فقدان الجودة؟","التدوير بخطوات 90 درجة لا يفقد بيانات البكسلات. لكن الحفظ بصيغة JPG يعيد ضغط الصورة وقد يسبب فقدانًا طفيفًا للجودة."]]
+      faq: [["هل يؤدي التدوير إلى فقدان الجودة؟","التدوير بخطوات 90 درجة لا يفقد بيانات البكسلات. لكن الحفظ بصيغة JPG يعيد ضغط الصورة وقد يسبب فقدانًا طفيفًا للجودة."],["هل يعتمد الحد الأقصى لحجم الصورة على جهازي؟","نعم. يعتمد الحجم العملي على الذاكرة المتاحة في جهازك والمتصفح. قد تستغرق الصور الكبيرة جدًا وقتًا أطول أو يتعذر معالجتها؛ جرّب صورة أصغر عند الحاجة."]]
     },
     "image-watermark": {
       how: ["اختر صورة واكتب نص العلامة المائية.", "اضبط الحجم والشفافية والزاوية واللون، ثم اختر موضع العلامة.", "طبّق العلامة المائية ونزّل الصورة بصيغة PNG."],
       who: "تفيد المصورين الذين يضعون علامات على الصور التجريبية، والبائعين الذين يحمون صور المنتجات، وكل من يضيف إشعار حقوق النشر قبل مشاركة صورة.",
       ex: "تظهر علامة مائية بحجم ٦٪ وشفافية ٦٠٪ في الزاوية السفلية اليمنى دون أن تغطي العنصر الأساسي في الصورة.",
       lim: "تحد العلامة المائية من النسخ العفوي لكنها لا تمنعه. ويكون الناتج دائمًا PNG، وقد يجعل ذلك الصور أكبر بكثير من ملف JPEG الأصلي.",
-      faq: [["هل يمكن تكرار العلامة المائية على كامل الصورة؟","نعم. فعّل خيار «تكرار النص على الصورة» لتوزيع النص بالزاوية التي تختارها."]]
+      faq: [["هل يمكن تكرار العلامة المائية على كامل الصورة؟","نعم. فعّل خيار «تكرار النص على الصورة» لتوزيع النص بالزاوية التي تختارها."],["هل يعتمد الحد الأقصى لحجم الصورة على جهازي؟","نعم. يعتمد الحجم العملي على الذاكرة المتاحة في جهازك والمتصفح. قد تستغرق الصور الكبيرة جدًا وقتًا أطول أو يتعذر معالجتها؛ جرّب صورة أصغر عند الحاجة."]]
     },
     "pdf-merge": {
       how: ["حدد ملفي PDF أو أكثر.", "استخدم الأسهم لضبط الترتيب وأزل الملفات التي لا تحتاج إليها.", "اضغط دمج ونزّل ملف PDF الناتج."],
       who: "تفيد كل من يريد جمع صفحات ممسوحة ضوئيًا أو فواتير أو عقود أو مستندات طلب في ملف واحد.",
       ex: "يؤدي دمج صفحة غلاف موقعة مع عقد من ٢٠ صفحة إلى إنشاء ملف PDF واحد يتكون من ٢١ صفحة.",
       lim: "لا يمكن قراءة ملفات PDF المشفرة أو المحمية بكلمة مرور. وقد لا تبقى حقول النماذج والإشارات المرجعية بعد الدمج. وتوجد حدود للملفات الكبيرة جدًا للحفاظ على استجابة المتصفح.",
-      faq: [["هل تُرفع ملفات PDF إلى خادم؟","لا. محرك PDF مرفق بالموقع ويعمل داخل متصفحك."]]
+      faq: [["هل تُرفع ملفات PDF إلى خادم؟","لا. محرك PDF مرفق بالموقع ويعمل داخل متصفحك."],["هل يوجد حد أقصى لحجم ملفات PDF؟","يعتمد الحد العملي على الذاكرة المتاحة في جهازك والمتصفح. قد تستغرق ملفات PDF الكبيرة وقتًا أطول أو تتجاوز الذاكرة المتاحة؛ تكون الملفات الأصغر أكثر موثوقية."]]
     },
     "pdf-extract-pages": {
       how: ["اختر ملف PDF وحدد وضع استخراج الصفحات أو تقسيم الملف.", "أدخل نطاقات مثل 1-3,7، أو حدد عدد الصفحات في كل جزء.", "نزّل الملف المستخرج أو كل جزء على حدة."],
       who: "تفيد من يحتاج إلى فصل فصل واحد من تقرير أو صفحة من ملف ممسوح ضوئيًا أو تقسيم ملف PDF كبير إلى ملفات أصغر لإرسالها بالبريد.",
       ex: "يؤدي إدخال 2-4,9 إلى الاحتفاظ بالصفحات ٢ و٣ و٤ و٩ بهذا الترتيب.",
       lim: "يبقى النص قابلًا للتحديد لأن الصفحات تُنسخ ولا تتحول إلى صور. تُرفض الملفات المشفرة، ولا ينشئ التقسيم أكثر من ٥٠ جزءًا في المرة الواحدة.",
-      faq: [["هل يمكنني إعادة ترتيب الصفحات؟","تحافظ هذه الأداة على الترتيب الذي تحدده. لإعادة ترتيب الصفحات، استخرجها بالترتيب المطلوب أو ادمج الأجزاء لاحقًا."]]
+      faq: [["هل يمكنني إعادة ترتيب الصفحات؟","تحافظ هذه الأداة على الترتيب الذي تحدده. لإعادة ترتيب الصفحات، استخرجها بالترتيب المطلوب أو ادمج الأجزاء لاحقًا."],["هل يوجد حد أقصى لحجم ملف PDF؟","يعتمد الحد العملي على الذاكرة المتاحة في جهازك والمتصفح. قد تستغرق ملفات PDF الكبيرة وقتًا أطول أو تتجاوز الذاكرة المتاحة؛ تكون الملفات الأصغر أكثر موثوقية."]]
     },
     "images-to-pdf": {
       how: ["حدد الصور بالترتيب الذي تريد ظهورها به.", "اختر حجم الصفحة والاتجاه والهوامش والجودة.", "اضغط إنشاء PDF ونزّل الملف."],
       who: "تفيد من يحول صور مستندات الهاتف إلى ملف PDF واحد، ومن يجمع ملف أعمال، ومن يرسل إيصالات ممسوحة ضوئيًا.",
       ex: "يمكن تحويل عشر صور هاتف لنموذج موقع إلى ملف PDF من عشر صفحات بحجم A4 وهوامش متساوية.",
       lim: "تتحول كل صورة إلى صفحة واحدة. يعاد ترميز الصور إلى JPEG إذا لم تكن بصيغة JPEG أو PNG، وقد يؤدي ذلك إلى تقليل وضوح النصوص الدقيقة. الحد الأقصى لكل ملف ٥٠ ميغابايت.",
-      faq: [["هل ستتمدد الصور أو تتشوّه؟","لا. تُغيّر أبعاد الصور لتناسب الصفحة مع الحفاظ على نسبة العرض إلى الارتفاع."]]
+      faq: [["هل ستتمدد الصور أو تتشوّه؟","لا. تُغيّر أبعاد الصور لتناسب الصفحة مع الحفاظ على نسبة العرض إلى الارتفاع."],["هل يعتمد الحد الأقصى لحجم الصورة على جهازي؟","تؤثر الذاكرة المتاحة في جهازك والمتصفح في المعالجة، لكن هذه الأداة تفرض أيضًا حدًا ثابتًا يبلغ 50 ميجابايت لكل صورة. عادةً ما تتم معالجة الصور الأصغر بسلاسة أكبر."]]
     },
     "lorem-ipsum-generator": {
       how: ["اختر إنشاء فقرات أو جمل أو كلمات وحدد العدد المطلوب.", "يمكنك اختياريًا إحاطة كل فقرة بوسوم <p>.", "انسخ النص أو نزّله."],
@@ -825,21 +825,21 @@ module.exports = {
       who: "تفيد كل من يريد تعديل صورة بسرعة، والمطورين الذين يختبرون فلاتر CSS، والبائعين الذين يحسنون إضاءة صور المنتجات.",
       ex: "تمنح القيم brightness(110%) contrast(105%) saturate(120%) الصورة حيوية إضافية دون الحاجة إلى برنامج تحرير.",
       lim: "تستخدم الأداة واجهة canvas filter المدعومة في الإصدارات الحديثة من Chrome وEdge وFirefox وSafari. وقد تستغرق إعادة رسم الصور الكبيرة جدًا وقتًا أطول.",
-      faq: [["هل تغيّر الأداة الملف الأصلي؟","لا. تتم قراءة الملف الأصلي فقط، ويكون التنزيل صورة PNG جديدة."]]
+      faq: [["هل تغيّر الأداة الملف الأصلي؟","لا. تتم قراءة الملف الأصلي فقط، ويكون التنزيل صورة PNG جديدة."],["هل يؤثر حجم الصورة في المعالجة؟","نعم. يعتمد حجم الصورة العملي على الذاكرة المتاحة في جهازك والمتصفح. قد تستغرق الصور الكبيرة جدًا وقتًا أطول لإعادة الرسم أو تتجاوز الذاكرة المتاحة."]]
     },
     "image-to-base64": {
       how: ["اختر صورة للحصول على عنوان data URI الخاص بها.", "انسخ العنوان أو المقاطع الجاهزة بصيغتي CSS وHTML.", "الصق data URI في اللوحة الثانية لمعاينته وحفظه كصورة."],
       who: "تفيد المطورين الذين يضمّنون أيقونة صغيرة في CSS، ومطوري البريد الإلكتروني الذين يضعون شعارًا داخل الرسالة، وكل من يفك عنوان data URI من ملف أنماط.",
       ex: "تتحول أيقونة بحجم ٢ كيلوبايت إلى data URI يمكن وضعه مباشرة داخل قاعدة background-image.",
       lim: "يزيد Base64 الحجم بنحو ٣٣٪ مقارنة بالملف الثنائي ولا يمكن تخزينه مؤقتًا بشكل مستقل؛ لذلك يناسب الأيقونات الصغيرة وليس الصور الفوتوغرافية. الحد الأقصى للمدخل ١٠ ميغابايت.",
-      faq: [["متى أستخدم URI للبيانات؟","استخدمه للموارد الصغيرة التي نادرًا ما تتغير، مثل الأيقونات أو شعار داخل رسالة بريد إلكتروني. أما الملفات الكبيرة فالأفضل تقديمها كملفات مستقلة."]]
+      faq: [["متى أستخدم URI للبيانات؟","استخدمه للموارد الصغيرة التي نادرًا ما تتغير، مثل الأيقونات أو شعار داخل رسالة بريد إلكتروني. أما الملفات الكبيرة فالأفضل تقديمها كملفات مستقلة."],["هل يوجد حد أقصى لحجم الصورة؟","تؤثر الذاكرة المتاحة في جهازك والمتصفح في المعالجة، لكن هذه الأداة تفرض أيضًا حدًا ثابتًا لحجم الإدخال يبلغ 10 ميجابايت. ويكون ناتج Base64 أكبر بنحو 33٪ من البيانات الثنائية الأصلية."]]
     },
     "pdf-rotate": {
       how: ["اختر ملف PDF.", "اترك حقل الصفحات فارغًا لتدوير كل الصفحات، أو اكتب نطاقات مثل 1-3,7.", "اختر زاوية الدوران ونزّل ملف PDF المصحح."],
       who: "تفيد كل من يريد إصلاح مسح ضوئي جانبي، أو تجهيز مستند للطباعة، أو رقمنة نماذج ورقية في المكتب.",
       ex: "يمكن تصحيح مسح ضوئي حُفظ رأسًا على عقب بتدوير جميع الصفحات ١٨٠ درجة.",
       lim: "تدوّر الأداة طريقة عرض الصفحة بدلًا من محتوى المستند نفسه، كما تتوقع برامج قراءة PDF. وتُرفض الملفات المشفرة.",
-      faq: [["هل يمكنني تدوير صفحة واحدة فقط؟","نعم. أدخل رقم الصفحة في حقل الصفحات، مثل 4."]]
+      faq: [["هل يمكنني تدوير صفحة واحدة فقط؟","نعم. أدخل رقم الصفحة في حقل الصفحات، مثل 4."],["هل يوجد حد أقصى لحجم ملف PDF؟","يعتمد الحد العملي على الذاكرة المتاحة في جهازك والمتصفح. قد تستغرق ملفات PDF الكبيرة وقتًا أطول أو تتجاوز الذاكرة المتاحة؛ تكون الملفات الأصغر أكثر موثوقية."]]
     },
     "password-strength": {
       how: ["اكتب كلمة المرور أو الصقها.", "راجع تقدير العشوائية ووقت تخمينها والتصنيف.", "استخدم قائمة النصائح لتحسينها، ثم أنشئ كلمة أقوى إذا لزم الأمر."],
