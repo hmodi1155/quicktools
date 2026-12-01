@@ -304,6 +304,16 @@ check("home page includes useful internal links and CollectionPage schema", () =
   return "popular tools, category links, localized SEO copy and CollectionPage schema";
 });
 
+check("tool cards include premium category illustrations", () => {
+  const html = read("index.html");
+  assert(html.includes('class="card-art"'), "tool illustration panel is missing");
+  assert(html.includes('class="art-label"'), "category label is missing from tool illustrations");
+  const cards = (html.match(/data-tool-card/g) || []).length;
+  const illustrations = (html.match(/class="card-art"/g) || []).length;
+  assert(illustrations === cards, illustrations + " illustrations for " + cards + " tool cards");
+  return cards + " illustrated tool cards";
+});
+
 check("tool cards use localized accessible SVG icons and consistent names", () => {
   const metadata = require("../tool-translations.js");
   for (const locale of ["en", "ar", "es"]) {
