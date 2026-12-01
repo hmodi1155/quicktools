@@ -584,6 +584,16 @@ function localize(html, locale, rel) {
       '<meta property="og:url" content="' + esc(canonical) + '">'
     );
 
+  /* Translate the all-categories directory introduction. */
+  if (rel === "categories/index.html" && locale === "ar") {
+    out = out.replace(
+      /<header class="page-head"><h1>All categories<\/h1><p class="lede">[\s\S]*?<\/p><\/header>/,
+      '<header class="page-head"><h1>جميع التصنيفات</h1><p class="lede">' +
+        esc(new Intl.NumberFormat("ar").format(sourceTools.length)) +
+        ' أداة، منظّمة حسب المهمة التي تؤديها. جميع الأدوات مجانية وتعمل مباشرة في متصفحك.</p></header>'
+    );
+  }
+
   /* Apply page-specific editorial text before shared phrase replacements. */
   const editorialRoute = /^tools\/([^/]+)\/index\.html$/.exec(rel);
   const toolRoute = editorialRoute;
