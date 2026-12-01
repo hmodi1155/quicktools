@@ -1190,3 +1190,28 @@ html { scroll-padding-top: calc(var(--header, 64px) + 14px); }
   .grid { grid-template-columns: 1fr; }
   .card { min-height: 0; }
 }
+
+
+/* Distinct visual identity for each tool family. */
+.card[data-cat="text"] .ic { --tile-a: #6366f1; --tile-b: #a5b4fc; }
+.card[data-cat="dev"] .ic { --tile-a: #0f766e; --tile-b: #5eead4; }
+.card[data-cat="calc"] .ic { --tile-a: #2563eb; --tile-b: #93c5fd; }
+.card[data-cat="conv"] .ic { --tile-a: #0e7490; --tile-b: #67e8f9; }
+.card[data-cat="time"] .ic { --tile-a: #b45309; --tile-b: #fcd34d; }
+.card[data-cat="design"] .ic { --tile-a: #9333ea; --tile-b: #d8b4fe; }
+.card[data-cat="image"] .ic { --tile-a: #db2777; --tile-b: #f9a8d4; }
+.card[data-cat="pdf"] .ic { --tile-a: #dc2626; --tile-b: #fca5a5; }
+.card[data-cat="data"] .ic { --tile-a: #15803d; --tile-b: #86efac; }
+.card[data-cat="life"] .ic { --tile-a: #c2410c; --tile-b: #fdba74; }
+.card[data-cat="productivity"] .ic { --tile-a: #4f46e5; --tile-b: #a5b4fc; }
+.card .ic {
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255,255,255,.88), transparent 42%),
+    linear-gradient(145deg, color-mix(in srgb, var(--tile-a, var(--primary)) 24%, var(--surface)), color-mix(in srgb, var(--tile-b, var(--accent)) 25%, var(--surface)));
+  border-color: color-mix(in srgb, var(--tile-a, var(--primary)) 25%, var(--border));
+}
+[data-theme="dark"] .card .ic {
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255,255,255,.16), transparent 42%),
+    linear-gradient(145deg, color-mix(in srgb, var(--tile-a, var(--primary)) 34%, var(--surface)), color-mix(in srgb, var(--tile-b, var(--accent)) 20%, var(--surface)));
+}
