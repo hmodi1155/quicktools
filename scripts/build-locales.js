@@ -51,7 +51,7 @@ function walk(dir) {
     if (ent.isDirectory()) {
       walk(full);
     } else if (ent.name.endsWith(".html")) {
-      htmlFiles.push(path.relative(ROOT, full).replace(/\/g, "/"));
+      htmlFiles.push(path.relative(ROOT, full).replace(/\\/g, "/"));
     }
   }
 }
@@ -120,18 +120,15 @@ function phraseMap(locale) {
       map[esc(source[fromKey])] = esc(target[toKey]);
     });
   }
-  const categoryPhrases = {
+  Object.assign(map, {
     "Home": locale === "ar" ? "الرئيسية" : locale === "es" ? "Inicio" : "Home",
     "Categories": locale === "ar" ? "التصنيفات" : locale === "es" ? "Categorías" : "Categories",
     "All categories": locale === "ar" ? "جميع التصنيفات" : locale === "es" ? "Todas las categorías" : "All categories",
     "Popular tasks": locale === "ar" ? "مهام شائعة" : locale === "es" ? "Tareas habituales" : "Popular tasks",
     "Choosing the right tool": locale === "ar" ? "كيف تختار الأداة المناسبة؟" : locale === "es" ? "Cómo elegir la herramienta adecuada" : "Choosing the right tool",
     "Other categories": locale === "ar" ? "تصنيفات أخرى" : locale === "es" ? "Otras categorías" : "Other categories",
-    "Jump to another group of tools.": locale === "ar" ? "انتقل إلى مجموعة أخرى من الأدوات." : locale === "es" ? "Explora otro grupo de herramientas." : "Jump to another group of tools.",
-    "tools": locale === "ar" ? "أدوات" : locale === "es" ? "herramientas" : "tools",
-    "tool": locale === "ar" ? "أداة" : locale === "es" ? "herramienta" : "tool"
-  };
-  Object.assign(map, categoryPhrases);
+    "Jump to another group of tools.": locale === "ar" ? "انتقل إلى مجموعة أخرى من الأدوات." : locale === "es" ? "Explora otro grupo de herramientas." : "Jump to another group of tools."
+  });
 
   /* Translate tool names and descriptions in generated cards and tool pages. */
   const toolLocale = TOOL_TRANSLATIONS[locale] || {};
