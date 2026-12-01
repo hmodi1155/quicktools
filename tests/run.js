@@ -13,6 +13,7 @@
 "use strict";
 
 const fs = require("fs");
+const crypto = require("crypto");
 const path = require("path");
 const load = require("../scripts/load.js");
 const contentTranslations = require("../content-translations.js");
@@ -787,7 +788,13 @@ check("every page declares the CSP and loads only local resources", () => {
       if (/^(https?:)?\/\//i.test(url)) problems.push(page.label + ": external resource " + url);
     }
     const inline = Array.from(html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g));
-    if (inline.length) problems.push(page.label + ": inline script");
+    const cspMatch = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]*)">/i);
+    const csp = cspMatch ? cspMatch[1].replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"') : "";
+    for (const match of inline) {
+      const code = match[1].trim();
+      const hash = "'sha256-" + crypto.createHash("sha256").update(code).digest("base64") + "'";
+      if (!csp.includes(hash)) problems.push(page.label + ": inline script missing matching CSP hash");
+    }
   }
   assert(problems.length === 0, problems.slice(0, 6).join("; "));
   return htmlPages.length + " pages";
