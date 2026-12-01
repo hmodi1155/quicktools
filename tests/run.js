@@ -666,6 +666,16 @@ check("Arabic category pages translate visible headings, breadcrumbs and related
   return "Arabic category directory and all 11 category pages have localized visible copy";
 });
 
+check("Arabic all-categories directory has a fully localized introduction", () => {
+  const html = read("ar/categories/index.html");
+  assert(html.includes("جميع التصنيفات"), "Arabic directory heading is missing");
+  assert(html.includes("أداة، منظّمة حسب المهمة التي تؤديها"), "Arabic directory introduction is missing");
+  assert(html.includes("جميع الأدوات مجانية وتعمل مباشرة في متصفحك"), "Arabic directory free/browser sentence is missing");
+  assert(!html.includes("grouped by the job they do"), "English directory introduction remains");
+  assert(!html.includes("Every tool is free and runs in your browser"), "English directory sentence remains");
+  return "Arabic directory introduction is translated";
+});
+
 check("Arabic and Spanish category pages have unique localized editorial content", () => {
   const problems = [];
   for (const locale of ["ar", "es"]) {
