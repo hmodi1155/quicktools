@@ -333,7 +333,7 @@ check("sitemap and robots are consistent", () => {
   const sitemap = read("sitemap.xml");
   assert(sitemap.indexOf("<urlset") !== -1, "sitemap has no urlset");
   const locs = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)).map((match) => match[1]);
-  const expected = 1 + tools.length + catKeys.length + 1 + Object.keys(pages).length;
+  const expected = 1 + tools.length + catKeys.length + 1 + Object.keys(pages).length + 1; // standalone Studio route
   const expectedWithLocales = expected * QT_SEO_LOCALE_ORDER.length;
   assert(locs.length === expectedWithLocales, locs.length + " URLs instead of " + expectedWithLocales);
   assert(new Set(locs).size === locs.length, "duplicate URLs in sitemap");
