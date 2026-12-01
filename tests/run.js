@@ -327,6 +327,8 @@ check("Spanish editorial translations cover every public tool", () => {
     return !metadata[tool.id] || !target || !Array.isArray(target.how) ||
       target.how.length !== String(source.how).split("|").length ||
       !["who", "ex", "lim"].every((key) => typeof target[key] === "string" && target[key].length > 20) ||
+      target.who.startsWith("Pensada para quienes necesitan") ||
+      target.lim.startsWith("La herramienta procesa los datos según las opciones disponibles") ||
       !Array.isArray(target.faq) || target.faq.length !== source.faq.length ||
       target.faq.some((pair) => !Array.isArray(pair) || pair.length !== 2 || !pair[0] || !pair[1]);
   });
@@ -346,7 +348,7 @@ check("Arabic and Spanish pages render every tool-specific translated FAQ", () =
         continue;
       }
       for (const pair of entry.faq) {
-        if (!html.includes(escapeHtml(pair[0]))) problems.push(locale + "/" + tool.id + ": translated FAQ question missing; summaries=" + html.split("<summary>").slice(1).map(part => part.split("</summary>")[0]).join(" || ").slice(0, 900));
+        if (!html.includes(escapeHtml(pair[0]))) problems.push(locale + "/" + tool.id + ": translated FAQ question missing");
         if (!html.includes(escapeHtml(pair[1]))) problems.push(locale + "/" + tool.id + ": translated FAQ answer missing");
       }
       if (locale === "ar" && /¿Se envían mis datos a un servidor\?|El procesamiento de esta herramienta se realiza en tu navegador/.test(html)) {
