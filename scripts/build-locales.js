@@ -498,20 +498,21 @@ function localize(html, locale, rel) {
   const sortedEntries = Object.entries(replacements).sort((a, b) => b[0].length - a[0].length);
   for (const [from, to] of sortedEntries) out = out.split(from).join(to);
 
-  /* Localize category guide copy and category-specific search metadata. */
+  /* Localize category guide copy and keep metadata concise after translation. */
   const categoryRoute = /^categories\/([^/]+)\/index\.html$/.exec(rel);
   if (categoryRoute) {
     const key = categoryRoute[1];
     const category = (l.categories || {})[key];
     const guide = (categoryGuideTranslations[locale] || {})[key];
-    if (category && guide) {
-      const intro = category.blurb || "";
-      const guideHtml = '<section class="category-guide" data-category-guide="' + key + '"><p class="guide-intro">' + esc(intro) + '</p><h2>' +
-        (locale === "ar" ? "مهام شائعة" : "Tareas habituales") + '</h2><p class="guide-use">' + esc(guide[0]) + '</p><h2>' +
-        (locale === "ar" ? "كيف تختار الأداة المناسبة؟" : "Cómo elegir la herramienta adecuada") + '</h2><p class="guide-tip">' + esc(guide[1]) + '</p><p class="guide-note">' + esc(guide[2]) + '</p></section>';
-      out = out.replace(/<section class="category-guide" data-category-guide="[^"]+">[\s\S]*?<\/section>/, guideHtml);
-      const title = category.name + " — " + (locale === "ar" ? "أدوات مجانية عبر الإنترنت" : "Herramientas online gratis") + " | QuickTools";
-      const description = clampText(category.blurb + " " + guide[0], 158);
+    if (category) {
+      if (guide) {
+        const guideHtml = '<section class="category-guide" data-category-guide="' + key + '"><p class="guide-intro">' + esc(category.blurb || "") + '</p><h2>' +
+          (locale === "ar" ? "مهام شائعة" : "Tareas habituales") + '</h2><p class="guide-use">' + esc(guide[0]) + '</p><h2>' +
+          (locale === "ar" ? "كيف تختار الأداة المناسبة؟" : "Cómo elegir la herramienta adecuada") + '</h2><p class="guide-tip">' + esc(guide[1]) + '</p><p class="guide-note">' + esc(guide[2]) + '</p></section>';
+        out = out.replace(/<section class="category-guide" data-category-guide="[^"]+">[\s\S]*?<\/section>/, guideHtml);
+      }
+      const title = category.name + (locale === "en" ? " — Free Online Tools | QuickTools" : locale === "ar" ? " — أدوات مجانية عبر الإنترنت | QuickTools" : " — Herramientas online gratis | QuickTools");
+      const description = clampText(category.blurb || "", 158);
       out = out
         .replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(title) + "</title>")
         .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(description) + '">')
