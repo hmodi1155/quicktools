@@ -93,7 +93,7 @@ window.QT_CONTENT = {
     who: "Bloggers speeding up a page, sellers preparing product photos, and anyone who needs a smaller JPG or a WebP version of a screenshot.",
     ex: "A 4,000-pixel photo resized to 1,600 pixels wide at 80% quality is often a tenth of the original file size.",
     lim: "PNG is lossless, so the quality slider does not apply. AVIF depends on browser support. Animated GIFs lose their animation and only the first frame is used.",
-    faq: [["Is my image uploaded?", "No. The image is decoded by your browser and redrawn on a canvas on your device."], ["Why does the target size sometimes miss?", "If even the lowest quality is above the target, the image must be resized first. The tool tells you when that happens."]]
+    faq: [["Is my image uploaded?", "No. The image is decoded by your browser and redrawn on a canvas on your device."], ["Why does the target size sometimes miss?", "If even the lowest quality is above the target, the image must be resized first. The tool tells you when that happens."],["Does the maximum image size depend on my device?","Yes. The practical size depends on your device's available memory and browser. Very large images may be slower or may not process; reduce the dimensions if your device runs out of memory."]]
   },
   "discount-calculator": {
     how: "Enter the original price and the discount percentage.|Read the final price and the amount saved.|Use the second panel to recover the original price from a sale price.",
@@ -156,21 +156,21 @@ window.QT_CONTENT = {
     who: "Users checking a downloaded installer, developers comparing file versions, and anyone verifying that a file was not corrupted in transit.",
     ex: "Two files that differ by a single byte produce completely different SHA-256 hashes.",
     lim: "SHA-1 is shown for compatibility but is no longer collision-resistant and should not be used for signatures. Hashing a file requires reading it into memory, so very large files are limited.",
-    faq: [["Can I reverse a hash?", "No. Hashing is one-way. A short or common password can still be guessed by trying candidates, which is why passwords need salt and a slow hash."], ["Is the file uploaded?", "No. The browser reads it locally with the File API."]]
+    faq: [["Can I reverse a hash?", "No. Hashing is one-way. A short or common password can still be guessed by trying candidates, which is why passwords need salt and a slow hash."], ["Is the file uploaded?", "No. The browser reads it locally with the File API."],["Is there a maximum file size?","The practical limit depends on your device's available memory and browser. Large files need more memory and may take longer to hash; try a smaller file if processing fails."]]
   },
   "csv-viewer": {
     how: "Choose a CSV file or paste its text.|Pick a delimiter or let the tool detect it.|Use the search box to filter rows and tick the header option if the first row contains column names.",
     who: "Analysts checking an export before importing it, support staff reading a customer's CSV, and anyone who wants to inspect a file without opening a spreadsheet.",
     ex: "A semicolon-separated export from a European spreadsheet is detected and displayed with the right columns.",
     lim: "The viewer keeps the whole file in memory and shows the first 500 matching rows. Files over 20 MB are rejected to protect the tab.",
-    faq: [["Does it handle quoted commas?", "Yes. Fields wrapped in double quotes may contain the delimiter, line breaks and escaped quotes."]]
+    faq: [["Does it handle quoted commas?", "Yes. Fields wrapped in double quotes may contain the delimiter, line breaks and escaped quotes."],["Does the maximum CSV size depend on my device?","Your device's available memory and browser affect how smoothly a CSV can be opened. This tool also has a fixed 20 MB file limit and displays up to 500 matching rows."]]
   },
   "csv-json-converter": {
     how: "Paste CSV or a JSON array into the input.|Press CSV → JSON or JSON → CSV.|Copy the result or download it as a file.",
     who: "Developers importing spreadsheet data into an app, analysts turning an API response into a spreadsheet, and anyone moving data between tools.",
     ex: "A CSV with name and email columns becomes an array of objects with those keys.",
     lim: "JSON → CSV expects a flat array of objects. Nested objects are written as JSON text inside the cell. Exported cells that start with =, +, - or @ are prefixed with an apostrophe to prevent spreadsheet formula injection.",
-    faq: [["What happens to duplicate column names?", "They are suffixed with _2, _3 and so on so no data is lost."]]
+    faq: [["What happens to duplicate column names?", "They are suffixed with _2, _3 and so on so no data is lost."],["Is there a maximum file size?","The practical limit depends on your device's available memory and browser. Large files may take longer or exceed available memory; split the file if processing fails."]]
   },
   "contrast-checker": {
     how: "Pick a text colour and a background colour.|Read the contrast ratio and the WCAG pass/fail table.|Press Fix text colour for AA to get the nearest passing shade.",
@@ -212,35 +212,35 @@ window.QT_CONTENT = {
     who: "Anyone preparing a profile photo, removing a border from a scan, or fixing a photo that was uploaded sideways.",
     ex: "Cropping 800 × 800 from the centre of a 3,000-pixel photo produces a square avatar without distortion.",
     lim: "The crop box is entered as numbers rather than dragged. GIF animation is not preserved and the output is a still PNG or JPG.",
-    faq: [["Does rotating lose quality?", "Rotation in 90° steps is lossless for the pixels. Saving as JPG re-encodes the image and can introduce slight compression."]]
+    faq: [["Does rotating lose quality?", "Rotation in 90° steps is lossless for the pixels. Saving as JPG re-encodes the image and can introduce slight compression."],["Does the maximum image size depend on my device?","Yes. The practical size depends on your device's available memory and browser. Very large images may be slower or may not process; try a smaller image if needed."]]
   },
   "image-watermark": {
     how: "Choose a photo and type the watermark text.|Adjust size, opacity, angle and colour, and pick a position.|Apply the watermark and download the PNG.",
     who: "Photographers marking proofs, sellers protecting product photos, and anyone adding a copyright line before sharing an image.",
     ex: "A 6% watermark at 60% opacity in the bottom-right corner is visible without covering the subject.",
     lim: "A watermark deters casual copying but does not prevent it. The output is always PNG, which can make photos much larger than the original JPEG.",
-    faq: [["Can I tile the watermark?", "Yes. Ticking “Tile across the image” repeats the text at the chosen angle."]]
+    faq: [["Can I tile the watermark?", "Yes. Ticking “Tile across the image” repeats the text at the chosen angle."],["Does the maximum image size depend on my device?","Yes. The practical size depends on your device's available memory and browser. Very large images may be slower or may not process; try a smaller image if needed."]]
   },
   "pdf-merge": {
     how: "Select two or more PDF files.|Use the arrows to set the order and remove anything you do not need.|Press Merge and download the combined PDF.",
     who: "Anyone combining scanned pages, invoices, contracts or application documents into one file.",
     ex: "Merging a signed cover page with a 20-page contract produces a single 21-page PDF.",
     lim: "Encrypted or password-protected PDFs cannot be read. Form fields and bookmarks may not survive the merge. Very large files are limited to keep the tab responsive.",
-    faq: [["Are my PDFs uploaded?", "No. The PDF engine is bundled with the site and runs in your browser."]]
+    faq: [["Are my PDFs uploaded?", "No. The PDF engine is bundled with the site and runs in your browser."],["Is there a maximum PDF size?","The practical limit depends on your device's available memory and browser. Large PDFs may take longer or exceed available memory; smaller files are more reliable."]]
   },
   "pdf-extract-pages": {
     how: "Choose a PDF and pick Extract or Split mode.|Enter page ranges such as 1-3,7, or choose how many pages each part should contain.|Download the extracted file or each part.",
     who: "Anyone who needs one chapter from a report, a single page from a scan, or a large PDF broken into smaller files for email.",
     ex: "Entering 2-4,9 keeps pages 2, 3, 4 and 9 in that order.",
     lim: "Text stays selectable because pages are copied, not rasterised. Encrypted files are rejected, and splitting creates at most 50 parts at a time.",
-    faq: [["Can I reorder pages?", "This tool keeps the order you list. To rearrange pages, extract them in the order you want or merge the parts afterwards."]]
+    faq: [["Can I reorder pages?", "This tool keeps the order you list. To rearrange pages, extract them in the order you want or merge the parts afterwards."],["Is there a maximum PDF size?","The practical limit depends on your device's available memory and browser. Large PDFs may take longer or exceed available memory; smaller files are more reliable."]]
   },
   "images-to-pdf": {
     how: "Select the images in the order you want them to appear.|Choose a page size, orientation, margin and quality.|Press Create PDF and download the file.",
     who: "Anyone turning phone photos of documents into a single PDF, assembling a portfolio, or submitting scanned receipts.",
     ex: "Ten phone photos of a signed form become a ten-page A4 PDF with even margins.",
     lim: "Each image becomes one page. Images are re-encoded as JPEG when they are not already JPEG or PNG, which can soften fine text. Files are limited to 50 MB each.",
-    faq: [["Will the images be stretched?", "No. They are scaled to fit inside the page while keeping their aspect ratio."]]
+    faq: [["Will the images be stretched?", "No. They are scaled to fit inside the page while keeping their aspect ratio."],["Does the maximum image size depend on my device?","Your device's available memory and browser affect processing, but this tool also limits each image file to 50 MB. Smaller images generally process more smoothly."]]
   },
   "lorem-ipsum-generator": {
     how: "Choose paragraphs, sentences or words and how many you need.|Optionally wrap each paragraph in <p> tags.|Copy the text or download it.",
@@ -394,21 +394,21 @@ window.QT_CONTENT = {
     who: "Anyone who needs a quick photo adjustment, a developer testing a CSS filter, and sellers brightening a product photo.",
     ex: "brightness(110%) contrast(105%) saturate(120%) gives a photo a little more punch without editing software.",
     lim: "Uses the canvas filter API, which is supported by current Chrome, Edge, Firefox and Safari. Very large images may be slow to redraw.",
-    faq: [["Does it change the original file?", "No. The original is only read; the download is a new PNG."]]
+    faq: [["Does it change the original file?", "No. The original is only read; the download is a new PNG."],["Does image size affect processing?","Yes. The practical image size depends on your device's available memory and browser. Very large images may take longer to redraw or may exceed available memory."]]
   },
   "image-to-base64": {
     how: "Choose an image to get its data URI.|Copy the URI, or the ready-made CSS and HTML snippets.|Paste a data URI in the second panel to preview and save it as an image.",
     who: "Developers embedding a small icon in CSS, email builders inlining a logo, and anyone decoding a data URI from a stylesheet.",
     ex: "A 2 KB icon becomes a data URI that can sit directly in a background-image rule.",
     lim: "Base64 is about 33% larger than the binary file and cannot be cached separately, so it suits small icons, not photos. The input is limited to 10 MB.",
-    faq: [["When should I use a data URI?", "For small, rarely changed assets such as icons or a logo in an email. Use a normal file for anything large."]]
+    faq: [["When should I use a data URI?", "For small, rarely changed assets such as icons or a logo in an email. Use a normal file for anything large."],["Is there a maximum image size?","Your device's available memory and browser affect processing, but this tool also has a fixed 10 MB input limit. Base64 output is about 33% larger than the original binary data."]]
   },
   "pdf-rotate": {
     how: "Choose a PDF file.|Leave the pages box empty to rotate every page, or list pages such as 1-3,7.|Pick an angle and download the corrected PDF.",
     who: "Anyone fixing a sideways scan, preparing a document for printing, and offices digitising paper forms.",
     ex: "A scan saved upside down can be corrected by rotating all pages 180°.",
     lim: "Rotates the page display rather than the underlying content, which is how PDF viewers expect rotation to work. Encrypted files are rejected.",
-    faq: [["Can I rotate only one page?", "Yes. Enter its number in the pages box, for example 4."]]
+    faq: [["Can I rotate only one page?", "Yes. Enter its number in the pages box, for example 4."],["Is there a maximum PDF size?","The practical limit depends on your device's available memory and browser. Large PDFs may take longer or exceed available memory; smaller files are more reliable."]]
   },
   "password-strength": {
     how: "Type or paste a password.|Read the estimated entropy, crack time and label.|Use the advice list to improve it, then generate a stronger one if needed.",
