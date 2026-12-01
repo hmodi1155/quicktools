@@ -396,6 +396,35 @@ function renderArabicPage(html) {
     .split("{{CONTACT_BLOCK}}").join(contactBlock);
 }
 
+const categoryGuideTranslations = {
+  ar: {
+    text: ["استخدم هذه الأدوات لعدّ الكلمات والحروف، وتنظيف النصوص، وتنسيقها ومقارنة المسودات قبل النشر.", "اختر الأداة بحسب المهمة: قياس طول النص أو تعديل حالة الأحرف أو مقارنة نسختين أو إزالة التنسيق غير المرغوب.", "راجع النص الناتج بعد التحويل، واحتفظ بنسخة من المسودة الأصلية عند إجراء تعديلات كبيرة."],
+    dev: ["أنجز مهام التطوير المتكررة مثل تنسيق البيانات والتحقق منها وفحص الترميز والروابط.", "تساعدك الأدوات على تنسيق JSON والتحقق منه، واستخدام Base64 والتجزئة والتعبيرات النمطية وفحص مكونات URL.", "لا تلصق كلمات المرور أو مفاتيح API أو بيانات الإنتاج السرية في أي أداة عبر الإنترنت."],
+    calc: ["استخدم الحاسبات للحصول على نتائج واضحة في النسب المئوية والأسعار والمسائل الرقمية اليومية.", "احسب الخصومات والنسب وقارن الأسعار واستكشف الدفعات والقيم الإحصائية بإدخال مباشر.", "تأكد من الوحدات والمدخلات، وتعامل مع النتائج المالية كتقديرات أولية لا كبديل للتحقق المستقل."],
+    conv: ["حوّل القياسات الشائعة للدراسة والعمل والسفر والاستخدام اليومي دون الحاجة إلى حفظ المعادلات.", "انتقل بين وحدات الطول والكتلة والحرارة والبيانات وغيرها من الوحدات التي تدعمها الأدوات.", "تحقق من وحدة المصدر ووحدة الهدف قبل التحويل، خصوصًا عند تشابه الاختصارات."],
+    time: ["سهّل حسابات التقويم والتوقيت عند التخطيط للمواعيد والسفر ومتابعة الفترات الزمنية.", "احسب العمر والفواصل بين التواريخ والمناطق الزمنية وأيام العمل والوقت المتبقي للمناسبات.", "راجع المنطقة الزمنية والتاريخ المحدد وأيام العطلات قبل الاعتماد على النتيجة في موعد مهم."],
+    design: ["أنشئ قيم ألوان مناسبة وافحصها لمواقع الويب والواجهات والمشروعات البصرية.", "حوّل صيغ الألوان وأنشئ لوحات متناسقة وتدرجات لونية وقيم ظلال CSS.", "اختبر تباين الألوان على الخلفية الفعلية لضمان وضوح النص والعناصر."],
+    image: ["جهّز الصور على جهازك باستخدام أدوات المتصفح للمهام الشائعة دون الحاجة إلى برنامج تحرير منفصل.", "غيّر الأبعاد واقصص الصور واضغطها وحوّل صيغها قبل استخدامها في المواقع أو المستندات.", "احتفظ بنسخة أصلية، ثم افحص أبعاد الصورة وجودتها بعد التصدير."],
+    pdf: ["نفّذ مهام PDF الشائعة لتنظيم صفحات المستندات وتجهيزها مباشرة من المتصفح.", "ادمج المستندات واستخرج الصفحات أو دوّرها وأنشئ ملفات PDF دون تثبيت محرر مكتبي.", "احتفظ بنسخة احتياطية وافتح الملف الناتج للتأكد من ترتيب الصفحات ووضوحها."],
+    data: ["تعامل مع البيانات الجدولية والمنظمة بأدوات بسيطة لعرض الصيغ الشائعة وتحويلها.", "استعرض ملفات CSV وحوّل السجلات بين CSV وJSON لاستخدامها في الجداول والبرامج.", "تحقق من الفواصل والعناوين والترميز وأنواع البيانات قبل استيراد الملف في نظام آخر."],
+    life: ["أدوات صغيرة لمهام يومية سريعة لا تتطلب تثبيت تطبيق أو إنشاء حساب.", "أنشئ كلمات مرور ورموز QR واختيارات عشوائية واستخدم ميزات النطق التي يدعمها المتصفح.", "احفظ كلمات المرور في مكان آمن، وافحص وجهة رمز QR قبل فتحها، وراجع أذونات المتصفح."],
+    productivity: ["أدوات خفيفة تساعدك على تنظيم المهام القصيرة وبناء روتين يومي أكثر وضوحًا.", "استخدم المؤقتات وقوائم المهام لتقسيم العمل ومتابعة الجلسات وتذكّر الخطوات البسيطة.", "اختر فترات واقعية وخذ استراحات مناسبة، واحتفظ بنسخة من تفاصيل المهام المهمة."]
+  },
+  es: {
+    text: ["Trabaja con palabras sin cambiar de aplicación: mide, limpia, transforma y compara textos para escribir y publicar.", "Cuenta palabras y caracteres, cambia mayúsculas, compara borradores y prepara el contenido antes de compartirlo.", "Elige la herramienta según la tarea y revisa el resultado antes de publicar o reutilizar el texto."],
+    dev: ["Utilidades prácticas para tareas habituales de desarrollo, desde datos estructurados hasta codificación y análisis de URL.", "Formatea y valida JSON, codifica Base64, calcula hashes, prueba expresiones regulares y examina componentes de URL.", "No introduzcas contraseñas, claves API ni datos privados de producción en herramientas en línea."],
+    calc: ["Calculadoras claras para porcentajes, precios y comprobaciones numéricas de uso cotidiano.", "Calcula descuentos y porcentajes, compara precios y consulta estimaciones de pagos o estadísticas.", "Introduce valores y unidades correctos; verifica por separado cualquier decisión financiera importante."],
+    conv: ["Convierte medidas habituales con resultados rápidos para estudiar, trabajar, viajar y resolver tareas diarias.", "Cambia entre unidades de longitud, masa, temperatura, datos y otras magnitudes disponibles.", "Comprueba las unidades de origen y destino, especialmente cuando las abreviaturas se parecen."],
+    time: ["Simplifica los cálculos de calendario y hora para planificar citas, viajes y diferencias temporales.", "Calcula edades, intervalos entre fechas, zonas horarias, días laborables y cuentas atrás.", "Revisa la zona horaria, la fecha y los días festivos antes de usar el resultado para un plazo."],
+    design: ["Crea y comprueba valores de color útiles para sitios web, interfaces y proyectos visuales.", "Convierte formatos de color, crea paletas, previsualiza degradados y genera sombras CSS.", "Comprueba el contraste sobre el fondo real donde aparecerá el diseño."],
+    image: ["Prepara imágenes en tu dispositivo con herramientas del navegador para tareas habituales de edición.", "Cambia el tamaño, recorta, comprime y convierte imágenes antes de usarlas en sitios o documentos.", "Conserva una copia original y revisa las dimensiones y la calidad después de exportar."],
+    pdf: ["Resuelve tareas habituales de PDF desde el navegador para organizar y preparar páginas de documentos.", "Combina documentos, extrae o gira páginas y crea archivos PDF sin instalar un editor de escritorio.", "Guarda una copia de seguridad y abre el PDF final para comprobar el orden y la legibilidad."],
+    data: ["Trabaja con datos tabulares y estructurados mediante herramientas sencillas para visualizar y convertir formatos.", "Consulta archivos CSV y convierte registros entre CSV y JSON para hojas de cálculo y flujos de datos.", "Comprueba separadores, encabezados, codificación y tipos de datos antes de importar el archivo."],
+    life: ["Pequeñas utilidades para tareas cotidianas que no requieren instalar una aplicación ni crear una cuenta.", "Genera contraseñas y códigos QR, realiza elecciones aleatorias y utiliza la voz del navegador.", "Guarda las contraseñas de forma segura, verifica los destinos QR y revisa los permisos del navegador."],
+    productivity: ["Herramientas ligeras para organizar tareas breves y estructurar mejor las rutinas diarias.", "Usa temporizadores y listas para dividir el trabajo, seguir sesiones y recordar acciones sencillas.", "Elige bloques de tiempo realistas, haz pausas y conserva aparte los detalles importantes."]
+  }
+};
+
 function localize(html, locale, rel) {
   const l = QT_LOCALES[locale];
   const depthRoot = relativeHome(rel);
@@ -468,6 +497,30 @@ function localize(html, locale, rel) {
   const replacements = phraseMap(locale);
   const sortedEntries = Object.entries(replacements).sort((a, b) => b[0].length - a[0].length);
   for (const [from, to] of sortedEntries) out = out.split(from).join(to);
+
+  /* Localize category guide copy and category-specific search metadata. */
+  const categoryRoute = /^categories\/([^/]+)\/index\.html$/.exec(rel);
+  if (categoryRoute) {
+    const key = categoryRoute[1];
+    const category = (l.categories || {})[key];
+    const guide = (categoryGuideTranslations[locale] || {})[key];
+    if (category && guide) {
+      const intro = category.blurb || "";
+      const guideHtml = '<section class="category-guide" data-category-guide="' + key + '"><p class="guide-intro">' + esc(intro) + '</p><h2>' +
+        (locale === "ar" ? "مهام شائعة" : "Tareas habituales") + '</h2><p class="guide-use">' + esc(guide[0]) + '</p><h2>' +
+        (locale === "ar" ? "كيف تختار الأداة المناسبة؟" : "Cómo elegir la herramienta adecuada") + '</h2><p class="guide-tip">' + esc(guide[1]) + '</p><p class="guide-note">' + esc(guide[2]) + '</p></section>';
+      out = out.replace(/<section class="category-guide" data-category-guide="[^"]+">[\s\S]*?<\/section>/, guideHtml);
+      const title = category.name + " — " + (locale === "ar" ? "أدوات مجانية عبر الإنترنت" : "Herramientas online gratis") + " | QuickTools";
+      const description = clampText(category.blurb + " " + guide[0], 158);
+      out = out
+        .replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(title) + "</title>")
+        .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(description) + '">')
+        .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(title) + '">')
+        .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(description) + '">')
+        .replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="' + esc(title) + '">')
+        .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(description) + '">');
+    }
+  }
 
   /* Set translated titles and descriptions only when a real translation exists. */
   let localizedTool = null;
