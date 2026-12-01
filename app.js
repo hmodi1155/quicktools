@@ -87,6 +87,21 @@
   }
   cards.forEach(addStar);
 
+  // Remember recently opened tools locally; keep a short, duplicate-free list.
+  grid.addEventListener("click", function (event) {
+    var link = event.target.closest("a.title");
+    if (!link) return;
+    var card = link.closest("[data-tool-card]");
+    if (!card) return;
+    try {
+      var recent = JSON.parse(localStorage.getItem("qt-recent") || "[]");
+      if (!Array.isArray(recent)) recent = [];
+      var id = card.getAttribute("data-id");
+      recent = [id].concat(recent.filter(function (item) { return item !== id; })).slice(0, 12);
+      localStorage.setItem("qt-recent", JSON.stringify(recent));
+    } catch (err) { /* storage may be unavailable */ }
+  });
+
   function matches(card, needle) {
     if (!needle) return true;
     var haystack = (card.getAttribute("data-name") + " " + card.getAttribute("data-desc") + " " + card.getAttribute("data-kw")).toLowerCase();
