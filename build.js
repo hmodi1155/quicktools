@@ -428,9 +428,9 @@ function build(options) {
   const popularHomeLinks = POPULAR.filter((id) => byId[id]).map((id) =>
     '<a class="chip" href="tools/' + id + '/">' + esc(byId[id].name) + '</a>'
   ).join("");
-  const homeCategoryLinks = catKeys.filter((key) => catTools[key].length).map((key) =>
+  const homeCategoryLinks = '<span class="home-category-links">' + catKeys.filter((key) => catTools[key].length).map((key) =>
     '<a href="categories/' + key + '/">' + esc(cats[key].name) + '</a>'
-  ).join("");
+  ).join("") + '</span>';
 
   const homeBody =
     '<section class="hero"><div class="w">' +
