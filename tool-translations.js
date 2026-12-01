@@ -1192,7 +1192,12 @@
     "Round up": "تقريب للأعلى",
     "Difference:": "الفرق:",
     "was": "مضى",
-    "is in": "متبقٍ"
+    "is in": "متبقٍ",
+    "Please enter a positive amount, a non-negative rate and extra payment, and a whole number of years between 1 and 100.": "أدخل مبلغًا موجبًا ومعدلًا ودفعة إضافية غير سالبين، وعددًا صحيحًا من السنوات بين 1 و100.",
+    "Use non-negative amounts and a whole-number term between 1 and 80 years.": "استخدم مبالغ غير سالبة ومدة صحيحة من سنة إلى 80 سنة.",
+    "This local time does not exist in the selected zone because clocks move forward. Choose another time.": "هذا الوقت المحلي غير موجود في المنطقة الزمنية المحددة بسبب تقديم الساعة. اختر وقتًا آخر.",
+    "There are only ": "لا يوجد سوى ",
+    " different numbers in that range.": " عددًا مختلفًا في هذا النطاق."
   });
   DATA.es.ui = Object.assign({}, DATA.es.ui || {}, {
     "Today 🎉": "Hoy 🎉",
@@ -1207,7 +1212,12 @@
     "Round up": "Redondear hacia arriba",
     "Difference:": "Diferencia:",
     "was": "fue",
-    "is in": "faltan"
+    "is in": "faltan",
+    "Please enter a positive amount, a non-negative rate and extra payment, and a whole number of years between 1 and 100.": "Introduce un importe positivo, una tasa y un pago adicional no negativos, y un número entero de años entre 1 y 100.",
+    "Use non-negative amounts and a whole-number term between 1 and 80 years.": "Usa importes no negativos y un plazo de años enteros entre 1 y 80.",
+    "This local time does not exist in the selected zone because clocks move forward. Choose another time.": "Esta hora local no existe en la zona seleccionada porque el reloj avanza. Elige otra hora.",
+    "There are only ": "Solo hay ",
+    " different numbers in that range.": " números distintos en ese intervalo."
   });
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
   root.QT_TOOL_TRANSLATIONS = DATA;
