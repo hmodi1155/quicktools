@@ -1270,3 +1270,62 @@ html { scroll-padding-top: calc(var(--header, 64px) + 14px); }
   .studio-columns, .studio-feature-grid { grid-template-columns: 1fr; }
   .studio-panel { border-radius: 17px; padding: 17px; }
 }
+
+
+/* Premium illustrated tool thumbnails: lightweight, responsive and local. */
+.card-art {
+  --art-a: var(--primary);
+  --art-b: var(--accent);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 126px;
+  margin: -2px -2px 3px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--art-a) 20%, var(--border));
+  border-radius: 17px;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255,255,255,.9), transparent 34%),
+    radial-gradient(circle at 84% 82%, color-mix(in srgb, var(--art-b) 28%, transparent), transparent 42%),
+    linear-gradient(135deg, color-mix(in srgb, var(--art-a) 14%, var(--surface)), color-mix(in srgb, var(--art-b) 13%, var(--surface)));
+}
+.card[data-cat="text"] .card-art { --art-a:#6366f1; --art-b:#a5b4fc; }
+.card[data-cat="dev"] .card-art { --art-a:#0f766e; --art-b:#5eead4; }
+.card[data-cat="calc"] .card-art { --art-a:#2563eb; --art-b:#93c5fd; }
+.card[data-cat="conv"] .card-art { --art-a:#0e7490; --art-b:#67e8f9; }
+.card[data-cat="time"] .card-art { --art-a:#b45309; --art-b:#fcd34d; }
+.card[data-cat="design"] .card-art { --art-a:#9333ea; --art-b:#d8b4fe; }
+.card[data-cat="image"] .card-art { --art-a:#db2777; --art-b:#f9a8d4; }
+.card[data-cat="pdf"] .card-art { --art-a:#dc2626; --art-b:#fca5a5; }
+.card[data-cat="data"] .card-art { --art-a:#15803d; --art-b:#86efac; }
+.card[data-cat="life"] .card-art { --art-a:#c2410c; --art-b:#fdba74; }
+.card[data-cat="productivity"] .card-art { --art-a:#4f46e5; --art-b:#a5b4fc; }
+.card-art .ic {
+  z-index: 2;
+  width: 76px;
+  height: 76px;
+  margin: 0;
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 23px;
+  background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(255,255,255,.68));
+  box-shadow: 0 12px 25px -15px color-mix(in srgb, var(--art-a) 70%, #172554), inset 0 1px 0 #fff;
+  font-size: 2rem;
+  transform: rotate(-5deg);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.card-art .ic svg { width:100%; height:100%; }
+.card-art .ic svg text { fill: var(--art-a); }
+.card:hover .card-art .ic { transform: translateY(-3px) rotate(0deg) scale(1.04); box-shadow: 0 16px 28px -15px color-mix(in srgb, var(--art-a) 75%, #172554); }
+.art-orbit { position:absolute; z-index:0; border:1px solid color-mix(in srgb, var(--art-a) 22%, transparent); border-radius:50%; }
+.art-orbit-one { width:116px; height:116px; transform:translate(-54px,20px); }
+.art-orbit-two { width:78px; height:78px; transform:translate(70px,-32px); background:color-mix(in srgb, var(--art-b) 13%, transparent); }
+.art-label { position:absolute; z-index:2; right:10px; bottom:9px; max-width:55%; padding:4px 9px; overflow:hidden; border:1px solid rgba(255,255,255,.65); border-radius:999px; background:rgba(255,255,255,.72); color:color-mix(in srgb, var(--art-a) 85%, #172554); font-size:.68rem; font-weight:750; text-overflow:ellipsis; white-space:nowrap; backdrop-filter:blur(8px); }
+.art-spark { position:absolute; color:color-mix(in srgb, var(--art-a) 70%, white); font-size:1.2rem; }
+.art-spark-one { top:17px; left:18px; }
+.art-spark-two { right:25px; top:20px; font-size:.9rem; }
+[data-theme="dark"] .card-art { background:radial-gradient(circle at 18% 18%, rgba(255,255,255,.12), transparent 34%),linear-gradient(135deg, color-mix(in srgb, var(--art-a) 24%, var(--surface)), color-mix(in srgb, var(--art-b) 17%, var(--surface))); }
+[data-theme="dark"] .card-art .ic { border-color:rgba(255,255,255,.22); background:linear-gradient(145deg, color-mix(in srgb, var(--surface) 92%, white), color-mix(in srgb, var(--surface) 72%, var(--art-b))); }
+[data-theme="dark"] .art-label { border-color:rgba(255,255,255,.15); background:rgba(15,23,42,.72); color:color-mix(in srgb, var(--art-b) 75%, white); }
+@media (max-width:600px) { .card-art { min-height:104px; border-radius:14px; } .card-art .ic { width:64px; height:64px; border-radius:19px; } .art-orbit-one { width:92px; height:92px; } }
