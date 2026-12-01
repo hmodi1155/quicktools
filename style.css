@@ -132,6 +132,10 @@ pre code { background: none; border: 0; padding: 0; }
 main { min-height: 60vh; }
 main.w { padding-block: 0; }
 .section { padding-block: 40px; }
+.home-category-links { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .7rem; vertical-align: middle; }
+.home-category-links a { white-space: nowrap; }
+.home-category-links a:not(:last-child)::after { content: ","; margin-inline-start: .35rem; color: var(--muted); }
+[dir="rtl"] .home-category-links a:not(:last-child)::after { content: "،"; }
 .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
 .section-head h2 { margin: 0; }
 .section-head p { margin: 0; color: var(--muted); }
