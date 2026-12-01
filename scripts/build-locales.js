@@ -256,22 +256,22 @@ function phraseMap(locale) {
       "Why do the tools need JavaScript?": "لماذا تحتاج الأدوات إلى JavaScript؟",
       "All processing happens in your browser, so JavaScript is the engine. Without it the pages remain readable, but the interactive tools cannot run.": "تتم جميع عمليات المعالجة داخل متصفحك، لذا تُعد JavaScript المحرك الأساسي. من دونها تبقى الصفحات قابلة للقراءة، لكن الأدوات التفاعلية لن تعمل.",
       "Summary:": "الملخص:",
-      "the tools run in your browser. Your text, images and PDFs are not uploaded to QuickTools. There are no accounts, no analytics, no advertising and no cookies set by this site at the time of publication.":
-        "تعمل الأدوات في متصفحك. لا تُرفع النصوص أو الصور أو ملفات PDF إلى QuickTools. لا توجد حسابات أو أدوات تحليل أو إعلانات أو ملفات تعريف ارتباط يضعها الموقع وقت نشر هذه السياسة.",
+      "the tools run in your browser. Your text, images and PDFs are not uploaded to Quicktoolls. There are no accounts, no analytics, no advertising and no cookies set by this site at the time of publication.":
+        "تعمل الأدوات في متصفحك. لا تُرفع النصوص أو الصور أو ملفات PDF إلى Quicktoolls. لا توجد حسابات أو أدوات تحليل أو إعلانات أو ملفات تعريف ارتباط يضعها الموقع وقت نشر هذه السياسة.",
       "Files and text you use in a tool": "الملفات والنصوص التي تستخدمها في إحدى الأدوات",
-      "Text is processed in memory by JavaScript in the page. Images are decoded by your browser and redrawn on a canvas. PDFs are read with an open-source engine that is served from this site, not from a third party. None of these operations sends the content to a server operated by QuickTools, because no such upload endpoint exists.":
-        "تُعالَج النصوص في ذاكرة JavaScript داخل الصفحة. ويفك متصفحك ترميز الصور ثم يعيد رسمها على لوحة رسم (Canvas). وتُقرأ ملفات PDF باستخدام محرك مفتوح المصدر مستضاف في هذا الموقع، وليس لدى جهة خارجية. لا ترسل أي من هذه العمليات المحتوى إلى خادم تديره QuickTools، لأنه لا توجد نقطة مخصصة لرفع الملفات.",
+      "Text is processed in memory by JavaScript in the page. Images are decoded by your browser and redrawn on a canvas. PDFs are read with an open-source engine that is served from this site, not from a third party. None of these operations sends the content to a server operated by Quicktoolls, because no such upload endpoint exists.":
+        "تُعالَج النصوص في ذاكرة JavaScript داخل الصفحة. ويفك متصفحك ترميز الصور ثم يعيد رسمها على لوحة رسم (Canvas). وتُقرأ ملفات PDF باستخدام محرك مفتوح المصدر مستضاف في هذا الموقع، وليس لدى جهة خارجية. لا ترسل أي من هذه العمليات المحتوى إلى خادم تديره Quicktoolls، لأنه لا توجد نقطة مخصصة لرفع الملفات.",
       "Data stored on your device": "البيانات المخزنة على جهازك",
-      "QuickTools uses your browser's local storage for a small number of preferences:":
-        "تستخدم QuickTools مساحة التخزين المحلية في متصفحك لحفظ عدد محدود من التفضيلات:",
+      "Quicktoolls uses your browser's local storage for a small number of preferences:":
+        "تستخدم Quicktoolls مساحة التخزين المحلية في متصفحك لحفظ عدد محدود من التفضيلات:",
       "whether you chose the light or dark theme.": "ما إذا كنت قد اخترت المظهر الفاتح أو الداكن.",
       "the list of tools you marked as favourites.": "قائمة الأدوات التي أضفتها إلى المفضلة.",
       "the tasks in the checklist tool, if you use it.": "المهام الموجودة في أداة قائمة التحقق، إذا كنت تستخدمها.",
       "These values stay on your device. They are not transmitted, not synced and not linked to an identity. You can remove them at any time by clearing site data for this domain in your browser settings.":
         "تبقى هذه البيانات على جهازك. ولا يتم إرسالها أو مزامنتها أو ربطها بهويتك. ويمكنك حذفها في أي وقت من خلال مسح بيانات هذا الموقع من إعدادات المتصفح.",
       "Cookies": "ملفات تعريف الارتباط",
-      "QuickTools does not set cookies. If that changes, this page and the cookie policy will be updated before the change goes live.":
-        "لا تقوم QuickTools بإنشاء ملفات تعريف ارتباط. وإذا تغير ذلك، فسيتم تحديث هذه الصفحة وسياسة ملفات تعريف الارتباط قبل تطبيق التغيير.",
+      "Quicktoolls does not set cookies. If that changes, this page and the cookie policy will be updated before the change goes live.":
+        "لا تقوم Quicktoolls بإنشاء ملفات تعريف ارتباط. وإذا تغير ذلك، فسيتم تحديث هذه الصفحة وسياسة ملفات تعريف الارتباط قبل تطبيق التغيير.",
       "Advertising and Google AdSense": "الإعلانات وGoogle AdSense",
       "Advertising is currently disabled. If Google AdSense is enabled in a future release, Google and its advertising partners may process device or usage information and may use cookies or similar local storage for ad delivery, frequency capping, measurement or personalization. Personalized ads use previous activity or inferred interests; non-personalized ads use contextual information but may still require cookies or local storage for frequency capping and aggregated reporting.":
         "الإعلانات معطلة حاليًا. إذا تمت إضافة Google AdSense في إصدار مستقبلي، فقد تعالج Google وشركاؤها الإعلانيون معلومات الجهاز أو الاستخدام، وقد يستخدمون ملفات تعريف الارتباط أو مساحة تخزين محلية مشابهة لعرض الإعلانات وتحديد معدل تكرار ظهورها وقياس أدائها أو تخصيصها. تعتمد الإعلانات المخصصة على النشاط السابق أو الاهتمامات المستنتجة، بينما تعتمد الإعلانات غير المخصصة على سياق الصفحة، ولكنها قد تحتاج أيضًا إلى ملفات تعريف الارتباط أو التخزين المحلي لتحديد التكرار وإعداد التقارير المجمعة.",
@@ -287,8 +287,8 @@ function phraseMap(locale) {
       "The site is a general-purpose utility and is not directed at children. It collects no personal information from anyone.":
         "الموقع عبارة عن مجموعة أدوات للاستخدام العام، وليس موجهًا للأطفال. ولا يجمع أي معلومات شخصية من أي مستخدم.",
       "Your rights": "حقوقك",
-      "Because QuickTools holds no personal data on a server, there is no server-side profile to access, correct or delete. The data described above is under your control in your browser and can be erased by clearing site data.":
-        "نظرًا لأن QuickTools لا يحتفظ بأي بيانات شخصية على خادم، فلا يوجد ملف شخصي على الخادم يمكنك الوصول إليه أو تصحيحه أو حذفه. وتبقى البيانات الموضحة أعلاه تحت سيطرتك في متصفحك، ويمكنك حذفها بمسح بيانات الموقع.",
+      "Because Quicktoolls holds no personal data on a server, there is no server-side profile to access, correct or delete. The data described above is under your control in your browser and can be erased by clearing site data.":
+        "نظرًا لأن Quicktoolls لا يحتفظ بأي بيانات شخصية على خادم، فلا يوجد ملف شخصي على الخادم يمكنك الوصول إليه أو تصحيحه أو حذفه. وتبقى البيانات الموضحة أعلاه تحت سيطرتك في متصفحك، ويمكنك حذفها بمسح بيانات الموقع.",
       "Changes": "التغييرات",
       "If the way the site handles data changes, this page will be updated and the change will be described in the project changelog. The date below reflects the last revision.":
         "إذا تغيرت طريقة تعامل الموقع مع البيانات، فسيتم تحديث هذه الصفحة وتوضيح التغيير في سجل تحديثات المشروع. ويشير التاريخ أدناه إلى آخر مراجعة للسياسة.",
@@ -302,11 +302,11 @@ function phraseMap(locale) {
       "Free online tools, built for privacy and speed": "أدوات مجانية عبر الإنترنت، سريعة وتراعي خصوصيتك",
       "Small, focused pages instead of an app you have to trust.": "صفحات بسيطة ومخصصة بدلًا من تطبيق كامل عليك الوثوق به.",
       "Private by design": "الخصوصية جزء من التصميم",
-      "Text is processed in your browser's memory, images are handled on a canvas, and PDF files use an engine served from this site. Your files are processed on your device, not uploaded to QuickTools.": "تُعالج النصوص في ذاكرة متصفحك، وتُعالج الصور على لوحة رسم (Canvas)، وتستخدم ملفات PDF محركًا مستضافًا على هذا الموقع. تتم معالجة ملفاتك على جهازك ولا تُرفع إلى خوادم QuickTools.",
+      "Text is processed in your browser's memory, images are handled on a canvas, and PDF files use an engine served from this site. Your files are processed on your device, not uploaded to Quicktoolls.": "تُعالج النصوص في ذاكرة متصفحك، وتُعالج الصور على لوحة رسم (Canvas)، وتستخدم ملفات PDF محركًا مستضافًا على هذا الموقع. تتم معالجة ملفاتك على جهازك ولا تُرفع إلى خوادم Quicktoolls.",
       "No account. No daily quota.": "دون حساب أو حصة استخدام يومية",
       "Open a tool and get started. No sign-up, email address or account is required, and there is no daily usage quota or countdown before downloads.": "افتح الأداة وابدأ مباشرة. لا يلزم التسجيل أو إدخال بريد إلكتروني أو إنشاء حساب، ولا توجد حصة يومية للاستخدام أو مهلة انتظار قبل التنزيل.",
       "Fast on every screen": "سريعة على جميع الأجهزة",
-      "Lightweight, static pages load quickly without a large app framework. Use QuickTools on your phone, tablet or desktop.": "تُحمّل صفحات الموقع الثابتة والخفيفة بسرعة دون الحاجة إلى إطار عمل ضخم. استخدم QuickTools على الهاتف أو الجهاز اللوحي أو الكمبيوتر.",
+      "Lightweight, static pages load quickly without a large app framework. Use Quicktoolls on your phone, tablet or desktop.": "تُحمّل صفحات الموقع الثابتة والخفيفة بسرعة دون الحاجة إلى إطار عمل ضخم. استخدم Quicktoolls على الهاتف أو الجهاز اللوحي أو الكمبيوتر.",
       "Everyday tools.": "أدوات يومية لإنجاز مهامك.",
       "Zero uploads.": "دون رفع ملفات.",
       "Free · no sign-up · nothing uploaded": "مجانية · دون تسجيل · دون رفع ملفات",
@@ -330,11 +330,11 @@ function phraseMap(locale) {
       "Free online tools, built for privacy and speed": "Herramientas online gratuitas, rápidas y diseñadas para proteger tu privacidad",
       "Small, focused pages instead of an app you have to trust.": "Páginas sencillas y específicas, en lugar de una aplicación en la que tengas que confiar.",
       "Private by design": "Privacidad desde el diseño",
-      "Text is processed in your browser's memory, images are handled on a canvas, and PDF files use an engine served from this site. Your files are processed on your device, not uploaded to QuickTools.": "El texto se procesa en la memoria de tu navegador, las imágenes se trabajan en un lienzo (Canvas) y los archivos PDF utilizan un motor alojado en este sitio. Tus archivos se procesan en tu dispositivo y no se suben a los servidores de QuickTools.",
+      "Text is processed in your browser's memory, images are handled on a canvas, and PDF files use an engine served from this site. Your files are processed on your device, not uploaded to Quicktoolls.": "El texto se procesa en la memoria de tu navegador, las imágenes se trabajan en un lienzo (Canvas) y los archivos PDF utilizan un motor alojado en este sitio. Tus archivos se procesan en tu dispositivo y no se suben a los servidores de Quicktoolls.",
       "No account. No daily quota.": "Sin cuenta y sin cuota diaria",
       "Open a tool and get started. No sign-up, email address or account is required, and there is no daily usage quota or countdown before downloads.": "Abre una herramienta y empieza. No necesitas registrarte, facilitar tu correo ni crear una cuenta. Tampoco hay un límite diario de uso ni una espera antes de descargar.",
       "Fast on every screen": "Rápido en cualquier dispositivo",
-      "Lightweight, static pages load quickly without a large app framework. Use QuickTools on your phone, tablet or desktop.": "Las páginas estáticas y ligeras cargan rápidamente sin un gran framework. Utiliza QuickTools en tu móvil, tableta u ordenador.",
+      "Lightweight, static pages load quickly without a large app framework. Use Quicktoolls on your phone, tablet or desktop.": "Las páginas estáticas y ligeras cargan rápidamente sin un gran framework. Utiliza Quicktoolls en tu móvil, tableta u ordenador.",
       "Everyday tools.": "Herramientas para cada día.",
       "Zero uploads.": "Sin subir archivos.",
       "Free · no sign-up · nothing uploaded": "Gratis · sin registro · sin subir archivos",
@@ -381,10 +381,10 @@ function phraseMap(locale) {
       "100% client-side": "تعمل بالكامل على جهازك",
       "Free to use. Not affiliated with Google.": "مجانية الاستخدام. ولسنا تابعين لشركة Google.",
       "Built with plain HTML, CSS and JavaScript.": "مبنيّة باستخدام HTML وCSS وJavaScript.",
-      "Files you open are read by your browser and processed on this device. They are not uploaded to QuickTools or to any third party. Closing the tab discards them.": "يقرأ متصفحك الملفات التي تفتحها ويعالجها على هذا الجهاز. لا تُرفع الملفات إلى QuickTools أو إلى أي جهة خارجية. عند إغلاق علامة التبويب تُزال الملفات من ذاكرة المعالجة.",
+      "Files you open are read by your browser and processed on this device. They are not uploaded to Quicktoolls or to any third party. Closing the tab discards them.": "يقرأ متصفحك الملفات التي تفتحها ويعالجها على هذا الجهاز. لا تُرفع الملفات إلى Quicktoolls أو إلى أي جهة خارجية. عند إغلاق علامة التبويب تُزال الملفات من ذاكرة المعالجة.",
       "What you type or paste is processed in memory in this tab. It is not sent to a server, and nothing is saved after you close the page unless the tool says otherwise.": "تتم معالجة ما تكتبه أو تلصقه في ذاكرة علامة التبويب الحالية. لا يُرسل إلى أي خادم، ولا يُحفظ بعد إغلاق الصفحة إلا إذا أوضحت الأداة خلاف ذلك.",
       "¿Se envían mis datos a un servidor?": "هل تُرسل بياناتي إلى خادم؟",
-      "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools.": "تتم معالجة البيانات في متصفحك. ولا يُرفع المحتوى الذي تدخله إلى خوادم QuickTools.",
+      "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de Quicktoolls.": "تتم معالجة البيانات في متصفحك. ولا يُرفع المحتوى الذي تدخله إلى خوادم Quicktoolls.",
       "Are my PDFs uploaded?": "هل تُرفع ملفات PDF الخاصة بي؟",
       "No. The PDF engine is bundled with the site and runs in your browser.": "لا. محرك PDF مضمّن في الموقع ويعمل داخل متصفحك.",
       "Can I reorder pages?": "هل يمكنني إعادة ترتيب الصفحات؟",
@@ -408,11 +408,11 @@ function phraseMap(locale) {
       "100% client-side": "100 % en tu dispositivo",
       "Free to use. Not affiliated with Google.": "Uso gratuito. No estamos afiliados a Google.",
       "Built with plain HTML, CSS and JavaScript.": "Creado con HTML, CSS y JavaScript.",
-      "Files you open are read by your browser and processed on this device. They are not uploaded to QuickTools or to any third party. Closing the tab discards them.": "Tu navegador lee los archivos que abres y los procesa en este dispositivo. No se suben a QuickTools ni a terceros. Al cerrar la pestaña, se descartan.",
+      "Files you open are read by your browser and processed on this device. They are not uploaded to Quicktoolls or to any third party. Closing the tab discards them.": "Tu navegador lee los archivos que abres y los procesa en este dispositivo. No se suben a Quicktoolls ni a terceros. Al cerrar la pestaña, se descartan.",
       "What you type or paste is processed in memory in this tab. It is not sent to a server, and nothing is saved after you close the page unless the tool says otherwise.": "Lo que escribes o pegas se procesa en la memoria de esta pestaña. No se envía a un servidor y no se guarda al cerrar la página, salvo que la herramienta indique lo contrario.",
       "Terms of use": "Términos de uso",
       "¿Se envían mis datos a un servidor?": "¿Se envían mis datos a un servidor?",
-      "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de QuickTools.": "El procesamiento se realiza en tu navegador. El contenido que introduces no se sube a los servidores de QuickTools."
+      "El procesamiento de esta herramienta se realiza en tu navegador. El contenido que introduces no se carga en los servidores de Quicktoolls.": "El procesamiento se realiza en tu navegador. El contenido que introduces no se sube a los servidores de Quicktoolls."
     });
   }
 
@@ -582,7 +582,7 @@ function localize(html, locale, rel) {
           (locale === "ar" ? "كيف تختار الأداة المناسبة؟" : "Cómo elegir la herramienta adecuada") + '</h2><p class="guide-tip">' + esc(guide[1]) + '</p><p class="guide-note">' + esc(guide[2]) + '</p></section>';
         out = out.replace(/<section class="category-guide" data-category-guide="[^"]+">[\s\S]*?<\/section>/, guideHtml);
       }
-      const title = category.name + (locale === "en" ? " — Free Online Tools | QuickTools" : locale === "ar" ? " — أدوات مجانية عبر الإنترنت | QuickTools" : " — Herramientas online gratis | QuickTools");
+      const title = category.name + (locale === "en" ? " — Free Online Tools | Quicktoolls" : locale === "ar" ? " — أدوات مجانية عبر الإنترنت | Quicktoolls" : " — Herramientas online gratis | Quicktoolls");
       const description = clampText(category.blurb || "", 158);
       out = out
         .replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(title) + "</title>")
@@ -601,7 +601,7 @@ function localize(html, locale, rel) {
     const catalog = (TOOL_TRANSLATIONS[locale] || {}).tools || {};
     localizedTool = sourceTool && catalog[sourceTool.id];
     if (localizedTool) {
-      const title = localizedTool[0] + " | QuickTools";
+      const title = localizedTool[0] + " | Quicktoolls";
       const description = localizedTool[1];
       out = out
         .replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(title) + "</title>")
@@ -616,7 +616,7 @@ function localize(html, locale, rel) {
 
   /* English is served from the root URL, not from a duplicate /en/ tree. */
   if (rel === "index.html") {
-    const title = l.homeTitle + " | QuickTools";
+    const title = l.homeTitle + " | Quicktoolls";
     out = out
       .replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(title) + "</title>")
       .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(l.homeDesc) + '">')
@@ -633,7 +633,7 @@ function localize(html, locale, rel) {
       ? (sourceRegistry.pages && sourceRegistry.pages[staticRoute[1]])
       : (sourceRegistry.pagesEs && sourceRegistry.pagesEs[staticRoute[1]]);
     if (Array.isArray(entry) && entry.length >= 2) {
-      const title = String(entry[0]) + " | QuickTools";
+      const title = String(entry[0]) + " | Quicktoolls";
       const body = locale === "ar" ? renderArabicPage(entry[1]) : renderSpanishPage(entry[1]);
       const description = clampText(body, 158);
       out = out
