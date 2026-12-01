@@ -1,17 +1,14 @@
 {
-  "name": "QuickTools — free browser tools",
-  "short_name": "QuickTools",
-  "description": "61 free online tools for text, images, PDFs, data and everyday calculations. Everything runs in your browser, so your files never leave your device.",
+  "name": "Quicktoolls — free browser tools",
+  "short_name": "Quicktoolls",
+  "description": "Free online tools for text, images, PDFs, data and everyday calculations.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f6f7fb",
-  "theme_color": "#4f46e5",
+  "theme_color": "#0875f9",
   "lang": "en",
-  "categories": [
-    "utilities",
-    "productivity"
-  ],
+  "categories": ["utilities", "productivity"],
   "icons": [
     {
       "src": "assets/icon.svg",
