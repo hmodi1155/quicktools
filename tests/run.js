@@ -432,6 +432,18 @@ check("English and Arabic static pages have matching language content", () => {
   return "English and Arabic copy, headings and language attributes match";
 });
 
+check("privacy pages accurately disclose analytics and avoid blanket no-data claims", () => {
+  const english = read("pages/privacy/index.html");
+  const arabic = read("ar/pages/privacy/index.html");
+  const spanish = read("es/pages/privacy/index.html");
+  assert(english.includes("Google Analytics is not loaded and analytics data is not sent before you select"), "English privacy page does not explain analytics consent");
+  assert(arabic.includes("لا يتم تحميل Google Analytics أو إرسال بيانات التحليلات قبل اختيارك"), "Arabic privacy page does not explain analytics consent");
+  assert(spanish.includes("Google Analytics no se carga ni envía datos antes de que selecciones"), "Spanish privacy page does not explain analytics consent");
+  assert(!arabic.includes("ولا يجمع أي معلومات شخصية من أي مستخدم"), "Arabic privacy page contains an inaccurate blanket data-collection claim");
+  assert(arabic.includes("قد تعالج Google Analytics معلومات تقنية عن الزيارة والجهاز بعد موافقتك"), "Arabic privacy page omits analytics data disclosure");
+  return "English, Arabic and Spanish privacy disclosures checked";
+});
+
 check("canonical and hreflang point to the root English and Arabic equivalents", () => {
   const cfg = JSON.parse(read("site.json"));
   const base = String(cfg.baseUrl || "").replace(/\/+$/, "");
