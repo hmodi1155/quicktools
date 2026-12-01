@@ -1167,7 +1167,8 @@
     businessDay: { zero: "أيام عمل", one: "يوم عمل", two: "يومَي عمل", few: "أيام عمل", many: "يوم عمل", other: "يوم عمل" },
     hour: { zero: "ساعات", one: "ساعة", two: "ساعتان", few: "ساعات", many: "ساعة", other: "ساعة" },
     minute: { zero: "دقائق", one: "دقيقة", two: "دقيقتان", few: "دقائق", many: "دقيقة", other: "دقيقة" },
-    second: { zero: "ثوانٍ", one: "ثانية", two: "ثانيتان", few: "ثوانٍ", many: "ثانية", other: "ثانية" }
+    second: { zero: "ثوانٍ", one: "ثانية", two: "ثانيتان", few: "ثوانٍ", many: "ثانية", other: "ثانية" },
+    page: { zero: "صفحات", one: "صفحة", two: "صفحتان", few: "صفحات", many: "صفحة", other: "صفحة" }
   };
   DATA.es.units = {
     year: { one: "año", other: "años" },
@@ -1177,9 +1178,11 @@
     businessDay: { one: "día hábil", other: "días hábiles" },
     hour: { one: "hora", other: "horas" },
     minute: { one: "minuto", other: "minutos" },
-    second: { one: "segundo", other: "segundos" }
+    second: { one: "segundo", other: "segundos" },
+    page: { one: "página", other: "páginas" }
   };
   DATA.ar.ui = Object.assign({}, DATA.ar.ui || {}, {
+    "Created a PDF with": "تم إنشاء ملف PDF يضم",
     "Today 🎉": "اليوم 🎉",
     "Round up each person's share to the next whole unit": "قرّب حصة كل شخص إلى الوحدة الصحيحة التالية",
     "Rounded up per person": "حصة كل شخص بعد التقريب",
@@ -1200,6 +1203,7 @@
     " different numbers in that range.": " أرقام مختلفة."
   });
   DATA.es.ui = Object.assign({}, DATA.es.ui || {}, {
+    "Created a PDF with": "Se ha creado un PDF con",
     "Today 🎉": "Hoy 🎉",
     "Round up each person's share to the next whole unit": "Redondear hacia arriba la parte de cada persona a la siguiente unidad entera",
     "Rounded up per person": "Importe redondeado por persona",
