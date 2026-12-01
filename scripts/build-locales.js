@@ -383,7 +383,6 @@ function phraseMap(locale) {
       "Quicktoolls brings together free online tools for text editing, developer utilities, calculators, unit conversion, date and time, image editing, PDF tasks and data conversion. Each tool has its own page with practical instructions, clear limitations and links to related tools. Processing takes place in your browser for supported tasks, so your files are not uploaded to Quicktoolls.": "يجمع Quicktoolls أدوات مجانية عبر الإنترنت لتحرير النصوص ومهام المطورين والحسابات وتحويل الوحدات والتاريخ والوقت وتعديل الصور وملفات PDF وتحويل البيانات. لكل أداة صفحة مستقلة تتضمن إرشادات عملية وقيود الاستخدام وروابط إلى أدوات ذات صلة. تتم معالجة المهام المدعومة داخل متصفحك، لذلك لا تُرفع ملفاتك إلى Quicktoolls.",
       "Explore the": "استكشف",
       "all tool categories": "جميع تصنيفات الأدوات",
-      ": ": ": "
       "Site": "الموقع",
       "Terms of use": "شروط الاستخدام",
       "Cookie policy": "سياسة ملفات تعريف الارتباط",
