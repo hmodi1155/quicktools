@@ -290,9 +290,11 @@ check("home page includes useful internal links and CollectionPage schema", () =
   const html = read("index.html");
   assert(html.includes('"@type":"CollectionPage"'), "CollectionPage schema is missing");
   assert(html.includes('class="grid popular-tool-grid"'), "popular tools must render as visual tool cards");
-  const popularSection = /class="popular-home"[\\s\\S]*?<div class="grid popular-tool-grid"[^>]*>([\\s\\S]*?)<\\/div><\\/section>/.exec(html);
-  assert(popularSection, "popular tool card grid is missing");
-  assert((popularSection[1].match(/class="card-art"/g) || []).length === 6, "popular tools must each have a thumbnail");
+  const popularStart = html.indexOf('class="grid popular-tool-grid"');
+  const popularEnd = html.indexOf("</section>", popularStart);
+  assert(popularStart >= 0 && popularEnd > popularStart, "popular tool card grid is missing");
+  const popularMarkup = html.slice(popularStart, popularEnd);
+  assert((popularMarkup.match(/class="card-art"/g) || []).length === 6, "popular tools must each have a thumbnail");
   assert(html.includes('aria-label="Popular tools"') || html.includes('class="grid popular-tool-grid"'), "popular tools internal-link section is missing");
   assert(html.includes('href="categories/"'), "all-categories internal link is missing");
   assert(html.includes("home-seo-copy"), "homepage explanatory content is missing");
