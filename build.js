@@ -479,6 +479,19 @@ function build(options) {
   });
 
   /* ------------------------------ category pages ------------------------------ */
+  const categoryGuide = {
+    text: ["Work with words without switching apps. These tools help you measure, clean, rewrite and compare text for everyday writing and content tasks.", "Check length and readability, change letter case, compare drafts and prepare text before publishing or sharing.", "Choose a tool based on the result you need: counting, cleanup, conversion or comparison. Review the output before using it."],
+    dev: ["Practical browser utilities for common development tasks, from structured data to encoding and URL inspection.", "Format and validate JSON, encode or decode Base64, calculate hashes, test regular expressions and inspect URL components.", "Use the tool that matches the data format, and never paste passwords, API keys or private production data into an online utility."],
+    calc: ["Straightforward calculators for percentages, everyday money questions and common numerical checks.", "Estimate discounts, compare prices, calculate percentages and explore payment or statistical values with clear inputs.", "Enter values with the correct units and treat estimates as planning aids; verify important financial decisions independently."],
+    conv: ["Convert measurements between common units with quick, consistent results for study, work, travel and daily life.", "Switch between length, mass, temperature, data and other supported measurement units without manual formulas.", "Confirm the source and target units before converting, especially when similar abbreviations represent different quantities."],
+    time: ["Make date and time calculations easier with tools for planning, scheduling and understanding time differences.", "Calculate ages and date intervals, compare time zones, count working days and create countdowns for upcoming events.", "Check the selected date, time zone and calendar assumptions before relying on a result for travel or deadlines."],
+    design: ["Create and inspect useful colour values for websites, interfaces and visual projects.", "Convert colour formats, build coordinated palettes, preview gradients and generate CSS box-shadow values.", "Check colour contrast and test the result on the actual background where your design will appear."],
+    image: ["Prepare images directly on your device with browser tools for common editing and format tasks.", "Resize, crop, compress and convert images before using them on websites, in documents or in messages.", "Keep an original copy before editing and review dimensions and image quality after exporting."],
+    pdf: ["Handle common PDF tasks in your browser when you need to organise or prepare document pages.", "Merge documents, extract or rotate pages and create PDFs without installing a desktop editor.", "Keep a backup of important documents and inspect the exported PDF to confirm page order and readability."],
+    data: ["Work with tabular and structured data using simple tools for viewing and converting common formats.", "Inspect CSV content and convert records between CSV and JSON for spreadsheets, scripts and data workflows.", "Check delimiters, headers, character encoding and data types before importing converted files into another system."],
+    life: ["Small everyday utilities for quick tasks that do not need a dedicated app or account.", "Generate passwords and QR codes, make random selections and use supported browser speech features.", "Store generated passwords safely, verify QR destinations before opening them and check browser permissions for speech."],
+    productivity: ["Lightweight focus and organisation tools for structuring short tasks and daily routines.", "Use timers and checklists to break work into manageable steps, track sessions and remember simple actions.", "Choose realistic time blocks, take breaks when needed and keep important task details backed up elsewhere."]
+  };
   const categoryPages = {};
   for (const key of catKeys) {
     if (!catTools[key].length) continue;
@@ -488,6 +501,7 @@ function build(options) {
     const body =
       '<div class="w">' + crumbs([{ label: "Home", href: "../../" }, { label: "Categories", href: "../../categories/" }, { label: cat.name }]) +
       '<header class="page-head"><span class="badge">' + plural(list.length, "tool", "tools") + "</span><h1>" + esc(cat.name) + "</h1><p class=\"lede\">" + esc(cat.blurb) + "</p></header>" +
+      '<section class="category-guide" data-category-guide="' + key + '"><p class="guide-intro">' + esc(categoryGuide[key][0]) + '</p><h2>Popular tasks</h2><p class="guide-use">' + esc(categoryGuide[key][1]) + '</p><h2>Choosing the right tool</h2><p class="guide-tip">' + esc(categoryGuide[key][2]) + '</p></section>' +
       '<div class="grid">' + list.map((tool) => card(tool, "../../")).join("") + "</div>" +
       '<section class="section"><div class="section-head"><h2>Other categories</h2><p>Jump to another group of tools.</p></div><div class="chips">' +
       catKeys.filter((other) => other !== key && catTools[other].length).map((other) =>
@@ -498,7 +512,7 @@ function build(options) {
       root: "../../",
       current: "categories",
       title: cat.name + " — " + plural(list.length, "Free Online Tool", "Free Online Tools") + " | " + SITE_NAME,
-      desc: clamp(cat.blurb + " " + (list.length === 1 ? "The tool is free, needs no sign-up and runs in your browser." : "All " + list.length + " tools are free, need no sign-up and run in your browser."), 158),
+      desc: clamp(cat.blurb + " " + categoryGuide[key][0], 158),
       path: "categories/" + key + "/",
       ld: [{
         "@context": "https://schema.org",
