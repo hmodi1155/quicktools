@@ -158,7 +158,7 @@ check("Arabic editorial translations cover every public tool", () => {
     if (!source || !target || !Array.isArray(target.how)) return true;
     if (target.how.length !== String(source.how).split("|").length) return true;
     if (!["who", "ex", "lim"].every((key) => typeof target[key] === "string" && target[key].length > 20)) return true;
-    if (!Array.isArray(target.faq) || target.faq.length !== source.faq.length) return true;
+    if (!Array.isArray(target.faq) || target.faq.length !== source.faq.length || target.faq.length !== 5) return true;
     return target.faq.some((pair) => !Array.isArray(pair) || pair.length !== 2 || !pair[0] || !pair[1]);
   });
   assert(missing.length === 0, "missing or incomplete Arabic editorial translations: " + missing.map((tool) => tool.id).join(", "));
@@ -227,6 +227,24 @@ check("home page exists with every tool card", () => {
   return cards + " cards";
 });
 
+check("every tool page has optimized SEO metadata, long-form copy and five FAQs", () => {
+  for (const locale of ["en", "ar", "es"]) {
+    for (const tool of tools) {
+      const file = (locale === "en" ? "" : locale + "/") + "tools/" + tool.id + "/index.html";
+      const html = read(file);
+      const title = (html.match(/<title>([\\s\\S]*?)<\\/title>/) || [])[1] || "";
+      const description = (html.match(/<meta name="description" content="([^"]*)">/) || [])[1] || "";
+      const intro = (html.match(/<p data-seo-intro>([\\s\\S]*?)<\\/p>/) || [])[1] || "";
+      const faq = (html.match(/<div class="faq">([\\s\\S]*?)<\\/div>/) || [])[1] || "";
+      const countWords = value => value.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").trim().split(/\\s+/).filter(Boolean).length;
+      assert(title.length >= 55 && title.length <= 60, locale + " title length for " + tool.id + ": " + title.length);
+      assert(description.length >= 145 && description.length <= 155, locale + " description length for " + tool.id + ": " + description.length);
+      assert(countWords(intro) >= 100 && countWords(intro) <= 150, locale + " SEO paragraph word count for " + tool.id + ": " + countWords(intro));
+      assert((faq.match(/<details>/g) || []).length === 5, locale + " FAQ count for " + tool.id);
+    }
+  }
+  return "61 tools × 3 languages; title, description, copy and FAQ validated";
+});
 check("every tool page exists", () => {
   const missing = tools.filter((tool) => !exists("tools/" + tool.id + "/index.html"));
   assert(missing.length === 0, "missing: " + missing.map((tool) => tool.id).join(", "));
