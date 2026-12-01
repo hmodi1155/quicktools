@@ -308,6 +308,7 @@ function build(options) {
       "<div><h3>Categories</h3>" + catLinks + '<a href="' + root + 'categories/">All categories</a></div>\n' +
       "<div><h3>Popular tools</h3>" + popular + "</div>\n" +
       "<div><h3>Site</h3>" +
+      '<a href="' + root + 'pages/studio/">Studio</a>' +
       '<a href="' + root + 'pages/about/">About</a>' +
       '<a href="' + root + 'pages/contact/">Contact</a>' +
       '<a href="' + root + 'pages/privacy/">Privacy policy</a>' +
