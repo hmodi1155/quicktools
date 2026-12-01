@@ -385,8 +385,8 @@ function build(options) {
   }
 
   /* ------------------------------ home ------------------------------ */
-  const homeTitle = SITE_NAME + " — " + tools.length + " Free Online Tools That Run in Your Browser";
-  const homeDesc = clamp(tools.length + " free online tools for text, images, PDFs, data and everyday calculations. Everything runs in your browser, so your files never leave your device.", 158);
+  const homeTitle = "Free Online Tools for Text, PDF, Images & More";
+  const homeDesc = clamp(tools.length + " free online tools for text, images, PDFs and calculations. No sign-up or daily quota. Fast browser-based tools designed with privacy in mind.", 158);
   const homeLd = [{
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -433,11 +433,11 @@ function build(options) {
     '<div class="grid" id="tool-grid">' + tools.map((tool) => card(tool, "")).join("") +
     '<div class="empty" id="empty-state" hidden><b>No tools match that search.</b><p>Try a shorter word, or clear the filters.</p></div></div>' +
     "</section>" +
-    '<section class="w section"><div class="section-head"><div><h2>Why QuickTools</h2><p>Small, focused pages instead of an app you have to trust.</p></div></div>' +
+    '<section class="w section"><div class="section-head"><div><h2>Free online tools, built for privacy and speed</h2><p>Small, focused pages instead of an app you have to trust.</p></div></div>' +
     '<div class="cat-grid">' +
-    '<div class="cat-card"><span class="cat-icon" aria-hidden="true">' + SHIELD_SVG + "</span><h3>Private by design</h3><p>Text stays in memory, images are drawn on a canvas and PDFs are edited by an engine served from this site. There is no upload endpoint to leak.</p></div>" +
-    '<div class="cat-card"><span class="cat-icon" aria-hidden="true">' + BOLT_SVG + "</span><h3>No sign-up, no limits</h3><p>Open a tool and use it. No account, no email, no daily quota and no download behind a countdown.</p></div>" +
-    '<div class="cat-card"><span class="cat-icon" aria-hidden="true">' + DEVICE_SVG + "</span><h3>Fast and responsive</h3><p>Static HTML, one small stylesheet and no framework. Every page works on a phone, a tablet and a desktop.</p></div>" +
+    '<div class="cat-card"><span class="cat-icon" aria-hidden="true">' + SHIELD_SVG + "</span><h3>Private by design</h3><p>Text is processed in your browser\\'s memory, images are handled on a canvas, and PDF files use an engine served from this site. Your files are processed on your device, not uploaded to QuickTools.</p></div>" +
+    '<div class="cat-card"><span class="cat-icon" aria-hidden="true">' + BOLT_SVG + "</span><h3>No account. No daily quota.</h3><p>Open a tool and get started. No sign-up, email address or account is required, and there is no daily usage quota or countdown before downloads.</p></div>" +
+    '<div class="cat-card"><span class="cat-icon" aria-hidden="true">' + DEVICE_SVG + "</span><h3>Fast on every screen</h3><p>Lightweight, static pages load quickly without a large app framework. Use QuickTools on your phone, tablet or desktop.</p></div>" +
     "</div></section>" +
     '<section class="w section"><div class="section-head"><div><h2>Questions, answered</h2><p>The short version before you trust a tool with a file.</p></div></div>' + faqHtml(HOME_FAQ) + "</section>";
 

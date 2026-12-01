@@ -290,6 +290,74 @@ function phraseMap(locale) {
     });
   }
 
+  if (locale === "ar") {
+    Object.assign(map, {
+      "Free online tools, built for privacy and speed": "أدوات مجانية عبر الإنترنت، سريعة وتراعي خصوصيتك",
+      "Small, focused pages instead of an app you have to trust.": "صفحات بسيطة ومخصصة بدلًا من تطبيق كامل عليك الوثوق به.",
+      "Private by design": "الخصوصية جزء من التصميم",
+      "Text is processed in your browser's memory, images are handled on a canvas, and PDF files use an engine served from this site. Your files are processed on your device, not uploaded to QuickTools.": "تُعالج النصوص في ذاكرة متصفحك، وتُعالج الصور على لوحة رسم (Canvas)، وتستخدم ملفات PDF محركًا مستضافًا على هذا الموقع. تتم معالجة ملفاتك على جهازك ولا تُرفع إلى خوادم QuickTools.",
+      "No account. No daily quota.": "دون حساب أو حصة استخدام يومية",
+      "Open a tool and get started. No sign-up, email address or account is required, and there is no daily usage quota or countdown before downloads.": "افتح الأداة وابدأ مباشرة. لا يلزم التسجيل أو إدخال بريد إلكتروني أو إنشاء حساب، ولا توجد حصة يومية للاستخدام أو مهلة انتظار قبل التنزيل.",
+      "Fast on every screen": "سريعة على جميع الأجهزة",
+      "Lightweight, static pages load quickly without a large app framework. Use QuickTools on your phone, tablet or desktop.": "تُحمّل صفحات الموقع الثابتة والخفيفة بسرعة دون الحاجة إلى إطار عمل ضخم. استخدم QuickTools على الهاتف أو الجهاز اللوحي أو الكمبيوتر.",
+      "Everyday tools.": "أدوات يومية لإنجاز مهامك.",
+      "Zero uploads.": "دون رفع ملفات.",
+      "Free · no sign-up · nothing uploaded": "مجانية · دون تسجيل · دون رفع ملفات",
+      [sourceTools.length + " free tools for text, images, PDFs, data and calculations. Everything runs on your device, so nothing you paste or open is sent to a server."]: sourceTools.length + " أداة مجانية للنصوص والصور وملفات PDF والبيانات والحسابات. تتم المعالجة على جهازك، ولا يُرسل ما تلصقه أو تفتحه إلى خادم.",
+      ["Search " + sourceTools.length + " tools — try “PDF”, “JSON” or “BMI”"]: "ابحث بين " + sourceTools.length + " أداة — جرّب PDF أو JSON أو BMI",
+      "Browse every tool": "تصفح جميع الأدوات",
+      "Filter by category or search by name, task or keyword.": "صفِّ الأدوات حسب التصنيف أو ابحث بالاسم أو المهمة أو الكلمة المفتاحية.",
+      "Name A–Z": "الاسم من أ إلى ي",
+      [sourceTools.length + " tools"]: sourceTools.length + " أداة",
+      " tools</span>": " أدوات</span>",
+      " uploads</span>": " ملفات مرفوعة</span>",
+      " accounts</span>": " حسابات</span>",
+      " categories</span>": " تصنيفًا</span>",
+      "Questions, answered": "إجابات عن أسئلتك",
+      "The short version before you trust a tool with a file.": "إليك ما تحتاج إلى معرفته قبل استخدام أدواتنا مع ملفاتك."
+    });
+  }
+
+  if (locale === "es") {
+    Object.assign(map, {
+      "Free online tools, built for privacy and speed": "Herramientas online gratuitas, rápidas y diseñadas para proteger tu privacidad",
+      "Small, focused pages instead of an app you have to trust.": "Páginas sencillas y específicas, en lugar de una aplicación en la que tengas que confiar.",
+      "Private by design": "Privacidad desde el diseño",
+      "Text is processed in your browser's memory, images are handled on a canvas, and PDF files use an engine served from this site. Your files are processed on your device, not uploaded to QuickTools.": "El texto se procesa en la memoria de tu navegador, las imágenes se trabajan en un lienzo (Canvas) y los archivos PDF utilizan un motor alojado en este sitio. Tus archivos se procesan en tu dispositivo y no se suben a los servidores de QuickTools.",
+      "No account. No daily quota.": "Sin cuenta y sin cuota diaria",
+      "Open a tool and get started. No sign-up, email address or account is required, and there is no daily usage quota or countdown before downloads.": "Abre una herramienta y empieza. No necesitas registrarte, facilitar tu correo ni crear una cuenta. Tampoco hay un límite diario de uso ni una espera antes de descargar.",
+      "Fast on every screen": "Rápido en cualquier dispositivo",
+      "Lightweight, static pages load quickly without a large app framework. Use QuickTools on your phone, tablet or desktop.": "Las páginas estáticas y ligeras cargan rápidamente sin un gran framework. Utiliza QuickTools en tu móvil, tableta u ordenador.",
+      "Everyday tools.": "Herramientas para cada día.",
+      "Zero uploads.": "Sin subir archivos.",
+      "Free · no sign-up · nothing uploaded": "Gratis · sin registro · sin subir archivos",
+      [sourceTools.length + " free tools for text, images, PDFs, data and calculations. Everything runs on your device, so nothing you paste or open is sent to a server."]: sourceTools.length + " herramientas gratuitas para texto, imágenes, PDF, datos y cálculos. Todo se procesa en tu dispositivo, sin enviar a un servidor el contenido que pegas o abres.",
+      ["Search " + sourceTools.length + " tools — try “PDF”, “JSON” or “BMI”"]: "Buscar entre " + sourceTools.length + " herramientas — prueba PDF, JSON o BMI",
+      "Browse every tool": "Explora todas las herramientas",
+      "Filter by category or search by name, task or keyword.": "Filtra por categoría o busca por nombre, tarea o palabra clave.",
+      "Name A–Z": "Nombre de A a Z",
+      [sourceTools.length + " tools"]: sourceTools.length + " herramientas",
+      " tools</span>": " herramientas</span>",
+      " uploads</span>": " cargas</span>",
+      " accounts</span>": " cuentas</span>",
+      " categories</span>": " categorías</span>",
+      "Questions, answered": "Resolvemos tus preguntas",
+      "The short version before you trust a tool with a file.": "Lo esencial que debes saber antes de utilizar una herramienta con tus archivos.",
+      "Are all the tools free?": "¿Todas las herramientas son gratuitas?",
+      "Yes. Every tool is free to use, with no account, no trial and no paywall. There is nothing to install.": "Sí. Todas las herramientas son gratuitas, sin cuenta, período de prueba ni pago. No necesitas instalar nada.",
+      "Are my files uploaded to a server?": "¿Se suben mis archivos a un servidor?",
+      "No. Text, images and PDFs are processed by JavaScript in your browser. The PDF and QR engines are served from this site, not from a third-party CDN, and there is no upload endpoint.": "No. El texto, las imágenes y los PDF se procesan con JavaScript en tu navegador. Los motores de PDF y QR se sirven desde este sitio, no desde una CDN externa, y no existe un punto de carga de archivos.",
+      "Do the tools work on a phone or tablet?": "¿Funcionan las herramientas en un móvil o una tableta?",
+      "Yes. Every page is responsive and the controls are touch friendly. Very large images may take longer on older phones because all processing happens on the device.": "Sí. Todas las páginas se adaptan a móviles y tabletas, y los controles son fáciles de usar con los dedos. Las imágenes muy grandes pueden tardar más en teléfonos antiguos porque todo el procesamiento se realiza en el dispositivo.",
+      "Do I need an account?": "¿Necesito una cuenta?",
+      "No. There is no sign-up, no login and no email required. Preferences such as the theme and favourites are stored only in your browser.": "No. No necesitas registrarte, iniciar sesión ni facilitar tu correo electrónico. Las preferencias, como el tema y los favoritos, se guardan únicamente en tu navegador.",
+      "Can I use the output commercially?": "¿Puedo utilizar los resultados con fines comerciales?",
+      "The text and files you create are yours to use. Make sure you have the rights to the material you put in, especially images, fonts and documents.": "Puedes utilizar los textos y archivos que crees. Asegúrate de tener los derechos del material que introduces, especialmente imágenes, fuentes y documentos.",
+      "Why do the tools need JavaScript?": "¿Por qué necesitan JavaScript las herramientas?",
+      "All processing happens in your browser, so JavaScript is the engine. Without it the pages remain readable, but the interactive tools cannot run.": "Todo el procesamiento tiene lugar en tu navegador, por lo que JavaScript es esencial. Sin él, las páginas seguirán siendo legibles, pero las herramientas interactivas no funcionarán."
+    });
+  }
+
   return map;
 }
 
