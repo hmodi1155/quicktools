@@ -42,7 +42,7 @@ const CSP = [
   "frame-ancestors 'none'"
 ].join("; ");
 
-const LOGO_SVG = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="#fff" stroke="none"/></svg>';
+const LOGO_SVG = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a6 6 0 0 1-7.9 7.9l-7 7a2.1 2.1 0 0 1-3-3l7-7a6 6 0 0 1 7.9-7.9z"/></svg>';
 const SUN_SVG = '<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 const MOON_SVG = '<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
 const MENU_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
@@ -285,7 +285,7 @@ function build(options) {
     return '<a class="skip" href="#main">Skip to content</a>\n' +
       '<header class="site">\n' +
       '<div class="w nav">\n' +
-      '<a class="logo" href="' + root + '" aria-label="' + SITE_NAME + ' home"><span class="logo-mark" aria-hidden="true">' + LOGO_SVG + "</span><span>Quick<b>Tools</b></span></a>\n" +
+      '<a class="logo" href="' + root + '" aria-label="' + SITE_NAME + ' home"><span class="logo-mark" aria-hidden="true">' + LOGO_SVG + "</span><span>Quick<b>toolls</b></span></a>\n" +
       '<nav class="nav-links" aria-label="Main">' + nav + "</nav>\n" +
       '<div class="nav-tools">\n' +
       '<label class="language-picker"><span class="sr-only">Language</span><select id="locale-select" data-locale-select aria-label="Language">' + languageOptions + '</select></label>\n' +
@@ -302,7 +302,7 @@ function build(options) {
     const popular = POPULAR.filter((id) => byId[id])
       .map((id) => '<a href="' + root + 'tools/' + id + '/">' + esc(byId[id].name) + "</a>").join("");
     return '<footer class="site">\n<div class="w">\n<div class="footer-grid">\n' +
-      '<div class="footer-brand"><a class="logo" href="' + root + '"><span class="logo-mark" aria-hidden="true">' + LOGO_SVG + "</span><span>Quick<b>Tools</b></span></a>" +
+      '<div class="footer-brand"><a class="logo" href="' + root + '"><span class="logo-mark" aria-hidden="true">' + LOGO_SVG + "</span><span>Quick<b>toolls</b></span></a>" +
       "<p>Free, browser-based tools for text, files, data and everyday calculations. No accounts and no uploads.</p>" +
       '<p><span class="badge"><span class="dot"></span>100% client-side</span></p></div>\n' +
       "<div><h3>Categories</h3>" + catLinks + '<a href="' + root + 'categories/">All categories</a></div>\n' +
