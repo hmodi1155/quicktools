@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*!
- * QuickTools test suite.
+ * Quicktoolls test suite.
  *
  * Run after `node build.js`:
  *   node tests/run.js
@@ -75,7 +75,7 @@ function resourceUrls(html) {
 /* ------------------------------------------------------------------ *
  * 1. Registry and editorial data
  * ------------------------------------------------------------------ */
-console.log("\nQuickTools tests\n");
+console.log("\nQuicktoolls tests\n");
 console.log("[1/6] Registry and content");
 
 const registry = load(ROOT);
@@ -269,7 +269,7 @@ check("vendored engines expose their APIs", () => {
   assert(typeof PDFLib.PDFDocument === "function" && typeof PDFLib.PDFDocument.create === "function", "pdf-lib API is missing");
   const qrcode = require(path.join(ROOT, "assets", "vendor", "qrcode.js"));
   const qr = qrcode(0, "M");
-  qr.addData("QuickTools");
+  qr.addData("Quicktoolls");
   qr.make();
   assert(qr.getModuleCount() > 0, "qrcode-generator returned no modules");
   return "PDFDocument.create + qrcode modules";
@@ -365,8 +365,8 @@ check("Spanish static pages are translated and generated", () => {
   assert(Object.keys(registry.pagesEs || {}).length >= 8, "Spanish static page definitions are incomplete");
   const about = read("es/pages/about/index.html");
   assert(/<html lang="es"/.test(about), "Spanish about page has wrong html language");
-  assert(about.includes("<h1>Acerca de QuickTools</h1>"), "Spanish about heading is missing");
-  assert(about.includes("QuickTools es una colección gratuita"), "Spanish about content is missing");
+  assert(about.includes("<h1>Acerca de Quicktoolls</h1>"), "Spanish about heading is missing");
+  assert(about.includes("Quicktoolls es una colección gratuita"), "Spanish about content is missing");
   return Object.keys(registry.pagesEs).length + " Spanish static pages";
 });
 
@@ -374,10 +374,10 @@ check("English and Arabic static pages have matching language content", () => {
   const english = read("pages/about/index.html");
   const arabic = read("ar/pages/about/index.html");
   assert(/<html lang="en"/.test(english), "English about page has wrong html language");
-  assert(english.indexOf("<h1>About QuickTools</h1>") !== -1, "English about page heading is not English");
-  assert(english.indexOf("QuickTools is a free collection") !== -1, "English about copy is missing");
+  assert(english.indexOf("<h1>About Quicktoolls</h1>") !== -1, "English about page heading is not English");
+  assert(english.indexOf("Quicktoolls is a free collection") !== -1, "English about copy is missing");
   assert(/<html lang="ar"/.test(arabic), "Arabic about page has wrong html language");
-  assert(arabic.indexOf("<h1>عن QuickTools</h1>") !== -1, "Arabic about page heading is missing");
+  assert(arabic.indexOf("<h1>عن Quicktoolls</h1>") !== -1, "Arabic about page heading is missing");
   assert(arabic.indexOf("مجموعة من الأدوات المجانية") !== -1, "Arabic about copy is missing");
   return "English and Arabic copy, headings and language attributes match";
 });
@@ -462,7 +462,7 @@ check("English and Arabic homepage titles and descriptions target relevant searc
   const problems = [];
   for (const [file, locale] of cases) {
     const html = read(file);
-    const expectedTitle = QT_LOCALES[locale].homeTitle + " | QuickTools";
+    const expectedTitle = QT_LOCALES[locale].homeTitle + " | Quicktoolls";
     const expectedDescription = QT_LOCALES[locale].homeDesc;
     if (html.indexOf("<title>" + escapeHtml(expectedTitle) + "</title>") === -1) problems.push(file + ": title");
     if (html.indexOf('<meta name="description" content="' + escapeHtml(expectedDescription) + '">') === -1) problems.push(file + ": description");
@@ -554,7 +554,7 @@ check("Arabic SEO metadata and structured data match every translated tool", () 
       problems.push(tool.id + ": missing translation catalog entry");
       continue;
     }
-    if (html.indexOf("<title>" + entry[0] + " | QuickTools</title>") === -1) problems.push(tool.id + ": title is not localized");
+    if (html.indexOf("<title>" + entry[0] + " | Quicktoolls</title>") === -1) problems.push(tool.id + ": title is not localized");
     if (html.indexOf('<meta name="description" content="' + escapeHtml(entry[1]) + '">') === -1) problems.push(tool.id + ": meta description is not localized");
     const blocks = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g));
     const app = blocks.map(match => JSON.parse(match[1])).find(node => node["@type"] === "WebApplication");
