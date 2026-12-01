@@ -440,7 +440,6 @@ function build(options) {
     '<div class="search js-only">' + SEARCH_SVG +
     '<input id="tool-search" type="search" placeholder="Search ' + tools.length + ' tools — try “PDF”, “JSON” or “BMI”" aria-label="Search tools" autocomplete="off" spellcheck="false">' +
     "<kbd>/</kbd></div>" +
-    '<div class="tool-actions hero-studio-cta"><a class="btn primary" href="pages/studio/">Studio</a></div>' +
     '<div class="hero-stats">' +
     "<span>" + BOLT_SVG + "<b>" + tools.length + "</b> tools</span>" +
     "<span>" + SHIELD_SVG + "<b>0</b> uploads</span>" +
