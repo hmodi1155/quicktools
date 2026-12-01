@@ -575,7 +575,7 @@ function build(options) {
   }
   function seoDescription(tool) {
     if (tool.id === "qr-code-generator") {
-      return "Create free QR codes for websites, Wi-Fi, text, phone numbers and contacts. Customize colours and download PNG or SVG. No sign-up or uploads. Make a QR code in seconds.";
+      return "Create free QR codes for websites, Wi-Fi, text, phone numbers and contacts. Customize colours, then download PNG or SVG in seconds. No sign-up or uploads.";
     }
     let value = tool.desc.replace(/[.。]+$/, "") + ". Free, fast and private in your browser. No uploads, account or installation. Try Quicktoolls on desktop or mobile.";
     if (value.length > 155) { const cut = value.slice(0, 155); const space = cut.lastIndexOf(" "); value = (space > 125 ? cut.slice(0, space) : cut).replace(/[,;:.—-]$/, "") + "."; }
