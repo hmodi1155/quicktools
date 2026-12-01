@@ -182,7 +182,7 @@ check("Arabic FAQ questions and answers contain no Spanish leftovers", () => {
     const entry = catalog[tool.id];
     assert(entry && Array.isArray(entry.faq) && entry.faq.length === 5, tool.id + " must have five Arabic FAQs");
     for (const pair of entry.faq) {
-      assert(pair && /[\\u0600-\\u06FF]/.test(pair[0]) && /[\\u0600-\\u06FF]/.test(pair[1]), tool.id + " contains a non-Arabic FAQ");
+      assert(pair && /[\u0600-\u06FF]/.test(pair[0]) && /[\u0600-\u06FF]/.test(pair[1]), tool.id + " contains a non-Arabic FAQ");
       assert(!/[¿¡]/.test(pair[0] + pair[1]), tool.id + " contains Spanish punctuation in Arabic FAQ");
     }
   }
@@ -193,14 +193,14 @@ check("localized SEO introductions use the correct language", () => {
   for (const locale of ["ar", "es"]) {
     for (const tool of tools) {
       const html = read(locale + "/tools/" + tool.id + "/index.html");
-      const intro = (html.match(/<p data-seo-intro>([\\s\\S]*?)<\\/p>/) || [])[1] || "";
+      const intro = (html.match(/<p data-seo-intro>([\s\S]*?)<\/p>/) || [])[1] || "";
       assert(intro.length > 100, locale + " SEO intro missing for " + tool.id);
       if (locale === "ar") {
-        assert(/[\\u0600-\\u06FF]/.test(intro), tool.id + " Arabic SEO intro has no Arabic text");
-        assert(!/\\bUse\\b|\\bThis free online tool\\b|\\bFor example\\b|\\bKeep these limitations\\b/.test(intro), tool.id + " Arabic SEO intro contains English template text");
+        assert(/[\u0600-\u06FF]/.test(intro), tool.id + " Arabic SEO intro has no Arabic text");
+        assert(!/\bUse\b|\bThis free online tool\b|\bFor example\b|\bKeep these limitations\b/.test(intro), tool.id + " Arabic SEO intro contains English template text");
       } else {
         assert(/La herramienta/.test(intro), tool.id + " Spanish SEO intro is not localized");
-        assert(!/\\bUse\\b|\\bThis free online tool\\b|\\bFor example\\b/.test(intro), tool.id + " Spanish SEO intro contains English template text");
+        assert(!/\bUse\b|\bThis free online tool\b|\bFor example\b/.test(intro), tool.id + " Spanish SEO intro contains English template text");
       }
     }
   }
