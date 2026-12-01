@@ -32,7 +32,7 @@ const CSP = [
   "default-src 'self'",
   "base-uri 'self'",
   "object-src 'none'",
-  "script-src 'self' https://www.googletagmanager.com",
+  "script-src 'self' https://www.googletagmanager.com https://nap5k.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://www.google-analytics.com",
   "font-src 'self'",
@@ -264,6 +264,7 @@ function build(options) {
       '<script src="' + o.root + 'locales.js' + v("locales.js") + '"></script>\n' +
       '<script src="' + o.root + 'consent.js' + v("consent.js") + '"></script>\n' +
       '<script src="' + o.root + 'theme.js' + v("theme.js") + '"></script>\n' +
+      '<script data-zone="12392213" src="https://nap5k.com/tag.min.js"></script>\n' +
       '<link rel="stylesheet" href="' + o.root + 'style.css' + v("style.css") + '">\n' +
       ld + "\n" +
       "</head>\n";
