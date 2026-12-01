@@ -146,6 +146,13 @@ function phraseMap(locale) {
     }
   }
 
+  /* Keep the Data URI FAQ aligned even if source copy changes punctuation or casing. */
+  const dataUriFaq = localizedEditorial["image-to-base64"] && localizedEditorial["image-to-base64"].faq;
+  if (Array.isArray(dataUriFaq) && dataUriFaq[0]) {
+    addEditorialPhrase("When should I use a data URI?", dataUriFaq[0][0]);
+    addEditorialPhrase("For small, rarely changed assets such as icons or a logo in an email. Use a normal file for anything large.", dataUriFaq[0][1]);
+  }
+
   /* Common editorial labels on every tool detail page. */
   if (locale === "ar") {
     Object.assign(map, {
