@@ -574,13 +574,13 @@ check("Arabic SEO metadata and structured data match every translated tool", () 
       problems.push(tool.id + ": missing translation catalog entry");
       continue;
     }
-    const titleText = (html.match(/<title>([\\s\\S]*?)<\\/title>/) || [])[1] || "";
+    const titleText = (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "";
     const metaText = (html.match(/<meta name="description" content="([^"]*)">/) || [])[1] || "";
     if (!titleText.includes(entry[0]) || !titleText.includes("Quicktoolls")) problems.push(tool.id + ": title is not localized");
-    if (!/[\\u0600-\\u06FF]/.test(metaText)) problems.push(tool.id + ": meta description is not Arabic");
+    if (!/[\u0600-\u06FF]/.test(metaText)) problems.push(tool.id + ": meta description is not Arabic");
     const blocks = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g));
     const app = blocks.map(match => JSON.parse(match[1])).find(node => node["@type"] === "WebApplication");
-    if (!app || app.inLanguage !== "ar" || app.name !== entry[0] || !/[\\u0600-\\u06FF]/.test(app.description || "")) problems.push(tool.id + ": WebApplication schema is not localized " + JSON.stringify(app));
+    if (!app || app.inLanguage !== "ar" || app.name !== entry[0] || !/[\u0600-\u06FF]/.test(app.description || "")) problems.push(tool.id + ": WebApplication schema is not localized " + JSON.stringify(app));
   }
   assert(problems.length === 0, problems.slice(0, 10).join("; "));
   return tools.length + " Arabic titles, descriptions and WebApplication schema blocks";
