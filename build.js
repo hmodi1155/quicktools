@@ -692,6 +692,38 @@ function build(options) {
     });
   }
 
+  /* ------------------------------ Quicktoolls Studio ------------------------------ */
+  const studioBody =
+    '<div class="w studio-page">' +
+    '<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span class="sep">/</span><span aria-current="page">Studio</span></nav>' +
+    '<header class="page-head studio-hero"><span class="badge">PRIVATE WORKSPACE · BROWSER-BASED</span><h1>Quicktoolls Studio</h1><p class="lede">A focused workspace for your everyday files, writing and developer tasks. Your work stays in this browser.</p></header>' +
+    '<section class="studio-panel" id="workspace"><div class="section-head"><div><h2>My workspace</h2><p>Your favourites and recently opened tools, saved on this device only.</p></div></div><div class="studio-columns"><div><h3>Favourites</h3><div id="studio-favourites" class="studio-link-list"><p class="hint">Loading favourites…</p></div></div><div><h3>Recently opened</h3><div id="studio-recent" class="studio-link-list"><p class="hint">Your recent tools will appear here.</p></div></div></div><button class="btn" id="studio-clear-recent" type="button">Clear recent history</button></section>' +
+    '<section class="studio-panel" id="batch-images"><div class="section-head"><div><h2>Batch image converter</h2><p>Convert several images at once, resize them and download the results individually. Files are processed locally.</p></div></div><label class="field"><span class="field-label">Choose images</span><input id="studio-images" type="file" accept="image/*" multiple></label><div class="row"><label class="field"><span class="field-label">Output format</span><select id="studio-format"><option value="image/webp">WebP</option><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option></select></label><label class="field"><span class="field-label">Maximum width (px, optional)</span><input id="studio-width" type="number" min="1" max="12000" placeholder="Keep original"></label><label class="field"><span class="field-label">Quality (JPEG/WebP)</span><input id="studio-quality" type="number" min="10" max="100" value="85"></label></div><div class="tool-actions"><button class="btn primary" id="studio-convert" type="button">Convert images</button><span id="studio-image-status" class="hint" aria-live="polite">No images selected.</span></div><div id="studio-image-results" class="studio-results" aria-live="polite"></div></section>' +
+    '<section class="studio-panel" id="pdf-center"><div class="section-head"><div><h2>PDF toolkit</h2><p>Choose a focused PDF task. Your files are processed in your browser.</p></div></div><div class="studio-feature-grid">' +
+    '<a class="studio-feature" href="../../tools/pdf-merge/"><b>Merge PDFs</b><span>Combine documents into one file.</span></a><a class="studio-feature" href="../../tools/pdf-extract-pages/"><b>Extract PDF pages</b><span>Save selected pages separately.</span></a><a class="studio-feature" href="../../tools/pdf-rotate/"><b>Rotate PDF pages</b><span>Correct page orientation.</span></a><a class="studio-feature" href="../../tools/images-to-pdf/"><b>Images to PDF</b><span>Turn multiple images into a PDF.</span></a></div></section>' +
+    '<section class="studio-panel" id="writing-lab"><div class="section-head"><div><h2>Writing lab</h2><p>Check text length, sentence patterns and repeated words without sending text anywhere.</p></div></div><label class="field"><span class="field-label">Paste or type your text</span><textarea id="studio-writing" class="area tall" rows="7" placeholder="Paste your draft here…"></textarea></label><div id="studio-writing-stats" class="stats-grid"><div class="stat"><span>Words</span><b>0</b></div><div class="stat"><span>Characters</span><b>0</b></div><div class="stat"><span>Sentences</span><b>0</b></div><div class="stat"><span>Paragraphs</span><b>0</b></div></div><div id="studio-writing-details" class="hint" aria-live="polite">Your text analysis will appear here.</div><div class="tool-actions"><button class="btn" id="studio-copy-report" type="button">Copy text report</button></div></section>' +
+    '<section class="studio-panel" id="developer-desk"><div class="section-head"><div><h2>Developer desk</h2><p>Format and validate JSON instantly, or jump to a specialist developer tool.</p></div></div><label class="field"><span class="field-label">JSON input</span><textarea id="studio-json" class="area tall" rows="6" spellcheck="false" placeholder="{ &quot;name&quot;: &quot;Quicktoolls&quot; }"></textarea></label><div class="tool-actions"><button class="btn primary" id="studio-json-format" type="button">Format JSON</button><button class="btn" id="studio-json-minify" type="button">Minify JSON</button><button class="btn" id="studio-json-copy" type="button">Copy result</button></div><p id="studio-json-status" class="hint" aria-live="polite">Enter JSON to validate it.</p><div class="studio-feature-grid"><a class="studio-feature" href="../../tools/base64/"><b>Base64 encoder</b><span>Encode and decode text.</span></a><a class="studio-feature" href="../../tools/hash-generator/"><b>Hash generator</b><span>Generate common cryptographic hashes.</span></a><a class="studio-feature" href="../../tools/regex-tester/"><b>Regex tester</b><span>Test regular expressions.</span></a><a class="studio-feature" href="../../tools/url-parser/"><b>URL parser</b><span>Inspect URL components.</span></a></div></section>' +
+    '<section class="studio-panel" id="guides"><div class="section-head"><div><h2>Practical guides</h2><p>Short, task-focused guides to help you get better results from the tools.</p></div></div><article class="studio-guide"><h3>How to prepare images for the web</h3><p>Choose WebP for a good balance of quality and file size when your destination supports it. Resize images to the largest dimensions actually needed on the page, keep the original as a backup, and inspect fine text or transparent edges after conversion.</p><a href="#batch-images">Open batch image converter →</a></article><article class="studio-guide"><h3>How to combine PDF documents</h3><p>Put files in the intended order before merging. After creating the combined document, check page orientation, page count and whether the result opens correctly in your PDF reader. Keep the original documents until you have verified the output.</p><a href="#pdf-center">Explore PDF tools →</a></article><article class="studio-guide"><h3>How to validate JSON data</h3><p>JSON requires double-quoted property names and strings, commas between items, and no trailing comma after the last item. If validation fails, use the reported line and column as a starting point, then format the data to make its structure easier to inspect.</p><a href="#developer-desk">Open JSON formatter →</a></article></section>' +
+    '<p class="studio-privacy-note">Privacy note: image conversion, writing analysis and JSON formatting run in this page. The workspace stores only tool IDs in your browser local storage; it does not upload your files or text.</p></div>';
+
+  const studioPage = pageHtml({
+    root: "../../",
+    current: "",
+    title: "Quicktoolls Studio — Private Workspace, Batch Image & PDF Tools",
+    desc: "Use Quicktoolls Studio to convert images in batches, organize favourite tools, analyze writing, format JSON and find practical PDF workflows. Runs in your browser.",
+    path: "pages/studio/",
+    ld: [{
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: "Quicktoolls Studio",
+      description: "A private browser-based workspace for image conversion, writing analysis, JSON formatting and PDF workflows.",
+      inLanguage: "en",
+      ...(base ? { url: abs("pages/studio/") } : {})
+    }, breadcrumbLd([{ name: "Home", path: "" }, { name: "Studio", path: "pages/studio/" }])],
+    body: studioBody,
+    scripts: '<script src="../../ui.js' + v("ui.js") + '"></script><script src="../../studio.js' + v("studio.js") + '"></script>'
+  });
+
   /* ------------------------------ 404 ------------------------------ */
   const homeHref = base ? abs("") : "/";
   const notFound = "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n" +
@@ -728,6 +760,7 @@ function build(options) {
   for (const key of Object.keys(categoryPages)) write("categories/" + key + "/index.html", categoryPages[key]);
   for (const id of Object.keys(toolPages)) write("tools/" + id + "/index.html", toolPages[id]);
   for (const key of Object.keys(staticPages)) write("pages/" + key + "/index.html", staticPages[key]);
+  write("pages/studio/index.html", studioPage);
   write("404.html", notFound);
   write(".nojekyll", "");
 
@@ -750,6 +783,7 @@ function build(options) {
         priority: "0.6"
       })),
       { loc: abs("categories/"), lastmod: BUILD_DATE, changefreq: "monthly", priority: "0.6" },
+      { loc: abs("pages/studio/"), lastmod: BUILD_DATE, changefreq: "monthly", priority: "0.6" },
       ...Object.keys(staticPages).map((key) => ({
         loc: abs("pages/" + key + "/"),
         lastmod: BUILD_DATE,
