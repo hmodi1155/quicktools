@@ -660,7 +660,7 @@ function build(options) {
       root,
       current: "tools",
       bodyAttrs: 'data-tool="' + tool.id + '" data-page="tool"',
-      title: tool.id === "qr-code-generator" ? "Free QR Code Generator Online | Quicktoolls" : seoTitle(tool.name),
+      title: tool.id === "qr-code-generator" ? "Free QR Code Generator for Wi-Fi & Websites | Quicktoolls" : seoTitle(tool.name),
       desc: seoDescription(tool),
       path: urlPath,
       ld,
