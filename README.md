@@ -1,6 +1,6 @@
-# QuickTools
+# Quicktoolls
 
-QuickTools is a free, static collection of **61 browser-based tools** for text,
+Quicktoolls is a free, static collection of **61 browser-based tools** for text,
 images, PDFs, data, dates, design and everyday calculations. Every tool runs on
 the visitor's device: there is no account, no upload endpoint and no server-side
 processing.
