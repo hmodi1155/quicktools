@@ -329,8 +329,11 @@ check("tool cards use localized accessible SVG icons and consistent names", () =
     const file = locale === "en" ? "index.html" : locale + "/index.html";
     const html = read(file);
     assert(html.includes('<html lang="' + locale + '" dir="' + (locale === "ar" ? "rtl" : "ltr") + '"'), file + " has the wrong language direction");
-    const cards = html.match(/<article class="card"[\s\S]*?<\/article>/g) || [];
-    assert(cards.length === tools.length, locale + " has " + cards.length + " cards instead of " + tools.length);
+    const directoryStart = html.indexOf('id="tool-grid"');
+    const directoryEnd = html.indexOf('id="empty-state"', directoryStart);
+    const directoryHtml = html.slice(directoryStart, directoryEnd);
+    const cards = directoryHtml.match(/<article class="card"[\s\S]*?<\/article>/g) || [];
+    assert(cards.length === tools.length, locale + " has " + cards.length + " directory cards instead of " + tools.length);
     for (const tool of tools) {
       const card = cards.find(item => item.includes('data-id="' + tool.id + '"'));
       assert(card, locale + " is missing card for " + tool.id);
