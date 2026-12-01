@@ -660,7 +660,7 @@
     id: "html-entities",
     name: "HTML Entity Encoder & Decoder",
     cat: "dev",
-    icon: "&lt;",
+    icon: "‹›",
     added: "2026-11-30",
     updated: "2026-11-30",
     kw: "html entities, escape html, encode html, decode entities, special characters",
