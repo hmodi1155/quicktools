@@ -403,7 +403,7 @@ module.exports = {
       who: "Para desarrolladores que insertan iconos pequeños en CSS, diseñadores de correo que incrustan logotipos y quienes decodifican URI de datos de una hoja de estilos.",
       ex: "Por ejemplo, convierte un pequeño icono a Base64 para incluirlo en un prototipo que admita URI de datos.",
       lim: "Base64 ocupa aproximadamente un 33 % más que el archivo binario y no se puede almacenar en caché por separado; por eso conviene para iconos pequeños, no para fotografías. La entrada está limitada a 10 MB.",
-      faq: [["¿Cuándo debería utilizar un Data URI?","Para recursos pequeños que cambian pocas veces, como iconos o un logotipo en un correo electrónico. Para archivos grandes, utiliza un archivo normal."]]
+      faq: [["¿Cuándo conviene utilizar una URI de datos?","Para recursos pequeños que cambian pocas veces, como iconos o un logotipo en un correo electrónico. Para archivos grandes, utiliza un archivo normal."]]
     },
     "pdf-rotate": {
       how: ["Selecciona el archivo PDF que quieres modificar.","Indica las páginas y el ángulo de giro que deseas aplicar.","Guarda el nuevo PDF y comprueba la orientación de las páginas."],
@@ -832,7 +832,7 @@ module.exports = {
       who: "تفيد المطورين الذين يضمّنون أيقونة صغيرة في CSS، ومطوري البريد الإلكتروني الذين يضعون شعارًا داخل الرسالة، وكل من يفك عنوان data URI من ملف أنماط.",
       ex: "تتحول أيقونة بحجم ٢ كيلوبايت إلى data URI يمكن وضعه مباشرة داخل قاعدة background-image.",
       lim: "يزيد Base64 الحجم بنحو ٣٣٪ مقارنة بالملف الثنائي ولا يمكن تخزينه مؤقتًا بشكل مستقل؛ لذلك يناسب الأيقونات الصغيرة وليس الصور الفوتوغرافية. الحد الأقصى للمدخل ١٠ ميغابايت.",
-      faq: [["متى أستخدم Data URI؟","استخدمه للموارد الصغيرة التي نادرًا ما تتغير، مثل الأيقونات أو شعار داخل رسالة بريد إلكتروني. أما الملفات الكبيرة فالأفضل تقديمها كملفات مستقلة."]]
+      faq: [["متى أستخدم URI للبيانات؟","استخدمه للموارد الصغيرة التي نادرًا ما تتغير، مثل الأيقونات أو شعار داخل رسالة بريد إلكتروني. أما الملفات الكبيرة فالأفضل تقديمها كملفات مستقلة."]]
     },
     "pdf-rotate": {
       how: ["اختر ملف PDF.", "اترك حقل الصفحات فارغًا لتدوير كل الصفحات، أو اكتب نطاقات مثل 1-3,7.", "اختر زاوية الدوران ونزّل ملف PDF المصحح."],
