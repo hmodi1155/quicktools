@@ -32,7 +32,7 @@ const CSP = [
   "default-src 'self'",
   "base-uri 'self'",
   "object-src 'none'",
-  "script-src 'self' 'sha256-eXEcIjYcznwaL5gPrMddcOa/MQTg2lI+tK5TSt9OcsY=' https://www.googletagmanager.com https://nap5k.com",
+  "script-src 'self' 'sha256-eXEcIjYcznwaL5gPrMddcOa/MQTg2lI+tK5TSt9OcsY=' 'sha256-IC//fmGdNT6cmeuKZklH9i7n+k8bIOk9I5ZENTi2Vks=' https://www.googletagmanager.com https://nap5k.com https://n6wxm.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://www.google-analytics.com",
   "font-src 'self'",
@@ -265,6 +265,7 @@ function build(options) {
       '<script src="' + o.root + 'consent.js' + v("consent.js") + '"></script>\n' +
       '<script src="' + o.root + 'theme.js' + v("theme.js") + '"></script>\n' +
       '<script>(function(s){s.dataset.zone=\'12392213\',s.src=\'https://nap5k.com/tag.min.js\'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement(\'script\')))</script>\n' +
+      '<script>(function(s){s.dataset.zone=\'12392303\',s.src=\'https://n6wxm.com/vignette.min.js\'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement(\'script\')))</script>\n' +
       '<link rel="stylesheet" href="' + o.root + 'style.css' + v("style.css") + '">\n' +
       ld + "\n" +
       "</head>\n";
