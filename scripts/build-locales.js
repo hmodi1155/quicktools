@@ -102,6 +102,8 @@ function phraseMap(locale) {
     "Language": l.nav.language
   };
 
+  map["About this tool"] = locale === "ar" ? "نبذة عن الأداة" : locale === "es" ? "Acerca de esta herramienta" : "About this tool";
+
   /* Translate tool names and descriptions in generated cards and tool pages. */
   const toolLocale = TOOL_TRANSLATIONS[locale] || {};
   const translatedTools = toolLocale.tools || {};
@@ -419,6 +421,34 @@ function phraseMap(locale) {
   return map;
 }
 
+function seoMetaTitle(name, locale) {
+  const suffix = locale === "ar" ? " | مجاني وخاص | Quicktoolls" : locale === "es" ? " | Gratis y privado | Quicktoolls" : " | Free & Private | Quicktoolls";
+  let title = String(name) + suffix;
+  if (title.length < 55) title = String(name) + (locale === "ar" ? " أداة مجانية" : locale === "es" ? " herramienta gratis" : " Online Tool") + suffix;
+  if (title.length > 60) { const shortSuffix = locale === "ar" ? " | مجاني | Quicktoolls" : locale === "es" ? " | Gratis | Quicktoolls" : " | Free | Quicktoolls"; title = String(name).slice(0, Math.max(12, 60 - shortSuffix.length - 1)).trim() + "…" + shortSuffix; }
+  while (title.length < 55) title += locale === "ar" ? " · سريع" : locale === "es" ? " · rápido" : " · Fast";
+  return title.slice(0, 60);
+}
+function seoMetaDescription(description, locale) {
+  const tail = locale === "ar" ? " أداة مجانية وسريعة وخاصة في المتصفح، دون رفع ملفات أو حساب أو تثبيت. استخدمها على الهاتف أو الكمبيوتر." : locale === "es" ? " Gratis, rápida y privada en tu navegador, sin subir archivos, crear una cuenta ni instalar nada. Úsala en móvil o PC." : " Free, fast and private in your browser. No uploads, account or installation. Use it on mobile or desktop with Quicktoolls.";
+  let value = String(description || "").replace(/[.。]+$/, "") + "." + tail;
+  if (value.length > 155) { const cut = value.slice(0, 155); const space = cut.lastIndexOf(" "); value = (space > 125 ? cut.slice(0, space) : cut).replace(/[,;:.—-]$/, "") + "."; }
+  while (value.length < 145) value += locale === "ar" ? " سهلة وسريعة." : locale === "es" ? " Fácil y rápida." : " Fast and simple.";
+  return value.slice(0, 155);
+}
+function localizedSeoParagraph(locale, name, description, editorial) {
+  const who = editorial.who || ""; const example = editorial.ex || ""; const limits = editorial.lim || "";
+  let value;
+  if (locale === "ar") {
+    value = "تساعدك أداة " + name + " على " + description + ". هذه أداة مجانية عبر الإنترنت لإنجاز المهمة مباشرة من المتصفح دون تثبيت برنامج أو إنشاء حساب. " + who + " مثال عملي: " + example + " ومن المهم الانتباه إلى القيود التالية: " + limits + " تتم معالجة المدخلات داخل المتصفح ولا تُرفع إلى خوادم Quicktoolls. تعمل الصفحة على المتصفحات الحديثة في الكمبيوتر والهاتف والجهاز اللوحي، وقد تختلف السرعة بحسب إمكانيات الجهاز وحجم البيانات. راجع النتيجة قبل استخدامها في عمل مهم، واحتفظ بنسخة أصلية من الملفات عند الحاجة. يمكنك متابعة خطوات العمل باستخدام الأدوات ذات الصلة المقترحة أسفل الصفحة.";
+  } else if (locale === "es") {
+    value = "La herramienta " + name + " te permite " + description + ". Es una herramienta online gratuita para realizar esta tarea directamente en el navegador, sin instalar programas ni crear una cuenta. " + who + " Ejemplo práctico: " + example + " Ten en cuenta estas limitaciones: " + limits + " Los datos se procesan en el navegador y no se suben a los servidores de Quicktoolls. La página funciona en navegadores modernos de escritorio, tabletas y móviles; la velocidad puede variar según el dispositivo y el tamaño de los datos. Revisa el resultado antes de utilizarlo en tareas importantes y conserva una copia original de los archivos cuando sea necesario. Puedes continuar el flujo de trabajo con las herramientas relacionadas que aparecen abajo.";
+  } else {
+    value = "Use " + name + " to " + description + ". This free online tool performs the task in your browser without a separate installation or a Quicktoolls account. " + who + " For example, " + example + " Keep these limitations in mind: " + limits + " Your input is processed in the browser and is not uploaded to Quicktoolls. The page works in modern desktop, tablet and mobile browsers; speed may vary with device capabilities and data size. Review the result before using it for important work, and keep an original copy of files when needed. Continue your workflow with the related tools listed below.";
+  }
+  if (value.trim().split(/\\s+/).filter(Boolean).length < 100) value += locale === "ar" ? " يمكنك تعديل المدخلات وإعادة المحاولة للوصول إلى النتيجة المطلوبة، كما تساعدك التعليمات والملاحظات التقنية على اختيار الإعدادات المناسبة." : locale === "es" ? " Puedes cambiar los datos y repetir el proceso; las instrucciones y notas te ayudan a elegir las opciones adecuadas." : " You can adjust the input and repeat the process; the instructions and notes help you choose suitable settings.";
+  return value.trim().split(/\\s+/).slice(0, 145).join(" ");
+}
 function clampText(value, max) {
   const text = String(value || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   if (text.length <= max) return text;
@@ -594,26 +624,28 @@ function localize(html, locale, rel) {
     }
   }
 
-  /* Set translated titles and descriptions only when a real translation exists. */
+  /* Set localized, length-checked SEO metadata and long-form page copy. */
   let localizedTool = null;
   if (toolRoute) {
     const sourceTool = sourceTools.find(item => item.id === toolRoute[1]);
     const catalog = (TOOL_TRANSLATIONS[locale] || {}).tools || {};
     localizedTool = sourceTool && catalog[sourceTool.id];
     if (localizedTool) {
-      const title = localizedTool[0] + " | Quicktoolls";
-      const description = localizedTool[1];
+      const title = seoMetaTitle(localizedTool[0], locale);
+      const description = seoMetaDescription(localizedTool[1], locale);
+      const editorial = ((CONTENT_TRANSLATIONS[locale] || {})[toolRoute[1]]) || {};
+      const seoIntro = localizedSeoParagraph(locale, localizedTool[0], localizedTool[1], editorial);
       out = out
-        .replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(title) + "</title>")
+        .replace(/<title>[\\s\\S]*?<\\/title>/, "<title>" + esc(title) + "</title>")
         .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(description) + '">')
         .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(title) + '">')
         .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(description) + '">')
         .replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="' + esc(title) + '">')
         .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(description) + '">')
-        .replace(/(<p class="lede">)[\s\S]*?(<\/p>)/, "$1" + esc(description) + "$2");
+        .replace(/(<p class="lede">)[\\s\\S]*?(<\\/p>)/, "$1" + esc(description) + "$2")
+        .replace(/<p data-seo-intro>[\\s\\S]*?<\\/p>/, '<p data-seo-intro>' + esc(seoIntro) + '</p>');
     }
   }
-
   /* English is served from the root URL, not from a duplicate /en/ tree. */
   if (rel === "index.html") {
     const title = l.homeTitle + " | Quicktoolls";
@@ -679,7 +711,7 @@ function localize(html, locale, rel) {
         }
         if (toolRoute && node["@type"] === "WebApplication" && localizedTool) {
           node.name = localizedTool[0];
-          node.description = localizedTool[1];
+          node.description = seoMetaDescription(localizedTool[1], locale);
           node.url = urlFor(locale, rel);
         }
         if (toolRoute && node["@type"] === "HowTo" && editorialForSchema) {
