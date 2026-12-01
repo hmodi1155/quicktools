@@ -105,22 +105,24 @@ check("Arabic translations cover every public tool", () => {
   return Object.keys(catalog).length + " translated tool entries";
 });
 
-check("all literal form labels have Arabic translations", () => {
-  const ui = (translations.ar && translations.ar.ui) || {};
+check("all literal form labels have Arabic and Spanish translations", () => {
   const sourceFiles = ["tools.js", "tools2.js", "tools3.js"];
   const missing = [];
-  for (const file of sourceFiles) {
-    const source = read(file);
-    const labels = /\b(?:F|btn|ck|radioGroup)\(\s*(["'])(.*?)\1/g;
-    for (const match of source.matchAll(labels)) {
-      const phrase = match[2];
-      if (/[A-Za-z]/.test(phrase) && !Object.prototype.hasOwnProperty.call(ui, phrase)) {
-        missing.push(file + ": " + phrase);
+  for (const locale of ["ar", "es"]) {
+    const ui = (translations[locale] && translations[locale].ui) || {};
+    for (const file of sourceFiles) {
+      const source = read(file);
+      const labels = /\\b(?:F|btn|ck|radioGroup)\\(\\s*(["'])(.*?)\\1/g;
+      for (const match of source.matchAll(labels)) {
+        const phrase = match[2];
+        if (/[A-Za-z]/.test(phrase) && !Object.prototype.hasOwnProperty.call(ui, phrase)) {
+          missing.push(locale + " " + file + ": " + phrase);
+        }
       }
     }
   }
-  assert(missing.length === 0, "untranslated labels: " + missing.slice(0, 12).join(", "));
-  return "all literal labels covered";
+  assert(missing.length === 0, "untranslated labels: " + missing.slice(0, 16).join(", "));
+  return "Arabic and Spanish labels covered";
 });
 
 check("Arabic interface catalog contains common controls and messages", () => {
