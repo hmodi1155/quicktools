@@ -86,6 +86,9 @@ function phraseMap(locale) {
   const l = QT_LOCALES[locale];
 
   const map = {
+    "Studio": locale === "ar" ? "مساحة العمل" : locale === "es" ? "Espacio de trabajo" : "Studio",
+    "Quicktoolls Studio": locale === "ar" ? "استوديو Quicktoolls" : locale === "es" ? "Estudio Quicktoolls" : "Quicktoolls Studio",
+    "PRIVATE WORKSPACE · BROWSER-BASED": locale === "ar" ? "مساحة خاصة · تعمل في المتصفح" : locale === "es" ? "ESPACIO PRIVADO · EN EL NAVEGADOR" : "PRIVATE WORKSPACE · BROWSER-BASED",
     "All tools": l.nav.all,
     "Categories": l.nav.categories,
     "About": l.nav.about,
