@@ -280,8 +280,10 @@ const catKeys = Object.keys(cats).filter((key) => tools.some((tool) => tool.cat 
 check("home page exists with every tool card", () => {
   assert(exists("index.html"), "index.html is missing — run node build.js first");
   const html = read("index.html");
-  const cards = (html.match(/data-tool-card/g) || []).length;
-  assert(cards === tools.length, cards + " cards instead of " + tools.length);
+  const directoryStart = html.indexOf('id="tool-grid"');
+  const directoryEnd = html.indexOf('id="empty-state"', directoryStart);
+  const cards = (html.slice(directoryStart, directoryEnd).match(/data-tool-card/g) || []).length;
+  assert(cards === tools.length, cards + " directory cards instead of " + tools.length);
   assert(html.indexOf('id="tool-search"') !== -1, "search input is missing");
   return cards + " cards";
 });
@@ -304,7 +306,7 @@ check("home page includes useful internal links and CollectionPage schema", () =
   }
   for (const locale of ["ar", "es"]) {
     const page = read(locale + "/index.html");
-    assert(/<nav class="chips" aria-label="[^"]+">/.test(page), locale + " popular links are missing");
+    assert(/<nav class="grid popular-tool-grid" aria-label="[^"]+">/.test(page), locale + " popular tool cards are missing");
     assert(page.includes("home-seo-copy"), locale + " homepage SEO section is missing");
     assert(page.includes('"@type":"CollectionPage"'), locale + " CollectionPage schema is missing");
   }
