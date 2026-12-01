@@ -1106,3 +1106,87 @@ html { scroll-padding-top: calc(var(--header, 64px) + 14px); }
 .language-picker select { min-width:7.2rem; border:1px solid var(--line); border-radius:10px; background:var(--panel); color:var(--text); padding:.48rem 1.9rem .48rem .65rem; font:inherit; }
 [dir="rtl"] .language-picker select { padding:.48rem .65rem .48rem 1.9rem; }
 @media (max-width:700px) { .language-picker select { min-width:5.8rem; max-width:7rem; } }
+
+
+/* -------------------------------------------------------------------------
+   Tool directory refresh — clearer cards and richer icon artwork.
+   Kept CSS-only so every tool remains lightweight and fully offline-friendly.
+   ------------------------------------------------------------------------- */
+.card {
+  min-height: 218px;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 20px;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--surface) 96%, var(--primary-soft)), var(--surface) 62%);
+}
+.card .ic {
+  position: relative;
+  isolation: isolate;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 2px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--primary) 24%, var(--border));
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255,255,255,.92), transparent 42%),
+    linear-gradient(145deg, color-mix(in srgb, var(--primary) 18%, var(--surface)), color-mix(in srgb, var(--accent) 13%, var(--surface)));
+  box-shadow: 0 7px 16px -11px color-mix(in srgb, var(--primary) 65%, transparent), inset 0 1px 0 rgba(255,255,255,.65);
+  font-size: 1.72rem;
+  line-height: 1;
+  transition: transform .2s ease, border-radius .2s ease, box-shadow .2s ease;
+}
+.card .ic::after {
+  content: "";
+  position: absolute;
+  inset: auto -10px -20px auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  filter: blur(2px);
+  z-index: -1;
+}
+.card:hover .ic {
+  transform: translateY(-2px) rotate(-3deg);
+  border-radius: 20px 14px 20px 14px;
+  box-shadow: 0 10px 20px -12px color-mix(in srgb, var(--primary) 75%, transparent), inset 0 1px 0 rgba(255,255,255,.7);
+}
+.card .title {
+  font-size: 1.035rem;
+  line-height: 1.35;
+}
+.card p {
+  font-size: .9rem;
+  line-height: 1.62;
+  max-width: 42ch;
+}
+.card .meta {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+  font-weight: 650;
+}
+[data-theme="dark"] .card {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--surface) 90%, var(--primary-soft)), var(--surface) 68%);
+}
+[data-theme="dark"] .card .ic {
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255,255,255,.16), transparent 42%),
+    linear-gradient(145deg, color-mix(in srgb, var(--primary) 24%, var(--surface)), color-mix(in srgb, var(--accent) 17%, var(--surface)));
+  box-shadow: 0 8px 18px -12px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.12);
+}
+@media (max-width: 600px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .card { min-height: 205px; padding: 14px; border-radius: 16px; gap: 10px; }
+  .card .ic { width: 50px; height: 50px; border-radius: 15px; font-size: 1.48rem; }
+  .card .title { font-size: .94rem; }
+  .card p { font-size: .82rem; line-height: 1.5; }
+}
+@media (max-width: 360px) {
+  .grid { grid-template-columns: 1fr; }
+  .card { min-height: 0; }
+}
