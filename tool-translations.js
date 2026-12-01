@@ -42,14 +42,14 @@
         "pdf-extract-pages": ["تقسيم PDF واستخراج الصفحات", "استخرج صفحات محددة من ملف PDF أو قسّمه إلى أجزاء متساوية دون رفعه."],
         "images-to-pdf": ["تحويل الصور إلى PDF", "حوّل صور JPG وPNG وWebP إلى ملف PDF واحد، مع صورة واحدة في كل صفحة."],
         "lorem-ipsum-generator": ["مولّد نصوص Lorem Ipsum", "أنشئ فقرات أو جملًا أو كلمات Lorem Ipsum لاستخدامها في النماذج والتصاميم."],
-        "slug-generator": ["مولّد روابط URL Slug", "حوّل العنوان إلى جزء رابط واضح ومناسب للمدونات والصفحات والمنتجات."],
+        "slug-generator": ["مولّد مسارات الروابط (Slug)", "حوّل العنوان إلى جزء رابط واضح ومناسب للمدونات والصفحات والمنتجات."],
         "find-replace": ["البحث والاستبدال", "ابحث عن نص واستبدله مع خيارات التعبيرات النمطية ومطابقة حالة الأحرف والكلمات الكاملة."],
         "markdown-preview": ["معاينة Markdown", "اكتب Markdown وشاهد معاينة HTML آمنة ومباشرة يمكنك نسخها."],
         "word-frequency": ["عداد تكرار الكلمات", "اعرف أكثر الكلمات والعبارات المكوّنة من كلمتين تكرارًا في النص مع العدد والنسبة."],
         "regex-tester": ["مختبر التعبيرات النمطية Regex", "اختبر تعبيرات JavaScript النمطية على نصك مع تمييز المطابقات ومجموعات الالتقاط."],
         "jwt-decoder": ["فك ترميز JWT", "اعرض رأس ورموز JSON Web Token وتعرّف على وقت انتهاء الصلاحية."],
         "html-entities": ["ترميز وفك ترميز كيانات HTML", "حوّل النص إلى كيانات HTML أو أعد الكيانات إلى محارفها الأصلية."],
-        "timestamp-converter": ["محول الطابع الزمني Unix", "حوّل الطوابع الزمنية Unix إلى تواريخ والعكس بالتوقيت العالمي ووقتك المحلي."],
+        "timestamp-converter": ["محوّل الطوابع الزمنية Unix", "حوّل الطوابع الزمنية Unix إلى تواريخ والعكس بالتوقيت العالمي ووقتك المحلي."],
         "url-parser": ["محلل الروابط URL", "قسّم الرابط إلى البروتوكول والمضيف والمسار ومعلمات الاستعلام والجزء الأخير."],
         "number-base-converter": ["محول أنظمة الأعداد", "حوّل الأعداد الصحيحة بين الثنائي والثماني والعشري والسادس عشري وأي أساس من 2 إلى 36."],
         "qr-code-generator": ["مولّد رموز QR", "أنشئ رمز QR لرابط أو نص ونزّله بصيغة PNG أو SVG."],
@@ -726,11 +726,11 @@
       "color-converter": ["Conversor de colores","Convierte colores entre formatos HEX, RGB, HSL y otros sistemas."],
       "image-tool": ["Comprimir, redimensionar y convertir imágenes","Comprime imágenes, cambia sus dimensiones y conviértelas a formatos compatibles."],
       "discount-calculator": ["Calculadora de descuentos","Calcula el precio final y el ahorro después de aplicar un descuento."],
-      "sales-tax-calculator": ["Calculadora de impuestos sobre ventas","Calcula el impuesto sobre las ventas y el precio total."],
-      "tip-calculator": ["Calculadora de propinas","Calcula la propina y divide la cuenta entre varias personas."],
+      "sales-tax-calculator": ["Calculadora de impuestos sobre ventas e IVA","Calcula el impuesto sobre las ventas y el precio total."],
+      "tip-calculator": ["Calculadora de propinas y división de cuenta","Calcula la propina y divide la cuenta entre varias personas."],
       "loan-calculator": ["Calculadora de préstamos","Estima las cuotas, los intereses y el coste total de un préstamo."],
       "compound-interest-calculator": ["Calculadora de interés compuesto","Calcula cómo pueden crecer los ahorros con interés compuesto."],
-      "line-tools": ["Herramientas para líneas de texto","Ordena, filtra y procesa líneas de texto."],
+      "line-tools": ["Ordenar y eliminar líneas duplicadas","Ordena, filtra y procesa líneas de texto."],
       "text-cleaner": ["Limpiador de texto","Elimina espacios sobrantes y limpia el formato del texto."],
       "uuid-generator": ["Generador de UUID","Genera identificadores únicos universales."],
       "hash-generator": ["Generador de hashes","Calcula hashes de texto con los algoritmos disponibles."],
@@ -747,14 +747,14 @@
       "pdf-extract-pages": ["Extraer páginas de PDF","Extrae las páginas seleccionadas de un documento PDF."],
       "images-to-pdf": ["Convertir imágenes a PDF","Combina imágenes en un documento PDF."],
       "lorem-ipsum-generator": ["Generador de texto Lorem Ipsum","Genera texto de relleno para diseños y maquetas."],
-      "slug-generator": ["Generador de slugs","Convierte títulos en direcciones URL legibles."],
+      "slug-generator": ["Generador de slugs URL","Convierte títulos en direcciones URL legibles."],
       "find-replace": ["Buscar y reemplazar texto","Busca palabras o frases y reemplázalas en el texto."],
       "markdown-preview": ["Vista previa de Markdown","Escribe Markdown y visualiza el resultado formateado."],
       "word-frequency": ["Analizador de frecuencia de palabras","Cuenta la frecuencia de las palabras en un texto."],
       "regex-tester": ["Probador de expresiones regulares","Prueba expresiones regulares con texto de ejemplo."],
       "jwt-decoder": ["Decodificador JWT","Decodifica y muestra el contenido de tokens JWT."],
       "html-entities": ["Codificador y decodificador de entidades HTML","Convierte caracteres especiales a entidades HTML y viceversa."],
-      "timestamp-converter": ["Conversor de marcas de tiempo","Convierte marcas de tiempo Unix a fechas y horas."],
+      "timestamp-converter": ["Conversor de marcas de tiempo Unix","Convierte marcas de tiempo Unix a fechas y horas."],
       "url-parser": ["Analizador de URL","Desglosa una dirección URL en sus componentes."],
       "number-base-converter": ["Conversor de bases numéricas","Convierte números entre bases binarias, octales, decimales y hexadecimales."],
       "qr-code-generator": ["Generador de códigos QR","Crea códigos QR para texto o enlaces y descarga el resultado."],
@@ -770,8 +770,8 @@
       "image-filters": ["Filtros de imagen","Aplica filtros visuales a tus imágenes."],
       "image-to-base64": ["Convertidor de imagen a Base64","Convierte una imagen en una cadena de datos Base64."],
       "pdf-rotate": ["Girar páginas de PDF","Gira las páginas de un documento PDF y guarda el resultado."],
-      "password-strength": ["Comprobador de seguridad de contraseñas","Evalúa la fortaleza estimada de una contraseña."],
-      "random-picker": ["Selector aleatorio","Elige elementos al azar de una lista."],
+      "password-strength": ["Comprobador de fortaleza de contraseñas","Evalúa la fortaleza estimada de una contraseña."],
+      "random-picker": ["Selector aleatorio de nombres y dados","Elige elementos al azar de una lista."],
       "text-to-speech": ["Conversor de texto a voz","Escucha texto con las voces disponibles en tu navegador."]
     }
   };
@@ -1158,6 +1158,57 @@
     DATA[locale].ui = Object.assign({}, DATA[locale].ui || {}, COMMON_UI[locale]);
   });
 
+
+  DATA.ar.units = {
+    year: { zero: "سنوات", one: "سنة", two: "سنتان", few: "سنوات", many: "سنة", other: "سنة" },
+    month: { zero: "أشهر", one: "شهر", two: "شهران", few: "أشهر", many: "شهرًا", other: "شهر" },
+    week: { zero: "أسابيع", one: "أسبوع", two: "أسبوعان", few: "أسابيع", many: "أسبوعًا", other: "أسبوع" },
+    day: { zero: "أيام", one: "يوم", two: "يومان", few: "أيام", many: "يومًا", other: "يوم" },
+    businessDay: { zero: "أيام عمل", one: "يوم عمل", two: "يومَي عمل", few: "أيام عمل", many: "يوم عمل", other: "يوم عمل" },
+    hour: { zero: "ساعات", one: "ساعة", two: "ساعتان", few: "ساعات", many: "ساعة", other: "ساعة" },
+    minute: { zero: "دقائق", one: "دقيقة", two: "دقيقتان", few: "دقائق", many: "دقيقة", other: "دقيقة" },
+    second: { zero: "ثوانٍ", one: "ثانية", two: "ثانيتان", few: "ثوانٍ", many: "ثانية", other: "ثانية" }
+  };
+  DATA.es.units = {
+    year: { one: "año", other: "años" },
+    month: { one: "mes", other: "meses" },
+    week: { one: "semana", other: "semanas" },
+    day: { one: "día", other: "días" },
+    businessDay: { one: "día hábil", other: "días hábiles" },
+    hour: { one: "hora", other: "horas" },
+    minute: { one: "minuto", other: "minutos" },
+    second: { one: "segundo", other: "segundos" }
+  };
+  DATA.ar.ui = Object.assign({}, DATA.ar.ui || {}, {
+    "Today 🎉": "اليوم 🎉",
+    "Round up each person's share to the next whole unit": "قرّب حصة كل شخص إلى الوحدة الصحيحة التالية",
+    "Rounded up per person": "حصة كل شخص بعد التقريب",
+    "per person": "لكل شخص",
+    "Please enter whole years between 1 and 100.": "أدخل عددًا صحيحًا من السنوات بين 1 و100.",
+    "Please enter whole years between 1 and 80.": "أدخل عددًا صحيحًا من السنوات بين 1 و80.",
+    "The result is too large to calculate safely.": "الناتج كبير جدًا ولا يمكن حسابه بأمان.",
+    "Enter whole numbers within a range no larger than 4,294,967,296.": "أدخل أعدادًا صحيحة ضمن نطاق لا يتجاوز 4,294,967,296.",
+    "Use valid numbers separated by commas, spaces or new lines. Use a dot for decimals.": "أدخل أرقامًا صحيحة مفصولة بفواصل أو مسافات أو أسطر جديدة، واستخدم النقطة للكسور العشرية.",
+    "Round up": "تقريب للأعلى",
+    "Difference:": "الفرق:",
+    "was": "مضى",
+    "is in": "متبقٍ"
+  });
+  DATA.es.ui = Object.assign({}, DATA.es.ui || {}, {
+    "Today 🎉": "Hoy 🎉",
+    "Round up each person's share to the next whole unit": "Redondear hacia arriba la parte de cada persona a la siguiente unidad entera",
+    "Rounded up per person": "Importe redondeado por persona",
+    "per person": "por persona",
+    "Please enter whole years between 1 and 100.": "Introduce un número entero de años entre 1 y 100.",
+    "Please enter whole years between 1 and 80.": "Introduce un número entero de años entre 1 y 80.",
+    "The result is too large to calculate safely.": "El resultado es demasiado grande para calcularlo de forma segura.",
+    "Enter whole numbers within a range no larger than 4,294,967,296.": "Introduce números enteros dentro de un intervalo que no supere 4.294.967.296.",
+    "Use valid numbers separated by commas, spaces or new lines. Use a dot for decimals.": "Introduce números válidos separados por comas, espacios o saltos de línea. Usa un punto para los decimales.",
+    "Round up": "Redondear hacia arriba",
+    "Difference:": "Diferencia:",
+    "was": "fue",
+    "is in": "faltan"
+  });
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
   root.QT_TOOL_TRANSLATIONS = DATA;
 })(typeof window !== "undefined" ? window : this);
