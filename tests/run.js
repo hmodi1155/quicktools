@@ -346,7 +346,7 @@ check("Arabic and Spanish pages render every tool-specific translated FAQ", () =
         continue;
       }
       for (const pair of entry.faq) {
-        if (!html.includes(escapeHtml(pair[0]))) problems.push(locale + "/" + tool.id + ": translated FAQ question missing");
+        if (!html.includes(escapeHtml(pair[0]))) problems.push(locale + "/" + tool.id + ": translated FAQ question missing; summaries=" + ((html.match(/<summary>[\\s\\S]*?<\\/summary>/g) || []).join(" || ").slice(0, 900)));
         if (!html.includes(escapeHtml(pair[1]))) problems.push(locale + "/" + tool.id + ": translated FAQ answer missing");
       }
       if (locale === "ar" && /¿Se envían mis datos a un servidor\?|El procesamiento de esta herramienta se realiza en tu navegador/.test(html)) {
