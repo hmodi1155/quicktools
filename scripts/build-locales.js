@@ -466,7 +466,7 @@ function seoMetaTitle(name, locale, toolId) {
     if (locale === "ar") return "مولد QR وباركود مجاني للروابط وWi-Fi والنصوص | Quicktoolls";
     if (locale === "es") return "Generador de códigos QR gratis: Wi-Fi y URL | Quicktoolls";
   }
-  const suffix = locale === "ar" ? " | مجاني وخاص | Quicktoolls" : locale === "es" ? " | Gratis y privado | Quicktoolls";
+  const suffix = locale === "ar" ? " | مجاني وخاص | Quicktoolls" : locale === "es" ? " | Gratis y privado | Quicktoolls" : " | Free & Private | Quicktoolls";
   let title = String(name) + suffix;
   if (title.length < 55) title = String(name) + (locale === "ar" ? " أداة مجانية" : locale === "es" ? " herramienta gratis" : " Online Tool") + suffix;
   if (title.length > 60) { const shortSuffix = locale === "ar" ? " | مجاني | Quicktoolls" : locale === "es" ? " | Gratis | Quicktoolls" : " | Free | Quicktoolls"; title = String(name).slice(0, Math.max(12, 60 - shortSuffix.length - 1)).trim() + "…" + shortSuffix; }
