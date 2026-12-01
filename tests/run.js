@@ -715,7 +715,7 @@ check("tool cards link to the matching tool pages", () => {
 console.log("\n[5/6] Security and privacy");
 
 check("no network calls in the runtime", () => {
-  const files = ["registry.js", "tools.js", "tools2.js", "tools3.js", "app.js", "page.js", "ui.js", "theme.js"];
+  const files = ["registry.js", "tools.js", "tools2.js", "tools3.js", "app.js", "page.js", "ui.js", "theme.js", "studio.js"];
   const problems = [];
   for (const file of files) {
     const code = read(file);
@@ -743,6 +743,16 @@ check("the 404 page is noindex and CSP protected", () => {
   assert(html.indexOf("Content-Security-Policy") !== -1, "404.html has no Content-Security-Policy");
   assert(!/<script\b/i.test(html), "404.html still contains an inline script");
   return "noindex + CSP";
+});
+
+check("Quicktoolls Studio page and runtime are generated", () => {
+  const html = read("pages/studio/index.html");
+  const runtime = read("studio.js");
+  assert(html.includes("Quicktoolls Studio"), "Studio title missing");
+  assert(html.includes("studio-images") && html.includes("studio-writing") && html.includes("studio-json"), "Studio features missing");
+  assert(html.includes("studio.js"), "Studio runtime is not loaded");
+  assert(runtime.includes("createImageBitmap") && runtime.includes("JSON.parse") && runtime.includes("qt-fav"), "Studio interactions are incomplete");
+  return "workspace, batch images, writing lab and developer desk";
 });
 
 check("no third-party requests are referenced anywhere", () => {
