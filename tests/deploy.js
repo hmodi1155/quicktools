@@ -124,7 +124,7 @@ for (const scenario of scenarios) {
     build(dest, environment(scenario.env));
     const problems = [];
     if (canonical(dest) !== scenario.canonical) problems.push("canonical is " + canonical(dest));
-    if (sitemapCount(dest) !== 82) problems.push("sitemap has " + sitemapCount(dest) + " URLs");
+    if (sitemapCount(dest) !== 83) problems.push("sitemap has " + sitemapCount(dest) + " URLs");
     if (homeLink(dest) !== scenario.home) problems.push("404 home link is " + homeLink(dest));
     const robots = read(dest, "robots.txt");
     if (robots.indexOf("Sitemap: " + scenario.canonical.replace(/tools\/word-counter\/$/, "sitemap.xml")) === -1) {
@@ -148,5 +148,5 @@ if (failures) {
   console.log("\nFAIL — " + failures + " deployment scenario(s) failed");
   process.exitCode = 1;
 } else {
-  console.log("\nPASS — " + scenarios.length + " deployment scenarios, sitemap 82 URLs, 404 link absolute");
+  console.log("\nPASS — " + scenarios.length + " deployment scenarios, sitemap 83 URLs, 404 link absolute");
 }
