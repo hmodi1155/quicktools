@@ -273,6 +273,7 @@ function build(options) {
     const links = [
       [root + "#directory", "All tools", "tools"],
       [root + "categories/", "Categories", "categories"],
+      [root + "pages/studio/", "Studio", "studio"],
       [root + "pages/about/", "About", "about"],
       [root + "pages/contact/", "Contact", "contact"]
     ];
