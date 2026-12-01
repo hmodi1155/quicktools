@@ -446,7 +446,7 @@ function build(options) {
     "<span>" + LOCK_SVG + "<b>0</b> accounts</span>" +
     "<span>" + DEVICE_SVG + "<b>11</b> categories</span>" +
     "</div></div></section>" +
-    '<section class="w section popular-home" aria-labelledby="popular-home-title"><div class="section-head"><div><h2 id="popular-home-title">Popular tools</h2><p>Quick links to useful free online tools.</p></div></div><div class="grid popular-tool-grid" aria-label="Popular tools">' + popularHomeLinks + '</div></section>' +
+    '<section class="w section popular-home" aria-labelledby="popular-home-title"><div class="section-head"><div><h2 id="popular-home-title">Popular tools</h2><p>Quick links to useful free online tools.</p></div></div><nav class="grid popular-tool-grid" aria-label="Popular tools">' + popularHomeLinks + '</nav></section>' +
     '<section class="w section" id="directory">' +
     '<div class="section-head"><div><h2>Browse every tool</h2><p>Filter by category or search by name, task or keyword.</p></div></div>' +
     '<div class="chips">' + chips + "</div>" +
