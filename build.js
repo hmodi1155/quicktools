@@ -537,6 +537,27 @@ function build(options) {
     });
   }
 
+  function wordCount(value) { return String(value || "").trim().split(/\s+/).filter(Boolean).length; }
+  function seoTitle(name) {
+    let title = name + " | Free & Private | Quicktoolls";
+    if (title.length < 55) title = name + " Online Tool | Free & Private | Quicktoolls";
+    if (title.length > 60) { const suffix = " | Free | Quicktoolls"; title = name.slice(0, Math.max(12, 60 - suffix.length - 1)).trim() + "…" + suffix; }
+    while (title.length < 55) title += " · Fast";
+    return title.slice(0, 60);
+  }
+  function seoDescription(tool) {
+    let value = tool.desc.replace(/[.。]+$/, "") + ". Free, fast and private in your browser. No uploads, account or installation. Try Quicktoolls on desktop or mobile.";
+    if (value.length > 155) { const cut = value.slice(0, 155); const space = cut.lastIndexOf(" "); value = (space > 125 ? cut.slice(0, space) : cut).replace(/[,;:.—-]$/, "") + "."; }
+    while (value.length < 145) value += " Fast and easy to use.";
+    return value.slice(0, 155);
+  }
+  function seoParagraph(tool, item, privacy) {
+    const first = tool.desc.charAt(0).toLowerCase() + tool.desc.slice(1).replace(/[.]+$/, "");
+    let value = ["Use " + tool.name + " to " + first + ".", "This free online tool is designed for a focused task in a modern browser, without a separate desktop installation or a Quicktoolls account.", tool.intro, "It is useful for " + item.who, "For example, " + item.ex, "Before relying on the result, note that " + item.lim, privacy, "Review the output before using it in important work, and keep an original copy when editing files."].join(" ");
+    const extra = "The page is designed to make the task clear on desktop, tablet and mobile browsers. You can continue a related workflow with the suggested tools below.";
+    while (wordCount(value) < 100) value += " " + extra;
+    return value.split(/\s+/).slice(0, 145).join(" ");
+  }
   /* ------------------------------ tool pages ------------------------------ */
   const toolPages = {};
   for (const tool of tools) {
@@ -555,7 +576,7 @@ function build(options) {
       "@context": "https://schema.org",
       "@type": "WebApplication",
       name: tool.name,
-      description: tool.desc,
+      description: seoDescription(tool),
       applicationCategory: "UtilitiesApplication",
       applicationSubCategory: cat.name,
       operatingSystem: "Any (modern web browser)",
@@ -584,6 +605,7 @@ function build(options) {
       '<div class="tool-panel"><div id="tool-mount"><p class="loading">Loading the tool…</p>' +
       '<noscript><p class="msg warn">This tool needs JavaScript. Everything still runs on your device.</p></noscript></div></div>' +
       '<article class="prose">' +
+      "<h2>About this tool</h2><p data-seo-intro>" + esc(seoParagraph(tool, item, privacy)) + "</p>" +
       "<h2>How to use it</h2><ol class=\"steps\">" + steps.map((step) => "<li>" + esc(step) + "</li>").join("") + "</ol>" +
       "<h2>Who it helps</h2><p>" + esc(item.who) + "</p>" +
       "<h2>Worked example</h2><p>" + esc(item.ex) + "</p>" +
@@ -607,8 +629,8 @@ function build(options) {
       root,
       current: "tools",
       bodyAttrs: 'data-tool="' + tool.id + '" data-page="tool"',
-      title: tool.name + " — Free Online Tool | " + SITE_NAME,
-      desc: clamp(tool.desc + " Free, private and no sign-up.", 158),
+      title: seoTitle(tool.name),
+      desc: seoDescription(tool),
       path: urlPath,
       ld,
       body,
