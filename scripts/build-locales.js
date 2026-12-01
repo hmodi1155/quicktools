@@ -461,15 +461,23 @@ function phraseMap(locale) {
   return map;
 }
 
-function seoMetaTitle(name, locale) {
-  const suffix = locale === "ar" ? " | مجاني وخاص | Quicktoolls" : locale === "es" ? " | Gratis y privado | Quicktoolls" : " | Free & Private | Quicktoolls";
+function seoMetaTitle(name, locale, toolId) {
+  if (toolId === "qr-code-generator") {
+    if (locale === "ar") return "مولد QR وباركود مجاني للروابط وWi-Fi والنصوص | Quicktoolls";
+    if (locale === "es") return "Generador de códigos QR gratis: Wi-Fi y URL | Quicktoolls";
+  }
+  const suffix = locale === "ar" ? " | مجاني وخاص | Quicktoolls" : locale === "es" ? " | Gratis y privado | Quicktoolls";
   let title = String(name) + suffix;
   if (title.length < 55) title = String(name) + (locale === "ar" ? " أداة مجانية" : locale === "es" ? " herramienta gratis" : " Online Tool") + suffix;
   if (title.length > 60) { const shortSuffix = locale === "ar" ? " | مجاني | Quicktoolls" : locale === "es" ? " | Gratis | Quicktoolls" : " | Free | Quicktoolls"; title = String(name).slice(0, Math.max(12, 60 - shortSuffix.length - 1)).trim() + "…" + shortSuffix; }
   while (title.length < 55) title += locale === "ar" ? " · سريع" : locale === "es" ? " · rápido" : " · Fast";
   return title.slice(0, 60);
 }
-function seoMetaDescription(description, locale) {
+function seoMetaDescription(description, locale, toolId) {
+  if (toolId === "qr-code-generator") {
+    if (locale === "ar") return "أنشئ رمز QR أو باركود مجانًا للروابط وشبكة Wi-Fi والنصوص والبريد والهاتف وجهات الاتصال. خصّص الألوان ونزّل PNG أو SVG بسرعة دون تسجيل أو رفع بيانات.";
+    if (locale === "es") return "Crea códigos QR gratis para enlaces, Wi-Fi, texto, email y contactos. Personaliza colores y descarga PNG o SVG al instante. Gratis y sin registro.";
+  }
   const tail = locale === "ar" ? " أداة مجانية وسريعة وخاصة في المتصفح، دون رفع ملفات أو حساب أو تثبيت. استخدمها على الهاتف أو الكمبيوتر." : locale === "es" ? " Gratis, rápida y privada en tu navegador, sin subir archivos, crear una cuenta ni instalar nada. Úsala en móvil o PC." : " Free, fast and private in your browser. No uploads, account or installation. Use it on mobile or desktop with Quicktoolls.";
   let value = String(description || "").replace(/[.。]+$/, "") + "." + tail;
   if (value.length > 155) { const cut = value.slice(0, 155); const space = cut.lastIndexOf(" "); value = (space > 125 ? cut.slice(0, space) : cut).replace(/[,;:.—-]$/, "") + "."; }
@@ -697,8 +705,8 @@ function localize(html, locale, rel) {
     const catalog = (TOOL_TRANSLATIONS[locale] || {}).tools || {};
     localizedTool = sourceTool && catalog[sourceTool.id];
     if (localizedTool) {
-      const title = seoMetaTitle(localizedTool[0], locale);
-      const description = seoMetaDescription(localizedTool[1], locale);
+      const title = seoMetaTitle(localizedTool[0], locale, toolRoute[1]);
+      const description = seoMetaDescription(localizedTool[1], locale, toolRoute[1]);
       const editorial = ((CONTENT_TRANSLATIONS[locale] || {})[toolRoute[1]]) || {};
       const seoIntro = localizedSeoParagraph(locale, localizedTool[0], localizedTool[1], editorial);
       out = out
@@ -777,7 +785,7 @@ function localize(html, locale, rel) {
         }
         if (toolRoute && node["@type"] === "WebApplication" && localizedTool) {
           node.name = localizedTool[0];
-          node.description = seoMetaDescription(localizedTool[1], locale);
+          node.description = seoMetaDescription(localizedTool[1], locale, toolRoute[1]);
           node.url = urlFor(locale, rel);
         }
         if (toolRoute && node["@type"] === "HowTo" && editorialForSchema) {
