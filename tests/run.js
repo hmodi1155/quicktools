@@ -651,6 +651,21 @@ check("English category pages have localized titles and unique descriptions", ()
   return catKeys.length + " English category pages";
 });
 
+check("Arabic category pages translate visible headings, breadcrumbs and related category links", () => {
+  const index = read("ar/categories/index.html");
+  assert(index.includes("جميع التصنيفات"), "Arabic all-categories page heading is missing");
+  assert(!index.includes("<h1>All categories</h1>"), "English all-categories heading remains");
+  for (const key of catKeys) {
+    const html = read("ar/categories/" + key + "/index.html");
+    assert(html.includes("<h1>" + escapeHtml(QT_LOCALES.ar.categories[key].name) + "</h1>"), key + " Arabic heading missing");
+    assert(html.includes("تصنيفات أخرى"), key + " related categories heading missing");
+    assert(!html.includes("Other categories"), key + " English related categories heading remains");
+    assert(!html.includes("Choosing the right tool"), key + " English guide heading remains");
+    assert(!html.includes("Popular tasks"), key + " English popular tasks heading remains");
+  }
+  return "Arabic category directory and all 11 category pages have localized visible copy";
+});
+
 check("Arabic and Spanish category pages have unique localized editorial content", () => {
   const problems = [];
   for (const locale of ["ar", "es"]) {
