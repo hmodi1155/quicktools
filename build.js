@@ -426,7 +426,7 @@ function build(options) {
     ).join("");
 
   const popularHomeLinks = POPULAR.filter((id) => byId[id]).map((id) =>
-    '<a class="chip" href="tools/' + id + '/">' + esc(byId[id].name) + '</a>'
+    card(byId[id], "")
   ).join("");
   const homeCategoryLinks = '<span class="home-category-links">' + catKeys.filter((key) => catTools[key].length).map((key) =>
     '<a href="categories/' + key + '/">' + esc(cats[key].name) + '</a>'
@@ -446,7 +446,7 @@ function build(options) {
     "<span>" + LOCK_SVG + "<b>0</b> accounts</span>" +
     "<span>" + DEVICE_SVG + "<b>11</b> categories</span>" +
     "</div></div></section>" +
-    '<section class="w section popular-home" aria-labelledby="popular-home-title"><div class="section-head"><div><h2 id="popular-home-title">Popular tools</h2><p>Quick links to useful free online tools.</p></div></div><nav class="chips" aria-label="Popular tools">' + popularHomeLinks + '</nav></section>' +
+    '<section class="w section popular-home" aria-labelledby="popular-home-title"><div class="section-head"><div><h2 id="popular-home-title">Popular tools</h2><p>Quick links to useful free online tools.</p></div></div><nav class="grid popular-tool-grid" aria-label="Popular tools">' + popularHomeLinks + '</nav></section>' +
     '<section class="w section" id="directory">' +
     '<div class="section-head"><div><h2>Browse every tool</h2><p>Filter by category or search by name, task or keyword.</p></div></div>' +
     '<div class="chips">' + chips + "</div>" +

@@ -280,8 +280,10 @@ const catKeys = Object.keys(cats).filter((key) => tools.some((tool) => tool.cat 
 check("home page exists with every tool card", () => {
   assert(exists("index.html"), "index.html is missing — run node build.js first");
   const html = read("index.html");
-  const cards = (html.match(/data-tool-card/g) || []).length;
-  assert(cards === tools.length, cards + " cards instead of " + tools.length);
+  const directoryStart = html.indexOf('id="tool-grid"');
+  const directoryEnd = html.indexOf('id="empty-state"', directoryStart);
+  const cards = (html.slice(directoryStart, directoryEnd).match(/data-tool-card/g) || []).length;
+  assert(cards === tools.length, cards + " directory cards instead of " + tools.length);
   assert(html.indexOf('id="tool-search"') !== -1, "search input is missing");
   return cards + " cards";
 });
@@ -289,7 +291,13 @@ check("home page exists with every tool card", () => {
 check("home page includes useful internal links and CollectionPage schema", () => {
   const html = read("index.html");
   assert(html.includes('"@type":"CollectionPage"'), "CollectionPage schema is missing");
-  assert(html.includes('aria-label="Popular tools"'), "popular tools internal-link section is missing");
+  assert(html.includes('class="grid popular-tool-grid"'), "popular tools must render as visual tool cards");
+  const popularStart = html.indexOf('class="grid popular-tool-grid"');
+  const popularEnd = html.indexOf("</section>", popularStart);
+  assert(popularStart >= 0 && popularEnd > popularStart, "popular tool card grid is missing");
+  const popularMarkup = html.slice(popularStart, popularEnd);
+  assert((popularMarkup.match(/class="card-art"/g) || []).length === 6, "popular tools must each have a thumbnail");
+  assert(html.includes('aria-label="Popular tools"') || html.includes('class="grid popular-tool-grid"'), "popular tools internal-link section is missing");
   assert(html.includes('href="categories/"'), "all-categories internal link is missing");
   assert(html.includes("home-seo-copy"), "homepage explanatory content is missing");
   assert(html.includes('class="home-category-links"'), "homepage category links need a spaced, wrapping container");
@@ -298,7 +306,7 @@ check("home page includes useful internal links and CollectionPage schema", () =
   }
   for (const locale of ["ar", "es"]) {
     const page = read(locale + "/index.html");
-    assert(/<nav class="chips" aria-label="[^"]+">/.test(page), locale + " popular links are missing");
+    assert(/<nav class="grid popular-tool-grid" aria-label="[^"]+">/.test(page), locale + " popular tool cards are missing");
     assert(page.includes("home-seo-copy"), locale + " homepage SEO section is missing");
     assert(page.includes('"@type":"CollectionPage"'), locale + " CollectionPage schema is missing");
   }
@@ -321,8 +329,11 @@ check("tool cards use localized accessible SVG icons and consistent names", () =
     const file = locale === "en" ? "index.html" : locale + "/index.html";
     const html = read(file);
     assert(html.includes('<html lang="' + locale + '" dir="' + (locale === "ar" ? "rtl" : "ltr") + '"'), file + " has the wrong language direction");
-    const cards = html.match(/<article class="card"[\s\S]*?<\/article>/g) || [];
-    assert(cards.length === tools.length, locale + " has " + cards.length + " cards instead of " + tools.length);
+    const directoryStart = html.indexOf('id="tool-grid"');
+    const directoryEnd = html.indexOf('id="empty-state"', directoryStart);
+    const directoryHtml = html.slice(directoryStart, directoryEnd);
+    const cards = directoryHtml.match(/<article class="card"[\s\S]*?<\/article>/g) || [];
+    assert(cards.length === tools.length, locale + " has " + cards.length + " directory cards instead of " + tools.length);
     for (const tool of tools) {
       const card = cards.find(item => item.includes('data-id="' + tool.id + '"'));
       assert(card, locale + " is missing card for " + tool.id);
