@@ -297,7 +297,7 @@ check("home page includes useful internal links and CollectionPage schema", () =
   }
   for (const locale of ["ar", "es"]) {
     const page = read(locale + "/index.html");
-    assert(page.includes('aria-label="Popular tools"'), locale + " popular links are missing");
+    assert(/<nav class="chips" aria-label="[^"]+">/.test(page), locale + " popular links are missing");
     assert(page.includes("home-seo-copy"), locale + " homepage SEO section is missing");
     assert(page.includes('"@type":"CollectionPage"'), locale + " CollectionPage schema is missing");
   }
