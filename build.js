@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*!
- * QuickTools static site builder.
+ * Quicktoolls static site builder.
  *
  * Reads the browser modules (registry, tools, content, pages), validates them,
  * then writes index.html, tools/<id>/, categories/<category>/, pages/<slug>/,
@@ -26,7 +26,7 @@ const LOCALE_ORDER = localeCatalog.QT_LOCALE_ORDER;
 const SEO_LOCALE_ORDER = localeCatalog.QT_SEO_LOCALE_ORDER || ["en", "ar"];
 
 const ROOT = __dirname;
-const SITE_NAME = "QuickTools";
+const SITE_NAME = "Quicktoolls";
 const BUILD_DATE = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 const CSP = [
   "default-src 'self'",
@@ -246,14 +246,14 @@ function build(options) {
       '<meta name="color-scheme" content="light dark">\n' +
       '<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">\n' +
       '<meta name="theme-color" content="#080b13" media="(prefers-color-scheme: dark)">\n' +
-      '<meta name="generator" content="QuickTools static builder">\n' +
+      '<meta name="generator" content="Quicktoolls static builder">\n' +
       (o.canonical === null ? "" : '<link rel="canonical" href="' + esc(o.canonical || canonical(o.path)) + '">\n' + alternateLinks + "\n") +
       '<meta property="og:type" content="' + esc(o.ogType || "website") + '">\n' +
       '<meta property="og:site_name" content="' + SITE_NAME + '">\n' +
       '<meta property="og:title" content="' + esc(o.title) + '">\n' +
       '<meta property="og:description" content="' + esc(o.desc) + '">\n' +
       (base && o.canonical !== null ? '<meta property="og:url" content="' + esc(o.canonical || canonical(o.path)) + '">\n' : "") +
-      (image ? '<meta property="og:image" content="' + esc(image) + '">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="QuickTools — free browser-based tools">\n' : "") +
+      (image ? '<meta property="og:image" content="' + esc(image) + '">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="Quicktoolls — free browser-based tools">\n' : "") +
       '<meta name="twitter:card" content="' + (image ? "summary_large_image" : "summary") + '">\n' +
       '<meta name="twitter:title" content="' + esc(o.title) + '">\n' +
       '<meta name="twitter:description" content="' + esc(o.desc) + '">\n' +
@@ -435,9 +435,9 @@ function build(options) {
     "</section>" +
     '<section class="w section"><div class="section-head"><div><h2>Free online tools, built for privacy and speed</h2><p>Small, focused pages instead of an app you have to trust.</p></div></div>' +
     '<div class="cat-grid">' +
-    '<div class="cat-card"><span class="cat-icon" aria-hidden="true">' + SHIELD_SVG + "</span><h3>Private by design</h3><p>Text is processed in your browser\'s memory, images are handled on a canvas, and PDF files use an engine served from this site. Your files are processed on your device, not uploaded to QuickTools.</p></div>" +
+    '<div class="cat-card"><span class="cat-icon" aria-hidden="true">' + SHIELD_SVG + "</span><h3>Private by design</h3><p>Text is processed in your browser\'s memory, images are handled on a canvas, and PDF files use an engine served from this site. Your files are processed on your device, not uploaded to Quicktoolls.</p></div>" +
     '<div class="cat-card"><span class="cat-icon" aria-hidden="true">' + BOLT_SVG + "</span><h3>No account. No daily quota.</h3><p>Open a tool and get started. No sign-up, email address or account is required, and there is no daily usage quota or countdown before downloads.</p></div>" +
-    '<div class="cat-card"><span class="cat-icon" aria-hidden="true">' + DEVICE_SVG + "</span><h3>Fast on every screen</h3><p>Lightweight, static pages load quickly without a large app framework. Use QuickTools on your phone, tablet or desktop.</p></div>" +
+    '<div class="cat-card"><span class="cat-icon" aria-hidden="true">' + DEVICE_SVG + "</span><h3>Fast on every screen</h3><p>Lightweight, static pages load quickly without a large app framework. Use Quicktoolls on your phone, tablet or desktop.</p></div>" +
     "</div></section>" +
     '<section class="w section"><div class="section-head"><div><h2>Questions, answered</h2><p>The short version before you trust a tool with a file.</p></div></div>' + faqHtml(HOME_FAQ) + "</section>";
 
@@ -470,7 +470,7 @@ function build(options) {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       name: "All categories",
-      description: "Every QuickTools category.",
+      description: "Every Quicktoolls category.",
       inLanguage: "en",
       ...(base ? { url: abs("categories/") } : {})
     }, breadcrumbLd([{ name: "Home", path: "" }, { name: "Categories", path: "categories/" }])],
@@ -548,7 +548,7 @@ function build(options) {
     const updated = tool.updated || tool.added || BUILD_DATE;
     const related = (tool.related || []).map((id) => byId[id]).filter(Boolean);
     const privacy = tool.cat === "image" || tool.cat === "pdf"
-      ? "Files you open are read by your browser and processed on this device. They are not uploaded to QuickTools or to any third party. Closing the tab discards them."
+      ? "Files you open are read by your browser and processed on this device. They are not uploaded to Quicktoolls or to any third party. Closing the tab discards them."
       : "What you type or paste is processed in memory in this tab. It is not sent to a server, and nothing is saved after you close the page unless the tool says otherwise.";
 
     const ld = [{
@@ -766,7 +766,7 @@ function build(options) {
     warnings
   };
 
-  console.log("QuickTools build");
+  console.log("Quicktoolls build");
   console.log("  base URL : " + (base || "(not set — relative canonical, no sitemap)"));
   console.log("  tools    : " + summary.tools + " in " + summary.categories + " categories");
   console.log("  pages    : home + " + summary.toolPages + " tools + " + summary.categories + " categories + " + summary.staticPages + " static + categories index + 404");
