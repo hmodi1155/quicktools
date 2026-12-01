@@ -36,14 +36,14 @@
     if (locale === "ar") {
       if (n === 1) return "أداة واحدة";
       if (n === 2) return "أداتان";
-      if (n >= 3 && n <= 10) return n + " أدوات";
-      return n + " أداة";
+      if (n >= 3 && n <= 10) return formatCountNumber(n) + " أدوات";
+      return formatCountNumber(n) + " أداة";
     }
     var category = "other";
     try { category = new Intl.PluralRules(locale).select(n); } catch (err) {}
     var unit = words[category] || words.other || words.one;
-    if (locale === "zh" || locale === "ja" || locale === "ko") return n + unit;
-    return n + " " + unit;
+    if (locale === "zh" || locale === "ja" || locale === "ko") return formatCountNumber(n) + unit;
+    return formatCountNumber(n) + " " + unit;
   }
 
   var cards = Array.prototype.slice.call(grid.querySelectorAll("[data-tool-card]"));
