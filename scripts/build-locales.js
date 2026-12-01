@@ -556,7 +556,7 @@ function localize(html, locale, rel) {
       : ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
     const monthNames = "January|February|March|April|May|June|July|August|September|October|November|December";
     const monthIndex = Object.fromEntries(monthNames.split("|").map((name, index) => [name, index]));
-    out = out.replace(/\\b(\\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\\d{4})\\b/g,
+    out = out.replace(/\b(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})\b/g,
       function (_match, day, month, year) {
         return locale === "ar" ? day + " " + months[monthIndex[month]] + " " + year : day + " de " + months[monthIndex[month]] + " de " + year;
       });
