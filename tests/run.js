@@ -286,6 +286,24 @@ check("home page exists with every tool card", () => {
   return cards + " cards";
 });
 
+check("home page includes useful internal links and CollectionPage schema", () => {
+  const html = read("index.html");
+  assert(html.includes('"@type":"CollectionPage"'), "CollectionPage schema is missing");
+  assert(html.includes('aria-label="Popular tools"'), "popular tools internal-link section is missing");
+  assert(html.includes('href="categories/"'), "all-categories internal link is missing");
+  assert(html.includes("home-seo-copy"), "homepage explanatory content is missing");
+  for (const id of ["word-counter", "json-formatter", "image-tool", "pdf-merge"]) {
+    assert(html.includes('href="tools/' + id + '/"'), "missing popular tool link: " + id);
+  }
+  for (const locale of ["ar", "es"]) {
+    const page = read(locale + "/index.html");
+    assert(/<nav class="chips" aria-label="[^"]+">/.test(page), locale + " popular links are missing");
+    assert(page.includes("home-seo-copy"), locale + " homepage SEO section is missing");
+    assert(page.includes('"@type":"CollectionPage"'), locale + " CollectionPage schema is missing");
+  }
+  return "popular tools, category links, localized SEO copy and CollectionPage schema";
+});
+
 check("tool cards use localized accessible SVG icons and consistent names", () => {
   const metadata = require("../tool-translations.js");
   for (const locale of ["en", "ar", "es"]) {
