@@ -666,6 +666,15 @@ check("Arabic category pages translate visible headings, breadcrumbs and related
   return "Arabic category directory and all 11 category pages have localized visible copy";
 });
 
+check("Arabic category directory popular-tools section is localized", () => {
+  const html = read("ar/categories/index.html");
+  assert(html.includes("لست متأكدًا من أين تبدأ؟"), "Arabic popular section heading is missing");
+  assert(html.includes("هذه أكثر الأدوات التي يستخدمها الزوار."), "Arabic popular section description is missing");
+  assert(!html.includes("Not sure where to start?"), "English popular section heading remains");
+  assert(!html.includes("These are the tools people open most often."), "English popular section description remains");
+  return "Arabic popular-tools section is translated";
+});
+
 check("Arabic all-categories directory has a fully localized introduction", () => {
   const html = read("ar/categories/index.html");
   assert(html.includes("جميع التصنيفات"), "Arabic directory heading is missing");
