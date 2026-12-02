@@ -882,6 +882,8 @@ function build(options) {
       })),
       { loc: abs("categories/"), lastmod: BUILD_DATE, changefreq: "monthly", priority: "0.6" },
       { loc: abs("pages/studio/"), lastmod: BUILD_DATE, changefreq: "monthly", priority: "0.6" },
+      { loc: abs("articles/"), lastmod: BUILD_DATE, changefreq: "weekly", priority: "0.7" },
+      ...["compress-pdf-to-100kb","compress-pdf-to-200kb","merge-pdf-files-in-order","convert-pdf-pages-to-jpg","turn-images-into-one-pdf","make-image-50kb","reduce-photo-to-100kb","png-vs-webp-convert","create-qr-code-that-scans","fix-common-json-errors"].map((slug) => ({ loc: abs("articles/" + slug + "/"), lastmod: BUILD_DATE, changefreq: "monthly", priority: "0.6" })),
       ...Object.keys(staticPages).map((key) => ({
         loc: abs("pages/" + key + "/"),
         lastmod: BUILD_DATE,
