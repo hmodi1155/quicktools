@@ -334,34 +334,39 @@ function build(options) {
 
   // Purpose-built inline SVGs keep every tool card visual, fast and self-contained.
   function toolArtwork(tool) {
-    const id = tool.id;
-    const rules = [
-      [/compress|reducer/, '<path d="M8 10h32v28H8zM13 18h12m-12 7h18m-18 7h9"/><path d="M5 24h6m-3-3 3 3-3 3m35 0h-6m3-3-3 3 3 3"/>'],
-      [/image|photo|jpg|png|webp|heic|crop|watermark/, '<rect x="7" y="8" width="34" height="32" rx="5"/><circle cx="18" cy="19" r="3"/><path d="m9 35 10-11 7 7 5-5 8 9"/>'],
-      [/pdf|pages|page|flatten|sign|ocr/, '<path d="M12 6h17l8 8v28H12z"/><path d="M29 6v9h8M17 22h14m-14 7h14m-14 6h9"/>'],
-      [/merge|combine/, '<rect x="6" y="8" width="13" height="17" rx="2"/><rect x="29" y="8" width="13" height="17" rx="2"/><path d="M12 25v8h24v-8m-12 0v14m-5-5 5 5 5-5"/>'],
-      [/split|extract/, '<rect x="6" y="7" width="14" height="34" rx="3"/><rect x="28" y="7" width="14" height="34" rx="3"/><path d="M20 24h8m-4-4 4 4-4 4"/>'],
-      [/resize|size|scale/, '<path d="M8 18V8h10M8 8l13 13m19 9v10H30m10 0L27 27"/>'],
-      [/text|word|case|slug|lorem|markdown|line/, '<path d="M9 12h30M9 20h22M9 28h27M9 36h15"/><path d="M34 27v12m-5-6h10"/>'],
-      [/json|xml|html|css|sql|regex|code|base64|jwt|url|uuid|hash|binary|number-base/, '<path d="m17 14-9 10 9 10m14-20 9 10-9 10m-4-24-6 28"/>'],
-      [/calculator|percentage|discount|tax|tip|loan|interest|bmi|statistics|fraction/, '<rect x="9" y="6" width="30" height="36" rx="5"/><rect x="15" y="12" width="18" height="7" rx="1"/><path d="M16 26h4m8 0h4m-16 8h4m8 0h4"/>'],
-      [/date|age|days|business-days|timestamp|time|stopwatch|timer|timezone/, '<circle cx="24" cy="25" r="16"/><path d="M24 9V5m-5 0h10m-5 20 8-6M8 12l4 4"/>'],
-      [/color|palette|gradient|contrast|shadow|filter/, '<path d="M24 7a17 17 0 1 0 0 34h3a4 4 0 0 0 2-7c-2-3 0-6 4-6h2a7 7 0 0 0 7-7C42 14 34 7 24 7Z"/><circle cx="15" cy="22" r="2"/><circle cx="22" cy="15" r="2"/><circle cx="31" cy="16" r="2"/>'],
-      [/qr/, '<rect x="7" y="7" width="13" height="13" rx="2"/><rect x="28" y="7" width="13" height="13" rx="2"/><rect x="7" y="28" width="13" height="13" rx="2"/><path d="M29 29h4v4h-4zm8 0h4m-12 8h4m4 0h4"/>'],
-      [/password|strength|lock|key|security/, '<rect x="9" y="20" width="30" height="21" rx="5"/><path d="M15 20v-6a9 9 0 0 1 18 0v6m-9 8v5"/>'],
-      [/csv|data|database|sql/, '<ellipse cx="24" cy="11" rx="16" ry="6"/><path d="M8 11v26c0 4 32 4 32 0V11M8 20c0 4 32 4 32 0m-32 9c0 4 32 4 32 0"/>'],
-      [/random|picker|dice|team/, '<rect x="8" y="8" width="32" height="32" rx="7"/><circle cx="17" cy="17" r="2"/><circle cx="31" cy="31" r="2"/><circle cx="24" cy="24" r="2"/>'],
-      [/convert|converter|codec/, '<path d="M8 16h30l-6-6m6 6-6 6M40 32H10l6-6m-6 6 6 6"/>'],
-      [/search|find|replace|parser|viewer/, '<circle cx="21" cy="21" r="12"/><path d="m30 30 10 10M16 21h10"/>'],
-      [/calendar|checklist|task/, '<rect x="8" y="11" width="32" height="29" rx="5"/><path d="M15 7v8m18-8v8M8 20h32m8 7 3 3 5-6"/>'],
-      [/globe|zone|world/, '<circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c10 10 10 24 0 34M24 7c-10 10-10 24 0 34"/>'],
-      [/audio|speech|sound/, '<path d="M10 20h7l9-8v24l-9-8h-7z"/><path d="M32 19a8 8 0 0 1 0 10m4-15a15 15 0 0 1 0 20"/>'],
-      [/business|briefcase/, '<rect x="6" y="15" width="36" height="25" rx="4"/><path d="M17 15v-5h14v5M6 24h36m-22 0v5h8v-5"/>'],
-      [/unit|ruler/, '<path d="M8 32 32 8l9 9-24 24zM23 17l4 4m-9 2 4 4m-9 2 4 4"/>']
-    ];
-    const match = rules.find(function (entry) { return entry[0].test(id); });
-    const paths = match ? match[1] : '<path d="M8 12h32M8 20h24M8 28h28M8 36h16"/><circle cx="35" cy="34" r="6"/>';
-    return '<svg viewBox="0 0 48 48" role="img" aria-label="' + esc(tool.name) + '" focusable="false"><title>' + esc(tool.name) + '</title><g fill="none" stroke="var(--art-a)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + paths + '</g></svg>';
+    const glyphs = {
+      "compress-image-to-50kb":"50K", "word-counter":"123", "case-converter":"Aa", "text-diff":"≠",
+      "json-formatter":"{}", "base64":"64", "url-codec":"↗", "password-generator":"KEY",
+      "percentage-calculator":"%", "age-calculator":"AGE", "date-calculator":"DATE", "unit-converter":"cm",
+      "color-converter":"HEX", "image-tool":"IMG", "discount-calculator":"SALE", "sales-tax-calculator":"TAX",
+      "tip-calculator":"TIP", "loan-calculator":"LOAN", "compound-interest-calculator":"APR", "line-tools":"LINE",
+      "text-cleaner":"CLR", "uuid-generator":"UUID", "hash-generator":"#H", "csv-viewer":"CSV",
+      "csv-json-converter":"⇄", "contrast-checker":"◐", "palette-generator":"PAL", "stopwatch-timer":"00",
+      "checklist":"✓", "time-zone-converter":"UTC", "image-crop-rotate":"CROP", "image-watermark":"WM",
+      "pdf-merge":"＋", "pdf-extract-pages":"EXT", "pdf-to-jpg":"PDF", "compress-pdf-to-100kb":"100K",
+      "compress-pdf-to-200kb":"200K", "images-to-pdf":"IMG→PDF", "lorem-ipsum-generator":"LOREM",
+      "slug-generator":"URL", "find-replace":"A↔B", "markdown-preview":"MD", "word-frequency":"FREQ",
+      "regex-tester":".*", "jwt-decoder":"JWT", "html-entities":"&lt;", "timestamp-converter":"UNIX",
+      "url-parser":"URL?", "number-base-converter":"2↔10", "qr-code-generator":"QR", "bmi-calculator":"BMI",
+      "statistics-calculator":"Σ", "fraction-calculator":"½", "random-number-generator":"RND",
+      "scientific-calculator":"π", "days-until":"D−", "business-days":"BIZ", "gradient-generator":"GRAD",
+      "box-shadow-generator":"SHDW", "image-filters":"FX", "image-to-base64":"IMG64", "pdf-rotate":"↻",
+      "password-strength":"SAFE", "random-picker":"PICK", "text-to-speech":"▶",
+      "pdf-organize-pages":"SORT", "sign-pdf":"SIGN", "heic-to-jpg":"HEIC", "ocr-pdf":"OCR",
+      "pdf-page-numbers":"123", "pdf-watermark":"STAMP", "pdf-metadata-remover":"META",
+      "pdf-flattener":"FLAT", "pdf-split-by-size":"SPLIT", "image-resizer":"SIZE",
+      "png-to-webp":"WEBP", "compress-image-to-100kb":"100K", "sql-formatter":"SQL",
+      "xml-formatter":"XML", "html-minifier":"HTML", "css-minifier":"CSS"
+    };
+    const glyph = glyphs[tool.id] || "TOOL";
+    const compact = glyph.length > 4;
+    return '<svg viewBox="0 0 48 48" role="img" aria-label="' + esc(tool.name) + '" focusable="false">' +
+      '<title>' + esc(tool.name) + '</title>' +
+      '<rect x="3" y="3" width="42" height="42" rx="13" fill="var(--art-a)" opacity=".12"/>' +
+      '<path d="M10 35.5h28" stroke="var(--art-a)" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>' +
+      '<text x="24" y="' + (compact ? '27' : '29') + '" text-anchor="middle" fill="var(--art-a)" font-family="ui-rounded,system-ui,sans-serif" font-size="' + (compact ? '8.5' : '13') + '" font-weight="800" letter-spacing="-.45">' + glyph + '</text>' +
+      '<circle cx="37" cy="11" r="3" fill="var(--art-a)" opacity=".7"/>' +
+      '</svg>';
   }
 
   function card(tool, root) {
