@@ -810,7 +810,7 @@ function localize(html, locale, rel) {
         .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(description) + '">')
         .replace(/(<p class="lede">)[\s\S]*?(<\/p>)/, "$1" + esc(description) + "$2")
         .replace(/<p data-seo-intro>[\s\S]*?<\/p>/, '<p data-seo-intro>' + esc(seoIntro) + '</p>');
-      out = out.replace(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/g, (whole, raw) => {
+      out = out.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (whole, raw) => {
         try {
           const data = JSON.parse(raw);
           const visit = node => {
