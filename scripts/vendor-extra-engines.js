@@ -33,7 +33,7 @@ async function main() {
 
   copy("tesseract.js/dist/tesseract.min.js", path.join(vendor, "tesseract.min.js"), 10000);
   copy("tesseract.js/dist/worker.min.js", path.join(vendor, "worker.min.js"), 10000);
-  copy("tesseract.js/LICENSE", path.join(vendor, "tesseract.LICENSE"), 1000);
+  copy("tesseract.js/LICENSE.md", path.join(vendor, "tesseract.LICENSE"), 1000);
 
   copy("tesseract.js-core/tesseract-core-lstm.wasm.js", path.join(vendor, "tesseract-core-lstm.wasm.js"), 10000);
   copy("tesseract.js-core/tesseract-core-lstm.wasm", path.join(vendor, "tesseract-core-lstm.wasm"), 100000);
