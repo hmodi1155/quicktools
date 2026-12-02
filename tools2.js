@@ -27,6 +27,13 @@
       var file = fileInput.files && fileInput.files[0];
       if (!file) { M(out, QT.t("Choose a PDF file first."), "er"); return; }
       if (file.size > 25 * 1024 * 1024) { M(out, QT.t("This browser tool supports PDF files up to 25 MB."), "er"); return; }
+      var targetBytes = targetKB * 1024;
+      if (file.size <= targetBytes) {
+        M(out, QT.t("This PDF already meets the target size. The original file is kept unchanged.") + " " + bytes(file.size), "ok");
+        actions.textContent = "";
+        actions.appendChild(E("button", { type: "button", class: "btn primary", onclick: function () { dl(file, file.name); } }, QT.t("Download original PDF")));
+        return;
+      }
       if (!consent.checked) { M(out, QT.t("Please confirm that the compressed PDF will contain page images, not selectable text."), "er"); return; }
 
       busy = true;
