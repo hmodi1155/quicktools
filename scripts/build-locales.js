@@ -1302,10 +1302,7 @@ function localize(html, locale, rel) {
         articleBody += '<h2>Before the final hand-off</h2><p>' + esc(englishLastChecks[slug]) + '</p>';
       }
       const ad = '<section class="article-support-ad" aria-label="' + esc(adLabel) + '"><strong>' + esc(adLabel) + '</strong>' + esc(adText) + '</section>';
-      const toolHref = toolId ? urlFor(locale, "tools/" + toolId + "/index.html") : urlFor(locale, "index.html");
-      const toolArt = '<span class="article-tool-art" aria-hidden="true"><span>' + esc(toolIcon) + '</span></span>';
-      const toolCard = '<section class="article-tool-card">' + toolArt + '<div class="article-tool-copy"><span class="tool-kicker">' + esc(toolLabel) + '</span><h2>' + esc(toolTitle) + '</h2><p>' + (locale === "ar" ? "اضغط لفتح الأداة في صفحة مستقلة واستخدامها مباشرة." : locale === "es" ? "Pulsa para abrir la herramienta en su propia página y utilizarla." : "Open the tool on its own page and use it directly.") + '</p></div><a class="article-tool-open" href="' + esc(toolHref) + '">' + esc(openText) + '</a></section>';
-      out = out.replace(/<main class="article-detail">[\s\S]*?<\/main>/, mainStart + articleBody + ad + toolCard + '</main>');
+      out = out.replace(/<main class="article-detail">[\s\S]*?<\/main>/, mainStart + articleBody + ad + '</main>');
       if (!localized && locale !== "en") {
         out = out.replace(/<h1>[^<]*<\/h1>/, '<h1>' + esc((sourceHtml.get(rel).match(/<h1>(.*?)<\/h1>/) || [,""])[1]) + '</h1>');
       }
