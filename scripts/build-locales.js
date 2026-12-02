@@ -1171,7 +1171,8 @@ function localize(html, locale, rel) {
     if (rel.includes("articles/")) {
       const toggleLabel = locale === "ar" ? "التبديل بين الوضعين الليلي والنهاري" : locale === "es" ? "Cambiar entre modo oscuro y claro" : "Toggle dark and light mode";
       const themeButton = '<button type="button" class="icon-btn article-theme-toggle" id="theme-toggle" aria-label="' + esc(toggleLabel) + '" title="' + esc(toggleLabel) + '"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>';
-      out = out.replace("</nav>", "</nav>" + themeButton);
+      const languagePicker = '<div class="nav-tools article-nav-tools"><label class="language-picker"><span class="sr-only">Language</span><select id="locale-select" data-locale-select aria-label="Language"><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="hi">हिन्दी</option><option value="zh">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ru">Русский</option><option value="id">Bahasa Indonesia</option><option value="bn">বাংলা</option><option value="ur">اردو</option></select></label>' + themeButton + '</div>';
+      out = out.replace("</nav>", "</nav>" + languagePicker);
       const assetPrefix = relativeHome(rel);
       if (!out.includes(assetPrefix + "theme.js")) {
         out = out.replace("</head>", '<script src="' + assetPrefix + 'theme.js"></script></head>');
@@ -1179,7 +1180,7 @@ function localize(html, locale, rel) {
       if (!out.includes(assetPrefix + "ui.js")) {
         out = out.replace("</body>", '<script src="' + assetPrefix + 'ui.js"></script></body>');
       }
-      out = out.replace("</style>", ".article-theme-toggle{flex:0 0 auto;margin-inline-start:12px}@media(max-width:650px){.article-theme-toggle{margin-inline-start:auto}}\\n</style>");
+      out = out.replace("</style>", ".article-nav-tools{display:flex;align-items:center;gap:10px;margin-inline-start:auto}.article-theme-toggle{flex:0 0 auto}@media(max-width:650px){.article-nav-tools{width:100%;justify-content:flex-end;margin-top:10px}}\\n</style>");
     }
 
     const footer = '<footer class="site article-site-footer"><div class="w"><p>Quicktoolls · ' + footerTagline + '</p><nav class="article-footer-links" aria-label="' + (locale === "ar" ? "روابط التذييل" : locale === "es" ? "Enlaces del pie" : "Footer links") + '"><a href="' + esc(urlFor(locale, "pages/about/index.html")) + '">' + footerAbout + '</a><a href="' + esc(urlFor(locale, "pages/privacy/index.html")) + '">' + footerPrivacy + '</a><a href="' + esc(urlFor(locale, "pages/contact/index.html")) + '">' + footerContact + '</a><a href="' + esc(hubHref) + '">' + articles + '</a></nav></div></footer>';
