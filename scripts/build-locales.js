@@ -1025,7 +1025,11 @@ function localize(html, locale, rel) {
       }).join("");
       const hubBody = '<main id="main" class="article-hub" dir="' + (locale === "ar" ? "rtl" : "ltr") + '"><section class="article-hero"><span class="eyebrow">Quicktoolls</span><h1>' + esc(hubTitle) + '</h1><p>' + esc(hubIntro) + '</p></section><section class="article-grid" aria-label="' + (locale === "ar" ? "المقالات" : "Artículos") + '">' + cards + '</section></main>';
       const hubMetaTitle = hubTitle + " | Quicktoolls";
-      out = out.replace(/<title>[\\s\\S]*?<\\/title>/, "<title>" + esc(hubMetaTitle) + "</title>");
+      const hubTitleStart = out.indexOf("<title>");
+      const hubTitleEnd = out.indexOf("</title>", hubTitleStart);
+      if (hubTitleStart >= 0 && hubTitleEnd > hubTitleStart) {
+        out = out.slice(0, hubTitleStart) + "<title>" + esc(hubMetaTitle) + "</title>" + out.slice(hubTitleEnd + 8);
+      }
       out = out.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(hubIntro) + '">');
       out = out.replace(/<main id="main" class="article-hub">[\s\S]*?<\/main>/, hubBody);
     }
@@ -1053,19 +1057,28 @@ function localize(html, locale, rel) {
       let articleBody = "";
       if (localized) {
         const title = localized[0], description = localized[1];
-        out = out.replace(/<title>[\\s\\S]*?<\\/title>/, "<title>" + esc(title + " | Quicktoolls") + "</title>");
+        const docTitle = title + " | Quicktoolls";
+        const docTitleStart = out.indexOf("<title>");
+        const docTitleEnd = out.indexOf("</title>", docTitleStart);
+        if (docTitleStart >= 0 && docTitleEnd > docTitleStart) {
+          out = out.slice(0, docTitleStart) + "<title>" + esc(docTitle) + "</title>" + out.slice(docTitleEnd + 8);
+        }
         out = out.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(description) + '">');
-        out = out.replace(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/, function (whole, json) {
+        const ldOpen = '<script type="application/ld+json">';
+        const ldStart = out.indexOf(ldOpen);
+        const ldContentStart = ldStart >= 0 ? ldStart + ldOpen.length : -1;
+        const ldEnd = ldContentStart >= 0 ? out.indexOf("</script>", ldContentStart) : -1;
+        if (ldEnd > ldContentStart) {
           try {
-            const schema = JSON.parse(json);
+            const schema = JSON.parse(out.slice(ldContentStart, ldEnd));
             schema.headline = title;
             schema.description = description;
             schema.mainEntityOfPage = urlFor(locale, rel);
-            return '<script type="application/ld+json">' + JSON.stringify(schema) + "</script>";
+            out = out.slice(0, ldContentStart) + JSON.stringify(schema) + out.slice(ldEnd);
           } catch (error) {
-            return whole;
+            /* Keep the original structured data if it cannot be parsed. */
           }
-        });
+        }
         const paragraphs = localized.slice(2, 12);
         const stepTitle = locale === "ar" ? "خطوات العمل" : "Pasos de trabajo";
         const introTitle = locale === "ar" ? "متى تحتاج إلى هذه الطريقة؟" : "¿Cuándo necesitas este método?";
