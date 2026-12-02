@@ -1038,23 +1038,22 @@ function localize(html, locale, rel) {
           : "Thanks for your support! This ad helps us keep this tool free to use.";
       const adLabel = locale === "ar" ? "إعلان يدعم الخدمة المجانية" : locale === "es" ? "Anuncio que apoya el servicio gratuito" : "Ad supporting the free service";
       const toolLabel = locale === "ar" ? "الأداة المرتبطة بهذا الدليل" : locale === "es" ? "Herramienta relacionada con esta guía" : "Tool related to this guide";
-      const toolTitle = localized ? (locale === "ar"
-        ? ["ضغط PDF إلى 100 كيلوبايت","ضغط PDF إلى 200 كيلوبايت","دمج ملفات PDF","تحويل PDF إلى JPG","تحويل الصور إلى PDF","ضغط صورة إلى 50 كيلوبايت","ضغط صورة إلى 100 كيلوبايت","تحويل PNG إلى WebP","مولّد رموز QR","منسق JSON"][Object.keys(copy).indexOf(slug)]
-        : ["Comprimir PDF a 100 KB","Comprimir PDF a 200 KB","Unir archivos PDF","Convertir PDF a JPG","Convertir imágenes a PDF","Comprimir imagen a 50 KB","Comprimir imagen a 100 KB","Convertir PNG a WebP","Generador de códigos QR","Formateador JSON"][Object.keys(copy).indexOf(slug)]
-      ) : "Open tool";
+      const toolNamesAr = ["ضغط PDF إلى 100 كيلوبايت","ضغط PDF إلى 200 كيلوبايت","دمج ملفات PDF","تحويل PDF إلى JPG","تحويل الصور إلى PDF","ضغط صورة إلى 50 كيلوبايت","ضغط صورة إلى 100 كيلوبايت","تحويل PNG إلى WebP","مولّد رموز QR","منسق JSON"];
+      const toolNamesEs = ["Comprimir PDF a 100 KB","Comprimir PDF a 200 KB","Unir archivos PDF","Convertir PDF a JPG","Convertir imágenes a PDF","Comprimir imagen a 50 KB","Comprimir imagen a 100 KB","Convertir PNG a WebP","Generador de códigos QR","Formateador JSON"];
+      const toolNamesEn = ["Compress PDF to 100 KB","Compress PDF to 200 KB","Merge PDF Files","PDF to JPG","Images to PDF","Compress Image to 50 KB","Compress Image to 100 KB","PNG to WebP","QR Code Generator","JSON Formatter"];
+      const toolIndex = Object.keys(copy).indexOf(slug);
+      const toolTitle = (locale === "ar" ? toolNamesAr : locale === "es" ? toolNamesEs : toolNamesEn)[toolIndex] || "Open tool";
       const openText = locale === "ar" ? "افتح الأداة الآن" : locale === "es" ? "Abrir herramienta" : "Open the tool";
       const mainStart = '<main class="article-detail" dir="' + (locale === "ar" ? "rtl" : "ltr") + '"><p><a href="' + esc(hubHref) + '">' + crumb + '</a></p><p class="article-label">Quicktoolls · ' + label + '</p>';
       let articleBody = "";
       if (localized) {
         const title = localized[0], description = localized[1];
         const paragraphs = localized.slice(2, 12);
-        const faq = localized[12].split("|");
         const stepTitle = locale === "ar" ? "خطوات العمل" : "Pasos de trabajo";
         const introTitle = locale === "ar" ? "متى تحتاج إلى هذه الطريقة؟" : "¿Cuándo necesitas este método?";
         const detailTitle = locale === "ar" ? "إرشادات للحصول على نتيجة أفضل" : "Consejos para obtener un mejor resultado";
         const exampleTitle = locale === "ar" ? "مثال عملي ومراجعة أخيرة" : "Ejemplo práctico y revisión final";
         const warningTitle = locale === "ar" ? "أخطاء يجب تجنبها" : "Errores que debes evitar";
-        const faqTitle = locale === "ar" ? "الأسئلة الشائعة" : "Preguntas frecuentes";
         articleBody = '<h1>' + esc(title) + '</h1><p class="article-intro">' + esc(description) + '</p><h2>' + introTitle + '</h2><p>' + esc(paragraphs[0]) + '</p><h2>' + stepTitle + '</h2><ol>' + paragraphs.slice(1,5).map(p => '<li>' + esc(p) + '</li>').join("") + '</ol><h2>' + detailTitle + '</h2>' + paragraphs.slice(5,8).map(p => '<p>' + esc(p) + '</p>').join("") + '<h2>' + exampleTitle + '</h2><p>' + esc(paragraphs[8]) + '</p><h2>' + warningTitle + '</h2><p>' + esc(paragraphs[9]) + '</p><h2>' + faqTitle + '</h2><p>' + esc(faq[0]) + '</p>';
       } else {
         const originalMain = (sourceHtml.get(rel).match(/<main class="article-detail">([\s\S]*?)<\/main>/) || [,""])[1];
