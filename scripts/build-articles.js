@@ -26,6 +26,8 @@ const existing = {
   "fix-common-json-errors": "json-formatter"
 };
 const existingIds = new Set(Object.values(existing));
+const slugByTool = Object.fromEntries(Object.entries(existing).map(([slug, id]) => [id, slug]));
+function articleSlug(toolId){ return slugByTool[toolId] || toolId; }
 const copy = {
   en: {
     hubTitle:"Tools & How-to Guides", hubIntro:"Practical, original guides for every Quicktoolls tool. Learn when to use each tool, follow clear steps, understand limitations and open the matching tool directly.",
@@ -141,7 +143,7 @@ function card(tool,locale){
   const name=toolName(tool,locale), desc=toolDesc(tool,locale);
   const tag=categoryName(tool,locale);
   const t=copy[locale];
-  return '<a class="article-card" href="'+esc(tool.id)+'/"><span class="article-card-tag">'+esc(tag)+'</span><strong>'+esc(locale==="ar"?"كيفية استخدام "+name:locale==="es"?"Cómo usar "+name:"How to use "+name)+'</strong><span>'+esc(t.read)+' →</span><span class="article-card-desc">'+esc(desc)+'</span></a>';
+  return '<a class="article-card" href="'+esc(articleSlug(tool.id))+'/"><span class="article-card-tag">'+esc(tag)+'</span><strong>'+esc(locale==="ar"?"كيفية استخدام "+name:locale==="es"?"Cómo usar "+name:"How to use "+name)+'</strong><span>'+esc(t.read)+' →</span><span class="article-card-desc">'+esc(desc)+'</span></a>';
 }
 function hub(locale){
   const t=copy[locale], prefix=locale==="en"?"":"/"+locale;
@@ -169,7 +171,7 @@ if(fs.existsSync(sitemap)){
   const urls=[];
   for(const locale of ["en","ar","es"]){
     for(const id of allSlugs){
-      const url=BASE+(locale==="en"?"":"/"+locale)+"/articles/"+id+"/";
+      const url=BASE+(locale==="en"?"":"/"+locale)+"/articles/"+articleSlug(id)+"/";
       if(!known.has(url)){known.add(url);urls.push(url);}
     }
   }
