@@ -49,7 +49,6 @@
         if (sourcePdf.numPages > 20) {
           throw new Error(QT.t("This browser tool supports PDFs with up to 20 pages."));
         }
-        var targetBytes = targetKB * 1024;
         var best = null;
         var scale = 1.25;
         var quality = 0.78;
