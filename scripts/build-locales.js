@@ -462,6 +462,18 @@ function phraseMap(locale) {
 }
 
 function seoMetaTitle(name, locale, toolId) {
+  if (toolId === "compress-pdf-to-100kb") {
+    if (locale === "ar") return "ضغط PDF إلى 100KB أداة مجانية وخاصة أونلاين | Quicktoolls";
+    if (locale === "es") return "Comprimir PDF a 100KB online gratis y privado | Quicktoolls";
+  }
+  if (toolId === "compress-pdf-to-200kb") {
+    if (locale === "ar") return "ضغط PDF إلى 200KB أداة مجانية وخاصة أونلاين | Quicktoolls";
+    if (locale === "es") return "Comprimir PDF a 200KB online gratis y privado | Quicktoolls";
+  }
+  if (toolId === "compress-image-to-50kb") {
+    if (locale === "ar") return "ضغط صورة إلى 50KB أداة مجانية وخاصة أونلاين | Quicktoolls";
+    if (locale === "es") return "Comprimir imagen a 50KB gratis online | Quicktoolls Tool";
+  }
   if (toolId === "qr-code-generator") {
     if (locale === "ar") return "مولّد رموز QR وباركود مجاني للروابط وWi-Fi | Quicktoolls";
     if (locale === "es") return "Generador de códigos QR gratis: Wi-Fi y URL | Quicktoolls";
@@ -474,6 +486,18 @@ function seoMetaTitle(name, locale, toolId) {
   return title.slice(0, 60);
 }
 function seoMetaDescription(description, locale, toolId) {
+  if (toolId === "compress-pdf-to-100kb") {
+    if (locale === "ar") return "اضغط PDF إلى 100 كيلوبايت لتلبية حدود الرفع. تتم المعالجة داخل المتصفح دون رفع الملف. قد يتحول النص إلى صور ولا يبقى قابلًا للبحث أو النسخ. مجانًا.";
+    if (locale === "es") return "Comprime PDF a 100 KB para límites de carga. Se procesa en tu navegador sin subir archivos. El texto se convierte en imagen y deja de ser seleccionable.";
+  }
+  if (toolId === "compress-pdf-to-200kb") {
+    if (locale === "ar") return "اضغط PDF إلى 200 كيلوبايت لتلبية حدود الرفع. تتم المعالجة داخل المتصفح دون رفع الملف. قد يتحول النص إلى صور ولا يبقى قابلًا للبحث أو النسخ. مجانًا.";
+    if (locale === "es") return "Comprime PDF a 200 KB para formularios. Se procesa en tu navegador sin subir archivos. El texto se convierte en imagen y deja de ser seleccionable.";
+  }
+  if (toolId === "compress-image-to-50kb") {
+    if (locale === "ar") return "اضغط صورة إلى 50 كيلوبايت للنماذج والمواقع. عدّل الأبعاد وجودة JPG داخل متصفحك دون رفع الصورة. مجاني وخاص، ولا تحتاج إلى إنشاء حساب أو تثبيت برنامج.";
+    if (locale === "es") return "Comprime imágenes a 50 KB para formularios y sitios web. Ajusta el tamaño y la calidad JPG en tu navegador. Gratis, privado y sin subir archivos.";
+  }
   if (toolId === "qr-code-generator") {
     if (locale === "ar") return "أنشئ رمز QR أو باركود مجانًا للروابط وشبكة Wi-Fi والنصوص والبريد والهاتف وجهات الاتصال. خصّص الألوان ونزّل PNG أو SVG بسرعة دون تسجيل أو رفع بيانات.";
     if (locale === "es") return "Crea códigos QR gratis para enlaces, Wi-Fi, texto, email y contactos. Personaliza colores y descarga PNG o SVG al instante. Gratis y sin registro.";
