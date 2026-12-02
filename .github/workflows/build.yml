@@ -31,8 +31,9 @@ jobs:
 
       - name: Install and vendor local PDF.js
         run: |
-          npm install --no-save --package-lock=false pdfjs-dist@6.5.438
+          npm install --no-save --package-lock=false pdfjs-dist@6.5.438 tesseract.js@7.0.0 tesseract.js-core@7.0.0 heic-to@1.6.7
           node scripts/vendor-pdfjs.js
+          node scripts/vendor-extra-engines.js
 
       - name: Build the static site
         run: npm run build
@@ -51,7 +52,7 @@ jobs:
         run: |
           mkdir -p _site
           cp -R index.html 404.html robots.txt manifest.webmanifest .nojekyll \
-            style.css theme.js ui.js app.js page.js registry.js tools.js tools2.js tools3.js locales.js tool-translations.js consent.js \
+            style.css theme.js ui.js app.js page.js registry.js tools.js tools2.js tools3.js tools4.js locales.js tool-translations.js consent.js \
             assets tools categories pages ar es _site/
           cp sw.js _site/sw.js
           if [ -f sitemap.xml ]; then cp sitemap.xml _site/; fi
