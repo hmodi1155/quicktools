@@ -953,6 +953,8 @@ function localize(html, locale, rel) {
     const articles = locale === "ar" ? "المقالات" : locale === "es" ? "Artículos" : "Articles";
     const brandHeader = '<header class="site"><div class="w nav"><a class="logo" href="' + esc(homeHref) + '"><span class="logo-mark" aria-hidden="true">✦</span><span>Quick<b>toolls</b></span></a><nav class="nav-links"><a href="' + esc(homeHref) + '#directory">' + allTools + '</a><a href="' + esc(hubHref) + '">' + articles + '</a></nav>' + languageNav + '</div></header>';
     out = out.replace(/<header class="site">[\s\S]*?<\/header>/, brandHeader);
+    out = out.replace(/<html lang="[^"]+" dir="[^"]+" class="no-js"[^>]*>/,
+      '<html lang="' + esc(locale) + '" dir="' + (locale === "ar" ? "rtl" : "ltr") + '" class="no-js">');
     const articleCss = '<style>.article-languages{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.86rem}.article-languages a{color:var(--muted);text-decoration:none}.article-languages a:hover{color:var(--primary)}.article-detail,.article-hub{max-width:980px;margin:0 auto;padding:36px 20px 70px}.article-detail h1,.article-hub h1{line-height:1.2;letter-spacing:-.025em}.article-detail p,.article-detail li{line-height:1.85}.article-detail p{color:var(--muted)}.article-detail h2{margin-top:28px}.article-support-ad{margin:28px 0 16px;padding:17px 20px;border:1px dashed var(--border);border-radius:16px;background:var(--surface);text-align:center;color:var(--muted);font-size:.92rem}.article-support-ad strong{display:block;color:var(--text);margin-bottom:5px}.article-tool-card{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:16px 0 34px;padding:22px;border:1px solid var(--border);border-radius:18px;background:var(--surface);box-shadow:var(--shadow-sm)}.article-tool-card h2{margin:4px 0 8px;font-size:1.2rem}.article-tool-card p{margin:0}.article-tool-card .tool-kicker{font-size:.78rem;font-weight:750;color:var(--primary)}.article-tool-open{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;padding:12px 18px;border-radius:12px;background:var(--primary);color:#fff;text-decoration:none;font-weight:750}.article-tool-open:hover{filter:brightness(.95)}.article-steps-visual{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 26px}.article-steps-visual div{padding:14px;border:1px solid var(--border);border-radius:13px;background:var(--surface);font-weight:650}.article-steps-visual b{display:block;color:var(--primary);font-size:.8rem;margin-bottom:6px}.article-detail[dir=rtl]{text-align:right}.article-detail[dir=rtl] .article-tool-card{direction:rtl}@media(max-width:650px){.article-languages{width:100%;justify-content:center;padding:0 0 10px}.article-tool-card{align-items:stretch;flex-direction:column}.article-tool-open{width:100%;box-sizing:border-box}.article-steps-visual{grid-template-columns:1fr}}</style>';
     out = out.replace("</head>", articleCss + "</head>");
 
@@ -1022,6 +1024,9 @@ function localize(html, locale, rel) {
         return '<a class="article-card" href="' + esc(urlFor(locale, "articles/" + slug + "/index.html")) + '"><span class="article-card-tag">' + (locale === "ar" ? "دليل عملي" : "Guía práctica") + '</span><strong>' + esc(item[0]) + '</strong><span>' + (locale === "ar" ? "اقرأ الدليل ←" : "Leer la guía →") + '</span></a>';
       }).join("");
       const hubBody = '<main id="main" class="article-hub" dir="' + (locale === "ar" ? "rtl" : "ltr") + '"><section class="article-hero"><span class="eyebrow">Quicktoolls</span><h1>' + esc(hubTitle) + '</h1><p>' + esc(hubIntro) + '</p></section><section class="article-grid" aria-label="' + (locale === "ar" ? "المقالات" : "Artículos") + '">' + cards + '</section></main>';
+      const hubMetaTitle = hubTitle + " | Quicktoolls";
+      out = out.replace(/<title>[\\s\\S]*?<\\/title>/, "<title>" + esc(hubMetaTitle) + "</title>");
+      out = out.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(hubIntro) + '">');
       out = out.replace(/<main id="main" class="article-hub">[\s\S]*?<\/main>/, hubBody);
     }
 
@@ -1048,6 +1053,19 @@ function localize(html, locale, rel) {
       let articleBody = "";
       if (localized) {
         const title = localized[0], description = localized[1];
+        out = out.replace(/<title>[\\s\\S]*?<\\/title>/, "<title>" + esc(title + " | Quicktoolls") + "</title>");
+        out = out.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(description) + '">');
+        out = out.replace(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/, function (whole, json) {
+          try {
+            const schema = JSON.parse(json);
+            schema.headline = title;
+            schema.description = description;
+            schema.mainEntityOfPage = urlFor(locale, rel);
+            return '<script type="application/ld+json">' + JSON.stringify(schema) + "</script>";
+          } catch (error) {
+            return whole;
+          }
+        });
         const paragraphs = localized.slice(2, 12);
         const stepTitle = locale === "ar" ? "خطوات العمل" : "Pasos de trabajo";
         const introTitle = locale === "ar" ? "متى تحتاج إلى هذه الطريقة؟" : "¿Cuándo necesitas este método?";
