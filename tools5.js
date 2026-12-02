@@ -90,15 +90,44 @@
   function renderImage100kb(el){var input=fileInput("image/*"),out=OUT();
     async function run(){var f=input.files&&input.files[0];if(!f){M(out,QT.t("Choose an image first."),"er");return;}try{M(out,QT.t("Compressing image…"));var best=null;for(var scale=1;scale>=.25;scale-=.15){for(var q=.86;q>=.35;q-=.13){var r=await imageCanvas(f,Math.round(5000*scale),Math.round(5000*scale),q,"image/jpeg");if(!best||r.blob.size<best.blob.size)best=r;if(r.blob.size<=100*1024)break;}if(best&&best.blob.size<=100*1024)break;}var name=f.name.replace(/\.[^.]+$/,"")+".jpg";dl(best.blob,name);M(out,best.blob.size<=102400?QT.t("Image compressed below 100 KB."):"Could not reach 100 KB; downloaded the smallest result found.")+" "+Math.round(best.blob.size/1024)+" KB","ok");}catch(e){pdfError(out,e,"The image could not be processed.");}}
     el.appendChild(F(QT.t("Image file"),input));el.appendChild(E("p",{class:"hint"},QT.t("Exports as JPEG. Transparent areas become a solid background. The tool tries several sizes and quality levels.")));el.appendChild(button("Compress image to 100 KB",run));el.appendChild(out);}
-  function renderTextTool(el,kind){var input=E("textarea",{class:"area tall",rows:"12",spellcheck:"false",placeholder:QT.t("Paste your code here…")}),output=E("textarea",{class:"area tall",rows:"12",readonly:"",spellcheck:"false"}),out=OUT();
-    function run(){try{var s=input.value,result=s;
-      if(kind==="sql"){result=s.replace(/\s+/g," ").replace(/\s*(,|=|<>|<=|>=)\s*/g," $1 ").replace(/\b(SELECT|FROM|WHERE|AND|OR|GROUP BY|ORDER BY|HAVING|LIMIT|JOIN|LEFT JOIN|RIGHT JOIN|INNER JOIN|ON|INSERT INTO|VALUES|UPDATE|SET|DELETE FROM)\b/gi,"\n$1").trim();}
-      if(kind==="xml"){var parser=new DOMParser(),doc=parser.parseFromString(s,"application/xml");if(doc.querySelector("parsererror"))throw new Error("Invalid XML. Check the tags and nesting.");result=new XMLSerializer().serializeToString(doc).replace(/></g,">\n<");}
-      if(kind==="html"){result=s.replace(/<!--[\s\S]*?-->/g,"").replace(/>\s+</g,"><").replace(/\s{2,}/g," ").trim();}
-      if(kind==="css"){result=s.replace(/\/\*[\s\S]*?\*\//g,"").replace(/\s*([{}:;,])\s*/g,"$1").replace(/\s+/g," ").replace(/;}/g,"}").trim();}
-      output.value=result;M(out,QT.t("Done. Output is ready to copy."),"ok");
-    }catch(e){M(out,e.message||QT.t("Could not process the input."),"er");}}
-    el.appendChild(F(QT.t("Input"),input));el.appendChild(E("div",{class:"tool-actions"},button(kind==="sql"?"Format SQL":kind==="xml"?"Format XML":kind==="html"?"Minify HTML":"Minify CSS",run),E("button",{type:"button",class:"btn",onclick:function(){output.select();document.execCommand("copy");M(out,QT.t("Copied."),"ok");}},QT.t("Copy result"))));el.appendChild(F(QT.t("Result"),output));el.appendChild(out);}
+  function renderTextTool(el, kind) {
+    var input = E("textarea", {class:"area tall", rows:"12", spellcheck:"false", placeholder:QT.t("Paste your code here…")});
+    var output = E("textarea", {class:"area tall", rows:"12", readonly:"", spellcheck:"false"});
+    var out = OUT();
+    function run() {
+      try {
+        var s = input.value, result = s;
+        if (kind === "sql") {
+          result = s.replace(/\s+/g, " ").replace(/\s*(,|=|<>|<=|>=)\s*/g, " $1 ")
+            .replace(/\b(SELECT|FROM|WHERE|AND|OR|GROUP BY|ORDER BY|HAVING|LIMIT|JOIN|LEFT JOIN|RIGHT JOIN|INNER JOIN|ON|INSERT INTO|VALUES|UPDATE|SET|DELETE FROM)\b/gi, "\n$1").trim();
+        }
+        if (kind === "xml") {
+          var parser = new DOMParser();
+          var doc = parser.parseFromString(s, "application/xml");
+          if (doc.querySelector("parsererror")) throw new Error("Invalid XML. Check the tags and nesting.");
+          result = new XMLSerializer().serializeToString(doc).replace(/></g, ">\n<");
+        }
+        if (kind === "html") result = s.replace(/<!--[\s\S]*?-->/g, "").replace(/>\s+</g, "><").replace(/\s{2,}/g, " ").trim();
+        if (kind === "css") result = s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*([{}:;,])\s*/g, "$1").replace(/\s+/g, " ").replace(/;}/g, "}").trim();
+        output.value = result;
+        M(out, QT.t("Done. Output is ready to copy."), "ok");
+      } catch (e) {
+        M(out, e.message || QT.t("Could not process the input."), "er");
+      }
+    }
+    var actions = E("div", {class:"tool-actions"});
+    actions.appendChild(button(kind === "sql" ? "Format SQL" : kind === "xml" ? "Format XML" : kind === "html" ? "Minify HTML" : "Minify CSS", run));
+    var copy = E("button", {type:"button", class:"btn", onclick:function () {
+      output.select();
+      document.execCommand("copy");
+      M(out, QT.t("Copied."), "ok");
+    }}, QT.t("Copy result"));
+    actions.appendChild(copy);
+    el.appendChild(F(QT.t("Input"), input));
+    el.appendChild(actions);
+    el.appendChild(F(QT.t("Result"), output));
+    el.appendChild(out);
+  }
   addTool({id:"pdf-page-numbers",name:"Add Page Numbers to PDF",cat:"pdf",icon:"🔢",added:"2026-12-02",updated:"2026-12-02",kw:"add page numbers to pdf, number pdf pages, pdf page numbering online",desc:"Add page numbers to every PDF page in your browser. Choose a starting number and download the numbered document privately.",intro:"Add simple centered page numbers to a PDF and save a new copy without uploading the document.",related:["pdf-organize-pages","pdf-rotate","pdf-merge"]},renderPdfPageNumbers);
   addTool({id:"pdf-watermark",name:"Add Watermark to PDF",cat:"pdf",icon:"💧",added:"2026-12-02",updated:"2026-12-02",kw:"pdf watermark, add text watermark to pdf, stamp pdf online",desc:"Add a diagonal text watermark to PDF pages. Set the watermark text and opacity, then save the processed PDF locally.",intro:"Stamp a short text watermark across every page of a PDF. Processing happens in your browser.",related:["sign-pdf","pdf-page-numbers","pdf-organize-pages"]},renderPdfWatermark);
   addTool({id:"pdf-metadata-remover",name:"PDF Metadata Remover",cat:"pdf",icon:"🧹",added:"2026-12-02",updated:"2026-12-02",kw:"remove pdf metadata, pdf metadata remover, clear pdf author title",desc:"Clear common PDF document metadata fields in your browser and save a cleaner copy without uploading your file.",intro:"Remove common title, author, subject and keyword metadata fields. This does not redact visible or hidden document content.",related:["pdf-watermark","sign-pdf","pdf-organize-pages"]},renderPdfMetadata);
