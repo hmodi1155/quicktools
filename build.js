@@ -567,6 +567,7 @@ function build(options) {
 
   function wordCount(value) { return String(value || "").trim().split(/\s+/).filter(Boolean).length; }
   function seoTitle(name, toolId) {
+    if (toolId === "pdf-to-jpg") return "PDF to JPG Converter Online Free & Private | Quicktoolls";
     if (toolId === "compress-pdf-to-100kb") return "Compress PDF to 100KB Online Free & Private | Quicktoolls";
     if (toolId === "compress-pdf-to-200kb") return "Compress PDF to 200KB Online Free & Private | Quicktoolls";
     if (toolId === "compress-image-to-50kb") return "Compress Image to 50KB Online Free & Private | Quicktoolls";
@@ -577,6 +578,7 @@ function build(options) {
     return title.slice(0, 60);
   }
   function seoDescription(tool) {
+    if (tool.id === "pdf-to-jpg") return "Convert PDF pages to JPG images online. Preview each page and download every image in one ZIP. Free, private and processed in your browser—no uploads.";
     if (tool.id === "compress-pdf-to-100kb") {
       return "Compress a PDF to 100 KB online for strict upload limits. Free, private and browser-based. No sign-up or file uploads; download a smaller PDF in seconds.";
     }
