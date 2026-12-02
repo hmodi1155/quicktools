@@ -566,7 +566,10 @@ function build(options) {
   }
 
   function wordCount(value) { return String(value || "").trim().split(/\s+/).filter(Boolean).length; }
-  function seoTitle(name) {
+  function seoTitle(name, toolId) {
+    if (toolId === "compress-pdf-to-100kb") return "Compress PDF to 100KB Online Free & Private | Quicktoolls";
+    if (toolId === "compress-pdf-to-200kb") return "Compress PDF to 200KB Online Free & Private | Quicktoolls";
+    if (toolId === "compress-image-to-50kb") return "Compress Image to 50KB Online Free & Private | Quicktoolls";
     let title = name + " | Free & Private | Quicktoolls";
     if (title.length < 55) title = name + " Online Tool | Free & Private | Quicktoolls";
     if (title.length > 60) { const suffix = " | Free | Quicktoolls"; title = name.slice(0, Math.max(12, 60 - suffix.length - 1)).trim() + "…" + suffix; }
@@ -574,6 +577,15 @@ function build(options) {
     return title.slice(0, 60);
   }
   function seoDescription(tool) {
+    if (tool.id === "compress-pdf-to-100kb") {
+      return "Compress a PDF to 100 KB online for strict upload limits. Free, private and browser-based. No sign-up or file uploads; download a smaller PDF in seconds.";
+    }
+    if (tool.id === "compress-pdf-to-200kb") {
+      return "Compress a PDF to 200 KB online for application forms and uploads. Free, private and browser-based. No sign-up or file uploads; download your PDF quickly.";
+    }
+    if (tool.id === "compress-image-to-50kb") {
+      return "Compress an image to 50 KB online for forms and websites. Resize and adjust JPG quality in your browser. Free, private and no upload or sign-up required.";
+    }
     if (tool.id === "qr-code-generator") {
       return "Create free QR codes for websites, Wi-Fi, text, phone numbers and contacts. Customize colors, then download PNG or SVG in seconds. No sign-up or uploads.";
     }
@@ -660,7 +672,7 @@ function build(options) {
       root,
       current: "tools",
       bodyAttrs: 'data-tool="' + tool.id + '" data-page="tool"',
-      title: tool.id === "qr-code-generator" ? "Free QR Code Generator for Wi-Fi & Websites | Quicktoolls" : seoTitle(tool.name),
+      title: tool.id === "qr-code-generator" ? "Free QR Code Generator for Wi-Fi & Websites | Quicktoolls" : seoTitle(tool.name, tool.id),
       desc: seoDescription(tool),
       path: urlPath,
       ld,
