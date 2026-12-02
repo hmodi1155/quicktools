@@ -802,6 +802,34 @@
       "password-strength": ["Comprobador de fortaleza de contraseñas","Evalúa la fortaleza estimada de una contraseña."],
       "random-picker": ["Selector aleatorio de nombres y dados","Elige elementos al azar de una lista."],
       "text-to-speech": ["Conversor de texto a voz","Escucha texto con las voces disponibles en tu navegador."]
+
+      "pdf-page-numbers": ["Añadir números de página a PDF","Añade números a las páginas de un PDF, elige el número inicial y descarga el documento."],
+      "pdf-watermark": ["Añadir marca de agua a PDF","Añade una marca de agua de texto diagonal a las páginas y ajusta su opacidad."],
+      "pdf-metadata-remover": ["Eliminar metadatos de PDF","Borra campos habituales como título, autor, asunto y palabras clave del PDF."],
+      "pdf-flattener": ["Aplanar PDF","Convierte los campos interactivos de formularios PDF en contenido fijo de la página."],
+      "pdf-split-by-size": ["Dividir PDF por tamaño","Divide un PDF en archivos por páginas con un tamaño objetivo aproximado en MB."],
+      "image-resizer": ["Cambiar tamaño de imagen por píxeles","Redimensiona una imagen manteniendo su proporción y define el ancho y alto máximos."],
+      "png-to-webp": ["Convertir PNG a WebP","Convierte imágenes PNG a WebP y ajusta la calidad para reducir su tamaño."],
+      "compress-image-to-100kb": ["Comprimir imagen a 100 KB","Comprime una imagen probando distintos tamaños y niveles de calidad para acercarse a 100 KB."],
+      "sql-formatter": ["Formateador SQL","Organiza consultas SQL y separa sus cláusulas para facilitar la lectura."],
+      "xml-formatter": ["Formateador XML","Comprueba la sintaxis XML y organiza el marcado para facilitar su lectura."],
+      "html-minifier": ["Minificador HTML","Reduce el tamaño del código HTML eliminando comentarios y espacios innecesarios."],
+      "css-minifier": ["Minificador CSS","Reduce el tamaño del CSS eliminando comentarios y espacios innecesarios."]
+    },
+    ar: {
+
+      "pdf-page-numbers": ["إضافة أرقام الصفحات إلى PDF","أضف أرقامًا إلى صفحات PDF وحدد رقم البداية ثم نزّل الملف بعد معالجته في متصفحك."],
+      "pdf-watermark": ["إضافة علامة مائية إلى PDF","أضف علامة مائية نصية مائلة إلى صفحات PDF وتحكم في النص والشفافية."],
+      "pdf-metadata-remover": ["إزالة بيانات PDF الوصفية","امسح حقول العنوان والمؤلف والموضوع والكلمات المفتاحية الشائعة من ملف PDF."],
+      "pdf-flattener": ["تسطيح ملف PDF","حوّل حقول نماذج PDF التفاعلية إلى محتوى ثابت داخل الصفحات."],
+      "pdf-split-by-size": ["تقسيم PDF حسب حجم الملف","قسّم ملف PDF إلى أجزاء حسب حجم مستهدف تقريبي بالميجابايت."],
+      "image-resizer": ["تغيير حجم الصورة بالبكسل","غيّر أبعاد الصورة مع الحفاظ على تناسبها وحدد أقصى عرض وارتفاع بالبكسل."],
+      "png-to-webp": ["تحويل PNG إلى WebP","حوّل صور PNG إلى WebP واضبط الجودة لتقليل حجم الصور."],
+      "compress-image-to-100kb": ["ضغط الصورة إلى 100 كيلوبايت","اضغط الصورة لمحاولة الوصول إلى حجم 100 كيلوبايت باستخدام إعدادات متعددة."],
+      "sql-formatter": ["منسق SQL","رتّب استعلامات SQL واجعل أوامرها أكثر وضوحًا باستخدام فواصل أسطر."],
+      "xml-formatter": ["منسق XML","تحقق من سلامة XML ونسّقه إلى بنية أسهل للقراءة."],
+      "html-minifier": ["ضغط HTML","قلّل حجم كود HTML بإزالة التعليقات والمسافات غير الضرورية."],
+      "css-minifier": ["ضغط CSS","قلّل حجم CSS بإزالة التعليقات والمسافات غير الضرورية."]
     }
   };
   Object.keys(TOOL_METADATA_EXTRA).forEach(function (locale) {
