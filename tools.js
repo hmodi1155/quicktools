@@ -10,6 +10,125 @@
   var row = QT.row, stats = QT.stats, kv = QT.kv, ck = QT.ck, copy = QT.copy;
   var copyButton = QT.copyButton, nf = QT.nf, mny = QT.mny, bytes = QT.bytes;
 
+  /* ------------------------------------------------------------------ *
+   * Compress an image to a 50 KB target. Quality is reduced first, then
+   * dimensions are stepped down until the target is met or best effort ends.
+   * ------------------------------------------------------------------ */
+  function renderImageTarget50KB(el) {
+    var out = OUT();
+    var preview = E("div", { class: "preview-wrap" });
+    var download = E("div", { class: "tool-actions" });
+    var image = null;
+    var fileName = "";
+    var originalSize = 0;
+    var loader = QT.IMG({
+      onload: function (img, file) {
+        image = img;
+        fileName = file.name;
+        originalSize = file.size;
+        M(out, QT.t("Loaded") + " " + img.naturalWidth + " × " + img.naturalHeight + " px · " + bytes(file.size), "ok");
+      },
+      onerror: function (message) { image = null; M(out, message, "er"); }
+    });
+
+    async function compress() {
+      if (!image) { M(out, QT.t("Choose an image first."), "er"); return; }
+      M(out, QT.t("Finding the best image quality under 50 KB…"));
+      download.textContent = "";
+      preview.textContent = "";
+      var targetBytes = 50 * 1024;
+      var best = null;
+      var scale = Math.min(1, 2400 / Math.max(image.naturalWidth, image.naturalHeight));
+      var canvas = document.createElement("canvas");
+      var ctx = canvas.getContext("2d");
+      if (!ctx) { M(out, QT.t("Your browser could not create an image canvas."), "er"); return; }
+
+      async function encode(currentScale, quality) {
+        var w = Math.max(1, Math.round(image.naturalWidth * currentScale));
+        var h = Math.max(1, Math.round(image.naturalHeight * currentScale));
+        canvas.width = w;
+        canvas.height = h;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(image, 0, 0, w, h);
+        var blob = await QT.canvasToBlob(canvas, "image/jpeg", quality);
+        return blob ? { blob: blob, width: w, height: h, quality: quality } : null;
+      }
+
+      try {
+        for (var pass = 0; pass < 8; pass++) {
+          var low = 0.28, high = 0.92, passBest = null;
+          var lowest = await encode(scale, low);
+          if (!lowest) throw new Error(QT.t("JPEG export is not supported by this browser."));
+          if (lowest.blob.size <= targetBytes) passBest = lowest;
+
+          for (var step = 0; step < 7; step++) {
+            var mid = (low + high) / 2;
+            var candidate = await encode(scale, mid);
+            if (!candidate) break;
+            if (candidate.blob.size <= targetBytes) {
+              passBest = candidate;
+              low = mid;
+            } else {
+              high = mid;
+            }
+          }
+
+          if (passBest) { best = passBest; break; }
+          if (!best || lowest.blob.size < best.blob.size) best = lowest;
+          scale *= 0.82;
+          if (scale < 0.12) break;
+        }
+        canvas.width = 1;
+        canvas.height = 1;
+        if (!best) throw new Error(QT.t("The image could not be compressed."));
+        var reached = best.blob.size <= targetBytes;
+        var reduction = Math.round((1 - best.blob.size / originalSize) * 100);
+        var message = best.width + " × " + best.height + " px · " + bytes(best.blob.size) +
+          " · " + reduction + "% " + QT.t("smaller than the original");
+        M(out, (reached ? QT.t("50 KB target reached.") : QT.t("The image could not reach 50 KB. The smallest result is shown; try a smaller crop.")) + " " + message, reached ? "ok" : "er");
+        var name = QT.downloadName(fileName.replace(/\.[^.]+$/, "") + "-50kb", "jpg");
+        download.appendChild(E("button", { type: "button", class: "btn primary", onclick: function () { dl(best.blob, name); } }, QT.t("Download JPG")));
+        var url = URL.createObjectURL(best.blob);
+        var resultImage = E("img", { class: "preview", alt: "Compressed image preview", src: url });
+        resultImage.addEventListener("load", function () { URL.revokeObjectURL(url); });
+        preview.appendChild(resultImage);
+      } catch (err) {
+        canvas.width = 1;
+        canvas.height = 1;
+        M(out, err && err.message ? err.message : QT.t("Image compression failed."), "er");
+      }
+    }
+
+    el.appendChild(F(QT.t("Image file"), loader.input, QT.t("JPG, PNG, WebP, GIF or BMP · processed on this device.")));
+    el.appendChild(E("div", { class: "result-block" },
+      E("strong", {}, QT.t("Target size") + ": 50 KB"),
+      E("p", { class: "hint" }, QT.t("The tool reduces JPG quality first, then resizes the image while keeping its proportions. Transparent areas become white in the JPG output."))
+    ));
+    el.appendChild(E("div", { class: "tool-actions" },
+      E("button", { type: "button", class: "btn primary", onclick: compress }, QT.t("Compress image to 50 KB"))
+    ));
+    el.appendChild(out);
+    el.appendChild(download);
+    el.appendChild(preview);
+  }
+
+  QT.add({
+    id: "compress-image-to-50kb",
+    name: "Compress Image to 50KB",
+    cat: "image",
+    icon: "🖼️",
+    added: "2026-12-02",
+    updated: "2026-12-02",
+    kw: "compress image to 50kb, image under 50kb, reduce image size to 50kb, jpg 50kb, photo compressor 50kb",
+    desc: "Compress an image to 50 KB online for forms and websites. Resize and adjust JPG quality in your browser. Free, private and no upload or sign-up required.",
+    intro: "Choose a JPG, PNG or WebP image and compress it toward a 50 KB limit. The tool first adjusts JPEG quality, then reduces image dimensions only when needed. It works in your browser without uploading the original image. Transparent areas are converted to a white background in the JPG output, and very detailed images may need a smaller crop to fit.",
+    related: ["image-tool", "image-crop-rotate", "image-filters"],
+    render: renderImageTarget50KB
+  });
+
   /* ================================================================== *
    * 1. Word & character counter
    * ================================================================== */
