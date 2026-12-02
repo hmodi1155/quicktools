@@ -1168,6 +1168,20 @@ function localize(html, locale, rel) {
     const footerPrivacy = locale === "ar" ? "الخصوصية" : locale === "es" ? "Privacidad" : "Privacy";
     const footerContact = locale === "ar" ? "اتصل بنا" : locale === "es" ? "Contacto" : "Contact";
     const footerTagline = locale === "ar" ? "أدوات مجانية وسهلة تعمل مباشرة في متصفحك." : locale === "es" ? "Herramientas gratuitas y sencillas que funcionan en tu navegador." : "Free, simple tools that work right in your browser.";
+    if (rel.includes("articles/")) {
+      const toggleLabel = locale === "ar" ? "التبديل بين الوضعين الليلي والنهاري" : locale === "es" ? "Cambiar entre modo oscuro y claro" : "Toggle dark and light mode";
+      const themeButton = '<button type="button" class="icon-btn article-theme-toggle" id="theme-toggle" aria-label="' + esc(toggleLabel) + '" title="' + esc(toggleLabel) + '"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>';
+      out = out.replace(/(<header\\b[\\s\\S]*?<nav\\b[\\s\\S]*?<\\/nav>)([\\s\\S]*?<\\/header>)/, "$1" + themeButton + "$2");
+      const assetPrefix = relativeHome(rel);
+      if (!out.includes(assetPrefix + "theme.js")) {
+        out = out.replace("</head>", '<script src="' + assetPrefix + 'theme.js"></script></head>');
+      }
+      if (!out.includes(assetPrefix + "ui.js")) {
+        out = out.replace("</body>", '<script src="' + assetPrefix + 'ui.js"></script></body>');
+      }
+      out = out.replace("</style>", ".article-theme-toggle{flex:0 0 auto;margin-inline-start:12px}@media(max-width:650px){.article-theme-toggle{margin-inline-start:auto}}\\n</style>");
+    }
+
     const footer = '<footer class="site article-site-footer"><div class="w"><p>Quicktoolls · ' + footerTagline + '</p><nav class="article-footer-links" aria-label="' + (locale === "ar" ? "روابط التذييل" : locale === "es" ? "Enlaces del pie" : "Footer links") + '"><a href="' + esc(urlFor(locale, "pages/about/index.html")) + '">' + footerAbout + '</a><a href="' + esc(urlFor(locale, "pages/privacy/index.html")) + '">' + footerPrivacy + '</a><a href="' + esc(urlFor(locale, "pages/contact/index.html")) + '">' + footerContact + '</a><a href="' + esc(hubHref) + '">' + articles + '</a></nav></div></footer>';
     out = out.replace(/<footer class="site">[\s\S]*?<\/footer>/, footer);
     if (!/<footer\b[^>]*class=["'][^"']*\barticle-site-footer\b/.test(out)) out = out.replace(/<\/body>/, footer + '</body>');
