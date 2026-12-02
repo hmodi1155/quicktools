@@ -569,6 +569,12 @@ function build(options) {
   function wordCount(value) { return String(value || "").trim().split(/\s+/).filter(Boolean).length; }
   function seoTitle(name, toolId) {
     if (toolId === "pdf-to-jpg") return "PDF to JPG Converter Online Free & Private | Quicktoolls";
+
+    if (toolId === "pdf-organize-pages") return "Organize PDF Pages Online Free & Private Tool | Quicktoolls";
+    if (toolId === "sign-pdf") return "Draw a Signature on PDF Online Free & Private | Quicktoolls";
+    if (toolId === "heic-to-jpg") return "HEIC to JPG Converter Online Free & Private | Quicktoolls";
+    if (toolId === "ocr-pdf") return "OCR PDF Online Free: Extract Text from PDFs | Quicktoolls";
+
     if (toolId === "compress-pdf-to-100kb") return "Compress PDF to 100KB Online Free & Private | Quicktoolls";
     if (toolId === "compress-pdf-to-200kb") return "Compress PDF to 200KB Online Free & Private | Quicktoolls";
     if (toolId === "compress-image-to-50kb") return "Compress Image to 50KB Online Free & Private | Quicktoolls";
@@ -580,6 +586,12 @@ function build(options) {
   }
   function seoDescription(tool) {
     if (tool.id === "pdf-to-jpg") return "Convert PDF pages to JPG images online. Preview each page and download every image in one ZIP. Free, private and processed in your browser—no uploads.";
+
+    if (tool.id === "pdf-organize-pages") return "Reorder, rotate, duplicate or delete PDF pages online. Preview every page and save a new PDF in your browser. Free, private and no uploads.";
+    if (tool.id === "sign-pdf") return "Draw a signature and add it to a PDF online. Choose a page and download a signed copy. Free, private, and processed in your browser.";
+    if (tool.id === "heic-to-jpg") return "Convert HEIC and HEIF iPhone photos to JPG online. Set image quality and download your JPEGs. Free, private and no uploads.";
+    if (tool.id === "ocr-pdf") return "Extract text from scanned PDFs with OCR. Recognize English, Arabic or Spanish and download editable text. Free, private and processed locally.";
+
     if (tool.id === "compress-pdf-to-100kb") {
       return "Compress a PDF to 100 KB online for strict upload limits. Free, private and browser-based. No sign-up or file uploads; download a smaller PDF in seconds.";
     }
