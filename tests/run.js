@@ -367,7 +367,7 @@ check("every tool page has optimized SEO metadata, long-form copy and five FAQs"
       assert((faq.match(/<details>/g) || []).length === 5, locale + " FAQ count for " + tool.id);
     }
   }
-  return "61 tools × 3 languages; title, description, copy and FAQ validated";
+  return tools.length + " tools × 3 languages; title, description, copy and FAQ validated";
 });
 check("every tool page exists", () => {
   const missing = tools.filter((tool) => !exists("tools/" + tool.id + "/index.html"));
@@ -397,13 +397,15 @@ check("supporting files exist", () => {
 });
 
 check("vendored PDF and QR engines are present", () => {
-  for (const file of ["assets/vendor/pdf-lib.min.js", "assets/vendor/qrcode.js"]) {
+  for (const file of ["assets/vendor/pdf-lib.min.js", "assets/vendor/qrcode.js", "assets/vendor/pdf.mjs", "assets/vendor/pdf.worker.mjs"]) {
     assert(exists(file), "missing " + file);
     assert(fs.statSync(path.join(ROOT, file)).size > 20000, file + " looks truncated");
   }
   assert(exists("assets/vendor/pdf-lib.LICENSE.md"), "pdf-lib licence is missing");
   assert(exists("assets/vendor/qrcode.LICENSE.txt"), "qrcode licence is missing");
-  return "pdf-lib + qrcode-generator";
+  assert(exists("assets/vendor/pdfjs.LICENSE"), "PDF.js licence is missing");
+  assert(read("assets/vendor/pdf.mjs").includes("getDocument"), "PDF.js display API is missing");
+  return "pdf-lib + PDF.js + qrcode-generator";
 });
 
 check("vendored engines expose their APIs", () => {
