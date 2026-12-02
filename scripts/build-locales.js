@@ -87,6 +87,8 @@ function phraseMap(locale) {
 
   const map = {
     "Ads help keep this tool free.": locale === "ar" ? "تساعد الإعلانات في إبقاء هذه الأداة مجانية." : locale === "es" ? "Los anuncios ayudan a mantener esta herramienta gratuita." : "Ads help keep this tool free.",
+    "Articles & guides": locale === "ar" ? "المقالات والأدلة" : locale === "es" ? "Artículos y guías" : "Articles & guides",
+    "Practical tips, step-by-step guides, and answers to everyday digital tasks.": locale === "ar" ? "نصائح عملية وأدلة خطوة بخطوة وحلول للمهام الرقمية اليومية." : locale === "es" ? "Consejos prácticos, guías paso a paso y respuestas a tareas digitales cotidianas." : "Practical tips, step-by-step guides, and answers to everyday digital tasks.",
     "Studio": locale === "ar" ? "مساحة العمل" : locale === "es" ? "Espacio de trabajo" : "Studio",
     "Quicktoolls Studio": locale === "ar" ? "استوديو Quicktoolls" : locale === "es" ? "Estudio Quicktoolls" : "Quicktoolls Studio",
     "PRIVATE WORKSPACE · BROWSER-BASED": locale === "ar" ? "مساحة خاصة · تعمل في المتصفح" : locale === "es" ? "ESPACIO PRIVADO · EN EL NAVEGADOR" : "PRIVATE WORKSPACE · BROWSER-BASED",
