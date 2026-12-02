@@ -488,8 +488,8 @@ function fitMetaDescription(value, locale) {
 }
 
 function seoMetaTitle(name, locale, toolId) {
-  if (locale === "ar") return String(name) + " | مجاني وخاص | Quicktoolls";
-  if (locale === "es") return String(name) + " | Gratis y privado | Quicktoolls";
+  if (locale === "ar") return String(name) + " | مجاني | Quicktoolls";
+  if (locale === "es") return String(name) + " | Gratis | Quicktoolls";
   if (toolId === "pdf-organize-pages") {
     if (locale === "ar") return "تنظيم صفحات PDF أونلاين مجانًا مع المعاينة | Quicktoolls";
     if (locale === "es") return "Organizar páginas PDF online gratis y privado | Quicktoolls";
