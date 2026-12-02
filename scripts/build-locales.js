@@ -535,7 +535,7 @@ function seoMetaTitle(name, locale, toolId) {
 }
 function seoMetaDescription(description, locale, toolId) {
   if (toolId === "pdf-organize-pages") {
-    if (locale === "ar") return "رتّب صفحات PDF أو دوّرها أو كررها أو احذفها، ثم نزّل نسخة جديدة. معاينة مباشرة ومعالجة مجانية داخل المتصفح دون رفع الملف.";
+    if (locale === "ar") return "رتّب صفحات ملفات PDF أو دوّرها أو كررها أو احذفها، ثم نزّل نسخة جديدة. معاينة مباشرة ومعالجة مجانية داخل المتصفح دون رفع الملف.";
     if (locale === "es") return "Reordena, gira, duplica o elimina páginas PDF y guarda una nueva copia en tu navegador. Gratis, privado y sin subir documentos.";
   }
   if (toolId === "sign-pdf") {
