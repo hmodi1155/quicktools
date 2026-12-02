@@ -10,6 +10,131 @@
   var row = QT.row, stats = QT.stats, kv = QT.kv, nf = QT.nf, mny = QT.mny, bytes = QT.bytes;
   var copyButton = QT.copyButton, ck = QT.ck;
 
+  /* ------------------------------------------------------------------ *
+   * Target-size PDF compression. Pages are rasterized locally so that
+   * image-heavy scans can be reduced to a strict byte budget.
+   * ------------------------------------------------------------------ */
+  function renderTargetPdfCompressor(el, targetKB) {
+    var fileInput = E("input", { type: "file", class: "file", accept: "application/pdf,.pdf", "aria-label": "PDF file" });
+    var grayscale = E("input", { type: "checkbox", class: "checkbox" });
+    var consent = E("input", { type: "checkbox", class: "checkbox" });
+    var out = OUT();
+    var actions = E("div", { class: "tool-actions" });
+    var busy = false;
+
+    async function compress() {
+      if (busy) return;
+      var file = fileInput.files && fileInput.files[0];
+      if (!file) { M(out, QT.t("Choose a PDF file first."), "er"); return; }
+      if (file.size > 25 * 1024 * 1024) { M(out, QT.t("This browser tool supports PDF files up to 25 MB."), "er"); return; }
+      if (!consent.checked) { M(out, QT.t("Please confirm that the compressed PDF will contain page images, not selectable text."), "er"); return; }
+
+      busy = true;
+      actions.textContent = "";
+      var sourcePdf = null;
+      var loadingTask = null;
+      try {
+        M(out, QT.t("Loading the local PDF engines…"));
+        var pdfjs = await QT.PDFJS();
+        var PDFLib = await QT.PDFL();
+        loadingTask = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false });
+        sourcePdf = await loadingTask.promise;
+        if (sourcePdf.numPages > 20) {
+          throw new Error(QT.t("This browser tool supports PDFs with up to 20 pages."));
+        }
+        var targetBytes = targetKB * 1024;
+        var best = null;
+        var scale = 1.25;
+        var quality = 0.78;
+        var attempts = 8;
+
+        for (var attempt = 0; attempt < attempts; attempt++) {
+          var outputPdf = await PDFLib.PDFDocument.create();
+          for (var pageNumber = 1; pageNumber <= sourcePdf.numPages; pageNumber++) {
+            M(out, QT.t("Compressing page") + " " + pageNumber + " " + QT.t("of") + " " + sourcePdf.numPages +
+              " · " + QT.t("quality pass") + " " + (attempt + 1) + "/" + attempts);
+            var page = await sourcePdf.getPage(pageNumber);
+            var baseViewport = page.getViewport({ scale: 1 });
+            var safeScale = Math.min(
+              scale,
+              2200 / Math.max(baseViewport.width, baseViewport.height),
+              Math.sqrt(5500000 / Math.max(1, baseViewport.width * baseViewport.height))
+            );
+            safeScale = Math.max(0.2, safeScale);
+            var viewport = page.getViewport({ scale: safeScale });
+            var canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.ceil(viewport.width));
+            canvas.height = Math.max(1, Math.ceil(viewport.height));
+            var context = canvas.getContext("2d", { alpha: false });
+            if (!context) throw new Error(QT.t("Your browser could not create an image canvas."));
+            context.fillStyle = "#ffffff";
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            if (grayscale.checked) context.filter = "grayscale(100%)";
+            var renderTask = page.render({ canvas: canvas, canvasContext: context, viewport: viewport, background: "#ffffff" });
+            await renderTask.promise;
+            context.filter = "none";
+            var imageBlob = await QT.canvasToBlob(canvas, "image/jpeg", quality);
+            canvas.width = 1;
+            canvas.height = 1;
+            if (!imageBlob) throw new Error(QT.t("The browser could not encode a compressed page image."));
+            var jpg = await outputPdf.embedJpg(await imageBlob.arrayBuffer());
+            var outputPage = outputPdf.addPage([baseViewport.width, baseViewport.height]);
+            outputPage.drawImage(jpg, { x: 0, y: 0, width: baseViewport.width, height: baseViewport.height });
+            page.cleanup();
+          }
+
+          var saved = await outputPdf.save({ useObjectStreams: true });
+          if (!best || saved.byteLength < best.bytes.byteLength) {
+            best = { bytes: saved, scale: scale, quality: quality };
+          }
+          if (saved.byteLength <= targetBytes) break;
+          scale = Math.max(0.28, scale * 0.84);
+          quality = Math.max(0.24, quality * 0.88);
+        }
+
+        if (!best) throw new Error(QT.t("The PDF could not be compressed."));
+        var blob = new Blob([best.bytes], { type: "application/pdf" });
+        var reached = blob.size <= targetBytes;
+        var savedPercent = Math.max(0, Math.round((1 - blob.size / file.size) * 100));
+        var summary = QT.t("Original") + ": " + bytes(file.size) + " · " +
+          QT.t("Result") + ": " + bytes(blob.size) + " · " +
+          QT.t("Target") + ": " + targetKB + " KB · " +
+          savedPercent + "% " + QT.t("smaller");
+        if (reached) {
+          M(out, QT.t("Target size reached.") + " " + summary, "ok");
+        } else {
+          M(out, QT.t("The target could not be reached while preserving the current image quality. Download the smallest version produced or try a larger target.") + " " + summary, "er");
+        }
+        var name = file.name.replace(/\.pdf$/i, "") + "-under-" + targetKB + "kb.pdf";
+        actions.appendChild(E("button", { type: "button", class: "btn primary", onclick: function () { dl(blob, name); } }, QT.t("Download compressed PDF")));
+      } catch (err) {
+        M(out, err && err.message ? err.message : QT.t("PDF compression failed."), "er");
+      } finally {
+        if (sourcePdf && sourcePdf.destroy) {
+          try { await sourcePdf.destroy(); } catch (_) {}
+        } else if (loadingTask && loadingTask.destroy) {
+          try { await loadingTask.destroy(); } catch (_) {}
+        }
+        busy = false;
+      }
+    }
+
+    el.appendChild(F(QT.t("PDF file"), fileInput, QT.t("One PDF · up to 25 MB and 20 pages · processed on this device.")));
+    el.appendChild(E("div", { class: "result-block" },
+      E("strong", {}, QT.t("Target size") + ": " + targetKB + " KB"),
+      E("p", { class: "hint" }, QT.t("The tool reduces page resolution and JPEG quality in steps, then stops when the file fits or reaches its best result."))
+    ));
+    el.appendChild(E("div", { class: "check-row" },
+      E("label", { class: "check" }, grayscale, E("span", {}, QT.t("Convert pages to grayscale for a smaller file"))),
+      E("label", { class: "check" }, consent, E("span", {}, QT.t("I understand that text in the output will not be selectable or searchable.")))
+    ));
+    el.appendChild(E("div", { class: "tool-actions" },
+      E("button", { type: "button", class: "btn primary", onclick: compress }, QT.t("Compress PDF to") + " " + targetKB + " KB")
+    ));
+    el.appendChild(out);
+    el.appendChild(actions);
+  }
+
   /* ================================================================== *
    * Discount calculator
    * ================================================================== */
