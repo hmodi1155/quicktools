@@ -107,7 +107,7 @@ check("Arabic translations cover every public tool", () => {
 });
 
 check("all literal form labels have Arabic and Spanish translations", () => {
-  const sourceFiles = ["tools.js", "tools2.js", "tools3.js"];
+  const sourceFiles = ["tools.js", "tools2.js", "tools3.js", "tools4.js"];
   const missing = [];
   for (const locale of ["ar", "es"]) {
     const ui = (translations[locale] && translations[locale].ui) || {};
@@ -406,6 +406,30 @@ check("vendored PDF and QR engines are present", () => {
   assert(exists("assets/vendor/pdfjs.LICENSE"), "PDF.js licence is missing");
   assert(read("assets/vendor/pdf.mjs").includes("getDocument"), "PDF.js display API is missing");
   return "pdf-lib + PDF.js + qrcode-generator";
+});
+
+check("HEIC and OCR engines and local language data are vendored", () => {
+  const files = [
+    ["assets/vendor/heic-to.mjs", 1000000],
+    ["assets/vendor/tesseract.min.js", 10000],
+    ["assets/vendor/worker.min.js", 10000],
+    ["assets/vendor/tesseract-core-lstm.wasm.js", 10000],
+    ["assets/vendor/tesseract-core-lstm.wasm", 100000],
+    ["assets/vendor/tessdata/eng.traineddata", 500000],
+    ["assets/vendor/tessdata/ara.traineddata", 500000],
+    ["assets/vendor/tessdata/spa.traineddata", 500000]
+  ];
+  for (const [file, minimum] of files) {
+    assert(exists(file), "missing " + file);
+    assert(fs.statSync(path.join(ROOT, file)).size > minimum, file + " looks truncated");
+  }
+  for (const file of ["heic-to.LICENSE", "tesseract.LICENSE", "tesseract-core.LICENSE", "tessdata_fast.LICENSE"]) {
+    assert(exists("assets/vendor/" + file), "missing licence " + file);
+  }
+  const loader = read("registry.js");
+  assert(loader.includes('asset("vendor/heic-to.mjs'), "HEIC converter is not loaded from local assets");
+  assert(loader.includes('asset("vendor/tesseract.min.js'), "OCR engine is not loaded from local assets");
+  return "HEIC converter, Tesseract.js, WebAssembly core and English/Arabic/Spanish models";
 });
 
 check("vendored engines expose their APIs", () => {
@@ -737,9 +761,63 @@ check("PDF to JPG has localized metadata, interface labels and SEO pages", () =>
   return "English, Arabic and Spanish metadata, interface labels and SEO pages";
 });
 
+check("four new PDF and image tools have localized pages and SEO metadata", () => {
+  const expected = {
+    "pdf-organize-pages": {
+      en: ["tools/pdf-organize-pages/index.html", "Organize PDF Pages", "Reorder, rotate, duplicate or delete PDF pages"],
+      ar: ["ar/tools/pdf-organize-pages/index.html", "تنظيم صفحات PDF", "رتّب صفحات ملفات PDF"],
+      es: ["es/tools/pdf-organize-pages/index.html", "Organizar páginas PDF", "Reordena, gira, duplica o elimina páginas PDF"]
+    },
+    "sign-pdf": {
+      en: ["tools/sign-pdf/index.html", "Draw a Signature on PDF", "Draw a signature and add it to a PDF"],
+      ar: ["ar/tools/sign-pdf/index.html", "التوقيع على ملفات PDF", "ارسم توقيعك وأضفه إلى صفحة"],
+      es: ["es/tools/sign-pdf/index.html", "Firmar archivos PDF", "Dibuja una firma y añádela a una página"]
+    },
+    "heic-to-jpg": {
+      en: ["tools/heic-to-jpg/index.html", "HEIC to JPG Converter", "Convert HEIC and HEIF iPhone photos to JPG"],
+      ar: ["ar/tools/heic-to-jpg/index.html", "تحويل صور HEIC إلى JPG", "حوّل صور HEIC وHEIF من الآيفون"],
+      es: ["es/tools/heic-to-jpg/index.html", "Convertir HEIC a JPG", "Convierte fotos HEIC y HEIF del iPhone a JPG"]
+    },
+    "ocr-pdf": {
+      en: ["tools/ocr-pdf/index.html", "OCR PDF Online", "Extract text from scanned PDFs with OCR"],
+      ar: ["ar/tools/ocr-pdf/index.html", "استخراج النص من PDF باستخدام OCR", "استخرج النص من ملفات PDF المصورة"],
+      es: ["es/tools/ocr-pdf/index.html", "Extraer texto de PDF con OCR", "Extrae texto de PDF escaneados con OCR"]
+    }
+  };
+  const problems = [];
+  for (const [id, locales] of Object.entries(expected)) {
+    const tool = tools.find((item) => item.id === id);
+    assert(tool, id + " missing from the public registry");
+    assert(content[id] && Array.isArray(content[id].faq) && content[id].faq.length === 5, id + " missing English FAQs");
+    assert(contentTranslations.ar[id] && contentTranslations.ar[id].faq.length === 5, id + " missing Arabic FAQs");
+    assert(contentTranslations.es[id] && contentTranslations.es[id].faq.length === 5, id + " missing Spanish FAQs");
+    for (const [locale, fields] of Object.entries(locales)) {
+      const html = read(fields[0]);
+      const title = (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "";
+      const description = (html.match(/<meta name="description" content="([^"]*)">/) || [])[1] || "";
+      if (!title.includes(fields[1])) problems.push(locale + "/" + id + ": SEO title missing");
+      if (!description.includes(fields[2])) problems.push(locale + "/" + id + ": SEO description missing");
+      if (!html.includes('data-seo-intro')) problems.push(locale + "/" + id + ": SEO introduction missing");
+      if (!html.includes("application/ld+json")) problems.push(locale + "/" + id + ": structured data missing");
+    }
+  }
+  assert(translations.ar.tools["pdf-organize-pages"] && translations.es.tools["pdf-organize-pages"], "PDF organizer metadata missing");
+  assert(translations.ar.tools["sign-pdf"] && translations.es.tools["sign-pdf"], "PDF signing metadata missing");
+  assert(translations.ar.tools["heic-to-jpg"] && translations.es.tools["heic-to-jpg"], "HEIC metadata missing");
+  assert(translations.ar.tools["ocr-pdf"] && translations.es.tools["ocr-pdf"], "OCR metadata missing");
+  assert(translations.ar.ui["Convert HEIC to JPG"] === "تحويل HEIC إلى JPG", "Arabic HEIC control is not translated");
+  assert(translations.es.ui["Convert HEIC to JPG"] === "Convertir HEIC a JPG", "Spanish HEIC control is not translated");
+  assert(translations.ar.ui["Extract text from PDF"] === "استخراج النص من PDF", "Arabic OCR control is not translated");
+  assert(translations.es.ui["Extract text from PDF"] === "Extraer texto del PDF", "Spanish OCR control is not translated");
+  assert(content["sign-pdf"].lim.includes("not create a certificate-based digital signature"), "PDF signing limitation must distinguish drawn and certified signatures");
+  assert(content["ocr-pdf"].lim.includes("one selected language at a time"), "OCR language limitation must be disclosed");
+  assert(problems.length === 0, problems.join("; "));
+  return "four tools × English, Arabic and Spanish pages, SEO metadata, FAQs and limitations";
+});
+
 check("Arabic and Spanish PDF pages translate privacy, FAQs, footer and update dates", () => {
   const problems = [];
-  const samples = ["pdf-merge", "pdf-extract-pages", "pdf-rotate", "pdf-to-jpg"];
+  const samples = ["pdf-merge", "pdf-extract-pages", "pdf-rotate", "pdf-to-jpg", "pdf-organize-pages", "sign-pdf", "ocr-pdf"];
   for (const id of samples) {
     const ar = read("ar/tools/" + id + "/index.html");
     const es = read("es/tools/" + id + "/index.html");
@@ -752,7 +830,7 @@ check("Arabic and Spanish PDF pages translate privacy, FAQs, footer and update d
   const arExtract = read("ar/tools/pdf-extract-pages/index.html");
   if (arExtract.includes("¿Se envían mis datos a un servidor?")) problems.push("Arabic PDF FAQ contains Spanish text");
   assert(problems.length === 0, problems.join("; "));
-  return "8 PDF pages checked across Arabic and Spanish";
+  return "14 PDF pages checked across Arabic and Spanish";
 });
 
 check("Arabic tool pages use localized names and descriptions", () => {
@@ -881,7 +959,7 @@ check("tool cards link to the matching tool pages", () => {
 console.log("\n[5/6] Security and privacy");
 
 check("no network calls in the runtime", () => {
-  const files = ["registry.js", "tools.js", "tools2.js", "tools3.js", "app.js", "page.js", "ui.js", "theme.js", "studio.js"];
+  const files = ["registry.js", "tools.js", "tools2.js", "tools3.js", "tools4.js", "app.js", "page.js", "ui.js", "theme.js", "studio.js"];
   const problems = [];
   for (const file of files) {
     const code = read(file);
