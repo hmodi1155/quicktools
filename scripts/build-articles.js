@@ -125,7 +125,7 @@ function articleIllustration(tool,locale){
 }
 function buildArticle(tool,locale){
   const t=copy[locale], e=editorial(tool,locale), name=toolName(tool,locale), desc=toolDesc(tool,locale);
-  const intro=clean(tool.intro||desc), how=list(e.how), who=clean(e.who), ex=clean(e.ex), lim=clean(e.lim);
+  const intro=clean(locale==="en"?(tool.intro||desc):(e.intro||desc)), how=list(e.how), who=clean(e.who), ex=clean(e.ex), lim=clean(e.lim);
   const faq=Array.isArray(e.faq)&&e.faq.length?e.faq:t.faq;
   const category=categoryName(tool,locale);
   const keywords=clean(tool.kw||"").split(",").map(x=>x.trim()).filter(Boolean);
