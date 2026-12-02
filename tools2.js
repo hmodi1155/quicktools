@@ -1812,6 +1812,37 @@
   });
 
   /* ================================================================== *
+   * PDF target-size pages
+   * ================================================================== */
+  QT.add({
+    id: "compress-pdf-to-100kb",
+    name: "Compress PDF to 100KB",
+    cat: "pdf",
+    icon: "🗜️",
+    added: "2026-12-02",
+    updated: "2026-12-02",
+    kw: "compress pdf to 100kb, pdf under 100kb, reduce pdf to 100 kb, pdf compressor 100kb, shrink pdf file size",
+    desc: "Compress a PDF to 100 KB online for strict upload limits. Free, private and browser-based. No sign-up or file uploads; download a smaller PDF in seconds.",
+    intro: "Choose a PDF and aim for a maximum size of 100 KB. This target is useful for forms and portals with small file limits. The tool renders and rebuilds pages as optimized images in your browser, without uploading the original file. Text in the result is not selectable or searchable, and some long documents may not fit below 100 KB at readable quality.",
+    related: ["compress-pdf-to-200kb", "pdf-merge", "pdf-extract-pages"],
+    render: function (el) { renderTargetPdfCompressor(el, 100); }
+  });
+
+  QT.add({
+    id: "compress-pdf-to-200kb",
+    name: "Compress PDF to 200KB",
+    cat: "pdf",
+    icon: "🗜️",
+    added: "2026-12-02",
+    updated: "2026-12-02",
+    kw: "compress pdf to 200kb, pdf under 200kb, reduce pdf to 200 kb, pdf compressor 200kb, shrink pdf for upload",
+    desc: "Compress a PDF to 200 KB online for application forms and uploads. Free, private and browser-based. No sign-up or file uploads; download your PDF quickly.",
+    intro: "Choose a PDF and aim for a maximum size of 200 KB. This target gives documents more room than a 100 KB limit while helping meet common application upload rules. The tool rebuilds pages as optimized images locally in your browser. Text in the result is not selectable or searchable, and image-heavy or long PDFs may still remain above the target.",
+    related: ["compress-pdf-to-100kb", "pdf-merge", "pdf-extract-pages"],
+    render: function (el) { renderTargetPdfCompressor(el, 200); }
+  });
+
+  /* ================================================================== *
    * Images to PDF
    * ================================================================== */
   QT.add({
