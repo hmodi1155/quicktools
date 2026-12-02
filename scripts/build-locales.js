@@ -25,7 +25,7 @@ const base = String(
 
 const runtime = [
   "style.css", "theme.js", "ui.js", "app.js", "page.js", "content.js", "studio.js",
-  "registry.js", "tools.js", "tools2.js", "tools3.js", "locales.js", "tool-translations.js",
+  "registry.js", "tools.js", "tools2.js", "tools3.js", "tools4.js", "tools5.js", "locales.js", "tool-translations.js",
   "consent.js", "manifest.webmanifest", ".nojekyll"
 ];
 
