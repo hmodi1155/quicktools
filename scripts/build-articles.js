@@ -126,7 +126,7 @@ function articleIllustration(tool,locale){
 }
 function buildArticle(tool,locale){
   const t=copy[locale], e=editorial(tool,locale), name=toolName(tool,locale), desc=toolDesc(tool,locale);
-  if(locale==="ar"){if(!/[\\u0600-\\u06FF]/.test(name)||!/[\\u0600-\\u06FF]/.test(desc))throw new Error("Missing Arabic tool metadata: "+tool.id);if(!e||!Array.isArray(e.how)||!e.how.length||!e.who||!e.ex||!e.lim||!Array.isArray(e.faq)||!e.faq.length)throw new Error("Incomplete Arabic editorial translation: "+tool.id);}
+  if(locale==="ar"){if(!/[\u0600-\u06FF]/.test(name)||!/[\u0600-\u06FF]/.test(desc))throw new Error("Missing Arabic tool metadata: "+tool.id);if(!e||!Array.isArray(e.how)||!e.how.length||!e.who||!e.ex||!e.lim||!Array.isArray(e.faq)||!e.faq.length)throw new Error("Incomplete Arabic editorial translation: "+tool.id);}
   const intro=clean(locale==="en"?(tool.intro||desc):(e.intro||desc)), how=list(e.how), who=clean(e.who), ex=clean(e.ex), lim=clean(e.lim);
   const faq=Array.isArray(e.faq)&&e.faq.length?e.faq:t.faq;
   const category=categoryName(tool,locale);
@@ -142,7 +142,7 @@ function buildArticle(tool,locale){
     return '<li><a href="'+(locale==="en"?"":"/"+locale)+'/tools/'+esc(id)+'/">'+esc(label)+'</a></li>';
   }).join("");
   const section=(heading,body)=>'<section><h2>'+esc(heading)+'</h2>'+body+'</section>';
-  const p=(v)=>'<p>'+esc(v)+'</p>';
+  const p=(v)=>'<p>'+(locale==="ar"?esc(v).replace(/([A-Za-z][A-Za-z0-9_./:+%-]*(?:\s+[A-Za-z][A-Za-z0-9_./:+%-]*)*)/g,'<bdi dir="ltr">$1</bdi>'):esc(v))+'</p>';
   const steps='<ol>'+howSteps.slice(0,6).map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol>';
   const audience=who||t.why(name,desc,category);
   const example=ex|| (locale==="ar"?"على سبيل المثال، استخدم "+name+" عندما تحتاج إلى "+desc+"، ثم افحص الناتج قبل مشاركته أو استخدامه في خطوة أخرى.":locale==="es"?"Por ejemplo, utiliza "+name+" cuando necesites "+desc+" y revisa el resultado antes de compartirlo o utilizarlo en otro paso.":"For example, use "+name+" when you need to "+desc+" and review the result before sharing it or using it in another step.");
