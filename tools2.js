@@ -10,6 +10,214 @@
   var row = QT.row, stats = QT.stats, kv = QT.kv, nf = QT.nf, mny = QT.mny, bytes = QT.bytes;
   var copyButton = QT.copyButton, ck = QT.ck;
 
+
+  /* ------------------------------------------------------------------ *
+   * PDF to JPG conversion. Each page is rendered locally and exported
+   * as an individual JPEG, with an optional ZIP containing every page.
+   * ------------------------------------------------------------------ */
+  function renderPdfToJpg(el) {
+    var fileInput = E("input", { type: "file", class: "file", accept: "application/pdf,.pdf", "aria-label": "PDF file" });
+    var resolution = E("select", { "aria-label": "Output resolution" },
+      E("option", { value: "1" }, QT.t("Standard (1×)")),
+      E("option", { value: "1.5", selected: "selected" }, QT.t("Clear (1.5×)")),
+      E("option", { value: "2" }, QT.t("High detail (2×)"))
+    );
+    var quality = E("select", { "aria-label": "JPG quality" },
+      E("option", { value: "0.78" }, QT.t("Smaller file")),
+      E("option", { value: "0.88", selected: "selected" }, QT.t("Balanced")),
+      E("option", { value: "0.94" }, QT.t("High quality"))
+    );
+    var out = OUT();
+    var downloads = E("div", { class: "tool-actions" });
+    var pagesList = E("ol", { class: "file-list" });
+    var busy = false;
+    var convertButton;
+
+    function crc32(data, table) {
+      var crc = 0xffffffff;
+      for (var i = 0; i < data.length; i++) crc = table[(crc ^ data[i]) & 255] ^ (crc >>> 8);
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    function createZip(entries) {
+      var table = new Uint32Array(256);
+      for (var n = 0; n < 256; n++) {
+        var c = n;
+        for (var bit = 0; bit < 8; bit++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        table[n] = c >>> 0;
+      }
+      var localParts = [];
+      var centralParts = [];
+      var offset = 0;
+
+      entries.forEach(function (entry) {
+        var name = new TextEncoder().encode(entry.name);
+        var data = entry.data;
+        var checksum = crc32(data, table);
+        var local = new Uint8Array(30 + name.length);
+        var lv = new DataView(local.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0x0021, true);
+        lv.setUint32(14, checksum, true);
+        lv.setUint32(18, data.length, true);
+        lv.setUint32(22, data.length, true);
+        lv.setUint16(26, name.length, true);
+        lv.setUint16(28, 0, true);
+        local.set(name, 30);
+        localParts.push(local, data);
+
+        var central = new Uint8Array(46 + name.length);
+        var cv = new DataView(central.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0x0021, true);
+        cv.setUint32(16, checksum, true);
+        cv.setUint32(20, data.length, true);
+        cv.setUint32(24, data.length, true);
+        cv.setUint16(28, name.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        central.set(name, 46);
+        centralParts.push(central);
+        offset += local.length + data.length;
+      });
+
+      var centralSize = centralParts.reduce(function (sum, part) { return sum + part.length; }, 0);
+      var end = new Uint8Array(22);
+      var ev = new DataView(end.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+      return new Blob(localParts.concat(centralParts, [end]), { type: "application/zip" });
+    }
+
+    async function convert() {
+      if (busy) return;
+      var file = fileInput.files && fileInput.files[0];
+      downloads.textContent = "";
+      pagesList.textContent = "";
+      if (!file) { M(out, QT.t("Choose a PDF file first."), "er"); return; }
+      if (file.size > 25 * 1024 * 1024) { M(out, QT.t("This browser tool supports PDF files up to 25 MB."), "er"); return; }
+
+      busy = true;
+      convertButton.disabled = true;
+      var loadingTask = null;
+      var pdf = null;
+      var pageFiles = [];
+      var totalImageBytes = 0;
+      try {
+        M(out, QT.t("Loading the PDF engine…"));
+        var pdfjs = await QT.PDFJS();
+        loadingTask = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false });
+        pdf = await loadingTask.promise;
+        if (pdf.numPages > 30) throw new Error(QT.t("This browser tool supports PDFs with up to 30 pages."));
+
+        var requestedScale = parseFloat(resolution.value) || 1.5;
+        var jpegQuality = parseFloat(quality.value) || 0.88;
+        var stem = file.name.replace(/\.pdf$/i, "").replace(/[\\/:*?"<>|]+/g, "-").trim() || "pdf-pages";
+
+        for (var pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+          M(out, QT.t("Converting page") + " " + pageNumber + " " + QT.t("of") + " " + pdf.numPages + "…");
+          var page = await pdf.getPage(pageNumber);
+          var initialViewport = page.getViewport({ scale: requestedScale });
+          var safeScale = Math.min(
+            1,
+            5200 / Math.max(initialViewport.width, initialViewport.height),
+            Math.sqrt(18000000 / Math.max(1, initialViewport.width * initialViewport.height))
+          );
+          var viewport = page.getViewport({ scale: requestedScale * safeScale });
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.ceil(viewport.width));
+          canvas.height = Math.max(1, Math.ceil(viewport.height));
+          var context = canvas.getContext("2d", { alpha: false });
+          if (!context) throw new Error(QT.t("Your browser could not create an image canvas."));
+          context.fillStyle = "#ffffff";
+          context.fillRect(0, 0, canvas.width, canvas.height);
+
+          var renderTask = page.render({ canvas: canvas, viewport: viewport, background: "#ffffff" });
+          await renderTask.promise;
+          var blob = await new Promise(function (resolve) {
+            canvas.toBlob(resolve, "image/jpeg", jpegQuality);
+          });
+          canvas.width = 1;
+          canvas.height = 1;
+          page.cleanup();
+          if (!blob) throw new Error(QT.t("The browser could not encode this page as JPG."));
+          var data = new Uint8Array(await blob.arrayBuffer());
+          totalImageBytes += data.byteLength;
+          if (totalImageBytes > 100 * 1024 * 1024) {
+            throw new Error(QT.t("The converted images exceed the 100 MB browser limit. Try fewer pages or a lower resolution."));
+          }
+          pageFiles.push({
+            name: stem + "-page-" + String(pageNumber).padStart(3, "0") + ".jpg",
+            data: data
+          });
+        }
+
+        if (!pageFiles.length) throw new Error(QT.t("No pages were converted."));
+        M(out, QT.t("Preparing the ZIP file…"));
+        var zipBlob = createZip(pageFiles);
+        M(out, QT.t("Converted") + " " + QT.quantity(pageFiles.length, "page") + " " + QT.t("to JPG images.") + " " + bytes(zipBlob.size), "ok");
+        downloads.appendChild(E("button", {
+          type: "button", class: "btn primary",
+          onclick: function () { dl(zipBlob, stem + "-jpg-images.zip"); }
+        }, QT.t("Download all JPGs (ZIP)")));
+
+        pageFiles.forEach(function (item) {
+          pagesList.appendChild(E("li", {},
+            E("span", { class: "file-name" }, item.name),
+            E("span", { class: "file-size" }, bytes(item.data.byteLength)),
+            E("button", { type: "button", class: "btn small", onclick: function () {
+              dl(new Blob([item.data], { type: "image/jpeg" }), item.name);
+            } }, QT.t("Download page"))
+          ));
+        });
+      } catch (err) {
+        var message = err && err.name === "PasswordException"
+          ? QT.t("Password-protected PDFs are not supported.")
+          : (err && err.message ? err.message : QT.t("PDF to JPG conversion failed."));
+        M(out, message, "er");
+      } finally {
+        if (pdf && pdf.destroy) {
+          try { await pdf.destroy(); } catch (_) {}
+        } else if (loadingTask && loadingTask.destroy) {
+          try { await loadingTask.destroy(); } catch (_) {}
+        }
+        busy = false;
+        convertButton.disabled = false;
+      }
+    }
+
+    convertButton = E("button", { type: "button", class: "btn primary", onclick: convert }, QT.t("Convert PDF to JPG"));
+    el.appendChild(F(QT.t("PDF file"), fileInput, QT.t("One PDF · up to 25 MB and 30 pages · processed on this device.")));
+    el.appendChild(row(
+      F(QT.t("Output resolution"), resolution),
+      F(QT.t("JPG quality"), quality)
+    ));
+    el.appendChild(E("p", { class: "hint" }, QT.t("Each PDF page becomes a separate JPG image. The tool can also package every page into one ZIP download. Text inside the images will not be selectable or searchable.")));
+    el.appendChild(E("div", { class: "tool-actions" }, convertButton));
+    el.appendChild(out);
+    el.appendChild(downloads);
+    el.appendChild(pagesList);
+  }
+
   /* ------------------------------------------------------------------ *
    * Target-size PDF compression. Pages are rasterized locally so that
    * image-heavy scans can be reduced to a strict byte budget.
@@ -1815,6 +2023,24 @@
       el.appendChild(downloads);
       mode.dispatchEvent(new Event("change"));
     }
+  });
+
+
+  /* ================================================================== *
+   * PDF to JPG
+   * ================================================================== */
+  QT.add({
+    id: "pdf-to-jpg",
+    name: "PDF to JPG Converter",
+    cat: "pdf",
+    icon: "🖼️",
+    added: "2026-12-02",
+    updated: "2026-12-02",
+    kw: "pdf to jpg, pdf to jpg converter, convert pdf to jpg, pdf pages to jpg, pdf to image, save pdf as jpg, pdf jpg online, free pdf to jpg converter",
+    desc: "Convert PDF pages to JPG images online. Download each page separately or save all pages in one ZIP. Free, private and processed in your browser with no file uploads.",
+    intro: "Turn a PDF into separate JPG images without installing software. Choose the output resolution and image quality, convert every page, and download the images individually or together in one ZIP file. The PDF is processed locally in your browser and is never uploaded to Quicktoolls.",
+    related: ["images-to-pdf", "pdf-extract-pages", "pdf-merge"],
+    render: renderPdfToJpg
   });
 
   /* ================================================================== *
