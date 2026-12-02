@@ -801,8 +801,7 @@
       "pdf-rotate": ["Girar páginas de PDF","Gira las páginas de un documento PDF y guarda el resultado."],
       "password-strength": ["Comprobador de fortaleza de contraseñas","Evalúa la fortaleza estimada de una contraseña."],
       "random-picker": ["Selector aleatorio de nombres y dados","Elige elementos al azar de una lista."],
-      "text-to-speech": ["Conversor de texto a voz","Escucha texto con las voces disponibles en tu navegador."]
-
+      "text-to-speech": ["Conversor de texto a voz","Escucha texto con las voces disponibles en tu navegador."],
       "pdf-page-numbers": ["Añadir números de página a PDF","Añade números a las páginas de un PDF, elige el número inicial y descarga el documento."],
       "pdf-watermark": ["Añadir marca de agua a PDF","Añade una marca de agua de texto diagonal a las páginas y ajusta su opacidad."],
       "pdf-metadata-remover": ["Eliminar metadatos de PDF","Borra campos habituales como título, autor, asunto y palabras clave del PDF."],
