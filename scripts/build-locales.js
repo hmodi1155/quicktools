@@ -1195,7 +1195,34 @@ function localize(html, locale, rel) {
             /* Keep the original structured data if it cannot be parsed. */
           }
         }
-        const paragraphs = localized.slice(2, 12);
+        const paragraphs = Array.from({ length: 10 }, (_, index) => {
+          const value = localized[index + 2];
+          if (typeof value === "string" && value.trim()) return value;
+          if (locale === "ar") return [
+            "ابدأ دائمًا بنسخة من الملف الأصلي، ولا تعتمد على نتيجة الضغط أو التحويل قبل فتح الملف الناتج وفحصه.",
+            "تحقق من نوع الملف وحجمه وأبعاده قبل البدء، واقرأ متطلبات الموقع أو الجهة التي ستستقبل الملف.",
+            "استخدم الأداة وفق الخطوات الظاهرة، وانتظر اكتمال المعالجة قبل تنزيل النتيجة.",
+            "افتح الملف الناتج وتأكد من أن المحتوى كامل وواضح وأن الصفحات أو الصور لم تتغير بطريقة غير مقصودة.",
+            "إذا لم تحصل على النتيجة المطلوبة، غيّر إعدادًا واحدًا في كل مرة وجرّب مجددًا انطلاقًا من النسخة الأصلية.",
+            "قارن الجودة والحجم والتوافق مع الجهاز أو الموقع الذي ستستخدم فيه الملف.",
+            "احتفظ بالنسخة الأصلية حتى تتأكد من نجاح النتيجة وقبولها في المكان المقصود.",
+            "مثال عملي: جرّب الأداة على نسخة صغيرة أولًا، ثم افحص الناتج قبل معالجة ملفات أخرى.",
+            "لا تفترض أن نجاح المعالجة يعني أن الملف مناسب لكل استخدام؛ راجع متطلبات الجهة المستقبلة.",
+            "تجنب حذف الأصل أو مشاركة ملفات تحتوي على معلومات خاصة قبل التأكد من سلامة النتيجة وملاءمة طريقة المشاركة."
+          ][index];
+          return [
+            "Conserva siempre una copia del archivo original y revisa el resultado antes de utilizarlo.",
+            "Comprueba el formato, el tamaño y las dimensiones requeridas por el sitio o servicio de destino.",
+            "Sigue los pasos de la herramienta y espera a que el procesamiento termine antes de descargar.",
+            "Abre el archivo resultante y confirma que el contenido está completo y se ve correctamente.",
+            "Si el resultado no es adecuado, cambia un ajuste cada vez y vuelve a empezar desde el original.",
+            "Compara la calidad, el tamaño y la compatibilidad con el dispositivo o servicio donde usarás el archivo.",
+            "Guarda el original hasta confirmar que el resultado funciona y ha sido aceptado.",
+            "Ejemplo: prueba primero con una copia pequeña y revisa el resultado antes de procesar más archivos.",
+            "No supongas que un procesamiento correcto garantiza que el archivo cumpla todos los requisitos de destino.",
+            "Evita borrar el original o compartir archivos privados antes de comprobar el resultado y el método de envío."
+          ][index];
+        });
         const stepTitle = locale === "ar" ? "خطوات العمل" : "Pasos de trabajo";
         const introTitle = locale === "ar" ? "متى تحتاج إلى هذه الطريقة؟" : "¿Cuándo necesitas este método?";
         const detailTitle = locale === "ar" ? "إرشادات للحصول على نتيجة أفضل" : "Consejos para obtener un mejor resultado";
