@@ -1368,7 +1368,7 @@
     kw: "image compressor, resize image, convert image, jpg to webp, png to jpg, compress photo",
     desc: "Compress, resize and convert images to JPG, PNG, WebP or AVIF entirely on your device.",
     intro: "Your image is processed locally with the browser canvas and is never uploaded. Lower the quality to shrink JPG, WebP and AVIF files, set a maximum width or height to resize, or ask for a target file size and let the tool find the best quality that fits.",
-    related: ["image-crop-rotate", "image-filters", "image-watermark"],
+    related: ["compress-image-to-50kb", "image-crop-rotate", "image-filters", "image-watermark"],
     render: function (el) {
       var out = OUT();
       var preview = E("div", { class: "preview-wrap" });
