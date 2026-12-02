@@ -29,6 +29,11 @@ jobs:
         with:
           node-version: 22
 
+      - name: Install and vendor local PDF.js
+        run: |
+          npm install --no-save --package-lock=false pdfjs-dist@6.5.438
+          node scripts/vendor-pdfjs.js
+
       - name: Build the static site
         run: npm run build
         env:
