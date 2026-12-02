@@ -7,8 +7,9 @@ They are loaded only when a PDF or QR tool is used.
 | --- | --- | --- | --- |
 | `pdf-lib.min.js` | [pdf-lib](https://github.com/Hopding/pdf-lib) | 1.17.1 | MIT — see `pdf-lib.LICENSE.md` |
 | `qrcode.js` | [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) | 1.4.4 | MIT — see `qrcode.LICENSE.txt` |
+| `pdf.mjs` + `pdf.worker.mjs` | [PDF.js](https://github.com/mozilla/pdf.js) | 6.5.438 | Apache-2.0 — see `pdfjs.LICENSE` |
 
-`pdf-lib.min.js` exposes `window.PDFLib`; `qrcode.js` exposes `window.qrcode`.
+`pdf-lib.min.js` exposes `window.PDFLib`; `qrcode.js` exposes `window.qrcode`. PDF.js is loaded as an ES module by the target-size PDF compressor.
 
 Both libraries are MIT licensed. Their licence texts are kept next to the files
 so the notices travel with the deployed site.
