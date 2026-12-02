@@ -523,6 +523,25 @@
     return pdfPromise;
   }
 
+  var pdfJsPromise = null;
+  function PDFJS() {
+    if (window.pdfjsLib && window.pdfjsLib.getDocument) return Promise.resolve(window.pdfjsLib);
+    if (!pdfJsPromise) {
+      pdfJsPromise = import(asset("vendor/pdf.mjs?v=6.5.438")).then(function (module) {
+        if (!module || typeof module.getDocument !== "function") {
+          throw new Error("PDF.js failed to initialize.");
+        }
+        module.GlobalWorkerOptions.workerSrc = new URL(asset("vendor/pdf.worker.mjs?v=6.5.438"), document.baseURI).href;
+        window.pdfjsLib = module;
+        return module;
+      }).catch(function (err) {
+        pdfJsPromise = null;
+        throw err;
+      });
+    }
+    return pdfJsPromise;
+  }
+
   var qrPromise = null;
   function QRL() {
     if (window.qrcode) return Promise.resolve(window.qrcode);
@@ -878,6 +897,7 @@
   QT.asset = asset;
   QT.rootPath = rootPath;
   QT.PDFL = PDFL;
+  QT.PDFJS = PDFJS;
   QT.QRL = QRL;
   QT.IMG = IMG;
   QT.canvasToBlob = canvasToBlob;
