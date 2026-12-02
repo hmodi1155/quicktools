@@ -486,7 +486,7 @@ function build(options) {
     "<span>" + DEVICE_SVG + "<b>11</b> categories</span>" +
     "</div></div></section>" +
     '<section class="w section popular-home" aria-labelledby="popular-home-title"><div class="section-head"><div><h2 id="popular-home-title">Popular tools</h2><p>Quick links to useful free online tools.</p></div></div><nav class="grid popular-tool-grid" aria-label="Popular tools">' + popularHomeLinks + '</nav></section>' +
-    '<section class="w section articles-promo" aria-labelledby="articles-promo-title"><a class="articles-promo-card" href="articles/" aria-label="Read articles"><span class="articles-promo-icon" aria-hidden="true">✦</span><span class="articles-promo-copy"><strong id="articles-promo-title">Articles &amp; guides</strong><span>Practical tips, step-by-step guides, and answers to everyday digital tasks.</span></span><span class="articles-promo-arrow" aria-hidden="true">↗</span></a></section>' +
+    '<section class="w section articles-promo" aria-labelledby="articles-promo-title"><a class="articles-promo-card" href="articles/" aria-label="Read articles"><span class="articles-promo-icon" aria-hidden="true">✦</span><span class="articles-promo-copy"><strong id="articles-promo-title">Articles and guides</strong><span>Practical tips, step-by-step guides, and answers to everyday digital tasks.</span></span><span class="articles-promo-arrow" aria-hidden="true">↗</span></a></section>' +
     '<section class="w section" id="directory">' +
     '<div class="section-head"><div><h2>Browse every tool</h2><p>Filter by category or search by name, task or keyword.</p></div></div>' +
     '<div class="chips">' + chips + "</div>" +
