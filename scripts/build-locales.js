@@ -1169,8 +1169,8 @@ function localize(html, locale, rel) {
     const footerContact = locale === "ar" ? "اتصل بنا" : locale === "es" ? "Contacto" : "Contact";
     const footerTagline = locale === "ar" ? "أدوات مجانية وسهلة تعمل مباشرة في متصفحك." : locale === "es" ? "Herramientas gratuitas y sencillas que funcionan en tu navegador." : "Free, simple tools that work right in your browser.";
     const footer = '<footer class="site article-site-footer"><div class="w"><p>Quicktoolls · ' + footerTagline + '</p><nav class="article-footer-links" aria-label="' + (locale === "ar" ? "روابط التذييل" : locale === "es" ? "Enlaces del pie" : "Footer links") + '"><a href="' + esc(urlFor(locale, "pages/about/index.html")) + '">' + footerAbout + '</a><a href="' + esc(urlFor(locale, "pages/privacy/index.html")) + '">' + footerPrivacy + '</a><a href="' + esc(urlFor(locale, "pages/contact/index.html")) + '">' + footerContact + '</a><a href="' + esc(hubHref) + '">' + articles + '</a></nav></div></footer>';
-    out = out.replace(/<footer class="site">[\\s\\S]*?<\\/footer>/, footer);
-    if (!/<footer class="site">/.test(out)) out = out.replace(/<\\/body>/, footer + '</body>');
+    out = out.replace(/<footer class="site">[\s\S]*?<\/footer>/, footer);
+    if (!/<footer class="site">/.test(out)) out = out.replace(/<\/body>/, footer + '</body>');
 
     if (articleRoute) {
       const slug = articleRoute[1];
