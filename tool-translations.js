@@ -813,8 +813,7 @@
       "sql-formatter": ["Formateador SQL","Organiza consultas SQL y separa sus cláusulas para facilitar la lectura."],
       "xml-formatter": ["Formateador XML","Comprueba la sintaxis XML y organiza el marcado para facilitar su lectura."],
       "html-minifier": ["Minificador HTML","Reduce el tamaño del código HTML eliminando comentarios y espacios innecesarios."],
-      "css-minifier": ["Minificador CSS","Reduce el tamaño del CSS eliminando comentarios y espacios innecesarios."]
-
+      "css-minifier": ["Minificador CSS","Reduce el tamaño del CSS eliminando comentarios y espacios innecesarios."],
       "pdf-organize-pages": ["Organizar páginas PDF","Reordena, gira, duplica o elimina páginas PDF. Previsualiza los cambios y guarda una copia organizada en tu navegador."],
     },
     ar: {
@@ -830,8 +829,7 @@
       "sql-formatter": ["منسق SQL","رتّب استعلامات SQL واجعل أوامرها أكثر وضوحًا باستخدام فواصل أسطر."],
       "xml-formatter": ["منسق XML","تحقق من سلامة XML ونسّقه إلى بنية أسهل للقراءة."],
       "html-minifier": ["ضغط HTML","قلّل حجم كود HTML بإزالة التعليقات والمسافات غير الضرورية."],
-      "css-minifier": ["ضغط CSS","قلّل حجم CSS بإزالة التعليقات والمسافات غير الضرورية."]
-
+      "css-minifier": ["ضغط CSS","قلّل حجم CSS بإزالة التعليقات والمسافات غير الضرورية."],
       "pdf-organize-pages": ["تنظيم صفحات PDF","رتّب صفحات ملفات PDF ودوّرها وانسخها أو احذفها. عاين التغييرات واحفظ نسخة جديدة في متصفحك."],
     }
   };
