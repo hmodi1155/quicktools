@@ -1255,7 +1255,11 @@
     "Download JPG": "تنزيل JPG",
     "JPG, PNG, WebP, GIF or BMP · processed on this device.": "JPG أو PNG أو WebP أو GIF أو BMP · تتم المعالجة على جهازك.",
     "The tool reduces JPG quality first, then resizes the image while keeping its proportions. Transparent areas become white in the JPG output.": "تقلل الأداة جودة JPG أولًا، ثم تغيّر أبعاد الصورة مع الحفاظ على تناسبها. تتحول المناطق الشفافة إلى اللون الأبيض في ملف JPG.",
-    "Compress image to 50 KB": "ضغط الصورة إلى 50 كيلوبايت"
+    "Compress image to 50 KB": "ضغط الصورة إلى 50 كيلوبايت",
+    "This PDF already meets the target size. The original file is kept unchanged.": "ملف PDF يحقق الحجم المستهدف بالفعل. تم الاحتفاظ بالملف الأصلي دون تغيير.",
+    "Download original PDF": "تنزيل ملف PDF الأصلي",
+    "This image is already 50 KB or smaller. The original file is kept unchanged.": "الصورة حجمها 50 كيلوبايت أو أقل بالفعل. تم الاحتفاظ بالملف الأصلي دون تغيير.",
+    "Download original image": "تنزيل الصورة الأصلية"
   });
   DATA.es.ui = Object.assign({}, DATA.es.ui || {}, {
     "Created a PDF with": "Se ha creado un PDF con",
@@ -1312,7 +1316,11 @@
     "Download JPG": "Descargar JPG",
     "JPG, PNG, WebP, GIF or BMP · processed on this device.": "JPG, PNG, WebP, GIF o BMP · procesado en este dispositivo.",
     "The tool reduces JPG quality first, then resizes the image while keeping its proportions. Transparent areas become white in the JPG output.": "La herramienta reduce primero la calidad JPG y después el tamaño, manteniendo las proporciones. Las áreas transparentes se vuelven blancas.",
-    "Compress image to 50 KB": "Comprimir imagen a 50 KB"
+    "Compress image to 50 KB": "Comprimir imagen a 50 KB",
+    "This PDF already meets the target size. The original file is kept unchanged.": "Este PDF ya cumple el tamaño objetivo. El archivo original se conserva sin cambios.",
+    "Download original PDF": "Descargar PDF original",
+    "This image is already 50 KB or smaller. The original file is kept unchanged.": "Esta imagen ya pesa 50 KB o menos. El archivo original se conserva sin cambios.",
+    "Download original image": "Descargar imagen original"
   });
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
   root.QT_TOOL_TRANSLATIONS = DATA;
