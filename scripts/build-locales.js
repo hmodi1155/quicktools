@@ -462,6 +462,22 @@ function phraseMap(locale) {
 }
 
 function seoMetaTitle(name, locale, toolId) {
+  if (toolId === "pdf-organize-pages") {
+    if (locale === "ar") return "تنظيم صفحات PDF أونلاين مجانًا مع المعاينة | Quicktoolls";
+    if (locale === "es") return "Organizar páginas PDF online gratis y privado | Quicktoolls";
+  }
+  if (toolId === "sign-pdf") {
+    if (locale === "ar") return "التوقيع على PDF أونلاين مجانًا وإضافة توقيع | Quicktoolls";
+    if (locale === "es") return "Firmar PDF online gratis con firma manuscrita | Quicktoolls";
+  }
+  if (toolId === "heic-to-jpg") {
+    if (locale === "ar") return "تحويل HEIC إلى JPG أونلاين مجانًا للآيفون | Quicktoolls";
+    if (locale === "es") return "Convertir HEIC a JPG online gratis y privado | Quicktoolls";
+  }
+  if (toolId === "ocr-pdf") {
+    if (locale === "ar") return "استخراج النص من PDF المصور OCR أونلاين مجانًا | Quicktoolls";
+    if (locale === "es") return "OCR PDF online gratis: extraer texto del PDF | Quicktoolls";
+  }
   if (toolId === "pdf-to-jpg") {
     if (locale === "ar") return "تحويل PDF إلى JPG أونلاين مجانًا أداة خاصة | Quicktoolls";
     if (locale === "es") return "Convertir PDF a JPG online gratis y privado | Quicktoolls";
@@ -490,6 +506,22 @@ function seoMetaTitle(name, locale, toolId) {
   return title.slice(0, 60);
 }
 function seoMetaDescription(description, locale, toolId) {
+  if (toolId === "pdf-organize-pages") {
+    if (locale === "ar") return "رتّب صفحات PDF أو دوّرها أو كررها أو احذفها، ثم نزّل نسخة جديدة. معاينة مباشرة ومعالجة مجانية داخل المتصفح دون رفع الملف.";
+    if (locale === "es") return "Reordena, gira, duplica o elimina páginas PDF y guarda una nueva copia en tu navegador. Gratis, privado y sin subir documentos.";
+  }
+  if (toolId === "sign-pdf") {
+    if (locale === "ar") return "ارسم توقيعك وأضفه إلى صفحة في ملف PDF. نزّل نسخة موقعة مجانًا، مع معالجة المستند داخل المتصفح دون رفعه.";
+    if (locale === "es") return "Dibuja una firma y añádela a una página del PDF. Descarga una copia firmada gratis; el documento se procesa en tu navegador.";
+  }
+  if (toolId === "heic-to-jpg") {
+    if (locale === "ar") return "حوّل صور HEIC وHEIF من الآيفون إلى JPG. اختر جودة الصورة ونزّلها مجانًا، مع معالجة محلية دون رفع الصور.";
+    if (locale === "es") return "Convierte fotos HEIC y HEIF del iPhone a JPG. Ajusta la calidad y descarga tus imágenes gratis, sin subir los archivos.";
+  }
+  if (toolId === "ocr-pdf") {
+    if (locale === "ar") return "استخرج النص من ملفات PDF المصورة باستخدام OCR. تعرّف على العربية والإنجليزية والإسبانية ونزّل النص دون رفع الملف.";
+    if (locale === "es") return "Extrae texto de PDF escaneados con OCR en inglés, árabe o español. Descarga texto editable gratis, sin subir documentos.";
+  }
   if (toolId === "pdf-to-jpg") {
     if (locale === "ar") return "حوّل صفحات PDF إلى صور JPG مجانًا. عاين الصفحات ونزّل الصور في ملف ZIP واحد. تتم المعالجة داخل متصفحك دون رفع الملفات أو إنشاء حساب، مباشرة على جهازك.";
     if (locale === "es") return "Convierte páginas PDF en imágenes JPG y descárgalas en un ZIP. Gratis y privado, sin subir archivos ni crear una cuenta. Todo se procesa en tu navegador.";
