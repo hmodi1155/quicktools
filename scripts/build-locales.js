@@ -462,6 +462,10 @@ function phraseMap(locale) {
 }
 
 function seoMetaTitle(name, locale, toolId) {
+  if (toolId === "pdf-to-jpg") {
+    if (locale === "ar") return "تحويل PDF إلى JPG أونلاين مجانًا | Quicktoolls";
+    if (locale === "es") return "Convertir PDF a JPG online gratis | Quicktoolls";
+  }
   if (toolId === "compress-pdf-to-100kb") {
     if (locale === "ar") return "ضغط PDF إلى 100KB أداة مجانية وخاصة أونلاين | Quicktoolls";
     if (locale === "es") return "Comprimir PDF a 100KB online gratis y privado | Quicktoolls";
@@ -486,6 +490,10 @@ function seoMetaTitle(name, locale, toolId) {
   return title.slice(0, 60);
 }
 function seoMetaDescription(description, locale, toolId) {
+  if (toolId === "pdf-to-jpg") {
+    if (locale === "ar") return "حوّل صفحات PDF إلى صور JPG مجانًا. عاين الصفحات ونزّل الصور في ملف ZIP واحد. تتم المعالجة داخل متصفحك دون رفع الملفات أو إنشاء حساب.";
+    if (locale === "es") return "Convierte páginas PDF en imágenes JPG y descárgalas en un ZIP. Gratis, privado y sin subir archivos: todo se procesa en tu navegador.";
+  }
   if (toolId === "compress-pdf-to-100kb") {
     if (locale === "ar") return "اضغط PDF إلى 100 كيلوبايت لتلبية حدود الرفع. تتم المعالجة داخل المتصفح دون رفع الملف. قد يتحول النص إلى صور ولا يبقى قابلًا للبحث أو النسخ. مجانًا.";
     if (locale === "es") return "Comprime PDF a 100 KB para límites de carga. Se procesa en tu navegador sin subir archivos. El texto se convierte en imagen y deja de ser seleccionable.";
