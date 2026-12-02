@@ -57,7 +57,30 @@
     }catch(e){pdfError(out,e,"The PDF could not be split.");}}
     el.appendChild(F(QT.t("PDF file"),input));el.appendChild(F(QT.t("Target size per part (MB)"),limit));el.appendChild(E("p",{class:"hint"},QT.t("The tool estimates each part size; fonts and shared resources can make the final files differ from the target.")));el.appendChild(button("Split PDF by size",run));el.appendChild(out);
   }
-  function imageCanvas(file,maxW,maxH,quality,type){return new Promise(function(resolve,reject){var img=new Image(),url=URL.createObjectURL(file);img.onload=function(){var scale=Math.min(1,maxW/img.width,maxH/img.height),c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));var x=c.getContext("2d");x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(function(b){b?resolve({blob:b,width:c.width,height:c.height}):reject(new Error("Image export failed."));},type,quality);};img.onerror=function(){URL.revokeObjectURL(url);reject(new Error("The image could not be opened."));};img.src=url;});}
+  function imageCanvas(file, maxW, maxH, quality, type) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      var url = URL.createObjectURL(file);
+      img.onload = function () {
+        var scale = Math.min(1, maxW / img.width, maxH / img.height);
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        var context = canvas.getContext("2d");
+        context.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        canvas.toBlob(function (blob) {
+          if (blob) resolve({ blob: blob, width: canvas.width, height: canvas.height });
+          else reject(new Error("Image export failed."));
+        }, type, quality);
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error("The image could not be opened."));
+      };
+      img.src = url;
+    });
+  }
   function renderImageResize(el){var input=fileInput("image/*"),w=E("input",{type:"number",class:"input",value:"1200",min:"1"}),h=E("input",{type:"number",class:"input",value:"1200",min:"1"}),out=OUT();
     async function run(){var f=input.files&&input.files[0];if(!f){M(out,QT.t("Choose an image first."),"er");return;}try{var r=await imageCanvas(f,Number(w.value),Number(h.value),.92,"image/png");dl(r.blob,f.name.replace(/\.[^.]+$/,"")+"-"+r.width+"x"+r.height+".png");M(out,QT.t("Image resized and saved.")+" "+r.width+" × "+r.height,"ok");}catch(e){pdfError(out,e,"The image could not be processed.");}}
     el.appendChild(F(QT.t("Image file"),input));el.appendChild(F(QT.t("Maximum width (pixels)"),w));el.appendChild(F(QT.t("Maximum height (pixels)"),h));el.appendChild(E("p",{class:"hint"},QT.t("Keeps the original aspect ratio and never enlarges the image.")));el.appendChild(button("Resize image",run));el.appendChild(out);}
