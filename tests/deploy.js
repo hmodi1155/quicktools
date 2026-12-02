@@ -18,6 +18,16 @@ const { spawnSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
 const NODE = process.execPath;
+const load = require("../scripts/load.js");
+const deploymentRegistry = load(ROOT);
+const publicTools = deploymentRegistry.tools.filter((tool) => tool.status !== "draft" && tool.status !== "hidden");
+const usedCategories = Object.keys(deploymentRegistry.catInfo).filter((key) =>
+  publicTools.some((tool) => tool.cat === key)
+);
+const staticPages = deploymentRegistry.pagesEn && Object.keys(deploymentRegistry.pagesEn).length
+  ? deploymentRegistry.pagesEn
+  : deploymentRegistry.pages;
+const EXPECTED_SITEMAP_COUNT = 1 + publicTools.length + usedCategories.length + 2 + Object.keys(staticPages).length;
 
 function copyProject(dest) {
   fs.cpSync(ROOT, dest, {
@@ -124,7 +134,9 @@ for (const scenario of scenarios) {
     build(dest, environment(scenario.env));
     const problems = [];
     if (canonical(dest) !== scenario.canonical) problems.push("canonical is " + canonical(dest));
-    if (sitemapCount(dest) !== 83) problems.push("sitemap has " + sitemapCount(dest) + " URLs");
+    if (sitemapCount(dest) !== EXPECTED_SITEMAP_COUNT) {
+      problems.push("sitemap has " + sitemapCount(dest) + " URLs; expected " + EXPECTED_SITEMAP_COUNT);
+    }
     if (homeLink(dest) !== scenario.home) problems.push("404 home link is " + homeLink(dest));
     const robots = read(dest, "robots.txt");
     if (robots.indexOf("Sitemap: " + scenario.canonical.replace(/tools\/word-counter\/$/, "sitemap.xml")) === -1) {
@@ -148,5 +160,5 @@ if (failures) {
   console.log("\nFAIL — " + failures + " deployment scenario(s) failed");
   process.exitCode = 1;
 } else {
-  console.log("\nPASS — " + scenarios.length + " deployment scenarios, sitemap 83 URLs, 404 link absolute");
+  console.log("\nPASS — " + scenarios.length + " deployment scenarios, sitemap " + EXPECTED_SITEMAP_COUNT + " URLs, 404 link absolute");
 }
