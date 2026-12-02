@@ -33,10 +33,18 @@
 
     async function compress() {
       if (!image) { M(out, QT.t("Choose an image first."), "er"); return; }
+      var targetBytes = 50 * 1024;
+      var originalFile = loader.input.files && loader.input.files[0];
+      if (originalFile && originalFile.size <= targetBytes) {
+        M(out, QT.t("This image is already 50 KB or smaller. The original file is kept unchanged.") + " " + bytes(originalFile.size), "ok");
+        download.textContent = "";
+        preview.textContent = "";
+        download.appendChild(E("button", { type: "button", class: "btn primary", onclick: function () { dl(originalFile, originalFile.name); } }, QT.t("Download original image")));
+        return;
+      }
       M(out, QT.t("Finding the best image quality under 50 KB…"));
       download.textContent = "";
       preview.textContent = "";
-      var targetBytes = 50 * 1024;
       var best = null;
       var scale = Math.min(1, 2400 / Math.max(image.naturalWidth, image.naturalHeight));
       var canvas = document.createElement("canvas");
