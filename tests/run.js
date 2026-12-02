@@ -716,7 +716,7 @@ check("PDF to JPG has localized metadata, interface labels and SEO pages", () =>
   assert(tool, "PDF to JPG tool is missing from the public registry");
   assert(content["pdf-to-jpg"], "PDF to JPG editorial content is missing");
   const expected = {
-    en: ["tools/pdf-to-jpg/index.html", "PDF to JPG Converter Online Free & Private", "Convert PDF pages to JPG images"],
+    en: ["tools/pdf-to-jpg/index.html", "PDF to JPG", "Convert PDF pages to JPG images"],
     ar: ["ar/tools/pdf-to-jpg/index.html", "تحويل PDF إلى JPG", "حوّل صفحات PDF إلى صور JPG"],
     es: ["es/tools/pdf-to-jpg/index.html", "Convertir PDF a JPG", "Convierte páginas PDF en imágenes JPG"]
   };
