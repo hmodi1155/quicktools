@@ -76,7 +76,7 @@
             context.fillStyle = "#ffffff";
             context.fillRect(0, 0, canvas.width, canvas.height);
             if (grayscale.checked) context.filter = "grayscale(100%)";
-            var renderTask = page.render({ canvas: canvas, canvasContext: context, viewport: viewport, background: "#ffffff" });
+            var renderTask = page.render({ canvas: canvas, viewport: viewport, background: "#ffffff" });
             await renderTask.promise;
             context.filter = "none";
             var imageBlob = await QT.canvasToBlob(canvas, "image/jpeg", quality);
