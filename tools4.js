@@ -424,7 +424,7 @@
           var page = await pdf.getPage(pageNumber);
           var base = page.getViewport({ scale: 1 });
           var scale = Math.min(2.2, 2400 / Math.max(base.width, base.height), Math.sqrt(5000000 / Math.max(1, base.width * base.height)));
-          var viewport = page.getViewport({ scale: Math.max(1, scale) });
+          var viewport = page.getViewport({ scale: Math.max(0.5, scale) });
           var canvas = document.createElement("canvas");
           canvas.width = Math.max(1, Math.ceil(viewport.width));
           canvas.height = Math.max(1, Math.ceil(viewport.height));
