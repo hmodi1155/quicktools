@@ -1333,3 +1333,18 @@ html { scroll-padding-top: calc(var(--header, 64px) + 14px); }
 [data-theme="dark"] .card-art .ic { border-color:rgba(255,255,255,.22); background:linear-gradient(145deg, color-mix(in srgb, var(--surface) 92%, white), color-mix(in srgb, var(--surface) 72%, var(--art-b))); }
 [data-theme="dark"] .art-label { border-color:rgba(255,255,255,.15); background:rgba(15,23,42,.72); color:color-mix(in srgb, var(--art-b) 75%, white); }
 @media (max-width:600px) { .card-art { min-height:104px; border-radius:14px; } .card-art .ic { width:64px; height:64px; border-radius:19px; } .art-orbit-one { width:92px; height:92px; } }
+
+/* 3D tool artwork: layered glass, depth, highlights and floating accents */
+.card-art{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 24% 16%,rgba(255,255,255,.95),transparent 40%),linear-gradient(145deg,color-mix(in srgb,var(--art-a) 17%,#fff),color-mix(in srgb,var(--art-b) 23%,#e9edff));box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -10px 24px rgba(30,41,59,.06),0 10px 22px -18px var(--art-a)}
+.card-art:before{content:"";position:absolute;inset:8px;border-radius:inherit;border:1px solid rgba(255,255,255,.58);pointer-events:none;z-index:1}
+.card-art .ic{position:relative;display:grid;place-items:center;border:1px solid rgba(255,255,255,.92);background:linear-gradient(145deg,#fff 0%,color-mix(in srgb,var(--art-b) 30%,#fff) 54%,color-mix(in srgb,var(--art-a) 20%,#dce5ff) 100%);box-shadow:0 9px 0 color-mix(in srgb,var(--art-a) 28%,#aab4ca),0 15px 24px -10px color-mix(in srgb,var(--art-a) 75%,#172554),inset 0 2px 0 #fff,inset 0 -3px 5px rgba(30,41,59,.13);transform:perspective(180px) rotateX(9deg) rotateY(-10deg) rotate(-4deg);transition:transform .24s ease,box-shadow .24s ease}
+.card-art .ic svg{filter:drop-shadow(0 2px 0 rgba(255,255,255,.9)) drop-shadow(0 4px 3px color-mix(in srgb,var(--art-a) 25%,transparent))}
+.card-art .ic svg text{font-weight:900;paint-order:stroke fill;stroke:rgba(255,255,255,.6);stroke-width:.5px}
+.card:hover .card-art .ic{transform:perspective(180px) translateY(-5px) rotateX(0) rotateY(0) rotate(0) scale(1.06);box-shadow:0 12px 0 color-mix(in srgb,var(--art-a) 28%,#aab4ca),0 22px 30px -10px color-mix(in srgb,var(--art-a) 75%,#172554),inset 0 2px 0 #fff}
+.art-orbit-one{border-style:dashed;opacity:.65;transform:translate(-50px,22px) rotate(-24deg)}
+.art-orbit-two{box-shadow:inset 0 2px 5px rgba(255,255,255,.6),0 8px 15px -12px var(--art-a)}
+.art-spark{text-shadow:0 2px 0 rgba(255,255,255,.75),0 4px 8px color-mix(in srgb,var(--art-a) 35%,transparent)}
+.art-label{box-shadow:0 3px 0 color-mix(in srgb,var(--art-a) 18%,#cbd5e1),0 6px 12px -8px var(--art-a)}
+[data-theme="dark"] .card-art{background:radial-gradient(ellipse at 24% 16%,rgba(255,255,255,.16),transparent 40%),linear-gradient(145deg,color-mix(in srgb,var(--art-a) 28%,#111827),color-mix(in srgb,var(--art-b) 19%,#0b1220));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -10px 24px rgba(0,0,0,.18),0 10px 22px -18px var(--art-a)}
+[data-theme="dark"] .card-art .ic{background:linear-gradient(145deg,color-mix(in srgb,var(--art-a) 30%,#293449),color-mix(in srgb,var(--art-b) 24%,#111827));box-shadow:0 9px 0 color-mix(in srgb,var(--art-a) 36%,#080d18),0 15px 24px -10px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.2),inset 0 -3px 5px rgba(0,0,0,.25)}
+@media(prefers-reduced-motion:reduce){.card-art .ic,.card:hover .card-art .ic{transition:none}}
