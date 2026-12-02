@@ -1348,3 +1348,9 @@ html { scroll-padding-top: calc(var(--header, 64px) + 14px); }
 [data-theme="dark"] .card-art{background:radial-gradient(ellipse at 24% 16%,rgba(255,255,255,.16),transparent 40%),linear-gradient(145deg,color-mix(in srgb,var(--art-a) 28%,#111827),color-mix(in srgb,var(--art-b) 19%,#0b1220));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -10px 24px rgba(0,0,0,.18),0 10px 22px -18px var(--art-a)}
 [data-theme="dark"] .card-art .ic{background:linear-gradient(145deg,color-mix(in srgb,var(--art-a) 30%,#293449),color-mix(in srgb,var(--art-b) 24%,#111827));box-shadow:0 9px 0 color-mix(in srgb,var(--art-a) 36%,#080d18),0 15px 24px -10px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.2),inset 0 -3px 5px rgba(0,0,0,.25)}
 @media(prefers-reduced-motion:reduce){.card-art .ic,.card:hover .card-art .ic{transition:none}}
+
+/* Responsive square ad placement below each tool interface */
+.ad-slot-tool{width:min(100%,336px);aspect-ratio:1/1;min-height:250px;margin:24px auto 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1px dashed var(--border);border-radius:16px;background:var(--surface-soft,rgba(127,127,127,.035));color:var(--muted);box-sizing:border-box;overflow:hidden}
+.ad-slot-label{font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;line-height:1.2}
+.ad-slot-inner{width:300px;height:250px;max-width:100%;flex:0 0 auto}
+@media(max-width:480px){.ad-slot-tool{width:min(100%,300px);min-height:250px;margin:20px auto 24px;border-radius:12px}}
