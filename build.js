@@ -361,7 +361,7 @@ function build(options) {
     ];
     const match = rules.find(function (entry) { return entry[0].test(id); });
     const paths = match ? match[1] : '<path d="M8 12h32M8 20h24M8 28h28M8 36h16"/><circle cx="35" cy="34" r="6"/>';
-    return '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g fill="none" stroke="var(--art-a)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + paths + '</g></svg>';
+    return '<svg viewBox="0 0 48 48" role="img" aria-label="' + esc(tool.name) + '" focusable="false"><title>' + esc(tool.name) + '</title><g fill="none" stroke="var(--art-a)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + paths + '</g></svg>';
   }
 
   function card(tool, root) {
