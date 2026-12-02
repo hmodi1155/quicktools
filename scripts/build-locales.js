@@ -1209,6 +1209,7 @@ function localize(html, locale, rel) {
       const toolIcon = (sourceRegistry.tools.find(item => item.id === toolId) || {}).icon || "✦";
       const articleVisual = '<div class="article-detail-art" aria-hidden="true"><span>' + esc(toolIcon) + '</span></div>';
       const mainStart = '<main class="article-detail" dir="' + (locale === "ar" ? "rtl" : "ltr") + '"><p><a href="' + esc(hubHref) + '">' + crumb + '</a></p><p class="article-label">Quicktoolls · ' + label + '</p>' + articleVisual;
+      const articleText = value => locale === "ar" ? esc(value).replace(/([A-Za-z][A-Za-z0-9_./:+%-]*(?:\\s+[A-Za-z][A-Za-z0-9_./:+%-]*)*)/g, '<bdi dir="ltr">$1</bdi>') : esc(value);
       let articleBody = "";
       if (localized) {
         const title = localized[0], description = localized[1];
@@ -1267,7 +1268,7 @@ function localize(html, locale, rel) {
         const detailTitle = locale === "ar" ? "إرشادات للحصول على نتيجة أفضل" : "Consejos para obtener un mejor resultado";
         const exampleTitle = locale === "ar" ? "مثال عملي ومراجعة أخيرة" : "Ejemplo práctico y revisión final";
         const warningTitle = locale === "ar" ? "أخطاء يجب تجنبها" : "Errores que debes evitar";
-        articleBody = '<h1>' + esc(title) + '</h1><p class="article-intro">' + esc(description) + '</p><h2>' + introTitle + '</h2><p>' + esc(paragraphs[0]) + '</p><h2>' + stepTitle + '</h2><ol>' + paragraphs.slice(1,5).map(p => '<li>' + esc(p) + '</li>').join("") + '</ol><h2>' + detailTitle + '</h2>' + paragraphs.slice(5,8).map(p => '<p>' + esc(p) + '</p>').join("") + '<h2>' + exampleTitle + '</h2><p>' + esc(paragraphs[8]) + '</p><h2>' + warningTitle + '</h2><p>' + esc(paragraphs[9]) + '</p>';
+        articleBody = '<h1>' + esc(title) + '</h1><p class="article-intro">' + esc(description) + '</p><h2>' + introTitle + '</h2><p>' + esc(paragraphs[0]) + '</p><h2>' + stepTitle + '</h2><ol>' + paragraphs.slice(1,5).map(p => '<li>' + articleText(p) + '</li>').join("") + '</ol><h2>' + detailTitle + '</h2>' + paragraphs.slice(5,8).map(p => '<p>' + articleText(p) + '</p>').join("") + '<h2>' + exampleTitle + '</h2><p>' + esc(paragraphs[8]) + '</p><h2>' + warningTitle + '</h2><p>' + esc(paragraphs[9]) + '</p>';
       } else {
         const originalMain = (sourceHtml.get(rel).match(/<main class="article-detail">([\s\S]*?)<\/main>/) || [,""])[1];
         articleBody = originalMain
