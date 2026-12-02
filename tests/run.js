@@ -710,9 +710,36 @@ check("Arabic and Spanish category pages have unique localized editorial content
   return "22 localized category pages with distinct metadata";
 });
 
+
+check("PDF to JPG has localized metadata, interface labels and SEO pages", () => {
+  const tool = tools.find((item) => item.id === "pdf-to-jpg");
+  assert(tool, "PDF to JPG tool is missing from the public registry");
+  assert(content["pdf-to-jpg"], "PDF to JPG editorial content is missing");
+  const expected = {
+    en: ["tools/pdf-to-jpg/index.html", "PDF to JPG Converter Online Free & Private", "Convert PDF pages to JPG images"],
+    ar: ["ar/tools/pdf-to-jpg/index.html", "تحويل PDF إلى JPG", "حوّل صفحات PDF إلى صور JPG"],
+    es: ["es/tools/pdf-to-jpg/index.html", "Convertir PDF a JPG", "Convierte páginas PDF en imágenes JPG"]
+  };
+  const problems = [];
+  Object.keys(expected).forEach((locale) => {
+    const page = read(expected[locale][0]);
+    const title = /<title>([\s\S]*?)<\/title>/.exec(page);
+    const description = /<meta name="description" content="([^"]*)">/.exec(page);
+    if (!title || !title[1].includes(expected[locale][1])) problems.push(locale + ": localized SEO title missing");
+    if (!description || !description[1].includes(expected[locale][2])) problems.push(locale + ": localized SEO description missing");
+    if (!page.includes('data-seo-intro')) problems.push(locale + ": editorial SEO introduction missing");
+  });
+  assert(translations.ar.tools["pdf-to-jpg"], "Arabic tool metadata is missing");
+  assert(translations.es.tools["pdf-to-jpg"], "Spanish tool metadata is missing");
+  assert(translations.ar.ui["Convert PDF to JPG"] === "تحويل PDF إلى JPG", "Arabic conversion button is not translated");
+  assert(translations.es.ui["Convert PDF to JPG"] === "Convertir PDF a JPG", "Spanish conversion button is not translated");
+  assert(problems.length === 0, problems.join("; "));
+  return "English, Arabic and Spanish metadata, interface labels and SEO pages";
+});
+
 check("Arabic and Spanish PDF pages translate privacy, FAQs, footer and update dates", () => {
   const problems = [];
-  const samples = ["pdf-merge", "pdf-extract-pages", "pdf-rotate"];
+  const samples = ["pdf-merge", "pdf-extract-pages", "pdf-rotate", "pdf-to-jpg"];
   for (const id of samples) {
     const ar = read("ar/tools/" + id + "/index.html");
     const es = read("es/tools/" + id + "/index.html");
@@ -725,7 +752,7 @@ check("Arabic and Spanish PDF pages translate privacy, FAQs, footer and update d
   const arExtract = read("ar/tools/pdf-extract-pages/index.html");
   if (arExtract.includes("¿Se envían mis datos a un servidor?")) problems.push("Arabic PDF FAQ contains Spanish text");
   assert(problems.length === 0, problems.join("; "));
-  return "6 PDF pages checked across Arabic and Spanish";
+  return "8 PDF pages checked across Arabic and Spanish";
 });
 
 check("Arabic tool pages use localized names and descriptions", () => {
