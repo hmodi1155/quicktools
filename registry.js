@@ -554,6 +554,32 @@
     return qrPromise;
   }
 
+  var heicPromise = null;
+  function HEIC() {
+    if (!heicPromise) {
+      heicPromise = import(asset("vendor/heic-to.mjs?v=1.6.7")).then(function (module) {
+        if (!module || typeof module.heicTo !== "function") throw new Error("HEIC converter failed to initialize.");
+        return module.heicTo;
+      }).catch(function (err) {
+        heicPromise = null;
+        throw err;
+      });
+    }
+    return heicPromise;
+  }
+
+  var ocrPromise = null;
+  function OCR() {
+    if (window.Tesseract && typeof window.Tesseract.createWorker === "function") return Promise.resolve(window.Tesseract);
+    if (!ocrPromise) {
+      ocrPromise = loadScript(asset("vendor/tesseract.min.js?v=7.0.0"), "Tesseract", "محرك OCR").catch(function (err) {
+        ocrPromise = null;
+        throw err;
+      });
+    }
+    return ocrPromise;
+  }
+
   /* ------------------------------------------------------------------ *
    * الصور
    * ------------------------------------------------------------------ */
@@ -899,6 +925,8 @@
   QT.PDFL = PDFL;
   QT.PDFJS = PDFJS;
   QT.QRL = QRL;
+  QT.HEIC = HEIC;
+  QT.OCR = OCR;
   QT.IMG = IMG;
   QT.canvasToBlob = canvasToBlob;
   QT.showImage = showImage;
