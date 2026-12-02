@@ -1538,6 +1538,18 @@
     "Download TXT": "Descargar TXT"
   });
 
+
+  DATA.ar.ui = Object.assign({}, DATA.ar.ui || {}, {
+    "This browser tool supports PDF files up to 50 MB.": "تدعم هذه الأداة ملفات PDF حتى 50 ميجابايت.",
+    "The PDF could not be signed.": "تعذر توقيع ملف PDF.",
+    "The HEIC images could not be converted.": "تعذر تحويل صور HEIC."
+  });
+  DATA.es.ui = Object.assign({}, DATA.es.ui || {}, {
+    "This browser tool supports PDF files up to 50 MB.": "Esta herramienta admite archivos PDF de hasta 50 MB.",
+    "The PDF could not be signed.": "No se pudo firmar el PDF.",
+    "The HEIC images could not be converted.": "No se pudieron convertir las imágenes HEIC."
+  });
+
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
   root.QT_TOOL_TRANSLATIONS = DATA;
 })(typeof window !== "undefined" ? window : this);
