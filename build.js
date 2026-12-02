@@ -587,7 +587,7 @@ function build(options) {
   function seoDescription(tool) {
     if (tool.id === "pdf-to-jpg") return "Convert PDF pages to JPG images online. Preview each page and download every image in one ZIP. Free, private and processed in your browser—no uploads.";
 
-    if (tool.id === "pdf-organize-pages") return "Organize PDF pages online: reorder, rotate, duplicate or delete pages. Preview changes and download a new PDF free in your browser, with no uploads or account required.";
+    if (tool.id === "pdf-organize-pages") return "Reorder, rotate, duplicate or delete PDF pages online. Preview changes and download your organized PDF in your browser, free and without an account.";
     if (tool.id === "sign-pdf") return "Draw a signature and add it to a PDF online. Choose a page and download a signed copy. Free, private, and processed in your browser.";
     if (tool.id === "heic-to-jpg") return "Convert HEIC and HEIF iPhone photos to JPG online. Set image quality and download your JPEGs. Free, private and no uploads.";
     if (tool.id === "ocr-pdf") return "Extract text from scanned PDFs with OCR. Recognize English, Arabic or Spanish and download editable text. Free, private and processed locally.";
