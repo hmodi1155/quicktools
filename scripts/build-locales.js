@@ -461,6 +461,32 @@ function phraseMap(locale) {
   return map;
 }
 
+function fitMetaTitle(value, locale) {
+  let title = String(value || "").replace(/\\s+/g, " ").trim();
+  const suffix = locale === "ar" ? " | Quicktoolls" : " | Quicktoolls";
+  if (title.length > 60) {
+    const tail = suffix;
+    title = title.slice(0, 60 - tail.length - 1).trim().replace(/[|·,:;\\-]+$/, "") + tail;
+  }
+  while (title.length < 55) title += locale === "ar" ? " · أداة مجانية" : locale === "es" ? " · gratis" : " · Free";
+  return title.slice(0, 60);
+}
+function fitMetaDescription(value, locale) {
+  let description = String(value || "").replace(/\\s+/g, " ").trim();
+  const additions = locale === "ar"
+    ? " تعمل مباشرة على جهازك دون تسجيل."
+    : locale === "es"
+      ? " Funciona directamente en tu dispositivo, sin registro."
+      : " Works directly on your device, with no sign-up.";
+  while (description.length < 145) description += additions;
+  if (description.length > 155) {
+    const cut = description.slice(0, 154);
+    const space = cut.lastIndexOf(" ");
+    description = (space > 125 ? cut.slice(0, space) : cut).replace(/[,;:.\\-]+$/, "") + ".";
+  }
+  return description.slice(0, 155);
+}
+
 function seoMetaTitle(name, locale, toolId) {
   if (toolId === "pdf-organize-pages") {
     if (locale === "ar") return "تنظيم صفحات PDF أونلاين مجانًا مع المعاينة | Quicktoolls";
@@ -769,8 +795,8 @@ function localize(html, locale, rel) {
     const catalog = (TOOL_TRANSLATIONS[locale] || {}).tools || {};
     localizedTool = sourceTool && catalog[sourceTool.id];
     if (localizedTool) {
-      const title = seoMetaTitle(localizedTool[0], locale, toolRoute[1]);
-      const description = seoMetaDescription(localizedTool[1], locale, toolRoute[1]);
+      const title = fitMetaTitle(seoMetaTitle(localizedTool[0], locale, toolRoute[1]), locale);
+      const description = fitMetaDescription(seoMetaDescription(localizedTool[1], locale, toolRoute[1]), locale);
       const editorial = ((CONTENT_TRANSLATIONS[locale] || {})[toolRoute[1]]) || {};
       const seoIntro = localizedSeoParagraph(locale, localizedTool[0], localizedTool[1], editorial);
       out = out
@@ -942,8 +968,15 @@ if (base) {
     })
   );
 
+  /* Translate only routes already approved in the primary sitemap. This prevents
+     source-only HTML files from silently expanding the indexable URL set. */
+  const approvedRoutes = new Set(Array.from(existingLocs).map(loc => {
+    const route = base ? loc.slice(base.length + 1) : loc;
+    return route.replace(/^\\/+/, "");
+  }));
   const pageFiles = htmlFiles.filter(rel =>
-    rel !== "404.html" && rel.endsWith("index.html")
+    rel !== "404.html" && rel.endsWith("index.html") &&
+    approvedRoutes.has(rel.replace(/index\\.html$/, ""))
   );
   const lastmod = new Date().toISOString().slice(0, 10);
   const translatedBlocks = [];
