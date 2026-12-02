@@ -27,7 +27,7 @@ const usedCategories = Object.keys(deploymentRegistry.catInfo).filter((key) =>
 const staticPages = deploymentRegistry.pagesEn && Object.keys(deploymentRegistry.pagesEn).length
   ? deploymentRegistry.pagesEn
   : deploymentRegistry.pages;
-const EXPECTED_SITEMAP_COUNT = 1 + publicTools.length + usedCategories.length + 2 + Object.keys(staticPages).length;
+const EXPECTED_SITEMAP_COUNT = 1 + publicTools.length + usedCategories.length + 2 + Object.keys(staticPages).length + 11; // articles index + ten guides
 
 function copyProject(dest) {
   fs.cpSync(ROOT, dest, {
