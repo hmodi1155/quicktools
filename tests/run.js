@@ -452,11 +452,16 @@ check("sitemap and robots are consistent", () => {
   assert(sitemap.indexOf("<urlset") !== -1, "sitemap has no urlset");
   const locs = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)).map((match) => match[1]);
   const expected = 1 + tools.length + catKeys.length + 1 + Object.keys(pages).length + 1; // standalone Studio route
-  const expectedWithLocales = (expected + 11) * QT_SEO_LOCALE_ORDER.length; // articles index + 10 guides
+  const expectedWithLocales = (expected + tools.length + 1) * QT_SEO_LOCALE_ORDER.length; // articles index + one guide per tool
   assert(locs.length === expectedWithLocales, locs.length + " URLs instead of " + expectedWithLocales);
   assert(new Set(locs).size === locs.length, "duplicate URLs in sitemap");
   for (const loc of locs) assert(/^https:\/\//.test(loc), "non-absolute URL: " + loc);
   for (const tool of tools) {
+    assert(locs.some((loc) => loc.endsWith("/articles/" + tool.id + "/")) || ["pdf-merge","pdf-to-jpg","images-to-pdf","compress-image-to-50kb","compress-image-to-100kb","png-to-webp","qr-code-generator","json-formatter"].includes(tool.id), "sitemap misses guide for " + tool.id);
+    for (const locale of ["ar","es"]) {
+      const guideSlug = ({ "pdf-merge":"merge-pdf-files-in-order", "pdf-to-jpg":"convert-pdf-pages-to-jpg", "images-to-pdf":"turn-images-into-one-pdf", "compress-image-to-50kb":"make-image-50kb", "compress-image-to-100kb":"reduce-photo-to-100kb", "png-to-webp":"png-vs-webp-convert", "qr-code-generator":"create-qr-code-that-scans", "json-formatter":"fix-common-json-errors" })[tool.id] || tool.id;
+      assert(locs.some(loc => loc.includes("/" + locale + "/articles/" + guideSlug + "/")), "sitemap misses " + locale + " guide for " + tool.id);
+    }
     assert(locs.some((loc) => loc.endsWith("/tools/" + tool.id + "/")), "sitemap misses " + tool.id);
     for (const locale of QT_SEO_LOCALE_ORDER.filter((code) => code !== "en")) {
       assert(
