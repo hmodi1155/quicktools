@@ -142,7 +142,7 @@ function detectBase(cfg) {
 }
 
 function hashes() {
-  const files = ["style.css", "theme.js", "ui.js", "app.js", "page.js", "registry.js", "tools.js", "tools2.js", "tools3.js", "locales.js", "tool-translations.js", "consent.js"];
+  const files = ["style.css", "theme.js", "ui.js", "app.js", "page.js", "registry.js", "tools.js", "tools2.js", "tools3.js", "tools4.js", "tools5.js", "locales.js", "tool-translations.js", "consent.js"];
   const out = {};
   for (const file of files) {
     const full = path.join(ROOT, file);
