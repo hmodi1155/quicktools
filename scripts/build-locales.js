@@ -993,11 +993,11 @@ if (base) {
      source-only HTML files from silently expanding the indexable URL set. */
   const approvedRoutes = new Set(Array.from(existingLocs).map(loc => {
     const route = base ? loc.slice(base.length + 1) : loc;
-    return route.replace(/^\\/+/, "");
+    return route.replace(/^\/+/, "");
   }));
   const pageFiles = htmlFiles.filter(rel =>
     rel !== "404.html" && rel.endsWith("index.html") &&
-    approvedRoutes.has(rel.replace(/index\\.html$/, ""))
+    approvedRoutes.has(rel.replace(/index\.html$/, ""))
   );
   const lastmod = new Date().toISOString().slice(0, 10);
   const translatedBlocks = [];
