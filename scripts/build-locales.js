@@ -488,6 +488,8 @@ function fitMetaDescription(value, locale) {
 }
 
 function seoMetaTitle(name, locale, toolId) {
+  if (locale === "ar") return String(name) + " | مجاني وخاص | Quicktoolls";
+  if (locale === "es") return String(name) + " | Gratis y privado | Quicktoolls";
   if (toolId === "pdf-organize-pages") {
     if (locale === "ar") return "تنظيم صفحات PDF أونلاين مجانًا مع المعاينة | Quicktoolls";
     if (locale === "es") return "Organizar páginas PDF online gratis y privado | Quicktoolls";
@@ -808,6 +810,25 @@ function localize(html, locale, rel) {
         .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(description) + '">')
         .replace(/(<p class="lede">)[\s\S]*?(<\/p>)/, "$1" + esc(description) + "$2")
         .replace(/<p data-seo-intro>[\s\S]*?<\/p>/, '<p data-seo-intro>' + esc(seoIntro) + '</p>');
+      out = out.replace(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/g, (whole, raw) => {
+        try {
+          const data = JSON.parse(raw);
+          const visit = node => {
+            if (!node || typeof node !== "object") return;
+            if (node["@type"] === "WebApplication") {
+              node.name = localizedTool[0];
+              node.description = description;
+              node.inLanguage = locale;
+            }
+            Object.keys(node).forEach(key => {
+              if (Array.isArray(node[key])) node[key].forEach(visit);
+              else if (node[key] && typeof node[key] === "object") visit(node[key]);
+            });
+          };
+          visit(data);
+          return '<script type="application/ld+json">' + JSON.stringify(data) + '</script>';
+        } catch (_) { return whole; }
+      });
     }
   }
   /* English is served from the root URL, not from a duplicate /en/ tree. */
