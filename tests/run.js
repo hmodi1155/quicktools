@@ -134,6 +134,30 @@ check("Hindi quantity units cover every time and page measure", () => {
   return required.length + " Hindi quantity labels localized";
 });
 
+check("Hindi form and action labels are translated across all tools", () => {
+  const sourceFiles = ["tools.js", "tools2.js", "tools3.js", "tools4.js", "tools5.js"];
+  const ui = (translations.hi && translations.hi.ui) || {};
+  const missing = [];
+  const seen = new Set();
+  for (const file of sourceFiles) {
+    const source = read(file);
+    for (const match of source.matchAll(/\\b(?:F|btn|ck|radioGroup|button)\\(\\s*(["'])(.*?)\\1/g)) {
+      const label = match[2];
+      if (!/[A-Za-z]/.test(label) || seen.has(label)) continue;
+      seen.add(label);
+      if (!Object.prototype.hasOwnProperty.call(ui, label)) missing.push(file + ": " + label);
+    }
+  }
+  assert(missing.length === 0, "Hindi form/action labels missing: " + missing.slice(0, 25).join(", "));
+  return seen.size + " unique literal form and action labels covered";
+});
+
+check("Hindi future date quantities use a localized connector", () => {
+  const source = read("registry.js");
+  assert(source.includes('locale === "hi" ? amount + " بعد"'), "Hindi future date connector is missing");
+  return "future quantities use Hindi word order";
+});
+
 check("all static tool-runtime phrases have Hindi translations", () => {
   const sourceFiles = ["tools.js", "tools2.js", "tools3.js", "tools4.js", "tools5.js"];
   const ui = (translations.hi && translations.hi.ui) || {};

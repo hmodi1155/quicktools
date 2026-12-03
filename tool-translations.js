@@ -2929,6 +2929,18 @@
     "Move pages with the arrows, rotate them, duplicate a page or delete pages you do not need. The original file is not changed.": "तीरों से पृष्ठों का क्रम बदलें, उन्हें घुमाएँ, पृष्ठ की प्रतिलिपि बनाएँ या अनावश्यक पृष्ठ हटाएँ। मूल फ़ाइल में कोई बदलाव नहीं होता।",
   });
 
+  /* Remaining Hindi labels and countdown connectors. */
+  Object.assign(DATA.hi.ui, {
+    "Search": "खोजें",
+    "Text": "टेक्स्ट",
+    "Add page numbers": "पृष्ठ संख्या जोड़ें",
+    "Add watermark": "वॉटरमार्क जोड़ें",
+    "Remove PDF metadata": "PDF मेटाडेटा हटाएँ",
+    "Split PDF by size": "आकार के अनुसार PDF बाँटें",
+    "was": " बीत चुकी है",
+    "is in": " आने में",
+  });
+
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
   root.QT_TOOL_TRANSLATIONS = DATA;
 })(typeof window !== "undefined" ? window : this);

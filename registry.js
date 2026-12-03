@@ -322,7 +322,7 @@
   QT.quantity = quantity;
   QT.futureQuantity = function (value, unit) {
     var amount = quantity(value, unit);
-    return locale === "ar" ? "بعد " + amount : locale === "es" ? "en " + amount : "in " + amount;
+    return locale === "ar" ? "بعد " + amount : locale === "es" ? "en " + amount : locale === "hi" ? amount + " بعد" : "in " + amount;
   };
 
   function bytes(value) {
