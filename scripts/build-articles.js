@@ -148,7 +148,7 @@ function buildArticle(tool,locale){
   const t=copy[locale], e=editorial(tool,locale), name=toolName(tool,locale), desc=toolDesc(tool,locale);
   if(locale==="ar"){if(!/[\u0600-\u06FF]/.test(name)||!/[\u0600-\u06FF]/.test(desc))throw new Error("Missing Arabic tool metadata: "+tool.id);if(!e||!Array.isArray(e.how)||!e.how.length||!e.who||!e.ex||!e.lim||!Array.isArray(e.faq)||!e.faq.length)throw new Error("Incomplete Arabic editorial translation: "+tool.id);}
   const intro=clean(locale==="en"?(tool.intro||desc):(e.intro||desc)), how=list(e.how), who=clean(e.who), ex=clean(e.ex), lim=clean(e.lim);
-  const faq=Array.isArray(e.faq)&&e.faq.length?e.faq:t.faq;
+  const faq=Array.isArray(e.faq)&&e.faq.length?e.faq:t.faqs;
   const category=categoryName(tool,locale);
   const keywords=clean(tool.kw||"").split(",").map(x=>x.trim()).filter(Boolean);
   const title=locale==="ar"?"كيفية استخدام "+name+" | دليل عملي":locale==="es"?"Cómo usar "+name+" | Guía práctica":locale==="hi"?name+" का उपयोग कैसे करें | आसान गाइड":"How to Use "+name+" | Practical Guide";
