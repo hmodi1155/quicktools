@@ -1538,6 +1538,9 @@ if (NO_BROWSER) {
   if (!report.available) {
     warnings.push("no Edge or Chrome found: browser phase skipped");
     console.log("  skip no Edge/Chrome found");
+    if (process.env.QT_REQUIRE_BROWSER === "1") {
+      failed.push({ name: "browser rendering", message: "CI requires Chrome or Edge, but no supported browser was found" });
+    }
   } else {
     console.log("  browser: " + report.browser);
     console.log("  checked: " + report.checked + ", passed: " + report.passed + ", failed: " + report.failed.length);
