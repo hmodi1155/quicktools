@@ -1045,6 +1045,25 @@ check("Hindi homepage, category pages and 21 tool pages keep shared interface co
   return "Hindi homepage, 11 category pages and 21 tool interfaces checked";
 });
 
+check("Hindi tool runtime has translations for expanded interactive UI", () => {
+  const ui = (registry.translations.hi || {}).ui || {};
+  const required = [
+    "Converting page","Download all JPGs (ZIP)","Convert PDF to JPG",
+    "Compressing page","Download compressed PDF","Generate QR code",
+    "QR code ready","Download PNG","Download SVG","Invalid regular expression:",
+    "Enter a pattern to begin.","Paste a token to decode it.",
+    "Enter a Unix timestamp (seconds or milliseconds) or a date such as 2026-11-30T12:00:00Z.",
+    "Save organized PDF","Rotate","Duplicate","Delete","Adding the signature…",
+    "Sign PDF & download","Convert HEIC to JPG","Recognizing page",
+    "Extract text from PDF","Download TXT","Adding page numbers…",
+    "Removing PDF metadata…","Flattened PDF saved.","Splitting PDF by estimated file size…",
+    "Maximum width (pixels)","WebP quality","Image compressed below 100 KB."
+  ];
+  const missing = required.filter((phrase) => !ui[phrase] || ui[phrase] === phrase);
+  assert(missing.length === 0, "Hindi UI translations missing: " + missing.join(", "));
+  return required.length + " key Hindi tool UI strings translated";
+});
+
 check("tool pages carry the right schema and mount point", () => {
   const problems = [];
   for (const tool of tools) {
