@@ -126,6 +126,14 @@ check("all literal form labels have Arabic and Spanish translations", () => {
   return "Arabic and Spanish labels covered";
 });
 
+check("Hindi quantity units cover every time and page measure", () => {
+  const units = (translations.hi && translations.hi.units) || {};
+  const required = ["year", "month", "week", "day", "businessDay", "hour", "minute", "second", "page"];
+  const missing = required.filter((key) => !units[key] || !units[key].one || !units[key].other);
+  assert(missing.length === 0, "Hindi quantity labels missing: " + missing.join(", "));
+  return required.length + " Hindi quantity labels localized";
+});
+
 check("all static tool-runtime phrases have Hindi translations", () => {
   const sourceFiles = ["tools.js", "tools2.js", "tools3.js", "tools4.js", "tools5.js"];
   const ui = (translations.hi && translations.hi.ui) || {};
@@ -134,7 +142,7 @@ check("all static tool-runtime phrases have Hindi translations", () => {
   for (const file of sourceFiles) {
     const source = read(file);
     for (const match of source.matchAll(/QT\.t\(\s*(["'])([\s\S]*?)\1\s*\)/g)) {
-      const phrase = match[2];
+      const phrase = match[2].replace(/\\n/g, "\n").replace(/\\t/g, "\t").replace(/\\r/g, "\r");
       if (!/[A-Za-z]/.test(phrase) || seen.has(phrase)) continue;
       seen.add(phrase);
       if (!Object.prototype.hasOwnProperty.call(ui, phrase)) missing.push(file + ": " + phrase);

@@ -1602,6 +1602,17 @@
     second: { one: "segundo", other: "segundos" },
     page: { one: "página", other: "páginas" }
   };
+  DATA.hi.units = {
+    year: { one: "वर्ष", other: "वर्ष" },
+    month: { one: "महीना", other: "महीने" },
+    week: { one: "सप्ताह", other: "सप्ताह" },
+    day: { one: "दिन", other: "दिन" },
+    businessDay: { one: "कार्यदिवस", other: "कार्यदिवस" },
+    hour: { one: "घंटा", other: "घंटे" },
+    minute: { one: "मिनट", other: "मिनट" },
+    second: { one: "सेकंड", other: "सेकंड" },
+    page: { one: "पृष्ठ", other: "पृष्ठ" }
+  };
   DATA.ar.ui = Object.assign({}, DATA.ar.ui || {}, {
     "Created a PDF with": "تم إنشاء ملف PDF يضم",
     "Today 🎉": "اليوم 🎉",
