@@ -456,7 +456,7 @@
     updated: "2026-12-03",
     kw: "text difference, text differences, text compare, compare two texts, compare text online, text diff checker, diff checker, line by line text comparison, find text changes",
     desc: "Compare two texts online with a line-by-line diff checker. Find additions, deletions and unchanged lines privately in your browser.",
-    intro: "Paste an original version and an edited version to compare them line by line. Green rows show added text, red rows show removed text, and unchanged rows help you keep the context. Ignore letter case or extra spaces when those details do not matter, or show only changed lines. The comparison runs locally in your browser, so your text stays on your device.";
+    intro: "Paste an original version and an edited version to compare them line by line. Green rows show added text, red rows show removed text, and unchanged rows help you keep the context. Ignore letter case or extra spaces when those details do not matter, or show only changed lines. The comparison runs locally in your browser, so your text stays on your device.",
     related: ["word-counter", "find-replace", "text-cleaner"],
     render: function (el) {
       var original = E("textarea", { class: "area", placeholder: "Original text…", "aria-label": "Original text" });
