@@ -90,7 +90,17 @@
         "css-minifier": ["CSS मिनिफ़ायर","CSS कोड को छोटा और संक्षिप्त करें।"],
       },
       ui: {
-        "Choose a file": "फ़ाइल चुनें", "Choose files": "फ़ाइलें चुनें", "Download": "डाउनलोड", "Download result": "परिणाम डाउनलोड करें", "Copy": "कॉपी करें", "Copied.": "कॉपी हो गया।", "Copy result": "परिणाम कॉपी करें", "Input": "इनपुट", "Output": "आउटपुट", "Result": "परिणाम", "Clear": "साफ़ करें", "Reset": "रीसेट", "Remove": "हटाएँ", "Add": "जोड़ें", "Browse": "ब्राउज़ करें", "Upload": "अपलोड", "Processing…": "प्रोसेस हो रहा है…", "Done. Output is ready to copy.": "पूरा हुआ। परिणाम कॉपी करने के लिए तैयार है।", "Could not process the input.": "इनपुट प्रोसेस नहीं हो सका।", "Choose an image first.": "पहले एक इमेज चुनें।", "Choose a PDF file first.": "पहले PDF फ़ाइल चुनें।", "No file selected.": "कोई फ़ाइल नहीं चुनी गई।", "Search": "खोजें", "Search tools": "टूल खोजें", "All tools": "सभी टूल", "Categories": "श्रेणियाँ", "Language": "भाषा", "Settings": "सेटिंग्स", "Quality": "गुणवत्ता", "Width": "चौड़ाई", "Height": "ऊँचाई", "Name": "नाम", "Date": "तारीख", "Time": "समय", "Size": "आकार", "Format": "फ़ॉर्मैट", "Text": "टेक्स्ट", "File": "फ़ाइल", "Files": "फ़ाइलें", "Error": "त्रुटि", "Success": "सफलता"
+        "Choose a file": "फ़ाइल चुनें", "Choose files": "फ़ाइलें चुनें", "Download": "डाउनलोड", "Download result": "परिणाम डाउनलोड करें", "Copy": "कॉपी करें", "Copied.": "कॉपी हो गया।", "Copy result": "परिणाम कॉपी करें", "Input": "इनपुट", "Output": "आउटपुट", "Result": "परिणाम", "Clear": "साफ़ करें", "Reset": "रीसेट", "Remove": "हटाएँ", "Add": "जोड़ें", "Browse": "ब्राउज़ करें", "Upload": "अपलोड", "Processing…": "प्रोसेस हो रहा है…", "Done. Output is ready to copy.": "पूरा हुआ। परिणाम कॉपी करने के लिए तैयार है।", "Could not process the input.": "इनपुट प्रोसेस नहीं हो सका।", "Choose an image first.": "पहले एक इमेज चुनें।", "Choose a PDF file first.": "पहले PDF फ़ाइल चुनें।", "No file selected.": "कोई फ़ाइल नहीं चुनी गई।", "Search": "खोजें", "Search tools": "टूल खोजें", "All tools": "सभी टूल", "Categories": "श्रेणियाँ", "Language": "भाषा", "Settings": "सेटिंग्स", "Quality": "गुणवत्ता", "Width": "चौड़ाई", "Height": "ऊँचाई", "Name": "नाम", "Date": "तारीख", "Time": "समय", "Size": "आकार", "Format": "फ़ॉर्मैट", "Text": "टेक्स्ट", "File": "फ़ाइल", "Files": "फ़ाइलें", "Error": "त्रुटि", "Success": "सफलता",
+        "JPG, PNG, WebP, GIF or BMP · processed on this device.": "JPG, PNG, WebP, GIF या BMP · प्रोसेसिंग इसी डिवाइस पर होती है।",
+        "Target size": "लक्षित आकार",
+        "The tool reduces JPG quality first, then resizes the image while keeping its proportions. Transparent areas become white in the JPG output.": "यह टूल पहले JPG की गुणवत्ता कम करता है, फिर अनुपात बनाए रखते हुए छवि का आकार बदलता है। JPG आउटपुट में पारदर्शी हिस्से सफ़ेद हो जाते हैं।",
+        "Compress image to 50 KB": "छवि को 50 KB तक संपीड़ित करें",
+        "50 KB target reached.": "50 KB का लक्षित आकार प्राप्त हो गया।",
+        "This image is already 50 KB or smaller. The original file is kept unchanged.": "यह छवि पहले से 50 KB या उससे छोटी है। मूल फ़ाइल में कोई बदलाव नहीं किया गया।",
+        "Finding the best image quality under 50 KB…": "50 KB से कम आकार के लिए सर्वोत्तम छवि गुणवत्ता खोजी जा रही है…",
+        "The image could not reach 50 KB. The smallest result is shown; try a smaller crop.": "छवि का आकार 50 KB तक कम नहीं हो सका। सबसे छोटी फ़ाइल दिखाई गई है; छोटा क्रॉप आज़माएँ।",
+        "Image resized and saved.": "छवि का आकार बदलकर सहेज दिया गया।",
+        "The image could not be processed.": "छवि प्रोसेस नहीं की जा सकी।"
       }
     },
     ar: {
