@@ -2354,6 +2354,11 @@
   " of ": " में से ",
   " · ": " · "
 });
+
+  /* Hindi wording for the timer progress suffix. */
+  Object.assign(DATA.hi.ui, {
+  " done (": " اكتمل ("
+});
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
   root.QT_TOOL_TRANSLATIONS = DATA;
 })(typeof window !== "undefined" ? window : this);
