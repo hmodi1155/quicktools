@@ -76,7 +76,7 @@ function walk(dir) {
     if (ent.isDirectory()) {
       walk(full);
     } else if (ent.name.endsWith(".html")) {
-      htmlFiles.push(path.relative(ROOT, full).replace(/\\/g, "/"));
+      htmlFiles.push(path.relative(ROOT, full).replace(/\/g, "/"));
     }
   }
 }
@@ -1254,7 +1254,7 @@ function localize(html, locale, rel) {
   if (locale === "hi" && rel === "index.html") {
     const hindiCount = raw => new Intl.NumberFormat("hi-IN").format(Number(raw));
     out = out.replace(
-      /(<p class="lede">)(\d+)( free tools for text, images, PDFs, data and calculations\. Everything runs on your device, so nothing you paste or open is sent to a server\.<\\/p>)/,
+      /(<p class="lede">)(\d+)( free tools for text, images, PDFs, data and calculations\. Everything runs on your device, so nothing you paste or open is sent to a server\.<\/p>)/,
       (_match, prefix, rawCount) => prefix + "टेक्स्ट, इमेज, PDF, डेटा और गणना के लिए " + hindiCount(rawCount) + " मुफ़्त टूल। सब कुछ आपके डिवाइस पर चलता है; आप जो लिखते या खोलते हैं, वह किसी सर्वर पर नहीं भेजा जाता।</p>"
     );
     out = out.replace(
@@ -1266,11 +1266,11 @@ function localize(html, locale, rel) {
       (_match, rawCount) => "JavaScript बंद है, इसलिए खोज और क्रमबद्ध करने की सुविधा उपलब्ध नहीं है। नीचे सभी " + hindiCount(rawCount) + " टूल दिए गए हैं।"
     );
     out = out.replace(
-      /(<div class="hero-stats">[\s\S]*?<b>)(\d+)(<\\/b>) tools<\\/span>/,
+      /(<div class="hero-stats">[\s\S]*?<b>)(\d+)(<\/b>) tools<\/span>/,
       (_match, before, rawCount, after) => before + hindiCount(rawCount) + after + " टूल</span>"
     );
     out = out.replace(
-      /(<span class="result-count" id="result-count">)(\d+) tools(<\\/span>)/,
+      /(<span class="result-count" id="result-count">)(\d+) tools(<\/span>)/,
       (_match, before, rawCount, after) => before + hindiCount(rawCount) + " टूल" + after
     );
   }
