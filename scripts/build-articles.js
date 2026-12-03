@@ -79,7 +79,7 @@ const copy = {
       ["¿Se garantiza que otro sitio web aceptará el resultado?","No. Comprueba los requisitos de archivo, formato y calidad del servicio de destino antes de enviarlo."],
       ["¿Funciona en un teléfono?","Sí, la página está diseñada para navegadores modernos de escritorio y móviles. Los archivos grandes pueden tardar más en dispositivos antiguos."]
     ]
-  }
+  },
 
   hi: {
     hubTitle:"टूल और उपयोग गाइड", hubIntro:"Quicktoolls के टूल इस्तेमाल करने के लिए आसान हिंदी गाइड। जानें कि टूल कैसे काम करता है, उसे कैसे इस्तेमाल करें और परिणाम की जाँच कैसे करें।",
