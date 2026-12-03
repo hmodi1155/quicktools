@@ -792,7 +792,95 @@ function fitMetaDescription(value, locale) {
   return description.slice(0, 155);
 }
 
+const hindiSeoMetadata = {
+  "compress-image-to-50kb": {
+    title: "फोटो 50 KB करें ऑनलाइन – इमेज कंप्रेस | Quicktoolls",
+    description: "फोटो का साइज 50 KB तक कम करें। JPG क्वालिटी और इमेज के आयाम समायोजित करें। मुफ़्त ऑनलाइन टूल; फ़ाइल आपके ब्राउज़र में प्रोसेस होती है।"
+  },
+  "compress-image-to-100kb": {
+    title: "फोटो 100 KB करें – इमेज साइज कम करें | Quicktoolls",
+    description: "फोटो को 100 KB तक कंप्रेस करें और JPG क्वालिटी व आयाम नियंत्रित करें। ऑनलाइन मुफ़्त टूल से फ़ॉर्म या वेबसाइट के लिए छोटी इमेज तैयार करें।"
+  },
+  "compress-pdf-to-100kb": {
+    title: "PDF 100 KB तक कंप्रेस करें ऑनलाइन | Quicktoolls",
+    description: "PDF का साइज 100 KB तक कम करने की कोशिश करें। छोटे अपलोड लिमिट वाले फ़ॉर्म के लिए मुफ़्त टूल; प्रोसेसिंग आपके ब्राउज़र में होती है।"
+  },
+  "compress-pdf-to-200kb": {
+    title: "PDF 200 KB तक कंप्रेस करें ऑनलाइन | Quicktoolls",
+    description: "PDF फ़ाइल को 200 KB तक छोटा करें और अपलोड से पहले परिणाम जाँचें। मुफ़्त ऑनलाइन PDF कंप्रेसर, बिना अकाउंट और ब्राउज़र में प्रोसेसिंग।"
+  },
+  "pdf-merge": {
+    title: "PDF जोड़ें ऑनलाइन – कई PDF एक फ़ाइल में | Quicktoolls",
+    description: "कई PDF फ़ाइलों को एक PDF में जोड़ें और पेजों का क्रम जाँचें। मुफ़्त PDF मर्ज टूल; दस्तावेज़ आपके ब्राउज़र में प्रोसेस होते हैं।"
+  },
+  "pdf-to-jpg": {
+    title: "PDF से JPG कन्वर्ट करें ऑनलाइन – मुफ़्त टूल | Quicktoolls",
+    description: "PDF के हर पेज को JPG इमेज में बदलें और डाउनलोड करें। मुफ़्त PDF to JPG कन्वर्टर; फ़ाइलें आपके ब्राउज़र में प्रोसेस होती हैं।"
+  },
+  "images-to-pdf": {
+    title: "फोटो से PDF बनाएँ ऑनलाइन – Images to PDF | Quicktoolls",
+    description: "JPG और अन्य इमेज को एक PDF दस्तावेज़ में बदलें। फोटो का क्रम जाँचें और मुफ़्त में डाउनलोड करें; प्रोसेसिंग ब्राउज़र में होती है।"
+  },
+  "heic-to-jpg": {
+    title: "HEIC से JPG कन्वर्टर ऑनलाइन – iPhone फोटो | Quicktoolls",
+    description: "iPhone की HEIC और HEIF फोटो को JPG में बदलें। मुफ़्त ऑनलाइन कन्वर्टर से तस्वीर डाउनलोड करें; इमेज आपके ब्राउज़र में प्रोसेस होती है।"
+  },
+  "image-resizer": {
+    title: "फोटो का साइज और रिज़ॉल्यूशन बदलें ऑनलाइन | Quicktoolls",
+    description: "फोटो की चौड़ाई और ऊँचाई बदलें और अनुपात बनाए रखें। वेबसाइट, प्रोफ़ाइल और फ़ॉर्म के लिए मुफ़्त ऑनलाइन इमेज रिसाइज़र इस्तेमाल करें।"
+  },
+  "png-to-webp": {
+    title: "PNG से WebP कन्वर्टर ऑनलाइन – मुफ़्त | Quicktoolls",
+    description: "PNG इमेज को WebP फ़ॉर्मैट में बदलें और वेबसाइट के लिए हल्की इमेज बनाएँ। मुफ़्त कन्वर्टर; पारदर्शिता और आउटपुट जाँचें।"
+  },
+  "image-crop-rotate": {
+    title: "फोटो क्रॉप और रोटेट करें ऑनलाइन | Quicktoolls",
+    description: "फोटो को क्रॉप करें, काटें और सही दिशा में घुमाएँ। ऑनलाइन इमेज एडिटर से ज़रूरी हिस्सा चुनें और बदली हुई तस्वीर मुफ़्त डाउनलोड करें।"
+  },
+  "image-watermark": {
+    title: "फोटो पर टेक्स्ट वॉटरमार्क लगाएँ ऑनलाइन | Quicktoolls",
+    description: "अपनी फोटो पर टेक्स्ट वॉटरमार्क जोड़ें और उसकी जगह व स्पष्टता जाँचें। मुफ़्त ऑनलाइन टूल से इमेज पर अपना नाम या ब्रांड दिखाएँ।"
+  },
+  "pdf-extract-pages": {
+    title: "PDF से पेज निकालें ऑनलाइन – Extract Pages | Quicktoolls",
+    description: "PDF से चुने हुए पेज अलग फ़ाइल में निकालें। पेज नंबर चुनें, नई PDF डाउनलोड करें और जमा करने से पहले क्रम जाँचें। मुफ़्त ऑनलाइन टूल।"
+  },
+  "pdf-rotate": {
+    title: "PDF पेज घुमाएँ ऑनलाइन – PDF Rotate | Quicktoolls",
+    description: "PDF के गलत दिशा वाले पेज 90 या 180 डिग्री घुमाएँ। नई फ़ाइल डाउनलोड करने से पहले हर पेज की दिशा जाँचें। मुफ़्त ऑनलाइन टूल।"
+  },
+  "pdf-organize-pages": {
+    title: "PDF पेज का क्रम बदलें और व्यवस्थित करें | Quicktoolls",
+    description: "PDF पेजों का क्रम बदलें, अनचाहे पेज हटाएँ या पेज व्यवस्थित करें। मुफ़्त ऑनलाइन टूल से नई PDF बनाएँ और परिणाम जाँचें।"
+  },
+  "sign-pdf": {
+    title: "PDF पर ऑनलाइन हस्ताक्षर जोड़ें – Sign PDF | Quicktoolls",
+    description: "PDF में अपना हस्ताक्षर बनाएँ और दस्तावेज़ पर जोड़ें। हस्ताक्षरित कॉपी मुफ़्त डाउनलोड करें; यह प्रमाणित डिजिटल सिग्नेचर नहीं है।"
+  },
+  "pdf-page-numbers": {
+    title: "PDF में पेज नंबर जोड़ें ऑनलाइन | Quicktoolls",
+    description: "PDF के पेजों पर नंबर जोड़ें और उनकी जगह जाँचें। रिपोर्ट, असाइनमेंट या दस्तावेज़ के लिए मुफ़्त ऑनलाइन PDF पेज नंबर टूल।"
+  },
+  "pdf-watermark": {
+    title: "PDF पर टेक्स्ट वॉटरमार्क लगाएँ ऑनलाइन | Quicktoolls",
+    description: "PDF के पेजों पर Draft या Sample जैसा टेक्स्ट वॉटरमार्क लगाएँ। मुफ़्त ऑनलाइन टूल से स्थिति और पठनीयता जाँचकर फ़ाइल डाउनलोड करें।"
+  },
+  "pdf-split-by-size": {
+    title: "PDF को फ़ाइल साइज के अनुसार बाँटें | Quicktoolls",
+    description: "बड़ी PDF को चुने हुए फ़ाइल आकार के छोटे हिस्सों में बाँटें। अपलोड लिमिट के लिए पार्ट बनाएँ और सभी PDF फ़ाइलें डाउनलोड करें।"
+  },
+  "pdf-metadata-remover": {
+    title: "PDF से Metadata हटाएँ ऑनलाइन – मुफ़्त | Quicktoolls",
+    description: "PDF फ़ाइल से लेखक, शीर्षक और उपलब्ध मेटाडेटा हटाएँ। साझा करने से पहले Properties जाँचें; दिखाई देने वाला पेज टेक्स्ट अलग से हटाएँ।"
+  },
+  "pdf-flattener": {
+    title: "PDF फ़ॉर्म फ़्लैटन करें ऑनलाइन – Flatten PDF | Quicktoolls",
+    description: "PDF के फ़ॉर्म फ़ील्ड और टिप्पणियों को पेज सामग्री में फ़्लैटन करें। डाउनलोड से पहले टेक्स्ट व हस्ताक्षर जाँचें और मूल कॉपी रखें।"
+  }
+};
+
 function seoMetaTitle(name, locale, toolId) {
+  if (locale === "hi" && hindiSeoMetadata[toolId]) return hindiSeoMetadata[toolId].title;
   if (locale === "ar") return String(name) + " | مجاني | Quicktoolls";
   if (locale === "es") return String(name) + " | Gratis | Quicktoolls";
   if (toolId === "pdf-organize-pages") {
@@ -839,6 +927,7 @@ function seoMetaTitle(name, locale, toolId) {
   return title.slice(0, 60);
 }
 function seoMetaDescription(description, locale, toolId) {
+  if (locale === "hi" && hindiSeoMetadata[toolId]) return hindiSeoMetadata[toolId].description;
   if (toolId === "pdf-organize-pages") {
     if (locale === "ar") return "رتّب صفحات ملفات PDF أو دوّرها أو كررها أو احذفها، ثم نزّل نسخة جديدة. معاينة مباشرة ومعالجة مجانية داخل المتصفح دون رفع الملف.";
     if (locale === "es") return "Reordena, gira, duplica o elimina páginas PDF y guarda una nueva copia en tu navegador. Gratis, privado y sin subir documentos.";
