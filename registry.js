@@ -603,7 +603,7 @@
       var file = input.files && input.files[0];
       if (!file) return;
       if (file.size > maxMB * 1e6) {
-        if (options.onerror) options.onerror("حجم الملف أكبر من " + maxMB + " ميجابايت.");
+        if (options.onerror) options.onerror(QT.t("File size exceeds") + " " + maxMB + " MB.");
         return;
       }
       var url = URL.createObjectURL(file);
@@ -611,7 +611,7 @@
       img.onload = function () {
         URL.revokeObjectURL(url);
         if (img.naturalWidth * img.naturalHeight > maxMP * 1e6) {
-          if (options.onerror) options.onerror("الصورة تتجاوز " + maxMP + " ميجابكسل.");
+          if (options.onerror) options.onerror(QT.t("Image exceeds") + " " + maxMP + " megapixels.");
           return;
         }
         image = img;
@@ -621,7 +621,7 @@
       };
       img.onerror = function () {
         URL.revokeObjectURL(url);
-        if (options.onerror) options.onerror("تعذرت قراءة الصورة. جرّب ملف PNG أو JPEG أو WebP.");
+        if (options.onerror) options.onerror(QT.t("Could not read the image. Try a PNG, JPG or WebP file."));
       };
       img.src = url;
     });
