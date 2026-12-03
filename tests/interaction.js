@@ -2,6 +2,8 @@
 "use strict";
 
 const { spawnSync } = require("child_process");
+const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const { pathToFileURL } = require("url");
 const { findBrowser } = require("./browser.js");
@@ -10,7 +12,10 @@ function run() {
   const browser = findBrowser();
   if (!browser) return { available: false, ok: false, rows: [], summary: "no browser" };
   const file = path.join(__dirname, "interaction.html");
-  const result = spawnSync(browser, [
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "qt-interaction-"));
+  let result;
+  try {
+    result = spawnSync(browser, [
     "--headless",
     "--disable-gpu",
     "--no-first-run",
@@ -18,10 +23,13 @@ function run() {
     "--disable-extensions",
     "--allow-file-access-from-files",
     "--virtual-time-budget=20000",
-    "--user-data-dir=" + path.join(process.env.TEMP || ".", "qt-interaction"),
+    "--user-data-dir=" + profile,
     "--dump-dom",
     pathToFileURL(file).href
-  ], { encoding: "utf8", timeout: 90000, maxBuffer: 32 * 1024 * 1024 });
+    ], { encoding: "utf8", timeout: 90000, maxBuffer: 32 * 1024 * 1024 });
+  } finally {
+    try { fs.rmSync(profile, { recursive: true, force: true }); } catch (err) { /* Browser processes may briefly retain profile files */ }
+  }
 
   const dom = result.stdout || "";
   const summaryMatch = /<h1 id="summary"[^>]*>([^<]+)<\/h1>/.exec(dom);
