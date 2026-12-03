@@ -955,11 +955,11 @@ check("21 Hindi image and PDF tool pages have focused SEO titles and description
   const problems = [];
   for (const [id, phrase] of Object.entries(expected)) {
     const html = read("hi/tools/" + id + "/index.html");
-    const title = (html.match(/<title>([\\s\\S]*?)<\\/title>/) || [])[1] || "";
+    const title = (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "";
     const description = (html.match(/<meta name="description" content="([^"]*)">/) || [])[1] || "";
     if (!title.includes(phrase) || !title.includes("Quicktoolls")) problems.push(id + ": title missing search phrase");
     if (title.length < 45 || title.length > 60) problems.push(id + ": title length " + title.length);
-    if (!/[\\u0900-\\u097F]/.test(description)) problems.push(id + ": description is not Hindi");
+    if (!/[\u0900-\u097F]/.test(description)) problems.push(id + ": description is not Hindi");
     if (description.length < 135 || description.length > 155) problems.push(id + ": description length " + description.length);
   }
   assert(problems.length === 0, problems.join("; "));
