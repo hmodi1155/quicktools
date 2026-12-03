@@ -1007,10 +1007,10 @@ check("Hindi tool pages and guides are connected with valid contextual links", (
 check("Hindi homepage, category pages and 21 tool pages keep shared interface copy localized", () => {
   const problems = [];
   const home = read("hi/index.html");
-  for (const phrase of ["सभी श्रेणियाँ", "लोकप्रिय काम", "शुरुआत कहाँ से करें, समझ नहीं आ रहा?", "सही टूल कैसे चुनें"]) {
+  for (const phrase of ["रोज़मर्रा के कामों के टूल", "कोई फ़ाइल अपलोड नहीं होती", "सभी टूल देखें", "Quicktoolls क्यों चुनें", "आपके सवालों के जवाब"]) {
     if (!home.includes(phrase)) problems.push("Hindi homepage missing: " + phrase);
   }
-  for (const phrase of ["All categories", "Popular tasks", "Not sure where to start?", "Choosing the right tool"]) {
+  for (const phrase of ["Browse every tool", "Why QuickTools", "Questions, answered", "Are all the tools free?", "Are my files uploaded to a server?"]) {
     if (home.includes(phrase)) problems.push("Hindi homepage still contains English: " + phrase);
   }
   const categories = ["text","dev","calc","conv","time","design","image","pdf","data","life","productivity"];
