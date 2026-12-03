@@ -161,7 +161,7 @@
       M(out, QT.t("Processing…"));
       QT.canvasToBlob(canvas, "image/jpeg", parseInt(quality.value, 10) / 100).then(function (blob) {
         if (!blob) { M(out, QT.t("JPEG export is not supported by this browser."), "er"); return; }
-        var name = QT.downloadName(fileName.replace(/\\.[^.]+$/, "") + "-jpg", "jpg");
+        var name = QT.downloadName(fileName.replace(/\.[^.]+$/, "") + "-jpg", "jpg");
         download.textContent = "";
         download.appendChild(E("button", { type: "button", class: "btn primary", onclick: function () { dl(blob, name); } }, QT.t("Download JPG")));
         preview.textContent = "";
