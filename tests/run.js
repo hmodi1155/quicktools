@@ -976,7 +976,7 @@ check("English and Arabic homepage titles and descriptions target relevant searc
   for (const [file, locale] of cases) {
     const html = read(file);
     const expectedTitle = QT_LOCALES[locale].homeTitle + " | Quicktoolls";
-    const expectedDescription = QT_LOCALES[locale].homeDesc;
+    const expectedDescription = QT_LOCALES[locale].homeDesc.replace(/[0-9]+/, String(tools.length));
     if (html.indexOf("<title>" + escapeHtml(expectedTitle) + "</title>") === -1) problems.push(file + ": title");
     if (html.indexOf('<meta name="description" content="' + escapeHtml(expectedDescription) + '">') === -1) problems.push(file + ": description");
   }
