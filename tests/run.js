@@ -1007,7 +1007,7 @@ check("Hindi tool pages and guides are connected with valid contextual links", (
 check("Hindi homepage, category pages and 21 tool pages keep shared interface copy localized", () => {
   const problems = [];
   const home = read("hi/index.html");
-  const visibleHome = home.replace(/<script[\\s\\S]*?<\\/script>/gi, "").replace(/<style[\\s\\S]*?<\\/style>/gi, "");
+  const visibleHome = home.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "");
   for (const phrase of ["रोज़मर्रा के कामों के टूल", "कोई फ़ाइल अपलोड नहीं होती", "सभी टूल देखें", "आपके सवालों के जवाब"]) {
     if (!visibleHome.includes(phrase)) problems.push("Hindi homepage missing: " + phrase);
   }
