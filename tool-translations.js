@@ -349,9 +349,8 @@
         "One PDF · up to 20 MB and 10 pages · processed on this device.": "एक PDF · अधिकतम 20 MB और 10 पृष्ठ · प्रोसेसिंग इसी डिवाइस पर होती है।",
         "OCR reads text from scanned PDF pages and images. The first run downloads the selected language model from this site and may take a little longer. Results are editable text, not a searchable replacement PDF.": "OCR स्कैन किए गए PDF पृष्ठों और छवियों से टेक्स्ट पढ़ता है। पहली बार चलाने पर चुना गया भाषा मॉडल इस साइट से डाउनलोड होता है, इसलिए थोड़ा अधिक समय लग सकता है। परिणाम संपादन योग्य टेक्स्ट होते हैं, खोज योग्य PDF नहीं।",
         "of": "में से",
-        "image": "छवि",
-        "s": "ें",
         "selected:": "चयनित:",
+        " image(s) selected: ": " छवि(याँ) चयनित: ",
         "Created a PDF with": "इस सामग्री से PDF बनाई गई:",
         "Choose a PDF file first.": "पहले PDF फ़ाइल चुनें।"
       }
