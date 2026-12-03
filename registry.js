@@ -324,9 +324,9 @@
   function F(label, input, hint) {
     if (!input.id) input.id = nextId("field");
     var wrap = E("label", { class: "field", for: input.id });
-    wrap.appendChild(E("span", { class: "field-label" }, label));
+    wrap.appendChild(E("span", { class: "field-label" }, QT.t(label)));
     wrap.appendChild(input);
-    if (hint) wrap.appendChild(E("small", { class: "hint" }, hint));
+    if (hint) wrap.appendChild(E("small", { class: "hint" }, QT.t(hint)));
     return wrap;
   }
 
