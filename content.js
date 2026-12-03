@@ -265,6 +265,13 @@ window.QT_CONTENT = {
     faq: [["Is this a certified digital signature?","No. It adds an image of your drawn signature to the PDF. It does not create a certificate-based digital signature or independently verify who signed the file."],["Can I sign on a phone or tablet?","Yes. Draw with your finger or a stylus in the signing box, then choose the page and placement."],["Can I choose which page receives the signature?","Yes. Enter a page number from the PDF and the signature is placed on that page only."],["Are my PDF files uploaded?","No. The document and signature image are processed locally in your browser and are not uploaded to Quicktoolls."],["Will my original PDF be overwritten?","No. The tool downloads a separate signed copy and leaves your original file unchanged."]
     ]
   },
+  "avif-to-jpg": {
+    how: "Choose an AVIF image from your device.|Wait for your browser to load its dimensions.|Adjust JPG quality, click Convert to JPG and download the result.",
+    who: "Useful when a website, application form or older app accepts JPG but not AVIF.",
+    ex: "Convert an AVIF image saved from a website into a JPG file before attaching it to a form that only accepts JPEG.",
+    lim: "AVIF decoding depends on browser support. Use a modern browser with AVIF support. JPG uses lossy compression and does not preserve transparency; transparent areas are filled with the selected background. The original AVIF file is not changed.",
+    faq: [["Can I convert AVIF to JPG on a phone?","Yes, in a modern mobile browser that supports AVIF decoding. Large images may take longer on older phones."],["Does JPG keep AVIF transparency?","No. JPG has no transparency channel; transparent areas are filled with the selected background."],["Will the JPG look exactly like the AVIF?","Not always. JPG uses lossy compression, so choose a higher quality setting if you need more detail."],["Are my images uploaded?","No. The browser decodes the AVIF and creates the JPG locally on your device."],["What if my browser cannot open AVIF?","Update your browser or open the file in a browser with AVIF support, then try again."]]
+  },
   "heic-to-jpg": {
     how: "Select one or more HEIC or HEIF photos from your device.|Choose a JPG quality setting: smaller file, balanced or high quality.|Click Convert HEIC to JPG and download each converted image.",
     who: "Useful for iPhone users who need to upload photos to websites, job applications, school forms or services that accept JPG but not HEIC.",
