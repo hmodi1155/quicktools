@@ -126,6 +126,46 @@
         if (!(canvas.width > 100 && canvas.height > 100)) throw new Error("QR canvas is " + canvas.width + "×" + canvas.height);
         return "default URL generated a " + canvas.width + "×" + canvas.height + " QR canvas";
       }
+    },
+    {
+      id: "avif-to-jpg",
+      run: async function (doc, win) {
+        var input = doc.querySelector('input[type="file"]');
+        if (!input) throw new Error("AVIF file input missing");
+        var encoded = "AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAVwAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAEAAAABAAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAX21kYXQSAAoJGAz/2iAhoNCAMkgUx4eGZQIIIJ5VAAAAxJ2wTE+hB4yXembVaXQeukzuPLw3YzVGHCpGvNMZ2N4CL94Fa4vH6wmcXrvX/s+L32sDJLgFoLiKTxg=";
+        var binary = win.atob(encoded);
+        var bytes = new win.Uint8Array(binary.length);
+        for (var i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+        var file = new win.File([bytes], "qt-fixture.avif", { type: "image/avif" });
+        var transfer = new win.DataTransfer();
+        transfer.items.add(file);
+        input.files = transfer.files;
+        input.dispatchEvent(new win.Event("change", { bubbles: true }));
+        var status = doc.querySelector(".out");
+        for (var attempt = 0; attempt < 20 && (!status || status.textContent.indexOf("16 × 16") === -1); attempt += 1) {
+          await wait(100);
+        }
+        if (!status || status.textContent.indexOf("16 × 16") === -1) {
+          throw new Error("AVIF did not decode: " + (status ? status.textContent.trim() : "no status"));
+        }
+        var convert = Array.prototype.filter.call(doc.querySelectorAll("button"), function (node) {
+          return node.textContent.trim() === "Convert to JPG";
+        })[0];
+        if (!convert) throw new Error("Convert to JPG button missing");
+        convert.click();
+        var preview = null;
+        for (var check = 0; check < 30; check += 1) {
+          await wait(100);
+          preview = doc.querySelector(".preview");
+          if (preview && preview.naturalWidth === 16) break;
+        }
+        if (!preview || preview.naturalWidth !== 16) throw new Error("JPG preview was not generated");
+        var download = Array.prototype.filter.call(doc.querySelectorAll("button"), function (node) {
+          return node.textContent.trim() === "Download JPG";
+        })[0];
+        if (!download) throw new Error("JPG download button missing");
+        return "16×16 AVIF decoded and converted to JPG";
+      }
     }
   ];
 
