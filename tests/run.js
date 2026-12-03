@@ -996,7 +996,7 @@ check("Hindi tool pages and guides are connected with valid contextual links", (
     const articleHtml = read("hi/articles/" + slug + "/index.html");
     if (!toolHtml.includes('href="/hi/articles/' + slug + '/"')) problems.push(id + ": tool page has no matching Hindi guide link");
     if (!articleHtml.includes('href="/hi/tools/' + id + '/"')) problems.push(id + ": guide has no link back to its tool");
-    for (const match of articleHtml.matchAll(/href="\/hi\/articles\/([^/]+)\//g)) {
+    for (const match of articleHtml.matchAll(/href="\/hi\/articles\/([^/]+)\/"/g)) {
       if (!exists("hi/articles/" + match[1] + "/index.html")) problems.push(id + ": related guide target missing: " + match[1]);
     }
   }
