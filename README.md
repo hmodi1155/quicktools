@@ -137,7 +137,7 @@ All tool inputs are processed client-side. The core tool runtime contains no `fe
 
 Third-party components are vendored locally, including `pdf-lib`, PDF.js, `qrcode-generator`, Tesseract.js, its WebAssembly core, the HEIC converter and OCR language data. Their licence files are stored in `assets/vendor/`.
 
-Generated pages use a restrictive Content Security Policy. Google Analytics is loaded only after a visitor explicitly accepts analytics; until then, no Analytics request is made. After consent, Google may use analytics cookies. Tool input is not sent to Analytics. Browser preferences are stored locally (`qt-theme`, `qt-fav`, `qt-checklist` and the analytics consent choice).
+Generated pages use a restrictive Content Security Policy. Google Analytics is loaded only after a visitor explicitly accepts analytics; until then, no Analytics request is made. After consent, Google may use analytics cookies. Tool input is not sent to Analytics. Browser preferences are stored locally (`qt-theme`, `qt-locale`, `qt-fav`, `qt-recent`, `qt-checklist` and the analytics consent choice).
 
 The current policy pages state that advertising is disabled. Tool templates contain reserved ad-slot placeholders.
 

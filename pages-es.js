@@ -30,7 +30,7 @@ window.QT_PAGES_ES = {
     "<h2>Texto y archivos utilizados en las herramientas</h2>",
     "<p>El texto se procesa en la memoria JavaScript de la página actual. El navegador decodifica las imágenes y las dibuja en Canvas. Los PDF se leen con un motor de código abierto alojado en este sitio. Estas operaciones no envían el contenido a un servidor de Quicktoolls y el sitio no ofrece un punto de carga de archivos.</p>",
     "<h2>Datos guardados en tu dispositivo</h2>",
-    "<p>Quicktoolls utiliza el almacenamiento local del navegador para algunas preferencias: <code>qt-theme</code> guarda el tema elegido, <code>qt-fav</code> guarda tus herramientas favoritas y <code>qt-checklist</code> puede guardar las tareas de la lista si utilizas esa herramienta, y <code>qt-analytics-consent-v1</code> recuerda si aceptaste o rechazaste las analíticas. Estos valores permanecen en tu navegador, no se sincronizan con una cuenta y puedes eliminarlos borrando los datos de este sitio en la configuración del navegador.</p>",
+    "<p>Quicktoolls utiliza el almacenamiento local del navegador para algunas preferencias: <code>qt-theme</code> guarda el tema elegido, <code>qt-locale</code> recuerda el idioma de la interfaz, <code>qt-fav</code> guarda tus herramientas favoritas, <code>qt-recent</code> conserva hasta 12 herramientas abiertas recientemente, <code>qt-checklist</code> puede guardar las tareas de la lista y <code>qt-analytics-consent-v1</code> recuerda tu decisión sobre las analíticas. Estos valores permanecen en tu navegador, no se sincronizan con una cuenta y puedes eliminarlos borrando los datos de este sitio en la configuración del navegador.</p>",
     "<h2>Analíticas y cookies</h2>",
     "<p>Quicktoolls utiliza Google Analytics (ID de medición G-KEBEMYK6TE) para comprender las visitas, las páginas consultadas y datos generales del dispositivo y del navegador. Google Analytics no se carga ni envía datos antes de que selecciones «Aceptar analíticas». Puedes rechazarlas o cambiar tu decisión posteriormente mediante el control de configuración de privacidad situado al pie de la página. Tras aceptar, Google puede utilizar cookies o tecnologías similares conforme a sus propias políticas. El texto, las imágenes y los archivos procesados por las herramientas no se envían a Google Analytics.</p>",
     "<h2>Publicidad y Google AdSense</h2>",
@@ -78,7 +78,7 @@ window.QT_PAGES_ES = {
   cookies: ["Política de cookies", [
     "<p>Esta página explica el uso de cookies y tecnologías de almacenamiento similares en Quicktoolls.</p>",
     "<h2>Preferencias locales</h2>",
-    "<p>El sitio puede utilizar almacenamiento local del navegador para recordar el tema, las herramientas favoritas y los datos de la lista de tareas. Estos valores se guardan en tu dispositivo y no se utilizan para identificarte mediante una cuenta de Quicktoolls.</p>",
+    "<p>El sitio utiliza almacenamiento local para recordar el tema, el idioma de la interfaz, las herramientas favoritas, hasta 12 herramientas abiertas recientemente, los datos de la lista de tareas y tu decisión sobre las analíticas. Estos valores se guardan en tu dispositivo y no se utilizan para identificarte mediante una cuenta de Quicktoolls.</p>",
     "<h2>Google Analytics</h2>",
     "<p>Google Analytics solo se carga después de que aceptes las analíticas mediante el aviso de consentimiento. Si las rechazas, el código de analíticas no se carga. Puedes cambiar tu decisión desde el control de configuración de privacidad del pie de página.</p>",
     "<h2>Publicidad</h2>",

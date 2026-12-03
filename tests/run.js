@@ -630,6 +630,23 @@ check("English and Arabic static pages have matching language content", () => {
   return "English and Arabic copy, headings and language attributes match";
 });
 
+check("privacy policies disclose every local-storage key used by the site", () => {
+  const keys = ["qt-theme", "qt-locale", "qt-fav", "qt-recent", "qt-checklist", "qt-analytics-consent-v1"];
+  const pagesByLocale = {
+    en: "pages/privacy/index.html",
+    ar: "ar/pages/privacy/index.html",
+    es: "es/pages/privacy/index.html",
+    hi: "hi/pages/privacy/index.html"
+  };
+  const missing = [];
+  for (const [locale, file] of Object.entries(pagesByLocale)) {
+    const html = read(file);
+    for (const key of keys) if (!html.includes("<code>" + key + "</code>")) missing.push(locale + ": " + key);
+  }
+  assert(missing.length === 0, "privacy pages omit local-storage keys: " + missing.join(", "));
+  return keys.length + " storage keys disclosed in four languages";
+});
+
 check("privacy pages accurately disclose analytics and avoid blanket no-data claims", () => {
   const english = read("pages/privacy/index.html");
   const arabic = read("ar/pages/privacy/index.html");
