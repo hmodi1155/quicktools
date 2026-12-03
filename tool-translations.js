@@ -2574,6 +2574,24 @@
     "PNG, JPG, WebP, GIF or BMP · up to 50 MB · stays on your device": "PNG, JPG, WebP, GIF या BMP · अधिकतम 50 MB · फ़ाइल आपके डिवाइस पर ही रहती है"
   });
 
+
+  /* Hindi hints and file-upload notes used by multiple tools. */
+  Object.assign(DATA.hi.ui, {
+    "Nothing is uploaded — validation happens in this tab.": "कुछ भी अपलोड नहीं होता — जाँच इसी टैब में होती है।",
+    "Up to 200 MB. The file is read locally and never uploaded.": "अधिकतम 200 MB। फ़ाइल इसी डिवाइस पर पढ़ी जाती है और अपलोड नहीं होती।",
+    "First row is a header": "पहली पंक्ति शीर्षक है",
+    "Interpreted in the “from” time zone.": "इसे शुरुआती समय क्षेत्र के अनुसार समझा जाता है।",
+    "PNG, JPG, WebP, GIF or BMP · up to 50 MB": "PNG, JPG, WebP, GIF या BMP · अधिकतम 50 MB",
+    "Select two or more files — the order can be changed below.": "दो या अधिक फ़ाइलें चुनें — नीचे उनका क्रम बदला जा सकता है।",
+    "Up to 100 images, 50 MB each. They are not uploaded.": "अधिकतम 100 छवियाँ, प्रत्येक 50 MB तक। इन्हें अपलोड नहीं किया जाता।",
+    "Commas, spaces or new lines all work.": "अल्पविराम, खाली जगह या नई पंक्तियों से अलग कर सकते हैं।",
+    "Use * for multiplication, ^ for powers, ! for factorial and % for percent.": "गुणा के लिए *, घात के लिए ^, फैक्टोरियल के लिए ! और प्रतिशत के लिए % का उपयोग करें।",
+    "One date per line in YYYY-MM-DD format. Weekends are always excluded.": "हर पंक्ति में YYYY-MM-DD प्रारूप में एक तारीख लिखें। सप्ताहांत हमेशा बाहर रखे जाते हैं।",
+    "Up to 10 MB. The image is read locally with FileReader.": "अधिकतम 10 MB। छवि को FileReader से इसी डिवाइस पर पढ़ा जाता है।",
+    "Up to 20,000 characters are sent to the voice engine on your device.": "अधिकतम 20,000 अक्षर आपके डिवाइस के वॉइस इंजन को भेजे जाते हैं।",
+    "Apply prefix & suffix": "शुरुआत और अंत में टेक्स्ट जोड़ें"
+  });
+
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
   root.QT_TOOL_TRANSLATIONS = DATA;
 })(typeof window !== "undefined" ? window : this);
