@@ -741,6 +741,13 @@ function localize(html, locale, rel) {
         esc(new Intl.NumberFormat("ar").format(sourceTools.length)) +
         ' أداة، منظّمة حسب المهمة التي تؤديها. جميع الأدوات مجانية وتعمل مباشرة في متصفحك.</p></header>'
     );
+  } else if (rel === "categories/index.html" && locale === "hi") {
+    out = out.replace(
+      /<header class="page-head"><h1>All categories<\/h1><p class="lede">[\s\S]*?<\/p><\/header>/,
+      '<header class="page-head"><h1>सभी श्रेणियाँ</h1><p class="lede">' +
+        esc(new Intl.NumberFormat("hi-IN").format(sourceTools.length)) +
+        ' टूल, उनके काम के अनुसार व्यवस्थित। सभी टूल मुफ़्त हैं और सीधे आपके ब्राउज़र में काम करते हैं।</p></header>'
+    );
   }
 
   /* Apply page-specific editorial text before shared phrase replacements. */
@@ -818,14 +825,22 @@ function localize(html, locale, rel) {
         out = out.replace(/<header class="page-head">[\s\S]*?<\/header>/, header);
         out = out.replace(/<h2>Other categories<\/h2>/, "<h2>تصنيفات أخرى</h2>")
           .replace(/<p>Jump to another group of tools\.<\/p>/, "<p>انتقل إلى مجموعة أخرى من الأدوات.</p>");
+      } else if (locale === "hi") {
+        const countMatch = /<span class="badge">([0-9]+) tools?<\/span>/.exec(out);
+        const count = countMatch ? Number(countMatch[1]) : 0;
+        const countText = new Intl.NumberFormat("hi-IN").format(count) + " टूल";
+        const header = '<header class="page-head"><span class="badge">' + countText + '</span><h1>' + esc(category.name) + '</h1><p class="lede">' + esc(category.blurb || "") + '</p></header>';
+        out = out.replace(/<header class="page-head">[\s\S]*?<\/header>/, header);
+        out = out.replace(/<h2>Other categories<\/h2>/, "<h2>अन्य श्रेणियाँ</h2>")
+          .replace(/<p>Jump to another group of tools\.<\/p>/, "<p>टूल के दूसरे समूह पर जाएँ।</p>");
       }
       if (guide) {
         const guideHtml = '<section class="category-guide" data-category-guide="' + key + '"><p class="guide-intro">' + esc(category.blurb || "") + '</p><h2>' +
-          (locale === "ar" ? "مهام شائعة" : "Tareas habituales") + '</h2><p class="guide-use">' + esc(guide[0]) + '</p><h2>' +
-          (locale === "ar" ? "كيف تختار الأداة المناسبة؟" : "Cómo elegir la herramienta adecuada") + '</h2><p class="guide-tip">' + esc(guide[1]) + '</p><p class="guide-note">' + esc(guide[2]) + '</p></section>';
+          (locale === "ar" ? "مهام شائعة" : locale === "hi" ? "लोकप्रिय काम" : "Tareas habituales") + '</h2><p class="guide-use">' + esc(guide[0]) + '</p><h2>' +
+          (locale === "ar" ? "كيف تختار الأداة المناسبة؟" : locale === "hi" ? "सही टूल कैसे चुनें" : "Cómo elegir la herramienta adecuada") + '</h2><p class="guide-tip">' + esc(guide[1]) + '</p><p class="guide-note">' + esc(guide[2]) + '</p></section>';
         out = out.replace(/<section class="category-guide" data-category-guide="[^"]+">[\s\S]*?<\/section>/, guideHtml);
       }
-      const title = category.name + (locale === "en" ? " — Free Online Tools | Quicktoolls" : locale === "ar" ? " — أدوات مجانية عبر الإنترنت | Quicktoolls" : " — Herramientas online gratis | Quicktoolls");
+      const title = category.name + (locale === "en" ? " — Free Online Tools | Quicktoolls" : locale === "ar" ? " — أدوات مجانية عبر الإنترنت | Quicktoolls" : locale === "hi" ? " — मुफ़्त ऑनलाइन टूल | Quicktoolls" : " — Herramientas online gratis | Quicktoolls");
       const description = clampText(category.blurb || "", 158);
       out = out
         .replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(title) + "</title>")
