@@ -2579,6 +2579,26 @@
     "Year-by-year projection": "वर्ष-दर-वर्ष अनुमान"
   });
 
+  /* Labels for the custom file picker, independent of the browser interface language. */
+  Object.assign(DATA.hi.ui, {
+    "Choose a file": "फ़ाइल चुनें",
+    "Choose files": "फ़ाइलें चुनें",
+    "No file chosen": "कोई फ़ाइल नहीं चुनी गई",
+    "No files selected": "कोई फ़ाइलें नहीं चुनी गईं"
+  });
+  Object.assign(DATA.ar.ui, {
+    "Choose a file": "اختيار ملف",
+    "Choose files": "اختيار ملفات",
+    "No file chosen": "لم يتم اختيار ملف",
+    "No files selected": "لم يتم اختيار ملفات"
+  });
+  Object.assign(DATA.es.ui, {
+    "Choose a file": "Elegir archivo",
+    "Choose files": "Elegir archivos",
+    "No file chosen": "No se ha seleccionado ningún archivo",
+    "No files selected": "No se han seleccionado archivos"
+  });
+
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
   root.QT_TOOL_TRANSLATIONS = DATA;
 })(typeof window !== "undefined" ? window : this);
