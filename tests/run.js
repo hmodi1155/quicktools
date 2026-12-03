@@ -107,7 +107,7 @@ check("Arabic translations cover every public tool", () => {
 });
 
 check("all literal form labels have Arabic and Spanish translations", () => {
-  const sourceFiles = ["tools.js", "tools2.js", "tools3.js", "tools4.js"];
+  const sourceFiles = ["tools.js", "tools2.js", "tools3.js", "tools4.js", "tools5.js"];
   const missing = [];
   for (const locale of ["ar", "es"]) {
     const ui = (translations[locale] && translations[locale].ui) || {};
@@ -124,6 +124,22 @@ check("all literal form labels have Arabic and Spanish translations", () => {
   }
   assert(missing.length === 0, "untranslated labels: " + missing.slice(0, 16).join(", "));
   return "Arabic and Spanish labels covered";
+});
+
+check("the fifth tool module has complete Arabic and Spanish runtime translations", () => {
+  const source = read("tools5.js");
+  const missing = [];
+  for (const locale of ["ar", "es"]) {
+    const ui = (translations[locale] && translations[locale].ui) || {};
+    for (const match of source.matchAll(/QT\.t\(\s*(["'])([\s\S]*?)\1\s*\)/g)) {
+      const phrase = match[2];
+      if (/[A-Za-z]/.test(phrase) && !Object.prototype.hasOwnProperty.call(ui, phrase)) {
+        missing.push(locale + ": " + phrase);
+      }
+    }
+  }
+  assert(missing.length === 0, "tools5.js phrases missing Arabic/Spanish: " + missing.join(", "));
+  return "all 42 dynamic phrases have Arabic and Spanish translations";
 });
 
 check("Hindi quantity units cover every time and page measure", () => {

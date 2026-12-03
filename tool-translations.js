@@ -2941,6 +2941,17 @@
     "is in": " आने में",
   });
 
+  Object.assign(DATA.ar.ui, {
+    "Choose a PDF file first.": "اختر ملف PDF أولًا.",
+    "Remove common document information fields. This does not remove visible text, annotations or hidden content.": "أزل حقول معلومات المستند الشائعة. لا يؤدي ذلك إلى إزالة النص الظاهر أو التعليقات التوضيحية أو المحتوى المخفي."
+  });
+  Object.assign(DATA.es.ui, {
+    "Choose a PDF file first.": "Selecciona un archivo PDF primero.",
+    "PDF file": "Archivo PDF",
+    "Image file": "Archivo de imagen",
+    "Remove common document information fields. This does not remove visible text, annotations or hidden content.": "Elimina los campos habituales de información del documento. Esto no elimina el texto visible, las anotaciones ni el contenido oculto."
+  });
+
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
   root.QT_TOOL_TRANSLATIONS = DATA;
 })(typeof window !== "undefined" ? window : this);
