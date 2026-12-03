@@ -958,7 +958,7 @@
     icon: "▩",
     added: "2026-11-30",
     updated: "2026-12-02",
-    kw: "qr code generator, free qr code generator, qr code maker, free qr code maker, create a qr code, website url qr code, wifi qr code generator, text qr code, email qr code, phone qr code, sms qr code, vcard qr code, qr code png, qr code svg",
+    kw: "qr code generator, free qr code generator, qr code generator free, online qr code generator, qr code maker, free qr code maker, create a qr code, website url qr code, wifi qr code generator, wifi qr code, static qr code generator, text qr code, email qr code, phone qr code, sms qr code, vcard qr code, qr code png, qr code svg",
     desc: "Create free QR codes for website URLs, Wi-Fi, text, email, phone numbers and contact cards. Customize colors and download PNG or SVG.",
     intro: "Create a free QR code online for a website URL, Wi-Fi network, plain text, email, phone number, SMS message or contact card (vCard). Customize the colors, image size and error-correction level, then download a PNG or SVG. The QR code is generated in your browser; the information you enter is not uploaded to a QR service.",
     related: ["url-parser", "image-tool", "password-generator"],
