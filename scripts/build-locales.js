@@ -1914,13 +1914,13 @@ for (const [legacyPath, targetPath] of legacyRedirects) {
   fs.mkdirSync(path.dirname(legacyFile), { recursive: true });
   fs.writeFileSync(
     legacyFile,
-    "<!doctype html>\\n" +
+    "<!doctype html>\n" +
       '<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow">' +
       '<link rel="canonical" href="' + targetUrl + '">' +
       '<meta http-equiv="refresh" content="0;url=' + targetUrl + '">' +
       '<title>Page moved | Quicktoolls</title></head>' +
       '<body><p>This page has moved. <a href="' + targetUrl + '">Continue to Quicktoolls</a>.</p>' +
-      '<script>location.replace(' + JSON.stringify(targetUrl) + ');</script></body></html>\\n',
+      '<script>location.replace(' + JSON.stringify(targetUrl) + ');</script></body></html>\n',
     "utf8"
   );
 }
