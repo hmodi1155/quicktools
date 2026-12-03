@@ -680,6 +680,17 @@ check("English and Arabic static pages have matching language content", () => {
   return "English and Arabic copy, headings and language attributes match";
 });
 
+check("withdrawing analytics consent updates Google consent and clears first-party cookies", () => {
+  const source = read("consent.js");
+  assert(source.includes('window.gtag("consent", "update"'), "consent withdrawal does not update Google consent");
+  assert(source.includes('analytics_storage: accepted ? "granted" : "denied"'), "analytics grant/deny state is missing");
+  assert(source.includes('document.cookie = expired'), "analytics cookies are not expired when consent is withdrawn");
+  assert(source.includes('if (choice === "rejected") clearAnalyticsCookies()'), "stored rejection does not trigger cookie cleanup on page load");
+  assert(source.includes('if (window.__qtAnalyticsLoaded) updateAnalyticsConsent(true)'), "re-accepting consent does not restore the analytics choice");
+  assert(source.includes('ad_storage: "denied"'), "ad storage must remain denied even when analytics is accepted");
+  return "revoke, cookie cleanup, re-consent and ad-storage denial";
+});
+
 check("analytics consent choices are localized for every published language", () => {
   const source = read("consent.js");
   for (const locale of ["en", "ar", "es", "hi"]) {

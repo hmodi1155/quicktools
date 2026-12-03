@@ -53,31 +53,76 @@
   function setConsent(value) {
     choice = value;
     try { localStorage.setItem(STORAGE_KEY, value); } catch (err) { /* storage may be unavailable */ }
-    if (value === "accepted") loadAnalytics();
+    if (value === "accepted") {
+      if (window.__qtAnalyticsLoaded) updateAnalyticsConsent(true);
+      else loadAnalytics();
+    } else {
+      updateAnalyticsConsent(false);
+      clearAnalyticsCookies();
+    }
     closeBanner();
     showStatus(copy.saved);
   }
 
+  function updateAnalyticsConsent(accepted) {
+    if (typeof window.gtag !== "function") return;
+    window.gtag("consent", "update", {
+      analytics_storage: accepted ? "granted" : "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied"
+    });
+  }
+
+  function clearAnalyticsCookies() {
+    var names = [];
+    try {
+      names = document.cookie.split(";").map(function (part) {
+        return part.split("=")[0].trim();
+      }).filter(function (name) {
+        return /^_(?:ga(?:_|$)|gid$|gat(?:_|$)|utma$|utmb$|utmc$|utmz$)/i.test(name);
+      });
+    } catch (err) { return; }
+
+    var host = window.location && window.location.hostname;
+    names.forEach(function (name) {
+      var expired = name + "=; Max-Age=0; path=/; SameSite=Lax";
+      document.cookie = expired;
+      if (host) {
+        document.cookie = expired + "; domain=" + host;
+        if (host.indexOf(".") !== -1) document.cookie = expired + "; domain=." + host;
+      }
+    });
+  }
+
   function loadAnalytics() {
-    if (window.__qtAnalyticsLoaded) return;
+    if (window.__qtAnalyticsLoaded) {
+      updateAnalyticsConsent(true);
+      return;
+    }
     window.__qtAnalyticsLoaded = true;
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
     window.gtag = gtag;
     gtag("consent", "default", {
-      analytics_storage: "granted",
+      analytics_storage: "denied",
       ad_storage: "denied",
       ad_user_data: "denied",
       ad_personalization: "denied",
       functionality_storage: "granted",
       security_storage: "granted"
     });
+    updateAnalyticsConsent(true);
     gtag("js", new Date());
     gtag("config", MEASUREMENT_ID, { anonymize_ip: true });
     var script = document.createElement("script");
     script.async = true;
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(MEASUREMENT_ID);
     script.onload = function () { window.__qtAnalyticsReady = true; };
+    script.onerror = function () {
+      window.__qtAnalyticsLoaded = false;
+      window.__qtAnalyticsReady = false;
+    };
     document.head.appendChild(script);
   }
 
@@ -153,6 +198,8 @@
     reset: function () {
       try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
       choice = "";
+      updateAnalyticsConsent(false);
+      clearAnalyticsCookies();
       openSettings();
     }
   };
@@ -161,7 +208,8 @@
     choice = readChoice();
     addSettingsLink();
     if (choice === "accepted") loadAnalytics();
-    else if (!choice) renderBanner();
+    else if (choice === "rejected") clearAnalyticsCookies();
+    else renderBanner();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
