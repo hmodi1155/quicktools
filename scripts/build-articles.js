@@ -348,6 +348,25 @@ for(const locale of ["en","ar","es","hi"]){
   }
   fs.writeFileSync(path.join(articleRoot,"index.html"),hub(locale),"utf8");
 }
+/* Existing guides are preserved as authored, but their alternate links must include Hindi
+   whenever a reviewed Hindi version is eligible for indexing. */
+for(const tool of tools){
+  if(!isHindiEditorialReady(tool.id)) continue;
+  const slug=articleSlug(tool.id);
+  for(const locale of ["en","ar","es"]){
+    const localeRoot=locale==="en"?ROOT:path.join(ROOT,locale);
+    const file=path.join(localeRoot,"articles",slug,"index.html");
+    if(!fs.existsSync(file)) continue;
+    let html=fs.readFileSync(file,"utf8");
+    if(html.includes('hreflang="hi"')) continue;
+    const link='<link rel="alternate" hreflang="hi" href="'+BASE+'/hi/articles/'+esc(slug)+'/">';
+    const xDefault='<link rel="alternate" hreflang="x-default"';
+    const at=html.indexOf(xDefault);
+    if(at>=0) html=html.slice(0,at)+link+html.slice(at);
+    else html=html.replace("</head>",link+"</head>");
+    fs.writeFileSync(file,html,"utf8");
+  }
+}
 const sitemap=path.join(ROOT,"sitemap.xml");
 if(fs.existsSync(sitemap)){
   let xml=fs.readFileSync(sitemap,"utf8");
