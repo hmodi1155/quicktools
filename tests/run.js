@@ -1064,6 +1064,53 @@ check("Hindi tool runtime has translations for expanded interactive UI", () => {
   return required.length + " key Hindi tool UI strings translated";
 });
 
+check("Hindi translations cover PDF, OCR, HEIC and newer image tool messages", () => {
+  const ui = (registry.translations.hi || {}).ui || {};
+  const required = [
+  "pages.",
+  "PDF file",
+  "Choose a PDF file and enter watermark text.",
+  "Applying watermark…",
+  "Remove common document information fields. This does not remove visible text, annotations or hidden content.",
+  "Flatten interactive form fields into page content. Existing non-form annotations may remain interactive.",
+  "Choose a PDF and enter a size from 1 to 100 MB.",
+  "The tool estimates each part size; fonts and shared resources can make the final files differ from the target.",
+  "size change",
+  "Exports as JPEG. Transparent areas become a solid background. The tool tries several sizes and quality levels.",
+  "Done. Output is ready to copy.",
+  "Could not process the input.",
+  "Copied.",
+  "Input",
+  "This browser tool supports PDF files up to 50 MB.",
+  "The signature is added to one page. Your original PDF remains unchanged.",
+  "Page number",
+  "Signature size",
+  "Position",
+  "Draw your signature with a mouse, finger or stylus. The signature is embedded in the downloaded PDF as an image.",
+  "Each HEIC image must be 30 MB or smaller.",
+  "The HEIC image could not be converted.",
+  "Download JPG",
+  "image(s) converted.",
+  "The HEIC images could not be converted.",
+  "Up to 20 images · 30 MB each · processed on this device.",
+  "Convert iPhone HEIC or HEIF photos into standard JPG files for websites, forms and sharing. Each image can be downloaded separately.",
+  "This OCR tool supports PDF files up to 20 MB.",
+  "Loading the PDF and OCR engines…",
+  "This OCR tool supports PDFs with up to 10 pages.",
+  "OCR engine",
+  "One PDF · up to 20 MB and 10 pages · processed on this device.",
+  "OCR reads text from scanned PDF pages and images. The first run downloads the selected language model from this site and may take a little longer. Results are editable text, not a searchable replacement PDF.",
+  "of",
+  "image",
+  "s",
+  "selected:",
+  "Created a PDF with"
+];
+  const missing = required.filter((phrase) => !ui[phrase] || ui[phrase] === phrase);
+  assert(missing.length === 0, "Hindi tool UI phrases missing: " + missing.join(", "));
+  return required.length + " additional Hindi UI phrases translated";
+});
+
 check("tool pages carry the right schema and mount point", () => {
   const problems = [];
   for (const tool of tools) {
