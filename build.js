@@ -283,7 +283,7 @@ function build(options) {
     ).join("");
     const mobile = links.map(([href, label]) => '<a href="' + href + '">' + label + "</a>").join("") +
       '<a href="' + root + 'pages/privacy/">Privacy</a>';
-    const languageOptions = ["en", "ar", "es"].map((code) => '<option value="' + code + '">' + esc(LOCALES[code].native) + '</option>').join("");
+    const languageOptions = ["en", "ar", "es", "hi"].map((code) => '<option value="' + code + '">' + esc(LOCALES[code].native) + '</option>').join("");
     return '<a class="skip" href="#main">Skip to content</a>\n' +
       '<header class="site">\n' +
       '<div class="w nav">\n' +
