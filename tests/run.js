@@ -469,12 +469,12 @@ check("home page includes useful internal links and CollectionPage schema", () =
   const popularEnd = html.indexOf("</section>", popularStart);
   assert(popularStart >= 0 && popularEnd > popularStart, "popular tool card grid is missing");
   const popularMarkup = html.slice(popularStart, popularEnd);
-  assert((popularMarkup.match(/class="card-art"/g) || []).length === 6, "popular tools must each have a thumbnail");
+  assert((popularMarkup.match(/class="card-art"/g) || []).length === 7, "popular tools must each have a thumbnail");
   assert(html.includes('aria-label="Popular tools"') || html.includes('class="grid popular-tool-grid"'), "popular tools internal-link section is missing");
   assert(html.includes('href="categories/"'), "all-categories internal link is missing");
   assert(html.includes("home-seo-copy"), "homepage explanatory content is missing");
   assert(html.includes('class="home-category-links"'), "homepage category links need a spaced, wrapping container");
-  for (const id of ["word-counter", "json-formatter", "image-tool", "pdf-merge"]) {
+  for (const id of ["word-counter", "json-formatter", "image-tool", "avif-to-jpg", "pdf-merge"]) {
     assert(html.includes('href="tools/' + id + '/"'), "missing popular tool link: " + id);
   }
   for (const locale of ["ar", "es"]) {
@@ -567,7 +567,7 @@ check("tool search targets and page metadata are distinct", () => {
       descriptions.set(description, tool.id);
     }
   }
-  return primaryTargets.size + " unique primary search phrases and unique titles/descriptions across 243 tool pages";
+  return primaryTargets.size + " unique primary search phrases and unique titles/descriptions across " + (tools.length * 3) + " tool pages";
 });
 
 check("every tool page exists", () => {
@@ -1300,7 +1300,7 @@ check("Hindi-ready guides are indexable with reciprocal four-language metadata",
     "image-resizer":"image-resizer",
     "png-to-webp":"png-vs-webp-convert",
     "image-crop-rotate":"image-crop-rotate",
-    "image-watermark":"image-watermark",
+    "image-watermark":"image-watermark","avif-to-jpg",
     "pdf-extract-pages":"pdf-extract-pages",
     "pdf-rotate":"pdf-rotate",
     "pdf-organize-pages":"pdf-organize-pages",
@@ -1342,6 +1342,7 @@ check("Hindi tool pages and guides are connected with valid contextual links", (
     "pdf-to-jpg": "convert-pdf-pages-to-jpg",
     "images-to-pdf": "turn-images-into-one-pdf",
     "heic-to-jpg": "heic-to-jpg",
+    "avif-to-jpg": "avif-to-jpg",
     "image-resizer": "image-resizer",
     "png-to-webp": "png-vs-webp-convert",
     "image-crop-rotate": "image-crop-rotate",
@@ -1370,7 +1371,7 @@ check("Hindi tool pages and guides are connected with valid contextual links", (
   return Object.keys(slugs).length + " Hindi tool-guide pairs and valid related-guide targets";
 });
 
-check("Hindi homepage, category pages and 21 tool pages keep shared interface copy localized", () => {
+check("Hindi homepage, category pages and 22 tool pages keep shared interface copy localized", () => {
   const problems = [];
   const home = read("hi/index.html");
   const visibleHome = home.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "");
@@ -1412,7 +1413,7 @@ check("Hindi homepage, category pages and 21 tool pages keep shared interface co
     }
   }
   assert(problems.length === 0, problems.slice(0, 20).join("; "));
-  return "Hindi homepage, 11 category pages and 21 tool interfaces checked";
+  return "Hindi homepage, 11 category pages and 22 tool interfaces checked";
 });
 
 check("Hindi tool runtime has translations for expanded interactive UI", () => {
