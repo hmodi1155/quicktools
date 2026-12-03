@@ -966,6 +966,44 @@ check("21 Hindi image and PDF tool pages have focused SEO titles and description
   return Object.keys(expected).length + " Hindi tool titles and descriptions";
 });
 
+check("Hindi tool pages and guides are connected with valid contextual links", () => {
+  const slugs = {
+    "compress-image-to-50kb": "make-image-50kb",
+    "compress-image-to-100kb": "reduce-photo-to-100kb",
+    "compress-pdf-to-100kb": "compress-pdf-to-100kb",
+    "compress-pdf-to-200kb": "compress-pdf-to-200kb",
+    "pdf-merge": "merge-pdf-files-in-order",
+    "pdf-to-jpg": "convert-pdf-pages-to-jpg",
+    "images-to-pdf": "turn-images-into-one-pdf",
+    "heic-to-jpg": "heic-to-jpg",
+    "image-resizer": "image-resizer",
+    "png-to-webp": "png-vs-webp-convert",
+    "image-crop-rotate": "image-crop-rotate",
+    "image-watermark": "image-watermark",
+    "pdf-extract-pages": "pdf-extract-pages",
+    "pdf-rotate": "pdf-rotate",
+    "pdf-organize-pages": "pdf-organize-pages",
+    "sign-pdf": "sign-pdf",
+    "pdf-page-numbers": "pdf-page-numbers",
+    "pdf-watermark": "pdf-watermark",
+    "pdf-split-by-size": "pdf-split-by-size",
+    "pdf-metadata-remover": "pdf-metadata-remover",
+    "pdf-flattener": "pdf-flattener"
+  };
+  const problems = [];
+  for (const [id, slug] of Object.entries(slugs)) {
+    const toolHtml = read("hi/tools/" + id + "/index.html");
+    const articleHtml = read("hi/articles/" + slug + "/index.html");
+    if (!toolHtml.includes('href="/hi/articles/' + slug + '/"')) problems.push(id + ": tool page has no matching Hindi guide link");
+    if (!articleHtml.includes('href="/hi/tools/' + id + '/"')) problems.push(id + ": guide has no link back to its tool");
+    for (const match of articleHtml.matchAll(/href="\\/hi\\/articles\\/([^/]+)\\/"/g)) {
+      if (!exists("hi/articles/" + match[1] + "/index.html")) problems.push(id + ": related guide target missing: " + match[1]);
+    }
+  }
+  assert(problems.length === 0, problems.slice(0, 12).join("; "));
+  return Object.keys(slugs).length + " Hindi tool-guide pairs and valid related-guide targets";
+});
+
 check("tool pages carry the right schema and mount point", () => {
   const problems = [];
   for (const tool of tools) {
