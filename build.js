@@ -58,7 +58,7 @@ const CAT_ICON = {
   image: "🖼️", pdf: "📄", data: "📊", life: "🧰", productivity: "✅"
 };
 
-const POPULAR = ["word-counter", "json-formatter", "image-tool", "pdf-merge", "percentage-calculator", "qr-code-generator"];
+const POPULAR = ["word-counter", "json-formatter", "image-tool", "avif-to-jpg", "pdf-merge", "percentage-calculator", "qr-code-generator"];
 const HOME_FAQ = [
   ["Are all the tools free?", "Yes. Every tool is free to use, with no account, no trial and no paywall. There is nothing to install."],
   ["Are my files uploaded to a server?", "No. Text, images and PDFs are processed by JavaScript in your browser. The PDF and QR engines are served from this site, not from a third-party CDN, and there is no upload endpoint."],
