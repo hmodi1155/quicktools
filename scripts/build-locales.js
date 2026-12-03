@@ -11,6 +11,18 @@ const loadRegistry = require("./load.js");
 const ROOT = path.resolve(__dirname, "..");
 const sourceRegistry = loadRegistry(ROOT);
 const sourceTools = sourceRegistry.tools;
+function isHindiEditorialReady(id) {
+  const entry = (CONTENT_TRANSLATIONS.hi || {})[id];
+  return !!(
+    entry &&
+    typeof entry.intro === "string" && entry.intro.trim().length >= 80 &&
+    Array.isArray(entry.how) && entry.how.length >= 2 &&
+    typeof entry.who === "string" && entry.who.trim() &&
+    typeof entry.ex === "string" && entry.ex.trim() &&
+    typeof entry.lim === "string" && entry.lim.trim() &&
+    Array.isArray(entry.faq) && entry.faq.length >= 3
+  );
+}
 const cfg = JSON.parse(
   fs.readFileSync(path.join(ROOT, "site.json"), "utf8").replace(/^\uFEFF/, "")
 );
@@ -977,8 +989,11 @@ function localize(html, locale, rel) {
   const l = QT_LOCALES[locale];
   const depthRoot = relativeHome(rel);
   const canonical = urlFor(locale, rel);
+  const hindiToolRoute = /^tools\/([^/]+)\/index\.html$/.exec(rel);
+  const indexableLocales = QT_SEO_LOCALE_ORDER.slice();
+  if (hindiToolRoute && isHindiEditorialReady(hindiToolRoute[1])) indexableLocales.push("hi");
   const alternates =
-    QT_SEO_LOCALE_ORDER.map(code =>
+    indexableLocales.map(code =>
       '<link rel="alternate" hreflang="' + code + '" href="' +
       esc(urlFor(code, rel)) + '">'
     ).join("\n") +
@@ -995,7 +1010,7 @@ function localize(html, locale, rel) {
     )
     .replace(
       /<meta name="robots" content="[^"]*">/,
-      '<meta name="robots" content="' + (rel !== "404.html" && QT_SEO_LOCALE_ORDER.includes(locale) ? "index,follow,max-image-preview:large,max-snippet:-1" : "noindex,follow") + '">'
+      '<meta name="robots" content="' + (rel !== "404.html" && (QT_SEO_LOCALE_ORDER.includes(locale) || (locale === "hi" && hindiToolRoute && isHindiEditorialReady(hindiToolRoute[1]))) ? "index,follow,max-image-preview:large,max-snippet:-1" : "noindex,follow") + '">'
     )
     .replace(
       /<link rel="canonical" href="[^"]*">/,
@@ -1746,6 +1761,17 @@ if (base) {
         "</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>"
       );
     }
+  }
+  for (const rel of pageFiles) {
+    const match = /^tools\/([^/]+)\/index\.html$/.exec(rel);
+    if (!match || !isHindiEditorialReady(match[1])) continue;
+    const loc = urlFor("hi", rel);
+    if (existingLocs.has(loc)) continue;
+    existingLocs.add(loc);
+    translatedBlocks.push(
+      "<url><loc>" + esc(loc) + "</loc><lastmod>" + lastmod +
+      "</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>"
+    );
   }
 
   const header = '<?xml version="1.0" encoding="UTF-8"?>\n' +
