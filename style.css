@@ -657,6 +657,60 @@ input[type="file"]::file-selector-button {
   cursor: pointer;
 }
 
+/* Locale-aware file input: the native browser caption stays visually hidden. */
+.qt-file-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.qt-file-picker-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: .84rem;
+  font-weight: 600;
+}
+.qt-file-picker-name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-soft);
+  font-size: .84rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qt-file-picker:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+input[type="file"].qt-file-picker-input {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  opacity: 0 !important;
+  cursor: pointer !important;
+}
+
 .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
 .row > * { flex: 1 1 150px; min-width: 0; }
 .row.four > * { flex: 1 1 130px; }
