@@ -1004,6 +1004,46 @@ check("Hindi tool pages and guides are connected with valid contextual links", (
   return Object.keys(slugs).length + " Hindi tool-guide pairs and valid related-guide targets";
 });
 
+check("Hindi homepage, category pages and 21 tool pages keep shared interface copy localized", () => {
+  const problems = [];
+  const home = read("hi/index.html");
+  for (const phrase of ["सभी श्रेणियाँ", "लोकप्रिय काम", "शुरुआत कहाँ से करें, समझ नहीं आ रहा?", "सही टूल कैसे चुनें"]) {
+    if (!home.includes(phrase)) problems.push("Hindi homepage missing: " + phrase);
+  }
+  for (const phrase of ["All categories", "Popular tasks", "Not sure where to start?", "Choosing the right tool"]) {
+    if (home.includes(phrase)) problems.push("Hindi homepage still contains English: " + phrase);
+  }
+  const categories = ["text","dev","calc","conv","time","design","image","pdf","data","life","productivity"];
+  for (const category of categories) {
+    const html = read("hi/categories/" + category + "/index.html");
+    if (!html.includes("अन्य श्रेणियाँ")) problems.push(category + ": Hindi category heading missing");
+    if (html.includes("Other categories") || html.includes("Jump to another group of tools.")) {
+      problems.push(category + ": English category interface remains");
+    }
+  }
+  const ids = [
+    "compress-image-to-50kb","compress-image-to-100kb","compress-pdf-to-100kb",
+    "compress-pdf-to-200kb","pdf-merge","pdf-to-jpg","images-to-pdf","heic-to-jpg",
+    "image-resizer","png-to-webp","image-crop-rotate","image-watermark",
+    "pdf-extract-pages","pdf-rotate","pdf-organize-pages","sign-pdf",
+    "pdf-page-numbers","pdf-watermark","pdf-split-by-size","pdf-metadata-remover","pdf-flattener"
+  ];
+  const untranslated = [
+    "How to use this tool","Who this tool helps","A practical example",
+    "Tips for a better result","Limitations and things to check",
+    "Privacy and file handling","Frequently asked questions","Related tools"
+  ];
+  for (const id of ids) {
+    const html = read("hi/tools/" + id + "/index.html");
+    if (!/[\\u0900-\\u097F]/.test(html)) problems.push(id + ": no Devanagari text found");
+    for (const phrase of untranslated) {
+      if (html.includes(">" + phrase + "<")) problems.push(id + ": English heading remains: " + phrase);
+    }
+  }
+  assert(problems.length === 0, problems.slice(0, 20).join("; "));
+  return "Hindi homepage, 11 category pages and 21 tool interfaces checked";
+});
+
 check("tool pages carry the right schema and mount point", () => {
   const problems = [];
   for (const tool of tools) {
