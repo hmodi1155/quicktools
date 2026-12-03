@@ -12,7 +12,7 @@ window.QT_PAGES_ES = {
     "<h2>Criterios editoriales</h2>",
     "<p>Las páginas de las herramientas explican su función, cómo utilizarlas, a quién pueden ayudar y cuáles son sus limitaciones. Los ejemplos ilustran el funcionamiento y no sustituyen una revisión de los resultados cuando la tarea sea importante.</p>",
     "<h2>Coste y publicidad</h2>",
-    "<p>Quicktoolls es gratuito y actualmente no muestra anuncios. Google Analytics se utiliza para comprender las visitas y mejorar el sitio, pero no se carga hasta que el visitante acepta las analíticas. Si se incorpora Google AdSense en el futuro, actualizaremos las políticas e implantaremos las soluciones de consentimiento que correspondan antes de activar la publicidad.</p>",
+    "<p>Quicktoolls es gratuito y actualmente no tiene activados los anuncios de Google AdSense. Google Analytics se utiliza para comprender las visitas y mejorar el sitio, pero no se carga hasta que el visitante acepta las analíticas. Si se incorpora Google AdSense en el futuro, actualizaremos las políticas e implantaremos las soluciones de consentimiento que correspondan antes de activar la publicidad.</p>",
     "<h2>Responsable del sitio</h2>",
     "<p>Quicktoolls está gestionado por {{OPERATOR}}. Para consultas, sugerencias o informes de errores, escríbenos a {{EMAIL_REF}}.</p>"
   ].join("")],

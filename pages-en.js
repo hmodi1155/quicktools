@@ -12,7 +12,7 @@ window.QT_PAGES_EN = {
     "<h2>Editorial approach</h2>",
     "<p>Each tool page is intended to explain what the tool does, how to use it, who it may help, and where its limitations are. Examples show how a result is produced. Limitations are included so you can decide whether a result is suitable for your task. When a tool cannot do something, we aim to say so clearly.</p>",
     "<h2>Cost and advertising</h2>",
-    "<p>Quicktoolls is free to use and does not currently display advertisements. We use Google Analytics to understand site visits and improve the experience; analytics is not loaded until a visitor gives consent. If Google AdSense is added in the future, we will update the relevant policies and implement an appropriate consent platform wherever Google requires one before enabling ads.</p>",
+    "<p>Quicktoolls is free to use, and Google AdSense ads are not currently enabled. We use Google Analytics to understand site visits and improve the experience; analytics is not loaded until a visitor gives consent. If Google AdSense is added in the future, we will update the relevant policies and implement an appropriate consent platform wherever Google requires one before enabling ads.</p>",
     "<h2>Site operator</h2>",
     "<p>Quicktoolls is operated by {{OPERATOR}}. For questions, suggestions or bug reports, contact us at {{EMAIL_REF}}.</p>"
   ].join("")],
