@@ -54,7 +54,7 @@ jobs:
           mkdir -p _site
           cp -R index.html 404.html robots.txt manifest.webmanifest .nojekyll ads.txt \
             style.css theme.js ui.js app.js page.js registry.js tools.js tools2.js tools3.js tools4.js tools5.js locales.js tool-translations.js consent.js \
-            assets tools categories pages articles en ar es hi _site/
+            assets tools categories pages articles en ar es hi bn zh ru ko fr tr pt ja _site/
           cp sw.js _site/sw.js
           if [ -f sitemap.xml ]; then cp sitemap.xml _site/; fi
           cp cffb7407a11120ca4aaec2a2ac13135e.txt _site/
