@@ -528,7 +528,7 @@ check("Hindi image and PDF guides use task-specific advice", () => {
     "images-to-pdf": ["turn-images-into-one-pdf", "इमेज से PDF बनाने से पहले तस्वीरों का क्रम"],
     "heic-to-jpg": ["heic-to-jpg", "iPhone से आई HEIC फोटो"],
     "image-resizer": ["image-resizer", "इमेज का आकार बदलने से पहले"],
-    "png-to-webp": ["png-to-webp", "PNG को WebP में बदलते समय"],
+    "png-to-webp": ["png-vs-webp-convert", "PNG को WebP में बदलते समय"],
     "image-crop-rotate": ["image-crop-rotate", "क्रॉप करते समय मुख्य विषय"],
     "image-watermark": ["image-watermark", "वॉटरमार्क को इतना हल्का रखें"],
     "pdf-extract-pages": ["pdf-extract-pages", "PDF से पेज निकालते समय"],
