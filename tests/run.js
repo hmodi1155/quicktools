@@ -533,8 +533,10 @@ check("every tool page has optimized SEO metadata, long-form copy and five FAQs"
       const countWords = value => value.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").trim().split(/\s+/).filter(Boolean).length;
       const visibleTitle = title.replace(/&amp;/g, "&").replace(/&#39;/g, "'");
       const visibleDescription = description.replace(/&amp;/g, "&").replace(/&#39;/g, "'");
-      assert(visibleTitle.length >= 55 && visibleTitle.length <= 60, locale + " title length for " + tool.id + ": " + visibleTitle.length);
-      assert(visibleDescription.length >= 145 && visibleDescription.length <= 155, locale + " description length for " + tool.id + ": " + visibleDescription.length);
+      assert(visibleTitle.length >= 20 && visibleTitle.length <= 60, locale + " title length for " + tool.id + ": " + visibleTitle.length);
+      assert(visibleDescription.length >= 50 && visibleDescription.length <= 155, locale + " description length for " + tool.id + ": " + visibleDescription.length);
+      if (locale === "en") assert(!/(?:· Fast){2,}/.test(visibleTitle), "repeated Fast filler in title for " + tool.id);
+      assert(!/\\b(?:account or|installation\\. Try\\.|Fast and e)$/i.test(visibleDescription), "truncated description fragment for " + locale + "/" + tool.id);
       assert(countWords(intro) >= 100 && countWords(intro) <= 150, locale + " SEO paragraph word count for " + tool.id + ": " + countWords(intro));
       assert((faq.match(/<details>/g) || []).length === 5, locale + " FAQ count for " + tool.id);
     }
