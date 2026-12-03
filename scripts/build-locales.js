@@ -630,6 +630,19 @@ function renderSpanishPage(html) {
     .split("{{CONTACT_BLOCK}}").join(contactBlock);
 }
 
+function renderHindiPage(html) {
+  const email = String(cfg.contactEmail || "").trim();
+  const operator = String(cfg.operatorName || "").trim();
+  const mail = email ? '<a href="mailto:' + esc(email) + '">' + esc(email) + "</a>" : "";
+  const contactBlock = email
+    ? "प्रश्न, समस्या की सूचना या टूल सुझाव के लिए हमें " + mail + " पर लिखें।"
+    : "संपर्क जानकारी उपलब्ध होने पर इस पेज पर प्रकाशित की जाएगी।";
+  return String(html)
+    .split("{{OPERATOR}}").join(operator ? esc(operator) : "इस वेबसाइट का संचालक")
+    .split("{{EMAIL_REF}}").join(email ? mail : "इस पेज पर दी गई संपर्क जानकारी")
+    .split("{{CONTACT_BLOCK}}").join(contactBlock);
+}
+
 function renderArabicPage(html) {
   const email = String(cfg.contactEmail || "").trim();
   const operator = String(cfg.operatorName || "").trim();
@@ -865,13 +878,15 @@ function localize(html, locale, rel) {
 
   /* Use the original Arabic static-page copy on the dedicated /ar/ routes. */
   const staticRoute = /^pages\/([^/]+)\/index\.html$/.exec(rel);
-  if ((locale === "ar" || locale === "es") && staticRoute) {
+  if ((locale === "ar" || locale === "es" || locale === "hi") && staticRoute) {
     const entry = locale === "ar"
       ? (sourceRegistry.pages && sourceRegistry.pages[staticRoute[1]])
-      : (sourceRegistry.pagesEs && sourceRegistry.pagesEs[staticRoute[1]]);
+      : locale === "es"
+        ? (sourceRegistry.pagesEs && sourceRegistry.pagesEs[staticRoute[1]])
+        : (sourceRegistry.pagesHi && sourceRegistry.pagesHi[staticRoute[1]]);
     if (Array.isArray(entry) && entry.length >= 2) {
       const title = String(entry[0]) + " | Quicktoolls";
-      const body = locale === "ar" ? renderArabicPage(entry[1]) : renderSpanishPage(entry[1]);
+      const body = locale === "ar" ? renderArabicPage(entry[1]) : locale === "es" ? renderSpanishPage(entry[1]) : renderHindiPage(entry[1]);
       const description = clampText(body, 158);
       out = out
         .replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(title) + "</title>")
