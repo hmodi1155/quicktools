@@ -2023,6 +2023,21 @@
     "OCR reads text from scanned PDF pages and images. The first run downloads the selected language model from this site and may take a little longer. Results are editable text, not a searchable replacement PDF.": "OCR स्कैन किए गए PDF पेजों और इमेज से टेक्स्ट पढ़ता है। पहली बार उपयोग करने पर चुना गया भाषा मॉडल इसी साइट से डाउनलोड होता है और थोड़ा अधिक समय लग सकता है। परिणाम संपादन योग्य टेक्स्ट होता है, खोजने योग्य नई PDF नहीं।"
   });
 
+
+  /* Preserve spacing for translated fragments used in composed tool messages. */
+  Object.assign(DATA.hi.ui, {
+    " Base64 characters.": " अक्षर Base64 में।",
+    " bits of entropy · ": " बिट एंट्रॉपी · ",
+    " possible characters per position.": " संभावित अक्षर प्रति स्थान।",
+    "Invalid regular expression: ": "अमान्य रेगुलर एक्सप्रेशन: ",
+    " after hiding common words": " सामान्य शब्दों को छिपाने के बाद",
+    " (stopped at 2,000)": " (2,000 पर रोका गया)",
+    "Decoded locally. The signature is ": "स्थानीय रूप से डिकोड किया गया। हस्ताक्षर है ",
+    " integer. Digits must be below ": " पूर्णांक। अंक इससे कम होने चाहिए: ",
+    " (arbitrary precision)": " (मनमानी सटीकता)",
+    " of Base64 text (about 33% larger than the file).": " Base64 टेक्स्ट (फ़ाइल से लगभग 33% बड़ा)।"
+  });
+
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
   root.QT_TOOL_TRANSLATIONS = DATA;
 })(typeof window !== "undefined" ? window : this);
