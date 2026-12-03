@@ -350,6 +350,61 @@
     return wrap;
   }
 
+  /* Replace browser-native file chooser captions with localized site controls. */
+  QT.decorateFileInputs = function (rootNode) {
+    if (!rootNode || !rootNode.querySelectorAll) return;
+
+    function decorate(input) {
+      if (input.dataset.qtFilePicker === "true") return;
+      var wrapper = document.createElement("div");
+      wrapper.className = "qt-file-picker";
+
+      var button = document.createElement("span");
+      button.className = "qt-file-picker-button";
+      button.textContent = QT.t(input.multiple ? "Choose files" : "Choose a file");
+
+      var fileName = document.createElement("span");
+      fileName.className = "qt-file-picker-name";
+      fileName.textContent = QT.t(input.multiple ? "No files selected" : "No file chosen");
+
+      var parent = input.parentNode;
+      if (!parent) return;
+      parent.insertBefore(wrapper, input);
+      wrapper.appendChild(button);
+      wrapper.appendChild(fileName);
+      wrapper.appendChild(input);
+
+      input.classList.add("qt-file-picker-input");
+      input.dataset.qtFilePicker = "true";
+      input.addEventListener("change", function () {
+        var files = Array.prototype.slice.call(input.files || []);
+        if (!files.length) {
+          fileName.textContent = QT.t(input.multiple ? "No files selected" : "No file chosen");
+        } else {
+          fileName.textContent = files.map(function (file) { return file.name; }).join(", ");
+        }
+      });
+    }
+
+    function scan(node) {
+      if (!node || node.nodeType !== 1) return;
+      if (node.matches && node.matches('input[type="file"]')) decorate(node);
+      if (node.querySelectorAll) {
+        Array.prototype.forEach.call(node.querySelectorAll('input[type="file"]'), decorate);
+      }
+    }
+
+    scan(rootNode);
+    if (typeof MutationObserver !== "undefined") {
+      var observer = new MutationObserver(function (records) {
+        records.forEach(function (record) {
+          Array.prototype.forEach.call(record.addedNodes, scan);
+        });
+      });
+      observer.observe(rootNode, { childList: true, subtree: true });
+    }
+  };
+
   function row() {
     var el = E("div", { class: "row" });
     appendChildren(el, Array.prototype.slice.call(arguments));
