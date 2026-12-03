@@ -76,7 +76,7 @@ function walk(dir) {
     if (ent.isDirectory()) {
       walk(full);
     } else if (ent.name.endsWith(".html")) {
-      htmlFiles.push(path.relative(ROOT, full).replace(/\/g, "/"));
+      htmlFiles.push(path.relative(ROOT, full).replace(/\\/g, "/"));
     }
   }
 }
