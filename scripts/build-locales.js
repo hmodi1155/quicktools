@@ -13,6 +13,11 @@ const loadRegistry = require("./load.js");
 const ROOT = path.resolve(__dirname, "..");
 const sourceRegistry = loadRegistry(ROOT);
 const sourceTools = sourceRegistry.tools;
+const publicToolCount = sourceTools.filter(tool => tool.status !== "draft" && tool.status !== "hidden").length;
+function localizedHomeDesc(locale) {
+  const source = String((QT_LOCALES[locale] || {}).homeDesc || "");
+  return source.replace(/[0-9]+/, String(publicToolCount));
+}
 function isHindiEditorialReady(id) {
   const entry = (CONTENT_TRANSLATIONS.hi || {})[id];
   return !!(
@@ -1368,13 +1373,14 @@ function localize(html, locale, rel) {
   /* English is served from the root URL, not from a duplicate /en/ tree. */
   if (rel === "index.html") {
     const title = l.homeTitle + " | Quicktoolls";
+    const homeDesc = localizedHomeDesc(locale);
     out = out
       .replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(title) + "</title>")
-      .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(l.homeDesc) + '">')
+      .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(homeDesc) + '">')
       .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(title) + '">')
-      .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(l.homeDesc) + '">')
+      .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(homeDesc) + '">')
       .replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="' + esc(title) + '">')
-      .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(l.homeDesc) + '">');
+      .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(homeDesc) + '">');
   }
 
   /* Use the original Arabic static-page copy on the dedicated /ar/ routes. */
@@ -1427,7 +1433,7 @@ function localize(html, locale, rel) {
           }
         }
         if (node["@type"] === "WebSite" && rel === "index.html") {
-          node.description = l.homeDesc;
+          node.description = localizedHomeDesc(locale);
           node.url = urlFor(locale, rel);
         }
         if (toolRoute && node["@type"] === "WebApplication" && localizedTool) {
