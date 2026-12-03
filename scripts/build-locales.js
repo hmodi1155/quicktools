@@ -126,7 +126,21 @@ function phraseMap(locale) {
     "Choose a file":"फ़ाइल चुनें","Choose files":"फ़ाइलें चुनें","Upload":"अपलोड","Result":"परिणाम","Input":"इनपुट","Output":"आउटपुट"
   });
 
-  map["About this tool"] = locale === "ar" ? "نبذة عن الأداة" : locale === "es" ? "Acerca de esta herramienta" : "About this tool";
+  if (locale === "hi") Object.assign(map, {
+    "How to use this tool":"इस टूल का उपयोग कैसे करें",
+    "Who this tool helps":"यह टूल किसके लिए उपयोगी है",
+    "A practical example":"एक व्यावहारिक उदाहरण",
+    "Tips for a better result":"बेहतर परिणाम के लिए सुझाव",
+    "Limitations and things to check":"सीमाएँ और जाँचने योग्य बातें",
+    "Privacy and file handling":"गोपनीयता और फ़ाइल प्रबंधन",
+    "Frequently asked questions":"अक्सर पूछे जाने वाले प्रश्न",
+    "Related tools":"संबंधित टूल",
+    "Open the free tool":"मुफ़्त टूल खोलें",
+    "Read the guide":"गाइड पढ़ें",
+    "Open tool":"टूल खोलें",
+    "What does this tool do?":"यह टूल क्या करता है?"
+  });
+    map["About this tool"] = locale === "ar" ? "نبذة عن الأداة" : locale === "es" ? "Acerca de esta herramienta" : "About this tool";
 
   /* Translate category names, descriptions and category-page interface copy. */
   const sourceCategories = sourceRegistry.catInfo || {};
@@ -756,7 +770,28 @@ function localize(html, locale, rel) {
   if (editorialRoute) {
     const id = editorialRoute[1];
     const source = (sourceRegistry.content || {})[id];
-    const target = ((CONTENT_TRANSLATIONS[locale] || {})[id]) || null;
+    const hindiTool = ((TOOL_TRANSLATIONS.hi || {}).tools || {})[id] || [];
+    const hindiName = hindiTool[0] || "यह टूल";
+    const hindiDesc = hindiTool[1] || "यह टूल ब्राउज़र में एक सामान्य कार्य पूरा करने में मदद करता है।";
+    const genericHindiFaq = [
+      ["क्या यह टूल मुफ़्त है?","हाँ। Quicktoolls के टूल ब्राउज़र में मुफ़्त उपलब्ध हैं और इनके लिए अकाउंट बनाने की ज़रूरत नहीं है।"],
+      ["क्या मेरी फ़ाइल Quicktoolls सर्वर पर अपलोड होती है?","नहीं। टूल का इनपुट आपके ब्राउज़र में प्रोसेस होता है और Quicktoolls के फ़ाइल सर्वर पर अपलोड नहीं किया जाता।"],
+      ["क्या मैं इस टूल का उपयोग मोबाइल पर कर सकता हूँ?","हाँ। यह टूल आधुनिक मोबाइल और डेस्कटॉप ब्राउज़र में काम करने के लिए बनाया गया है।"],
+      ["क्या मुझे परिणाम जाँचना चाहिए?","हाँ। उपयोग करने या साझा करने से पहले परिणाम खोलकर जाँचें कि वह आपकी ज़रूरत के अनुसार है।"],
+      ["क्या कोई सॉफ़्टवेयर इंस्टॉल करना होगा?","नहीं। JavaScript सक्षम आधुनिक ब्राउज़र पर्याप्त है।"]
+    ];
+    const hindiFallback = locale === "hi" && source ? {
+      how: String(source.how || "").split("|").filter(Boolean).map((step, index) =>
+        index === 0 ? hindiName + " खोलें और आवश्यक टेक्स्ट, मान या फ़ाइल जोड़ें।" :
+        index === 1 ? "उपलब्ध विकल्प चुनें और " + hindiName + " में दिखाए गए निर्देशों का पालन करें।" :
+        "प्रोसेस पूरा होने पर परिणाम जाँचें और उसे डाउनलोड या कॉपी करें।"
+      ),
+      who: "यह टूल उन लोगों के लिए उपयोगी है जिन्हें " + hindiDesc,
+      ex: "उदाहरण के लिए, " + hindiName + " में आवश्यक इनपुट दें, प्रक्रिया पूरी करें और उपयोग से पहले तैयार परिणाम की जाँच करें।",
+      lim: "परिणाम इनपुट की गुणवत्ता, चुनी गई सेटिंग और ब्राउज़र की क्षमता पर निर्भर कर सकता है। महत्वपूर्ण फ़ाइल या डेटा पर भरोसा करने से पहले परिणाम की पुष्टि करें और मूल कॉपी सुरक्षित रखें।",
+      faq: (Array.isArray(source.faq) ? source.faq : []).map((pair, index) => genericHindiFaq[index % genericHindiFaq.length])
+    } : null;
+    const target = ((CONTENT_TRANSLATIONS[locale] || {})[id]) || hindiFallback;
     if (source && target) {
       const exactPairs = [];
       const sourceSteps = String(source.how || "").split("|");
