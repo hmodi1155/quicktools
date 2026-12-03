@@ -1004,7 +1004,8 @@ function seoMetaDescription(description, locale, toolId) {
     if (locale === "es") return "Crea códigos QR gratis para enlaces, Wi-Fi, texto, email y contactos. Personaliza colores y descarga PNG o SVG al instante. Gratis y sin registro.";
   }
   const tail = locale === "ar" ? " مجانية وتعمل في المتصفح دون رفع الملفات أو إنشاء حساب." : locale === "es" ? " Gratis y privada en tu navegador, sin subir archivos ni crear una cuenta." : locale === "hi" ? " मुफ़्त और निजी; फ़ाइलें अपलोड किए बिना सीधे आपके ब्राउज़र में।" : " Free and private in your browser; no upload or account required.";
-  const value = String(description || "").replace(/[.。]+$/, "").trim() + "." + tail;
+  const cleanDescription = String(description || "").replace(/[.。।!！?؟]+$/, "").trim();
+  const value = cleanDescription + (locale === "hi" ? "।" : ".") + tail;
   return clampText(value, 155);
 }
 function localizedSeoParagraph(locale, name, description, editorial) {
