@@ -165,7 +165,49 @@ function phraseMap(locale) {
     "Open tool":"टूल खोलें",
     "What does this tool do?":"यह टूल क्या करता है?"
   });
-    map["About this tool"] = locale === "ar" ? "نبذة عن الأداة" : locale === "es" ? "Acerca de esta herramienta" : locale === "hi" ? "इस टूल के बारे में" : "About this tool";
+    if (locale === "hi") Object.assign(map, {
+    "Free · no sign-up · nothing uploaded":"मुफ़्त · साइन-अप नहीं · कोई अपलोड नहीं",
+    "Everyday tools.":"रोज़मर्रा के कामों के टूल।",
+    "Zero uploads.":"कोई फ़ाइल अपलोड नहीं होती।",
+    "61 free tools for text, images, PDFs, data and calculations. Everything runs on your device, so nothing you paste or open is sent to a server.":"टेक्स्ट, इमेज, PDF, डेटा और गणना के लिए 61 मुफ़्त टूल। सब कुछ आपके डिवाइस पर चलता है; आपकी फ़ाइलें किसी सर्वर पर नहीं भेजी जातीं।",
+    "Search 61 tools — try “PDF”, “JSON” or “BMI”":"61 टूल खोजें — “PDF”, “JSON” या “BMI” आज़माएँ",
+    "Browse every tool":"सभी टूल देखें",
+    "Filter by category or search by name, task or keyword.":"श्रेणी के अनुसार फ़िल्टर करें या नाम, काम अथवा कीवर्ड से खोजें।",
+    "Name A–Z":"नाम A–Z",
+    "JavaScript is off, so search and sorting are hidden. All 61 tools are listed below.":"JavaScript बंद है, इसलिए खोज और क्रमबद्ध करने की सुविधा उपलब्ध नहीं है। सभी 61 टूल नीचे दिए गए हैं।",
+    "Why QuickTools":"Quicktoolls क्यों चुनें",
+    "Small, focused pages instead of an app you have to trust.":"भरोसा करने के लिए किसी बड़े ऐप की जगह सरल और काम-केंद्रित पेज।",
+    "Private by design":"डिज़ाइन से ही निजी",
+    "Text stays in memory, images are drawn on a canvas and PDFs are edited by an engine served from this site. There is no upload endpoint to leak.":"टेक्स्ट मेमोरी में रहता है, इमेज कैनवास पर प्रोसेस होती हैं और PDF इसी साइट से उपलब्ध इंजन द्वारा संपादित होती हैं। फ़ाइल अपलोड करने का कोई सर्वर एंडपॉइंट नहीं है।",
+    "No sign-up, no limits":"साइन-अप नहीं, कोई सीमा नहीं",
+    "Open a tool and use it. No account, no email, no daily quota and no download behind a countdown.":"कोई भी टूल खोलें और इस्तेमाल करें। अकाउंट, ईमेल, दैनिक सीमा या डाउनलोड से पहले इंतज़ार की ज़रूरत नहीं।",
+    "Fast and responsive":"तेज़ और हर स्क्रीन पर उपयोगी",
+    "Static HTML, one small stylesheet and no framework. Every page works on a phone, a tablet and a desktop.":"हल्का HTML, छोटी स्टाइलशीट और बिना किसी भारी फ्रेमवर्क के। हर पेज मोबाइल, टैबलेट और कंप्यूटर पर काम करता है।",
+    "Questions, answered":"आपके सवालों के जवाब",
+    "The short version before you trust a tool with a file.":"किसी फ़ाइल के साथ टूल इस्तेमाल करने से पहले ज़रूरी जानकारी।",
+    "Are all the tools free?":"क्या सभी टूल मुफ़्त हैं?",
+    "Yes. Every tool is free to use, with no account, no trial and no paywall. There is nothing to install.":"हाँ। हर टूल मुफ़्त है। अकाउंट, ट्रायल या भुगतान की ज़रूरत नहीं और कुछ इंस्टॉल भी नहीं करना पड़ता।",
+    "Are my files uploaded to a server?":"क्या मेरी फ़ाइलें सर्वर पर अपलोड होती हैं?",
+    "No. Text, images and PDFs are processed by JavaScript in your browser. The PDF and QR engines are served from this site, not from a third-party CDN, and there is no upload endpoint.":"नहीं। टेक्स्ट, इमेज और PDF आपके ब्राउज़र में JavaScript से प्रोसेस होते हैं। PDF और QR इंजन इसी साइट से मिलते हैं, किसी बाहरी CDN से नहीं; फ़ाइल अपलोड करने का कोई एंडपॉइंट नहीं है।",
+    "Do the tools work on a phone or tablet?":"क्या ये टूल मोबाइल या टैबलेट पर काम करते हैं?",
+    "Yes. Every page is responsive and the controls are touch friendly. Very large images may take longer on older phones because all processing happens on the device.":"हाँ। हर पेज स्क्रीन के अनुसार ढलता है और कंट्रोल टच के लिए अनुकूल हैं। बड़ी इमेज पुराने फ़ोन पर धीरे प्रोसेस हो सकती हैं क्योंकि सारा काम डिवाइस पर होता है।",
+    "Do I need an account?":"क्या मुझे अकाउंट बनाना होगा?",
+    "No. There is no sign-up, no login and no email required. Preferences such as the theme and favourites are stored only in your browser.":"नहीं। साइन-अप, लॉगिन या ईमेल की ज़रूरत नहीं। थीम और पसंदीदा टूल जैसी सेटिंग केवल आपके ब्राउज़र में सेव होती हैं।",
+    "Can I use the output commercially?":"क्या मैं परिणाम का व्यावसायिक उपयोग कर सकता हूँ?",
+    "The text and files you create are yours to use. Make sure you have the rights to the material you put in, especially images, fonts and documents.":"आपके बनाए टेक्स्ट और फ़ाइलों का उपयोग आप कर सकते हैं। लेकिन जो सामग्री आप डालते हैं, विशेषकर इमेज, फ़ॉन्ट और दस्तावेज़, उसके अधिकार आपके पास होने चाहिए।",
+    "Why do the tools need JavaScript?":"इन टूल को JavaScript की ज़रूरत क्यों है?",
+    "All processing happens in your browser, so JavaScript is the engine. Without it the pages remain readable, but the interactive tools cannot run.":"सारी प्रोसेसिंग आपके ब्राउज़र में होती है, इसलिए JavaScript ज़रूरी है। इसके बिना पेज पढ़े जा सकते हैं, लेकिन इंटरैक्टिव टूल काम नहीं करेंगे।",
+    "Free, browser-based tools for text, files, data and everyday calculations. No accounts and no uploads.":"टेक्स्ट, फ़ाइलों, डेटा और रोज़मर्रा की गणना के लिए मुफ़्त ब्राउज़र-आधारित टूल। न अकाउंट चाहिए, न फ़ाइल अपलोड।",
+    "100% client-side":"100% आपके डिवाइस पर प्रोसेसिंग",
+    "Popular tools":"लोकप्रिय टूल",
+    "Site":"वेबसाइट",
+    "Terms of use":"उपयोग की शर्तें",
+    "Cookie policy":"कुकी नीति",
+    "Accessibility":"सुलभता",
+    "Disclaimer":"अस्वीकरण",
+    "Editorial policy":"संपादकीय नीति"
+  });
+  map["About this tool"] = locale === "ar" ? "نبذة عن الأداة" : locale === "es" ? "Acerca de esta herramienta" : locale === "hi" ? "इस टूल के बारे में" : "About this tool";
 
   /* Translate category names, descriptions and category-page interface copy. */
   const sourceCategories = sourceRegistry.catInfo || {};
