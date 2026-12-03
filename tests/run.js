@@ -928,6 +928,44 @@ check("Arabic SEO metadata and structured data match every translated tool", () 
   return tools.length + " Arabic titles, descriptions and WebApplication schema blocks";
 });
 
+check("21 Hindi image and PDF tool pages have focused SEO titles and descriptions", () => {
+  const expected = {
+    "compress-image-to-50kb": "फोटो 50 KB",
+    "compress-image-to-100kb": "फोटो 100 KB",
+    "compress-pdf-to-100kb": "PDF 100 KB",
+    "compress-pdf-to-200kb": "PDF 200 KB",
+    "pdf-merge": "PDF जोड़ें",
+    "pdf-to-jpg": "PDF से JPG",
+    "images-to-pdf": "फोटो से PDF",
+    "heic-to-jpg": "HEIC से JPG",
+    "image-resizer": "फोटो का साइज",
+    "png-to-webp": "PNG से WebP",
+    "image-crop-rotate": "फोटो क्रॉप",
+    "image-watermark": "फोटो पर टेक्स्ट",
+    "pdf-extract-pages": "PDF से पेज",
+    "pdf-rotate": "PDF पेज घुमाएँ",
+    "pdf-organize-pages": "PDF पेज का क्रम",
+    "sign-pdf": "PDF पर ऑनलाइन हस्ताक्षर",
+    "pdf-page-numbers": "PDF में पेज नंबर",
+    "pdf-watermark": "PDF पर टेक्स्ट",
+    "pdf-split-by-size": "PDF को फ़ाइल साइज",
+    "pdf-metadata-remover": "PDF से Metadata",
+    "pdf-flattener": "PDF फ़ॉर्म फ़्लैटन"
+  };
+  const problems = [];
+  for (const [id, phrase] of Object.entries(expected)) {
+    const html = read("hi/tools/" + id + "/index.html");
+    const title = (html.match(/<title>([\\s\\S]*?)<\\/title>/) || [])[1] || "";
+    const description = (html.match(/<meta name="description" content="([^"]*)">/) || [])[1] || "";
+    if (!title.includes(phrase) || !title.includes("Quicktoolls")) problems.push(id + ": title missing search phrase");
+    if (title.length < 45 || title.length > 60) problems.push(id + ": title length " + title.length);
+    if (!/[\\u0900-\\u097F]/.test(description)) problems.push(id + ": description is not Hindi");
+    if (description.length < 135 || description.length > 155) problems.push(id + ": description length " + description.length);
+  }
+  assert(problems.length === 0, problems.join("; "));
+  return Object.keys(expected).length + " Hindi tool titles and descriptions";
+});
+
 check("tool pages carry the right schema and mount point", () => {
   const problems = [];
   for (const tool of tools) {
