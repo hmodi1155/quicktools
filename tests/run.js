@@ -1194,7 +1194,7 @@ check("Arabic SEO metadata and structured data match every translated tool", () 
   return tools.length + " Arabic titles, descriptions and WebApplication schema blocks";
 });
 
-check("21 Hindi image and PDF tool pages have focused SEO titles and descriptions", () => {
+check("22 Hindi image and PDF tool pages have focused SEO titles and descriptions", () => {
   const expected = {
     "compress-image-to-50kb": "फोटो 50 KB",
     "compress-image-to-100kb": "फोटो 100 KB",
@@ -1204,6 +1204,7 @@ check("21 Hindi image and PDF tool pages have focused SEO titles and description
     "pdf-to-jpg": "PDF से JPG",
     "images-to-pdf": "फोटो से PDF",
     "heic-to-jpg": "HEIC से JPG",
+    "avif-to-jpg": "AVIF से JPG",
     "image-resizer": "फोटो का साइज",
     "png-to-webp": "PNG से WebP",
     "image-crop-rotate": "फोटो क्रॉप",
@@ -1280,7 +1281,7 @@ check("all tool pages have correct localized canonical and reciprocal hreflang l
     }
   }
   assert(problems.length === 0, problems.slice(0, 16).join("; "));
-  return "243 English/Arabic/Spanish pages and " + ready.length + " qualified Hindi tool pages checked";
+  return (tools.length * 3) + " English/Arabic/Spanish pages and " + ready.length + " qualified Hindi tool pages checked";
 });
 
 check("Hindi-ready guides are indexable with reciprocal four-language metadata", () => {
@@ -1295,6 +1296,7 @@ check("Hindi-ready guides are indexable with reciprocal four-language metadata",
     "pdf-to-jpg":"convert-pdf-pages-to-jpg",
     "images-to-pdf":"turn-images-into-one-pdf",
     "heic-to-jpg":"heic-to-jpg",
+    "avif-to-jpg":"avif-to-jpg",
     "image-resizer":"image-resizer",
     "png-to-webp":"png-vs-webp-convert",
     "image-crop-rotate":"image-crop-rotate",
