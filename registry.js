@@ -30,19 +30,32 @@
   QT.formatDateTime = function (value, options) {
     return new Intl.DateTimeFormat(dateLocale, options || {}).format(value);
   };
+  /* Fragments are used when a status message is assembled from several values. */
+  var translationFragments = Object.keys(uiTranslations)
+    .filter(function (key) {
+      return key.length > 1 && (key.charAt(0) === " " || key.charAt(key.length - 1) === " ");
+    })
+    .sort(function (a, b) { return b.length - a.length; });
+
   QT.t = function (value) {
     var source = String(value == null ? "" : value);
     if (Object.prototype.hasOwnProperty.call(uiTranslations, source)) {
       return uiTranslations[source];
     }
-    /* Keep whitespace around fragments used in composed status messages. */
     var leading = (source.match(/^\\s*/) || [""])[0];
     var trailing = (source.match(/\\s*$/) || [""])[0];
     var trimmed = source.slice(leading.length, source.length - trailing.length);
     if (trimmed && Object.prototype.hasOwnProperty.call(uiTranslations, trimmed)) {
       return leading + uiTranslations[trimmed] + trailing;
     }
-    return source;
+
+    var result = source;
+    translationFragments.forEach(function (fragment) {
+      if (result.indexOf(fragment) !== -1) {
+        result = result.split(fragment).join(uiTranslations[fragment]);
+      }
+    });
+    return result;
   };
 
   /* ------------------------------------------------------------------ *
@@ -105,6 +118,13 @@
       blurb: "مؤقتات وقوائم مهام تساعدك على التركيز وإنجاز أعمالك."
     }
   };
+
+  /* Category labels are authored in Arabic in the shared registry; localize them for each tool page. */
+  Object.keys(CATS).forEach(function (key) {
+    CATS[key].name = QT.t(CATS[key].name);
+    CATS[key].short = QT.t(CATS[key].short);
+    CATS[key].blurb = QT.t(CATS[key].blurb);
+  });
 
   QT.cats = CATS;
   window.QT_CATS = Object.keys(CATS).reduce(function (out, key) {
@@ -502,10 +522,10 @@
       var script = E("script", { src: src, defer: "" });
       script.onload = function () {
         if (window[globalName]) resolve(window[globalName]);
-        else reject(new Error(label + " تعذر تشغيله."));
+        else reject(new Error(QT.t(label) + " " + QT.t("تعذر تشغيله.")));
       };
       script.onerror = function () {
-        reject(new Error(label + " تعذر تحميله."));
+        reject(new Error(QT.t(label) + " " + QT.t("تعذر تحميله.")));
       };
       document.head.appendChild(script);
     });
