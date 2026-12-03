@@ -502,7 +502,7 @@ function fitMetaTitle(value, locale) {
     const tail = suffix;
     title = title.slice(0, 60 - tail.length - 1).trim().replace(/[|·,:;\\-]+$/, "") + tail;
   }
-  while (title.length < 55) title += locale === "ar" ? " · أداة مجانية" : locale === "es" ? " · gratis" : " · Free";
+  while (title.length < 55) title += locale === "ar" ? " · أداة مجانية" : locale === "es" ? " · gratis" : locale === "hi" ? " · मुफ़्त टूल" : " · Free";
   return title.slice(0, 60);
 }
 function fitMetaDescription(value, locale) {
@@ -511,7 +511,9 @@ function fitMetaDescription(value, locale) {
     ? " تعمل مباشرة على جهازك دون تسجيل."
     : locale === "es"
       ? " Funciona directamente en tu dispositivo, sin registro."
-      : " Works directly on your device, with no sign-up.";
+      : locale === "hi"
+        ? " बिना पंजीकरण आपके डिवाइस पर काम करता है।"
+        : " Works directly on your device, with no sign-up.";
   while (description.length < 145) description += additions;
   if (description.length > 155) {
     const cut = description.slice(0, 154);
@@ -560,11 +562,11 @@ function seoMetaTitle(name, locale, toolId) {
     if (locale === "ar") return "مولّد رموز QR وباركود مجاني للروابط وWi-Fi | Quicktoolls";
     if (locale === "es") return "Generador de códigos QR gratis: Wi-Fi y URL | Quicktoolls";
   }
-  const suffix = locale === "ar" ? " | مجاني وخاص | Quicktoolls" : locale === "es" ? " | Gratis y privado | Quicktoolls" : " | Free & Private | Quicktoolls";
+  const suffix = locale === "ar" ? " | مجاني وخاص | Quicktoolls" : locale === "es" ? " | Gratis y privado | Quicktoolls" : locale === "hi" ? " | मुफ़्त | Quicktoolls" : " | Free & Private | Quicktoolls";
   let title = String(name) + suffix;
-  if (title.length < 55) title = String(name) + (locale === "ar" ? " أداة مجانية" : locale === "es" ? " herramienta gratis" : " Online Tool") + suffix;
-  if (title.length > 60) { const shortSuffix = locale === "ar" ? " | مجاني | Quicktoolls" : locale === "es" ? " | Gratis | Quicktoolls" : " | Free | Quicktoolls"; title = String(name).slice(0, Math.max(12, 60 - shortSuffix.length - 1)).trim() + "…" + shortSuffix; }
-  while (title.length < 55) title += locale === "ar" ? " · سريع" : locale === "es" ? " · rápido" : " · Fast";
+  if (title.length < 55) title = String(name) + (locale === "ar" ? " أداة مجانية" : locale === "es" ? " herramienta gratis" : locale === "hi" ? " ऑनलाइन टूल" : " Online Tool") + suffix;
+  if (title.length > 60) { const shortSuffix = locale === "ar" ? " | مجاني | Quicktoolls" : locale === "es" ? " | Gratis | Quicktoolls" : locale === "hi" ? " | मुफ़्त | Quicktoolls" : " | Free | Quicktoolls"; title = String(name).slice(0, Math.max(12, 60 - shortSuffix.length - 1)).trim() + "…" + shortSuffix; }
+  while (title.length < 55) title += locale === "ar" ? " · سريع" : locale === "es" ? " · rápido" : locale === "hi" ? " · तेज़" : " · Fast";
   return title.slice(0, 60);
 }
 function seoMetaDescription(description, locale, toolId) {
@@ -604,10 +606,10 @@ function seoMetaDescription(description, locale, toolId) {
     if (locale === "ar") return "أنشئ رمز QR أو باركود مجانًا للروابط وشبكة Wi-Fi والنصوص والبريد والهاتف وجهات الاتصال. خصّص الألوان ونزّل PNG أو SVG بسرعة دون تسجيل أو رفع بيانات.";
     if (locale === "es") return "Crea códigos QR gratis para enlaces, Wi-Fi, texto, email y contactos. Personaliza colores y descarga PNG o SVG al instante. Gratis y sin registro.";
   }
-  const tail = locale === "ar" ? " أداة مجانية وسريعة وخاصة في المتصفح، دون رفع ملفات أو حساب أو تثبيت. استخدمها على الهاتف أو الكمبيوتر." : locale === "es" ? " Gratis, rápida y privada en tu navegador, sin subir archivos, crear una cuenta ni instalar nada. Úsala en móvil o PC." : " Free, fast and private in your browser. No uploads, account or installation. Use it on mobile or desktop with Quicktoolls.";
+  const tail = locale === "ar" ? " أداة مجانية وسريعة وخاصة في المتصفح، دون رفع ملفات أو حساب أو تثبيت. استخدمها على الهاتف أو الكمبيوتر." : locale === "es" ? " Gratis, rápida y privada en tu navegador, sin subir archivos, crear una cuenta ni instalar nada. Úsala en móvil o PC." : locale === "hi" ? " मुफ़्त और निजी ब्राउज़र टूल। फ़ाइल अपलोड या अकाउंट की ज़रूरत नहीं। मोबाइल और कंप्यूटर पर उपयोग करें।" : " Free, fast and private in your browser. No uploads, account or installation. Use it on mobile or desktop with Quicktoolls.";
   let value = String(description || "").replace(/[.。]+$/, "") + "." + tail;
   if (value.length > 155) { const cut = value.slice(0, 155); const space = cut.lastIndexOf(" "); value = (space > 125 ? cut.slice(0, space) : cut).replace(/[,;:.—-]$/, "") + "."; }
-  while (value.length < 145) value += locale === "ar" ? " سهلة وسريعة." : locale === "es" ? " Fácil y rápida." : " Fast and simple.";
+  while (value.length < 145) value += locale === "ar" ? " سهلة وسريعة." : locale === "es" ? " Fácil y rápida." : locale === "hi" ? " आसान और तेज़।" : " Fast and simple.";
   return value.slice(0, 155);
 }
 function localizedSeoParagraph(locale, name, description, editorial) {
@@ -617,10 +619,12 @@ function localizedSeoParagraph(locale, name, description, editorial) {
     value = "تساعدك أداة " + name + " على " + description + ". هذه أداة مجانية عبر الإنترنت لإنجاز المهمة مباشرة من المتصفح دون تثبيت برنامج أو إنشاء حساب. " + who + " مثال عملي: " + example + " ومن المهم الانتباه إلى القيود التالية: " + limits + " تتم معالجة المدخلات داخل المتصفح ولا تُرفع إلى خوادم Quicktoolls. تعمل الصفحة على المتصفحات الحديثة في الكمبيوتر والهاتف والجهاز اللوحي، وقد تختلف السرعة بحسب إمكانيات الجهاز وحجم البيانات. راجع النتيجة قبل استخدامها في عمل مهم، واحتفظ بنسخة أصلية من الملفات عند الحاجة. يمكنك متابعة خطوات العمل باستخدام الأدوات ذات الصلة المقترحة أسفل الصفحة.";
   } else if (locale === "es") {
     value = "La herramienta " + name + " te permite " + description + ". Es una herramienta online gratuita para realizar esta tarea directamente en el navegador, sin instalar programas ni crear una cuenta. " + who + " Ejemplo práctico: " + example + " Ten en cuenta estas limitaciones: " + limits + " Los datos se procesan en el navegador y no se suben a los servidores de Quicktoolls. La página funciona en navegadores modernos de escritorio, tabletas y móviles; la velocidad puede variar según el dispositivo y el tamaño de los datos. Revisa el resultado antes de utilizarlo en tareas importantes y conserva una copia original de los archivos cuando sea necesario. Puedes continuar el flujo de trabajo con las herramientas relacionadas que aparecen abajo.";
+  } else if (locale === "hi") {
+    value = name + " का उपयोग " + description + " के लिए करें। यह मुफ़्त ऑनलाइन टूल बिना अलग सॉफ़्टवेयर या Quicktoolls अकाउंट के सीधे आपके ब्राउज़र में काम करता है। " + who + " उदाहरण: " + example + " इन सीमाओं का ध्यान रखें: " + limits + " आपका इनपुट ब्राउज़र में प्रोसेस होता है और Quicktoolls पर अपलोड नहीं किया जाता। यह पेज आधुनिक कंप्यूटर, टैबलेट और मोबाइल ब्राउज़र में काम करता है; गति डिवाइस और डेटा के आकार पर निर्भर कर सकती है। महत्वपूर्ण काम में उपयोग से पहले परिणाम जाँचें और ज़रूरत पड़ने पर मूल फ़ाइल की कॉपी रखें। नीचे दिए संबंधित टूल से अपना काम आगे बढ़ाएँ।";
   } else {
     value = "Use " + name + " to " + description + ". This free online tool performs the task in your browser without a separate installation or a Quicktoolls account. " + who + " For example, " + example + " Keep these limitations in mind: " + limits + " Your input is processed in the browser and is not uploaded to Quicktoolls. The page works in modern desktop, tablet and mobile browsers; speed may vary with device capabilities and data size. Review the result before using it for important work, and keep an original copy of files when needed. Continue your workflow with the related tools listed below.";
   }
-  if (value.trim().split(/\s+/).filter(Boolean).length < 100) value += locale === "ar" ? " يمكنك تعديل المدخلات وإعادة المحاولة للوصول إلى النتيجة المطلوبة، كما تساعدك التعليمات والملاحظات التقنية على اختيار الإعدادات المناسبة." : locale === "es" ? " Puedes cambiar los datos y repetir el proceso; las instrucciones y notas te ayudan a elegir las opciones adecuadas." : " You can adjust the input and repeat the process; the instructions and notes help you choose suitable settings.";
+  if (value.trim().split(/\s+/).filter(Boolean).length < 100) value += locale === "ar" ? " يمكنك تعديل المدخلات وإعادة المحاولة للوصول إلى النتيجة المطلوبة، كما تساعدك التعليمات والملاحظات التقنية على اختيار الإعدادات المناسبة." : locale === "es" ? " Puedes cambiar los datos y repetir el proceso; las instrucciones y notas te ayudan a elegir las opciones adecuadas." : locale === "hi" ? " सही परिणाम पाने के लिए इनपुट बदलकर दोबारा प्रयास करें। निर्देश और तकनीकी टिप्पणियाँ उपयुक्त सेटिंग चुनने में मदद करती हैं।" : " You can adjust the input and repeat the process; the instructions and notes help you choose suitable settings.";
   return value.trim().split(/\s+/).slice(0, 145).join(" ");
 }
 function clampText(value, max) {
