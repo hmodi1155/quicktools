@@ -9,22 +9,42 @@
   var MEASUREMENT_ID = "G-KEBEMYK6TE";
   var STORAGE_KEY = "qt-analytics-consent-v1";
   var choice = "";
-  var isArabic = /^ar(?:-|$)/i.test(document.documentElement.lang || "");
-  var copy = isArabic ? {
-    title: "إعدادات الخصوصية",
-    body: "نستخدم Google Analytics لفهم استخدام الموقع وتحسين الأدوات. لا نفعّل التحليلات إلا بموافقتك. لا نرسل النصوص أو الملفات التي تعالجها داخل الأدوات.",
-    accept: "موافقة على التحليلات",
-    reject: "رفض",
-    settings: "إعدادات الخصوصية",
-    saved: "تم حفظ اختيارك."
-  } : {
-    title: "Privacy choices",
-    body: "We use Google Analytics to understand site usage and improve our tools. Analytics stays off unless you agree. Text and files processed in the tools are not sent to us.",
-    accept: "Accept analytics",
-    reject: "Reject",
-    settings: "Privacy settings",
-    saved: "Your choice has been saved."
+  var locale = String(document.documentElement.lang || "en").toLowerCase().split("-")[0];
+  var copyByLocale = {
+    ar: {
+      title: "إعدادات الخصوصية",
+      body: "نستخدم Google Analytics لفهم استخدام الموقع وتحسين الأدوات. لا نفعّل التحليلات إلا بموافقتك. لا نرسل النصوص أو الملفات التي تعالجها داخل الأدوات.",
+      accept: "موافقة على التحليلات",
+      reject: "رفض",
+      settings: "إعدادات الخصوصية",
+      saved: "تم حفظ اختيارك."
+    },
+    es: {
+      title: "Preferencias de privacidad",
+      body: "Usamos Google Analytics para comprender el uso del sitio y mejorar nuestras herramientas. Las analíticas permanecen desactivadas salvo que des tu consentimiento. El texto y los archivos que procesas en las herramientas no se nos envían.",
+      accept: "Aceptar analíticas",
+      reject: "Rechazar",
+      settings: "Configuración de privacidad",
+      saved: "Tu elección se ha guardado."
+    },
+    hi: {
+      title: "गोपनीयता विकल्प",
+      body: "हम साइट के उपयोग को समझने और टूल बेहतर बनाने के लिए Google Analytics का उपयोग करते हैं। आपकी सहमति के बिना Analytics बंद रहता है। टूल में प्रोसेस किया गया टेक्स्ट और फ़ाइलें हमें नहीं भेजी जातीं।",
+      accept: "Analytics की अनुमति दें",
+      reject: "अस्वीकार करें",
+      settings: "गोपनीयता सेटिंग",
+      saved: "आपका विकल्प सहेज लिया गया है।"
+    },
+    en: {
+      title: "Privacy choices",
+      body: "We use Google Analytics to understand site usage and improve our tools. Analytics stays off unless you agree. Text and files processed in the tools are not sent to us.",
+      accept: "Accept analytics",
+      reject: "Reject",
+      settings: "Privacy settings",
+      saved: "Your choice has been saved."
+    }
   };
+  var copy = copyByLocale[locale] || copyByLocale.en;
 
   function readChoice() {
     try { return localStorage.getItem(STORAGE_KEY) || ""; } catch (err) { return ""; }

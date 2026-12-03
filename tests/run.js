@@ -680,6 +680,20 @@ check("English and Arabic static pages have matching language content", () => {
   return "English and Arabic copy, headings and language attributes match";
 });
 
+check("analytics consent choices are localized for every published language", () => {
+  const source = read("consent.js");
+  for (const locale of ["en", "ar", "es", "hi"]) {
+    assert(source.includes(locale + ": {"), "consent copy is missing for " + locale);
+  }
+  for (const phrase of [
+    "Aceptar analíticas", "Rechazar", "Configuración de privacidad",
+    "Analytics की अनुमति दें", "अस्वीकार करें", "गोपनीयता सेटिंग",
+    "موافقة على التحليلات", "إعدادات الخصوصية"
+  ]) assert(source.includes(phrase), "consent UI translation missing: " + phrase);
+  assert(source.includes("copyByLocale[locale] || copyByLocale.en"), "consent script has no safe locale fallback");
+  return "English, Arabic, Spanish and Hindi consent copy";
+});
+
 check("privacy policies disclose every local-storage key used by the site", () => {
   const keys = ["qt-theme", "qt-locale", "qt-fav", "qt-recent", "qt-checklist", "qt-analytics-consent-v1"];
   const pagesByLocale = {
