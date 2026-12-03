@@ -1396,7 +1396,7 @@
       });
 
       var width = E("input", { type: "number", min: "1", max: "16000", placeholder: QT.t("Auto"), "aria-label": QT.t("Maximum width") });
-      var height = E("input", { type: "number", min: "1", max: "16000", placeholder: "auto", "aria-label": QT.t("Maximum height") });
+      var height = E("input", { type: "number", min: "1", max: "16000", placeholder: QT.t("Auto"), "aria-label": QT.t("Maximum height") });
       var format = E("select", { "aria-label": QT.t("Output format") },
         E("option", { value: "image/jpeg" }, QT.t("JPG — smallest photos")),
         E("option", { value: "image/webp" }, QT.t("WebP — small and sharp")),
@@ -1490,9 +1490,9 @@
       el.appendChild(F(QT.t("Image file"), loader.input, QT.t("PNG, JPG, WebP, GIF or BMP · up to 50 MB · stays on your device")));
       el.appendChild(E("div", { class: "row four" },
         F(QT.t("Max width (px)"), width), F(QT.t("Max height (px)"), height), F(QT.t("Format"), format),
-        E("div", { class: "field" }, E("div", { class: "field-head" }, E("span", { class: "field-label" }, "Quality"), qualityLabel), quality)
+        E("div", { class: "field" }, E("div", { class: "field-head" }, E("span", { class: "field-label" }, QT.t("Quality")), qualityLabel), quality)
       ));
-      el.appendChild(row(F(QT.t("Target size (KB, optional)"), target, "Leave empty to use the quality slider."), F(QT.t("Background for transparency"), background)));
+      el.appendChild(row(F(QT.t("Target size (KB, optional)"), target, QT.t("Leave empty to use the quality slider.")), F(QT.t("Background for transparency"), background)));
       el.appendChild(E("div", { class: "tool-actions" },
         E("button", { type: "button", class: "btn primary", onclick: process }, QT.t("Compress & convert")),
         E("button", { type: "button", class: "btn", onclick: function () {
