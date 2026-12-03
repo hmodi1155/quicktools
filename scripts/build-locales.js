@@ -1295,7 +1295,7 @@ function localize(html, locale, rel) {
       if (locale === "hi" && isHindiEditorialReady(toolRoute[1])) {
         const guideHref = "/hi/articles/" + hindiArticleSlug(toolRoute[1]) + "/";
         const guideLink = '<p class="hindi-guide-link"><a href="' + esc(guideHref) + '">इस टूल की चरण-दर-चरण हिंदी गाइड पढ़ें</a></p>';
-        out = out.replace(/(<p data-seo-intro>[\\s\\S]*?<\\/p>)/, "$1" + guideLink);
+        out = out.replace(/(<p data-seo-intro>[\s\S]*?<\/p>)/, "$1" + guideLink);
       }
       out = out.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (whole, raw) => {
         try {
