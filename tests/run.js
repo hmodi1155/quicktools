@@ -555,7 +555,7 @@ check("tool search targets and page metadata are distinct", () => {
     for (const tool of tools) {
       const file = (locale === "en" ? "" : locale + "/") + "tools/" + tool.id + "/index.html";
       const html = read(file);
-      const title = ((html.match(/<title>([\\s\\S]*?)<\\/title>/) || [])[1] || "").replace(/&amp;/g, "&").trim().toLowerCase();
+      const title = ((html.split("<title>")[1] || "").split("</title>")[0] || "").replace(/&amp;/g, "&").trim().toLowerCase();
       const description = ((html.match(/<meta name="description" content="([^"]*)">/) || [])[1] || "").replace(/&amp;/g, "&").trim().toLowerCase();
       assert(title, locale + " title is empty for " + tool.id);
       assert(description, locale + " description is empty for " + tool.id);
