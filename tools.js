@@ -49,7 +49,7 @@
       var scale = Math.min(1, 2400 / Math.max(image.naturalWidth, image.naturalHeight));
       var canvas = document.createElement("canvas");
       var ctx = canvas.getContext("2d");
-      if (!ctx) { M(out, QT.t("Your browser could not create an image canvas."), "er"); return; }
+      if (!ctx) { M(out, QT.t("JPEG export is not supported by this browser."), "er"); return; }
 
       async function encode(currentScale, quality) {
         var w = Math.max(1, Math.round(image.naturalWidth * currentScale));
@@ -135,10 +135,14 @@
       onload: function (img, file) {
         image = img;
         fileName = file.name;
+        download.textContent = "";
+        preview.textContent = "";
         M(out, QT.t("Loaded") + " " + img.naturalWidth + " × " + img.naturalHeight + " px · " + bytes(file.size), "ok");
       },
       onerror: function () {
         image = null;
+        download.textContent = "";
+        preview.textContent = "";
         M(out, QT.t("Your browser could not read this AVIF file. Try a modern browser with AVIF support."), "er");
       }
     });
@@ -1582,7 +1586,7 @@
     updated: "2026-12-03",
     kw: "avif to jpg, convert avif to jpg, avif to jpeg, avif image converter, avif to jpg online",
     desc: "Convert AVIF images to JPG online in your browser. Adjust JPEG quality and download the result without uploading the original file.",
-    intro: "Choose an AVIF image, preview its dimensions, adjust JPG quality and download a JPEG copy. Conversion happens locally in your browser. AVIF decoding requires a browser with AVIF support; transparent areas are filled with white in JPG.",
+    intro: "Choose an AVIF image, preview its dimensions, adjust JPG quality and download a JPEG copy. Conversion happens locally in your browser. AVIF decoding requires a browser with AVIF support; transparent areas are filled with the selected background color (white by default).",
     related: ["image-tool", "heic-to-jpg", "compress-image-to-50kb"],
     render: renderAvifToJpg
   });
