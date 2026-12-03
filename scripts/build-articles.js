@@ -296,7 +296,11 @@ function buildArticle(tool,locale){
   const related=(tool.related||[]).filter(id=>tools.some(x=>x.id===id)).slice(0,4);
   const relatedLinks=related.map(id=>{
     const r=tools.find(x=>x.id===id), label=toolName(r,locale);
-    return '<li><a href="'+(locale==="en"?"":"/"+locale)+'/tools/'+esc(id)+'/">'+esc(label)+'</a></li>';
+    const toolLink='<a href="'+(locale==="en"?"":"/"+locale)+'/tools/'+esc(id)+'/">'+esc(label)+'</a>';
+    const guideLink=locale==="hi" && isHindiEditorialReady(id)
+      ? ' <span aria-hidden="true">·</span> <a class="related-guide-link" href="/hi/articles/'+esc(articleSlug(id))+'/">गाइड पढ़ें</a>'
+      : "";
+    return '<li>'+toolLink+guideLink+'</li>';
   }).join("");
   const section=(heading,body)=>'<section><h2>'+esc(heading)+'</h2>'+body+'</section>';
   const p=(v)=>'<p>'+(locale==="ar"?esc(v).replace(/([A-Za-z][A-Za-z0-9_./:+%-]*(?:\s+[A-Za-z][A-Za-z0-9_./:+%-]*)*)/g,'<bdi dir="ltr">$1</bdi>'):esc(v))+'</p>';
