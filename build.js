@@ -617,11 +617,14 @@ function build(options) {
     if (toolId === "compress-pdf-to-100kb") return "Compress PDF to 100KB Online Free & Private | Quicktoolls";
     if (toolId === "compress-pdf-to-200kb") return "Compress PDF to 200KB Online Free & Private | Quicktoolls";
     if (toolId === "compress-image-to-50kb") return "Compress Image to 50KB Online Free & Private | Quicktoolls";
-    let title = name + " | Free & Private | Quicktoolls";
-    if (title.length < 55) title = name + " Online Tool | Free & Private | Quicktoolls";
-    if (title.length > 60) { const suffix = " | Free | Quicktoolls"; title = name.slice(0, Math.max(12, 60 - suffix.length - 1)).trim() + "…" + suffix; }
-    while (title.length < 55) title += " · Fast";
-    return title.slice(0, 60);
+    const brand = " | Quicktoolls";
+    const preferred = name + " Online Tool | Free & Private" + brand;
+    if (preferred.length <= 60) return preferred;
+    const compact = name + " | Free" + brand;
+    if (compact.length <= 60) return compact;
+    const plain = name + brand;
+    if (plain.length <= 60) return plain;
+    return clamp(name, 60 - brand.length) + brand;
   }
   function seoDescription(tool) {
     if (tool.id === "pdf-to-jpg") return "Convert PDF pages to JPG images online. Preview each page and download every image in one ZIP. Free, private and processed in your browser—no uploads.";
@@ -643,10 +646,8 @@ function build(options) {
     if (tool.id === "qr-code-generator") {
       return "Create free QR codes for websites, Wi-Fi, text, phone numbers and contacts. Customize colors, then download PNG or SVG in seconds. No sign-up or uploads.";
     }
-    let value = tool.desc.replace(/[.。]+$/, "") + ". Free, fast and private in your browser. No uploads, account or installation. Try Quicktoolls on desktop or mobile.";
-    if (value.length > 155) { const cut = value.slice(0, 155); const space = cut.lastIndexOf(" "); value = (space > 125 ? cut.slice(0, space) : cut).replace(/[,;:.—-]$/, "") + "."; }
-    while (value.length < 145) value += " Fast and easy to use.";
-    return value.slice(0, 155);
+    const value = tool.desc.replace(/[.。]+$/, "") + ". Free and private in your browser.";
+    return clamp(value, 155);
   }
   function seoParagraph(tool, item, privacy) {
     const first = tool.desc.charAt(0).toLowerCase() + tool.desc.slice(1).replace(/[.]+$/, "");
