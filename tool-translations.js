@@ -136,6 +136,7 @@
         "Processed image preview": "प्रोसेस की गई छवि का पूर्वावलोकन",
         "Processing failed:": "प्रोसेसिंग विफल हुई:",
         "Choose an image first.": "पहले एक छवि चुनें।",
+        "The image is larger than the target size even at the lowest quality.": "सबसे कम गुणवत्ता पर भी छवि लक्षित आकार से बड़ी है।",
         "Download": "डाउनलोड करें"
       }
     },
