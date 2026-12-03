@@ -66,6 +66,9 @@
   mount.textContent = "";
   try {
     tool.render(mount);
+    if (window.QT && typeof window.QT.decorateFileInputs === "function") {
+      window.QT.decorateFileInputs(mount);
+    }
     mount.setAttribute("data-ready", "true");
   } catch (err) {
     var reason = err && err.message ? err.message : MESSAGES.unknownError;
