@@ -110,13 +110,21 @@
     {
       id: "qr-code-generator",
       run: async function (doc) {
-        await wait(900);
+        var primary = doc.querySelector('[aria-label="Main QR value"]');
+        if (!primary || primary.value !== "https://example.com") {
+          throw new Error("default website URL was not kept");
+        }
+        var status = doc.querySelector(".out");
+        for (var attempt = 0; attempt < 20 && (!status || status.textContent.indexOf("QR code ready") === -1); attempt += 1) {
+          await wait(150);
+        }
         var canvas = doc.querySelector("canvas.qr-canvas");
         if (!canvas) throw new Error("QR canvas missing");
+        if (!status || status.textContent.indexOf("QR code ready") === -1) {
+          throw new Error("QR generation did not finish: " + (status ? status.textContent : "no status"));
+        }
         if (!(canvas.width > 100 && canvas.height > 100)) throw new Error("QR canvas is " + canvas.width + "×" + canvas.height);
-        var status = doc.querySelector(".out");
-        if (!status || status.textContent.indexOf("QR code ready") === -1) throw new Error("status is \"" + (status ? status.textContent : "") + "\"");
-        return "canvas " + canvas.width + "×" + canvas.height;
+        return "default URL generated a " + canvas.width + "×" + canvas.height + " QR canvas";
       }
     }
   ];

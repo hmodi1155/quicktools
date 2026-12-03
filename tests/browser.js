@@ -99,9 +99,12 @@ function run(options) {
     if (fs.existsSync(homeFile)) {
       const dom = dumper.dump(homeFile);
       report.checked += 1;
-      const cards = (dom.match(/data-tool-card/g) || []).length;
+      const gridStart = dom.indexOf('id="tool-grid"');
+      const emptyStart = dom.indexOf('id="empty-state"', gridStart);
+      const gridHtml = gridStart >= 0 && emptyStart > gridStart ? dom.slice(gridStart, emptyStart) : "";
+      const cards = (gridHtml.match(/data-tool-card/g) || []).length;
       if (!dom) report.failed.push({ id: "home", reason: "empty document" });
-      else if (cards !== tools.length) report.failed.push({ id: "home", reason: cards + " cards instead of " + tools.length });
+      else if (cards !== tools.length) report.failed.push({ id: "home", reason: cards + " tool-grid cards instead of " + tools.length });
       else if (!/id="tool-search"/.test(dom)) report.failed.push({ id: "home", reason: "search box is missing" });
       else report.passed += 1;
     }
@@ -109,7 +112,7 @@ function run(options) {
     // One category page and one static page.
     const extra = [
       { id: "categories-index", file: path.join(ROOT, "categories", "index.html"), needle: "All categories" },
-      { id: "about", file: path.join(ROOT, "pages", "about", "index.html"), needle: "About QuickTools" }
+      { id: "about", file: path.join(ROOT, "pages", "about", "index.html"), needle: "About Quicktoolls" }
     ];
     for (const page of extra) {
       if (!fs.existsSync(page.file)) {

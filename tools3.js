@@ -1003,9 +1003,10 @@
       }
       function updateFields() {
         var type = mode.value;
-        primary.value = type === "url" ? "https://example.com" : "";
+  
         if (type === "url") {
           field(primaryWrap, primary, QT.t("Website URL"), "https://example.com", true);
+          primary.value = "https://example.com";
           field(secondaryWrap, secondary, QT.t("Additional detail"), "", false);
           field(thirdWrap, third, QT.t("Optional detail"), "", false);
           field(fourthWrap, fourth, QT.t("Optional detail"), "", false);
