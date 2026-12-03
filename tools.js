@@ -1388,35 +1388,35 @@
           image = img;
           fileName = file.name;
           originalSize = file.size;
-          M(out, "Loaded " + img.naturalWidth + " × " + img.naturalHeight + " px · " + bytes(file.size), "ok");
+          M(out, QT.t("Loaded") + " " + img.naturalWidth + " × " + img.naturalHeight + " px · " + bytes(file.size), "ok");
           width.value = String(img.naturalWidth);
           height.value = String(img.naturalHeight);
         },
         onerror: function (message) { image = null; M(out, message, "er"); }
       });
 
-      var width = E("input", { type: "number", min: "1", max: "16000", placeholder: "auto", "aria-label": "Maximum width" });
-      var height = E("input", { type: "number", min: "1", max: "16000", placeholder: "auto", "aria-label": "Maximum height" });
-      var format = E("select", { "aria-label": "Output format" },
-        E("option", { value: "image/jpeg" }, "JPG — smallest photos"),
-        E("option", { value: "image/webp" }, "WebP — small and sharp"),
-        E("option", { value: "image/png" }, "PNG — lossless"),
-        E("option", { value: "image/avif" }, "AVIF — smallest (if supported)")
+      var width = E("input", { type: "number", min: "1", max: "16000", placeholder: QT.t("Auto"), "aria-label": QT.t("Maximum width") });
+      var height = E("input", { type: "number", min: "1", max: "16000", placeholder: "auto", "aria-label": QT.t("Maximum height") });
+      var format = E("select", { "aria-label": QT.t("Output format") },
+        E("option", { value: "image/jpeg" }, QT.t("JPG — smallest photos")),
+        E("option", { value: "image/webp" }, QT.t("WebP — small and sharp")),
+        E("option", { value: "image/png" }, QT.t("PNG — lossless")),
+        E("option", { value: "image/avif" }, QT.t("AVIF — smallest (if supported)"))
       );
-      var quality = E("input", { type: "range", min: "10", max: "100", value: "80", class: "range", "aria-label": "Quality" });
+      var quality = E("input", { type: "range", min: "10", max: "100", value: "80", class: "range", "aria-label": QT.t("Quality") });
       var qualityLabel = E("output", { class: "range-value" }, "80%");
-      var target = E("input", { type: "number", min: "5", max: "20000", placeholder: "e.g. 200", "aria-label": "Target size in kilobytes" });
-      var background = E("input", { type: "color", value: "#ffffff", "aria-label": "Background colour for transparent images" });
+      var target = E("input", { type: "number", min: "5", max: "20000", placeholder: QT.t("e.g. 200"), "aria-label": QT.t("Target size in kilobytes") });
+      var background = E("input", { type: "color", value: "#ffffff", "aria-label": QT.t("Background colour for transparent images") });
       var download = E("div", { class: "tool-actions" });
 
       function process() {
-        if (!image) { M(out, "Choose an image first.", "er"); return; }
+        if (!image) { M(out, QT.t("Choose an image first."), "er"); return; }
         var maxW = parseInt(width.value, 10) || image.naturalWidth;
         var maxH = parseInt(height.value, 10) || image.naturalHeight;
         var scale = Math.min(1, maxW / image.naturalWidth, maxH / image.naturalHeight);
         var w = Math.max(1, Math.round(image.naturalWidth * scale));
         var h = Math.max(1, Math.round(image.naturalHeight * scale));
-        if (w * h > 1e8) { M(out, "That output would be over 100 megapixels. Choose a smaller size.", "er"); return; }
+        if (w * h > 1e8) { M(out, QT.t("That output would be over 100 megapixels. Choose a smaller size."), "er"); return; }
 
         var canvas = document.createElement("canvas");
         canvas.width = w;
@@ -1437,10 +1437,10 @@
           return QT.canvasToBlob(canvas, format.value, q);
         }
 
-        M(out, "Processing…");
+        M(out, QT.t("Processing…"));
         encode(qualityValue).then(function (blob) {
           if (!blob) {
-            M(out, "Your browser cannot write " + format.value.split("/")[1].toUpperCase() + ". Try JPG, WebP or PNG.", "er");
+            M(out, QT.t("Your browser cannot write") + " " + format.value.split("/")[1].toUpperCase() + ". " + QT.t("Try JPG, WebP or PNG."), "er");
             return null;
           }
           if (!targetKB) return blob;
@@ -1461,22 +1461,22 @@
         }).then(function (blob) {
           if (!blob) return;
           if (targetKB && blob.size / 1024 > targetKB * 1.02) {
-            M(out, "Even at the lowest quality this image is " + bytes(blob.size) + ", above the " + targetKB + " KB target. Try resizing it first.", "er");
+            M(out, QT.t("Even at the lowest quality this image is") + " " + bytes(blob.size) + ", " + QT.t("above the target size") + " " + targetKB + " KB. " + QT.t("Try resizing it first."), "er");
           } else {
-            M(out, "Ready: " + w + " × " + h + " px · " + bytes(blob.size) +
-              (originalSize ? " · " + Math.round((1 - blob.size / originalSize) * 100) + "% smaller than the original" : ""), "ok");
+            M(out, QT.t("Ready:") + " " + w + " × " + h + " px · " + bytes(blob.size) +
+              (originalSize ? " · " + Math.round((1 - blob.size / originalSize) * 100) + QT.t("% smaller than the original") : ""), "ok");
           }
           var ext = format.value.split("/")[1].replace("jpeg", "jpg");
           var name = QT.downloadName(fileName.replace(/\.[^.]+$/, "") + "-quicktools", ext);
           download.textContent = "";
-          download.appendChild(E("button", { type: "button", class: "btn primary", onclick: function () { dl(blob, name); } }, "Download " + ext.toUpperCase()));
+          download.appendChild(E("button", { type: "button", class: "btn primary", onclick: function () { dl(blob, name); } }, QT.t("Download") + " " + ext.toUpperCase()));
           preview.textContent = "";
           var url = URL.createObjectURL(blob);
-          var img = E("img", { class: "preview", alt: "Processed image preview", src: url });
+          var img = E("img", { class: "preview", alt: QT.t("Processed image preview"), src: url });
           img.addEventListener("load", function () { URL.revokeObjectURL(url); });
           preview.appendChild(img);
         }).catch(function (err) {
-          M(out, "Processing failed: " + err.message, "er");
+          M(out, QT.t("Processing failed:") + " " + err.message, "er");
         });
       }
 
@@ -1487,17 +1487,17 @@
         target.disabled = !lossy;
       });
 
-      el.appendChild(F("Image file", loader.input, "PNG, JPG, WebP, GIF or BMP · up to 50 MB · stays on your device"));
+      el.appendChild(F(QT.t("Image file"), loader.input, QT.t("PNG, JPG, WebP, GIF or BMP · up to 50 MB · stays on your device")));
       el.appendChild(E("div", { class: "row four" },
-        F("Max width (px)", width), F("Max height (px)", height), F("Format", format),
+        F(QT.t("Max width (px)"), width), F(QT.t("Max height (px)"), height), F(QT.t("Format"), format),
         E("div", { class: "field" }, E("div", { class: "field-head" }, E("span", { class: "field-label" }, "Quality"), qualityLabel), quality)
       ));
-      el.appendChild(row(F("Target size (KB, optional)", target, "Leave empty to use the quality slider."), F("Background for transparency", background)));
+      el.appendChild(row(F(QT.t("Target size (KB, optional)"), target, "Leave empty to use the quality slider."), F(QT.t("Background for transparency"), background)));
       el.appendChild(E("div", { class: "tool-actions" },
-        E("button", { type: "button", class: "btn primary", onclick: process }, "Compress & convert"),
+        E("button", { type: "button", class: "btn primary", onclick: process }, QT.t("Compress & convert")),
         E("button", { type: "button", class: "btn", onclick: function () {
           loader.reset(); image = null; preview.textContent = ""; download.textContent = ""; M(out, "");
-        } }, "Reset")
+        } }, QT.t("Reset"))
       ));
       el.appendChild(out);
       el.appendChild(download);
