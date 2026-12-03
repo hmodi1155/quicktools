@@ -474,8 +474,8 @@
     icon: "🔎",
     added: "2026-12-02",
     updated: "2026-12-03",
-    kw: "ocr pdf, pdf ocr, extract text from scanned pdf, searchable pdf text, scan to text, arabic pdf ocr, hindi pdf ocr, devanagari ocr, image to text",
-    desc: "Extract text from scanned PDF pages with browser-based OCR. Recognize English, Arabic, Hindi or Spanish and download the text without uploading your PDF.",
+    kw: "pdf to text, pdf text extractor, extract text from pdf, extract text from scanned pdf, ocr pdf, pdf ocr, searchable pdf text, scan to text, arabic pdf ocr, hindi pdf ocr, devanagari ocr, image to text",
+    desc: "Convert scanned PDF pages to text with browser-based OCR. Recognize English, Arabic, Hindi or Spanish and download the extracted text.",
     intro: "Turn scanned PDF pages into editable text with optical character recognition (OCR). Choose English, Arabic, Hindi or Spanish, process up to ten pages and copy or download the recognized text. The PDF, OCR engine and selected language model are processed locally in your browser.",
     related: ["pdf-to-jpg", "pdf-organize-pages", "images-to-pdf"],
     render: renderOcrPdf
