@@ -818,14 +818,14 @@ function phraseMap(locale) {
 }
 
 function fitMetaTitle(value, locale) {
-  const title = String(value || "").replace(/\\s+/g, " ").trim();
+  const title = String(value || "").replace(/\s+/g, " ").trim();
   const brand = " | Quicktoolls";
   if (title.length <= 60) return title;
   const core = title.endsWith(brand) ? title.slice(0, -brand.length).trim() : title;
   return clampText(core, 60 - brand.length) + brand;
 }
 function fitMetaDescription(value, locale) {
-  return clampText(String(value || "").replace(/\\s+/g, " ").trim(), 155);
+  return clampText(String(value || "").replace(/\s+/g, " ").trim(), 155);
 }
 
 const hindiSeoMetadata = {
