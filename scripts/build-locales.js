@@ -1891,7 +1891,6 @@ const legacyRedirects = [
   ["en/categories/design/", "categories/design/"],
   ["bn/tools/word-counter/", "tools/word-counter/"],
   ["zh/tools/word-counter/", "tools/word-counter/"],
-  ["bn/", ""],
   ["ru/categories/pdf/", "categories/pdf/"],
   ["ko/tools/palette-generator/", "tools/palette-generator/"],
   ["fr/tools/pdf-extract-pages/", "tools/pdf-extract-pages/"],
