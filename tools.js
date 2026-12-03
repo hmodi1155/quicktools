@@ -33,7 +33,7 @@
 
     async function compress() {
       if (!image) { M(out, QT.t("Choose an image first."), "er"); return; }
-      var targetBytes = 50 * 1024;
+      var targetBytes = 50000;
       var originalFile = loader.input.files && loader.input.files[0];
       if (originalFile && originalFile.size <= targetBytes) {
         M(out, QT.t("This image is already 50 KB or smaller. The original file is kept unchanged.") + " " + bytes(originalFile.size), "ok");
@@ -113,7 +113,7 @@
     el.appendChild(F(QT.t("Image file"), loader.input, QT.t("JPG, PNG, WebP, GIF or BMP · processed on this device.")));
     el.appendChild(E("div", { class: "result-block" },
       E("strong", {}, QT.t("Target size") + ": 50 KB"),
-      E("p", { class: "hint" }, QT.t("The tool reduces JPG quality first, then resizes the image while keeping its proportions. Transparent areas become white in the JPG output."))
+      E("p", { class: "hint" }, QT.t("The tool reduces JPG quality first, then resizes the image while keeping its proportions. Transparent areas become white in the JPG output. The target is 50,000 bytes."))
     ));
     el.appendChild(E("div", { class: "tool-actions" },
       E("button", { type: "button", class: "btn primary", onclick: compress }, QT.t("Compress image to 50 KB"))
