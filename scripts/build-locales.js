@@ -140,7 +140,7 @@ function phraseMap(locale) {
     "Open tool":"टूल खोलें",
     "What does this tool do?":"यह टूल क्या करता है?"
   });
-    map["About this tool"] = locale === "ar" ? "نبذة عن الأداة" : locale === "es" ? "Acerca de esta herramienta" : "About this tool";
+    map["About this tool"] = locale === "ar" ? "نبذة عن الأداة" : locale === "es" ? "Acerca de esta herramienta" : locale === "hi" ? "इस टूल के बारे में" : "About this tool";
 
   /* Translate category names, descriptions and category-page interface copy. */
   const sourceCategories = sourceRegistry.catInfo || {};
