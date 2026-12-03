@@ -1,6 +1,6 @@
 # Quicktoolls
 
-Quicktoolls is a free, static collection of **61 browser-based tools** for text,
+Quicktoolls is a free, static collection of **81 browser-based tools** for text,
 images, PDFs, data, dates, design and everyday calculations. Every tool runs on
 the visitor's device: there is no account, no upload endpoint and no server-side
 processing.
@@ -10,11 +10,11 @@ static pages and to run the tests; visitors never download Node code.
 
 ## What is included
 
-- **61 tools** across 11 categories, including the 34 original tools and 27 new
+- **81 tools** across 11 categories, including the 34 original tools and 47 additional
   ones (regex tester, JWT decoder, QR generator, PDF rotate, image filters,
   scientific calculator, business-day calculator, gradient and shadow builders,
   text-to-speech and more).
-- **Static HTML for every page** — home, 61 tool pages, 11 category pages,
+- **Static HTML for every page** — home, 81 tool pages, 11 category pages,
   a category index and 8 policy pages.
 - **SEO built in** — unique titles and descriptions, canonical URLs, Open Graph
   and Twitter cards, JSON-LD (`WebApplication`, `HowTo`, `FAQPage`,
