@@ -1671,7 +1671,7 @@ if (!NO_BROWSER) {
     for (const row of result.rows) console.log("    " + (row.ok ? "ok  " : "FAIL") + " " + row.id + " — " + row.detail);
     if (result.ok) {
       passed += 1;
-      console.log("  ok   five tools responded correctly to real input");
+      console.log("  ok   six tools responded correctly to real input");
     } else {
       failed.push({ name: "interaction tests", message: result.summary });
     }
