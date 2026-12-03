@@ -541,6 +541,33 @@ check("every tool page has optimized SEO metadata, long-form copy and five FAQs"
   }
   return tools.length + " tools × 3 languages; title, description, copy and FAQ validated";
 });
+check("tool search targets and page metadata are distinct", () => {
+  const primaryTargets = new Map();
+  for (const tool of tools) {
+    const primary = String(tool.kw || "").split(",")[0].trim().toLowerCase();
+    assert(primary.length >= 3, tool.id + " has no clear primary search phrase");
+    assert(!primaryTargets.has(primary), "duplicate primary search phrase: " + primary + " (" + primaryTargets.get(primary) + ", " + tool.id + ")");
+    primaryTargets.set(primary, tool.id);
+  }
+  for (const locale of ["en", "ar", "es"]) {
+    const titles = new Map();
+    const descriptions = new Map();
+    for (const tool of tools) {
+      const file = (locale === "en" ? "" : locale + "/") + "tools/" + tool.id + "/index.html";
+      const html = read(file);
+      const title = ((html.match(/<title>([\\s\\S]*?)<\\/title>/) || [])[1] || "").replace(/&amp;/g, "&").trim().toLowerCase();
+      const description = ((html.match(/<meta name="description" content="([^"]*)">/) || [])[1] || "").replace(/&amp;/g, "&").trim().toLowerCase();
+      assert(title, locale + " title is empty for " + tool.id);
+      assert(description, locale + " description is empty for " + tool.id);
+      assert(!titles.has(title), locale + " duplicate SEO title: " + title + " (" + titles.get(title) + ", " + tool.id + ")");
+      assert(!descriptions.has(description), locale + " duplicate SEO description: " + description + " (" + descriptions.get(description) + ", " + tool.id + ")");
+      titles.set(title, tool.id);
+      descriptions.set(description, tool.id);
+    }
+  }
+  return primaryTargets.size + " unique primary search phrases and unique titles/descriptions across 243 tool pages";
+});
+
 check("every tool page exists", () => {
   const missing = tools.filter((tool) => !exists("tools/" + tool.id + "/index.html"));
   assert(missing.length === 0, "missing: " + missing.map((tool) => tool.id).join(", "));
