@@ -708,10 +708,13 @@ check("only complete English, Arabic, Spanish and reviewed Hindi pages are index
   const locs = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)).map(match => match[1]);
   assert(!exists("en/index.html"), "duplicate /en/ route still exists");
   assert(QT_LOCALE_ORDER.join(",") === "en,ar,es,hi", "English, Arabic, Spanish and Hindi should be available; only reviewed locales are indexable");
-  for (const locale of ["fr", "de", "pt", "tr", "zh", "ja", "ko", "ru", "id", "bn", "ur"]) {
-    assert(!exists(locale + "/index.html"), locale + " route should be disabled until its translation is complete");
+  const retiredLocales = ["fr", "de", "pt", "tr", "zh", "ja", "ko", "ru", "id", "bn", "ur"];
+  for (const locale of retiredLocales) {
+    const redirect = read(locale + "/index.html");
+    assert(/name="robots" content="noindex,follow"/.test(redirect), locale + " legacy homepage redirect must be noindex");
+    assert(/http-equiv="refresh"/.test(redirect), locale + " legacy homepage must redirect to its canonical page");
   }
-  assert(locs.every(loc => loc.indexOf(base + "/fr/") !== 0 && loc.indexOf(base + "/de/") !== 0), "incomplete locales are in the sitemap");
+  assert(locs.every(loc => retiredLocales.every(locale => loc.indexOf(base + "/" + locale + "/") !== 0)), "retired locales or redirect pages are in the sitemap");
   assert(locs.some(loc => loc === base + "/es/"), "Spanish homepage is missing from sitemap");
   const hindiReadyIds = new Set(tools.filter(tool => {
     const entry = (contentTranslations.hi || {})[tool.id];
