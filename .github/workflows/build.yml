@@ -56,6 +56,7 @@ jobs:
             assets tools categories pages articles ar es _site/
           cp sw.js _site/sw.js
           if [ -f sitemap.xml ]; then cp sitemap.xml _site/; fi
+          cp cffb7407a11120ca4aaec2a2ac13135e.txt _site/
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
