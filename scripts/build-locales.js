@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 "use strict";
 
+// Hindi SEO is enabled per tool only when its reviewed editorial fields are complete.
+
 const fs = require("fs");
 const path = require("path");
 const { QT_LOCALES, QT_LOCALE_ORDER, QT_SEO_LOCALE_ORDER } = require("../locales.js");
