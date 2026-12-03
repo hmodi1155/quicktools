@@ -1315,7 +1315,7 @@ check("tool cards link to the matching tool pages", () => {
 console.log("\n[5/6] Security and privacy");
 
 check("no network calls in the runtime", () => {
-  const files = ["registry.js", "tools.js", "tools2.js", "tools3.js", "tools4.js", "app.js", "page.js", "ui.js", "theme.js", "studio.js"];
+  const files = ["registry.js", "tools.js", "tools2.js", "tools3.js", "tools4.js", "tools5.js", "app.js", "page.js", "ui.js", "theme.js", "studio.js"];
   const problems = [];
   for (const file of files) {
     const code = read(file);
