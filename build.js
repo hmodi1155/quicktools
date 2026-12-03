@@ -170,9 +170,9 @@ function build(options) {
   }
   if (cfg.googleSiteVerification && !/^[\w-]+$/.test(String(cfg.googleSiteVerification))) {
     fail("site.json googleSiteVerification should contain only the content value");
+  }
   if (cfg.googleAdSenseAccount && !/^ca-pub-\d{16}$/.test(String(cfg.googleAdSenseAccount).trim())) {
     fail("site.json googleAdSenseAccount must be a valid ca-pub ID with 16 digits");
-  }
   }
 
   const base = Object.prototype.hasOwnProperty.call(options, "base") ? normalizeBase(options.base) : detectBase(cfg);
