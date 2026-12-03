@@ -2406,6 +2406,41 @@
   Object.assign(DATA.hi.ui, {
   " done (": " اكتمل ("
 });
+
+  /* Complete interface translations for the image compressor and converter. */
+  Object.assign(DATA.hi.ui, {
+    "File size exceeds": "फ़ाइल का आकार इससे अधिक है:",
+    "Image exceeds": "छवि का आकार इससे अधिक है:",
+    "Could not read the image. Try a PNG, JPG or WebP file.": "छवि पढ़ी नहीं जा सकी। PNG, JPG या WebP फ़ाइल आज़माएँ।"
+  });
+  Object.assign(DATA.ar.ui, {
+    "Image file": "ملف الصورة",
+    "PNG, JPG, WebP, GIF or BMP · up to 50 MB · stays on your device": "PNG أو JPG أو WebP أو GIF أو BMP · حتى 50 ميجابايت · تبقى الملفات على جهازك",
+    "Max width (px)": "أقصى عرض (بالبكسل)",
+    "Max height (px)": "أقصى ارتفاع (بالبكسل)",
+    "Format": "الصيغة",
+    "JPG — smallest photos": "JPG — أصغر حجم للصور",
+    "WebP — small and sharp": "WebP — حجم صغير وجودة واضحة",
+    "PNG — lossless": "PNG — دون فقدان الجودة",
+    "AVIF — smallest (if supported)": "AVIF — أصغر حجم (إذا كان مدعومًا)",
+    "Quality": "الجودة",
+    "Target size (KB, optional)": "الحجم المستهدف (KB، اختياري)",
+    "Leave empty to use the quality slider.": "اتركه فارغًا لاستخدام شريط الجودة.",
+    "Background for transparency": "خلفية المناطق الشفافة",
+    "Compress & convert": "ضغط وتحويل",
+    "Auto": "تلقائي",
+    "e.g. 200": "مثال: 200",
+    "Maximum width": "أقصى عرض",
+    "Maximum height": "أقصى ارتفاع",
+    "Target size in kilobytes": "الحجم المستهدف بالكيلوبايت",
+    "Background colour for transparent images": "لون خلفية الصور الشفافة",
+    "Loaded": "تم تحميل الصورة",
+    "Choose an image first.": "اختر صورة أولًا.",
+    "The image is larger than the target size even at the lowest quality.": "حجم الصورة أكبر من الحجم المستهدف حتى عند أدنى جودة.",
+    "File size exceeds": "حجم الملف أكبر من",
+    "Image exceeds": "أبعاد الصورة تتجاوز",
+    "Could not read the image. Try a PNG, JPG or WebP file.": "تعذرت قراءة الصورة. جرّب ملف PNG أو JPG أو WebP."
+  });
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
   root.QT_TOOL_TRANSLATIONS = DATA;
 })(typeof window !== "undefined" ? window : this);
