@@ -291,6 +291,7 @@ function build(options) {
       '<nav class="nav-links" aria-label="Main">' + nav + "</nav>\n" +
       '<div class="nav-tools">\n' +
       '<label class="language-picker"><span class="language-label">Language</span><select id="locale-select" data-locale-select aria-label="Language">' + languageOptions + '</select></label>\n' +
+      '<button type="button" class="icon-btn bookmark-btn" id="bookmark-toggle" aria-label="Add Quicktoolls to bookmarks" title="Add Quicktoolls to bookmarks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-4-6 4z"/></svg><span data-bookmark-label>Save</span></button>\n" +
       '<button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch theme" title="Switch theme">' + SUN_SVG + MOON_SVG + "</button>\n" +
       '<button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">' + MENU_SVG + "</button>\n" +
       "</div>\n</div>\n" +
