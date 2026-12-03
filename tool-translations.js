@@ -3342,6 +3342,36 @@
     "Recognized text": "Texto reconocido",
   });
 
+
+  /* Complete Spanish runtime coverage for the original tool modules. */
+  Object.assign(DATA.es.ui, {
+    "That is not valid Base64 for this mode. Check for missing characters or padding.": "El Base64 no es válido para este modo. Comprueba si faltan caracteres o el relleno.",
+    "Full URL mode keeps : / ? # & = intact.": "El modo de URL completa mantiene intactos los caracteres : / ? # & =.",
+    "Component mode escapes every reserved character.": "El modo de componentes codifica todos los caracteres reservados.",
+    "Decoded. A plus sign is treated as a space, as in form data.": "Decodificado. El signo más (+) se interpreta como un espacio, como en los datos de un formulario.",
+    "That text contains malformed percent-encoding (for example a lone % or an incomplete %XX).": "El texto contiene una codificación porcentual incorrecta, por ejemplo un % aislado o una secuencia %XX incompleta.",
+    "Enter both numbers": "Introduce ambos números.",
+    "0 L/100 km means no fuel used": "0 L/100 km significa que no se ha consumido combustible.",
+    "✓ The SHA-256 hash matches.": "✓ El hash SHA-256 coincide.",
+    "✗ The SHA-256 hash does not match.": "✗ El hash SHA-256 no coincide.",
+    "No rows yet.": "Aún no hay filas.",
+    "Files over 20 MB are not supported here.": "Aquí no se admiten archivos de más de 20 MB.",
+    "json": "JSON",
+    "CSV to JSON": "Convertir CSV a JSON",
+    "JSON to CSV": "Convertir JSON a CSV",
+    "Nothing to download yet.": "Todavía no hay nada que descargar.",
+    "Time is up": "Se acabó el tiempo.",
+    "Set a time above 0": "Establece un tiempo superior a 0.",
+    "No tasks yet — add the first one above.": "Todavía no hay tareas: añade la primera arriba.",
+    "Enter something to find.": "Introduce algo para buscar.",
+    "Enter a pattern to begin.": "Introduce un patrón para comenzar.",
+    "The test text will appear here.": "El texto de prueba aparecerá aquí.",
+    "Paste a token to decode it.": "Pega un token para decodificarlo.",
+    "This looks like an encrypted JWT (JWE), which this decoder cannot read.": "Parece un JWT cifrado (JWE), que este decodificador no puede leer.",
+    "A JWT must have three parts separated by dots (header.payload.signature).": "Un JWT debe tener tres partes separadas por puntos (header.payload.signature).",
+    "present": "presente"
+  });
+
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
   root.QT_TOOL_TRANSLATIONS = DATA;
 })(typeof window !== "undefined" ? window : this);
