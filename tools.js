@@ -123,6 +123,72 @@
     el.appendChild(preview);
   }
 
+  function renderAvifToJpg(el) {
+    var out = OUT();
+    var preview = E("div", { class: "preview-wrap" });
+    var download = E("div", { class: "tool-actions" });
+    var image = null;
+    var fileName = "";
+    var loader = QT.IMG({
+      accept: "image/avif,.avif",
+      maxMB: 50,
+      onload: function (img, file) {
+        image = img;
+        fileName = file.name;
+        M(out, QT.t("Loaded") + " " + img.naturalWidth + " × " + img.naturalHeight + " px · " + bytes(file.size), "ok");
+      },
+      onerror: function () {
+        image = null;
+        M(out, QT.t("Your browser could not read this AVIF file. Try a modern browser with AVIF support."), "er");
+      }
+    });
+    var quality = E("input", { type: "range", min: "10", max: "100", value: "88", class: "range", "aria-label": QT.t("Quality") });
+    var qualityLabel = E("output", { class: "range-value" }, "88%");
+    var background = E("input", { type: "color", value: "#ffffff", "aria-label": QT.t("Background for transparency") });
+
+    function convert() {
+      if (!image) { M(out, QT.t("Choose an image first."), "er"); return; }
+      var canvas = document.createElement("canvas");
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      var ctx = canvas.getContext("2d");
+      if (!ctx) { M(out, QT.t("Your browser could not create an image canvas."), "er"); return; }
+      ctx.fillStyle = background.value;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(image, 0, 0);
+      M(out, QT.t("Processing…"));
+      QT.canvasToBlob(canvas, "image/jpeg", parseInt(quality.value, 10) / 100).then(function (blob) {
+        if (!blob) { M(out, QT.t("JPEG export is not supported by this browser."), "er"); return; }
+        var name = QT.downloadName(fileName.replace(/\\.[^.]+$/, "") + "-jpg", "jpg");
+        download.textContent = "";
+        download.appendChild(E("button", { type: "button", class: "btn primary", onclick: function () { dl(blob, name); } }, QT.t("Download JPG")));
+        preview.textContent = "";
+        var url = URL.createObjectURL(blob);
+        var result = E("img", { class: "preview", alt: QT.t("Processed image preview"), src: url });
+        result.addEventListener("load", function () { URL.revokeObjectURL(url); });
+        preview.appendChild(result);
+        M(out, QT.t("Ready:") + " " + image.naturalWidth + " × " + image.naturalHeight + " px · " + bytes(blob.size), "ok");
+      }).catch(function (err) {
+        M(out, QT.t("Processing failed:") + " " + err.message, "er");
+      });
+    }
+
+    quality.addEventListener("input", function () { qualityLabel.textContent = quality.value + "%"; });
+    el.appendChild(F(QT.t("Image file"), loader.input));
+    el.appendChild(E("div", { class: "row two" },
+      F(QT.t("Quality"), quality, qualityLabel),
+      F(QT.t("Background for transparency"), background)
+    ));
+    el.appendChild(E("div", { class: "tool-actions" },
+      E("button", { type: "button", class: "btn primary", onclick: convert }, QT.t("Convert to JPG"))
+    ));
+    el.appendChild(out);
+    el.appendChild(download);
+    el.appendChild(preview);
+  }
+
   QT.add({
     id: "compress-image-to-50kb",
     name: "Compress Image to 50KB",
@@ -1374,8 +1440,8 @@
     added: "2026-11-30",
     updated: "2026-11-30",
     kw: "image compressor, resize image, convert image, jpg to webp, png to jpg, compress photo",
-    desc: "Compress, resize and convert images to JPG, PNG, WebP or AVIF entirely on your device.",
-    intro: "Your image is processed locally with the browser canvas and is never uploaded. Lower the quality to shrink JPG, WebP and AVIF files, set a maximum width or height to resize, or ask for a target file size and let the tool find the best quality that fits.",
+    desc: "Open AVIF, JPG, PNG and WebP images in your browser, then compress, resize or convert them without uploading files.",
+    intro: "Open JPG, PNG, WebP, GIF, BMP or AVIF images (AVIF requires browser support), then resize, set a target file size or convert to JPG, PNG, WebP or AVIF. Processing stays in your browser and the original image is never uploaded.",
     related: ["compress-image-to-50kb", "image-crop-rotate", "image-filters", "image-watermark"],
     render: function (el) {
       var out = OUT();
@@ -1384,6 +1450,7 @@
       var fileName = "";
       var originalSize = 0;
       var loader = QT.IMG({
+        accept: "image/png,image/jpeg,image/webp,image/gif,image/bmp,image/avif,.avif",
         onload: function (img, file) {
           image = img;
           fileName = file.name;
@@ -1487,7 +1554,7 @@
         target.disabled = !lossy;
       });
 
-      el.appendChild(F(QT.t("Image file"), loader.input, QT.t("PNG, JPG, WebP, GIF or BMP · up to 50 MB · stays on your device")));
+      el.appendChild(F(QT.t("Image file"), loader.input, QT.t("PNG, JPG, WebP, GIF, BMP or AVIF · up to 50 MB · stays on your device")));
       el.appendChild(E("div", { class: "row four" },
         F(QT.t("Max width (px)"), width), F(QT.t("Max height (px)"), height), F(QT.t("Format"), format),
         E("div", { class: "field" }, E("div", { class: "field-head" }, E("span", { class: "field-label" }, QT.t("Quality")), qualityLabel), quality)
@@ -1504,5 +1571,19 @@
       el.appendChild(preview);
       format.dispatchEvent(new Event("change"));
     }
+  });
+
+  QT.add({
+    id: "avif-to-jpg",
+    name: "AVIF to JPG Converter",
+    cat: "image",
+    icon: "🖼️",
+    added: "2026-12-03",
+    updated: "2026-12-03",
+    kw: "avif to jpg, convert avif to jpg, avif to jpeg, avif image converter, avif to jpg online",
+    desc: "Convert AVIF images to JPG online in your browser. Adjust JPEG quality and download the result without uploading the original file.",
+    intro: "Choose an AVIF image, preview its dimensions, adjust JPG quality and download a JPEG copy. Conversion happens locally in your browser. AVIF decoding requires a browser with AVIF support; transparent areas are filled with white in JPG.",
+    related: ["image-tool", "heic-to-jpg", "compress-image-to-50kb"],
+    render: renderAvifToJpg
   });
 })();
