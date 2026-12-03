@@ -249,7 +249,31 @@ check("Spanish translations cover runtime messages in the original tool modules"
     "Wi-Fi network name (SSID)",
     "Wi-Fi password",
     "Security (WPA, WEP or nopass)",
-    "Hidden network? Enter true or false"
+    "Hidden network? Enter true or false",
+    "Email address",
+    "Email subject",
+    "Email message",
+    "Contact name",
+    "Organisation (optional)",
+    "Enter the information for your QR code.",
+    "QR code ready",
+    "Download PNG",
+    "Download SVG",
+    "This content is too long for this QR setting. Shorten it or choose a lower error-correction level.",
+    "QR code type",
+    "Generate QR code",
+    "Enter at least one number.",
+    "Use an image under 10 MB for a data URI.",
+    "Download image",
+    "0 names in the list.",
+    "This browser does not support speech synthesis.",
+    "Speaking…",
+    "Finished.",
+    "Speech stopped (",
+    "This browser does not support the Web Speech API. Try a recent Chrome, Edge or Safari.",
+    "Paused.",
+    "Resumed.",
+    "Stopped."
   ];
   const missing = required.filter((phrase) => typeof ui[phrase] !== "string" || !ui[phrase].trim() || ui[phrase] === phrase);
   assert(missing.length === 0, "Spanish runtime phrases missing or untranslated: " + missing.join(", "));
