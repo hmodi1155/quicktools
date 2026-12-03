@@ -837,15 +837,17 @@ function localize(html, locale, rel) {
   out = out.replace(/__QT_LD_BLOCK_(\d+)__/g, (_, index) => ldBlocks[Number(index)] || "");
 
   /* Localize the human-readable update date in tool-page metadata. */
-  if (locale === "ar" || locale === "es") {
+  if (locale === "ar" || locale === "es" || locale === "hi") {
     const months = locale === "ar"
       ? ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]
-      : ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+      : locale === "es"
+        ? ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"]
+        : ["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
     const monthNames = "January|February|March|April|May|June|July|August|September|October|November|December";
     const monthIndex = Object.fromEntries(monthNames.split("|").map((name, index) => [name, index]));
     out = out.replace(/\b(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})\b/g,
       function (_match, day, month, year) {
-        return locale === "ar" ? day + " " + months[monthIndex[month]] + " " + year : day + " de " + months[monthIndex[month]] + " de " + year;
+        return locale === "ar" ? day + " " + months[monthIndex[month]] + " " + year : locale === "es" ? day + " de " + months[monthIndex[month]] + " de " + year : day + " " + months[monthIndex[month]] + " " + year;
       });
   }
 
