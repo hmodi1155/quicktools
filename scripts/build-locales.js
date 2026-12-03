@@ -683,7 +683,7 @@ const categoryGuideTranslations = {
     data: ["Trabaja con datos tabulares y estructurados mediante herramientas sencillas para visualizar y convertir formatos.", "Consulta archivos CSV y convierte registros entre CSV y JSON para hojas de cálculo y flujos de datos.", "Comprueba separadores, encabezados, codificación y tipos de datos antes de importar el archivo."],
     life: ["Pequeñas utilidades para tareas cotidianas que no requieren instalar una aplicación ni crear una cuenta.", "Genera contraseñas y códigos QR, realiza elecciones aleatorias y utiliza la voz del navegador.", "Guarda las contraseñas de forma segura, verifica los destinos QR y revisa los permisos del navegador."],
     productivity: ["Herramientas ligeras para organizar tareas breves y estructurar mejor las rutinas diarias.", "Usa temporizadores y listas para dividir el trabajo, seguir sesiones y recordar acciones sencillas.", "Elige bloques de tiempo realistas, haz pausas y conserva aparte los detalles importantes."]
-  }
+  },
   hi: {
     text: ["इन टूल से शब्द और अक्षर गिनें, टेक्स्ट साफ़ करें, फ़ॉर्मैट बदलें और प्रकाशित करने से पहले ड्राफ़्ट की तुलना करें।", "काम के अनुसार टूल चुनें: टेक्स्ट की लंबाई मापें, अक्षरों का रूप बदलें, दो संस्करणों की तुलना करें या अनचाही फ़ॉर्मैटिंग हटाएँ।", "बदलाव के बाद परिणाम पढ़ें और बड़े संपादन से पहले मूल ड्राफ़्ट की कॉपी सुरक्षित रखें।"],
     dev: ["डेटा फ़ॉर्मैट करने, वैधता जाँचने, Encoding और URL का विश्लेषण करने जैसे डेवलपर कार्य आसानी से करें।", "JSON व्यवस्थित करें और जाँचें, Base64 और Hash का उपयोग करें, Regex टेस्ट करें और URL के हिस्से देखें।", "ऑनलाइन टूल में पासवर्ड, API कुंजी या उत्पादन सिस्टम का गोपनीय डेटा न डालें।"],
