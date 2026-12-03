@@ -3372,6 +3372,37 @@
     "present": "presente"
   });
 
+
+  /* Spanish labels and messages used by URL, JWT, entity, timestamp and QR tools. */
+  Object.assign(DATA.es.ui, {
+    "missing": "ausente",
+    "This is not a readable JWT. Header and payload must be Base64URL-encoded JSON.": "Este JWT no se puede leer. La cabecera y el contenido deben ser objetos JSON codificados en Base64URL.",
+    "Decoded entities into text.": "Las entidades se han decodificado como texto.",
+    "Enter a Unix timestamp (seconds or milliseconds) or a date such as 2026-11-30T12:00:00Z.": "Introduce una marca de tiempo Unix (en segundos o milisegundos) o una fecha como 2026-11-30T12:00:00Z.",
+    "milliseconds": "milisegundos",
+    "seconds": "segundos",
+    "a date string": "una cadena de fecha",
+    "Paste a URL to break it down.": "Pega una URL para desglosar sus componentes.",
+    "No protocol given, so https:// was assumed.": "No se indicó un protocolo; se ha supuesto https://.",
+    "That does not look like a valid URL.": "Esto no parece una URL válida.",
+    "That is not a valid base-": "Esto no es un valor válido en base-",
+    "integer. Digits must be below ": " entero. Los dígitos deben ser inferiores a ",
+    "Website URL": "URL del sitio web",
+    "Plain text": "Texto sin formato",
+    "Wi-Fi network": "Red Wi-Fi",
+    "Email": "Correo electrónico",
+    "Phone number": "Número de teléfono",
+    "SMS message": "Mensaje SMS",
+    "Contact card (vCard)": "Tarjeta de contacto (vCard)",
+    "Additional detail": "Detalle adicional",
+    "Optional detail": "Detalle opcional",
+    "Text to encode": "Texto que se va a codificar",
+    "Wi-Fi network name (SSID)": "Nombre de la red Wi-Fi (SSID)",
+    "Wi-Fi password": "Contraseña de la red Wi-Fi",
+    "Security (WPA, WEP or nopass)": "Seguridad (WPA, WEP o sin contraseña)",
+    "Hidden network? Enter true or false": "¿Red oculta? Introduce true o false"
+  });
+
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
   root.QT_TOOL_TRANSLATIONS = DATA;
 })(typeof window !== "undefined" ? window : this);
