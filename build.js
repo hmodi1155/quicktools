@@ -170,6 +170,9 @@ function build(options) {
   }
   if (cfg.googleSiteVerification && !/^[\w-]+$/.test(String(cfg.googleSiteVerification))) {
     fail("site.json googleSiteVerification should contain only the content value");
+  if (cfg.googleAdSenseAccount && !/^ca-pub-\d{16}$/.test(String(cfg.googleAdSenseAccount).trim())) {
+    fail("site.json googleAdSenseAccount must be a valid ca-pub ID with 16 digits");
+  }
   }
 
   const base = Object.prototype.hasOwnProperty.call(options, "base") ? normalizeBase(options.base) : detectBase(cfg);
@@ -260,6 +263,7 @@ function build(options) {
       '<meta name="twitter:description" content="' + esc(o.desc) + '">\n' +
       (image ? '<meta name="twitter:image" content="' + esc(image) + '">\n' : "") +
       (cfg.googleSiteVerification ? '<meta name="google-site-verification" content="' + esc(cfg.googleSiteVerification) + '">\n' : "") +
+       (cfg.googleAdSenseAccount ? '<meta name="google-adsense-account" content="' + esc(cfg.googleAdSenseAccount) + '">\n' : "") +
       '<link rel="icon" href="' + o.root + 'assets/favicon.svg" type="image/svg+xml">\n' +
       '<link rel="manifest" href="' + o.root + 'manifest.webmanifest">\n' +
       '<script src="' + o.root + 'locales.js' + v("locales.js") + '"></script>\n' +
