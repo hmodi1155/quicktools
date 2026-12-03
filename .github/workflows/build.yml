@@ -77,3 +77,6 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
+      - name: Notify search engines with IndexNow
+        run: node scripts/indexnow.js
+
