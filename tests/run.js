@@ -1276,7 +1276,7 @@ check("Hindi homepage, category pages and 21 tool pages keep shared interface co
     if (!visibleHome.includes(phrase)) problems.push("Hindi homepage missing: " + phrase);
   }
   const hindiToolCount = new Intl.NumberFormat("hi-IN").format(tools.length);
-  for (const phrase of ["टेक्स्ट, इमेज, PDF, डेटा और गणना के लिए " + hindiToolCount + " मुफ़्त टूल", 'placeholder="' + hindiToolCount + ' टूल खोजें', , hindiToolCount + " टूल</span>"]) {
+  for (const phrase of ["टेक्स्ट, इमेज, PDF, डेटा और गणना के लिए " + hindiToolCount + " मुफ़्त टूल", 'placeholder="' + hindiToolCount + ' टूल खोजें', hindiToolCount + " टूल</span>"]) {
     if (!visibleHome.includes(phrase) && !home.includes(phrase)) problems.push("Hindi homepage dynamic count missing: " + phrase);
   }
   for (const phrase of ["Browse every tool", "Why QuickTools", "Questions, answered", "Are all the tools free?", "Are my files uploaded to a server?", " free tools for text, images, PDFs, data and calculations.", 'placeholder="Search ', "All " + tools.length + " tools are listed below."]) {

@@ -99,10 +99,12 @@ function run(options) {
     if (fs.existsSync(homeFile)) {
       const dom = dumper.dump(homeFile);
       report.checked += 1;
-      const gridStart = dom.indexOf('id="tool-grid"');
-      const emptyStart = dom.indexOf('id="empty-state"', gridStart);
-      const gridHtml = gridStart >= 0 && emptyStart > gridStart ? dom.slice(gridStart, emptyStart) : "";
-      const cards = (gridHtml.match(/data-tool-card/g) || []).length;
+      const popularStart = dom.indexOf("popular-tool-grid");
+      const popularEnd = popularStart >= 0 ? dom.indexOf("</nav>", popularStart) : -1;
+      const popularHtml = popularStart >= 0 && popularEnd > popularStart ? dom.slice(popularStart, popularEnd) : "";
+      const totalCards = (dom.match(/data-tool-card/g) || []).length;
+      const popularCards = (popularHtml.match(/data-tool-card/g) || []).length;
+      const cards = totalCards - popularCards;
       if (!dom) report.failed.push({ id: "home", reason: "empty document" });
       else if (cards !== tools.length) report.failed.push({ id: "home", reason: cards + " tool-grid cards instead of " + tools.length });
       else if (!/id="tool-search"/.test(dom)) report.failed.push({ id: "home", reason: "search box is missing" });
