@@ -1868,6 +1868,51 @@
     "No changes were made.": "कोई बदलाव नहीं किया गया।"
   });
 
+
+  /* Additional Hindi phrases found in the individual tool interfaces. */
+  Object.assign(DATA.hi.ui, {
+    "Image compression failed.": "इमेज कंप्रेस नहीं हो सकी।",
+    "No pages selected. Choose a PDF to preview its pages.": "कोई पेज नहीं चुना गया। पेजों का पूर्वावलोकन करने के लिए PDF चुनें।",
+    "Choose a PDF file and enter watermark text.": "PDF फ़ाइल चुनें और वॉटरमार्क टेक्स्ट दर्ज करें।",
+    "The PDF could not be flattened.": "PDF फ़्लैटन नहीं की जा सकी।",
+    "The PDF could not be split.": "PDF को विभाजित नहीं किया जा सका।",
+    "Choose a PDF and enter a size from 1 to 100 MB.": "PDF चुनें और 1 से 100 MB के बीच आकार दर्ज करें।",
+    "Choose a PNG image first.": "पहले PNG इमेज चुनें।",
+    "Choose an image first.": "पहले इमेज चुनें।",
+    "Choose a PDF file first.": "पहले PDF फ़ाइल चुनें।",
+    "Choose a CSV file first.": "पहले CSV फ़ाइल चुनें।",
+    "Choose a JSON file first.": "पहले JSON फ़ाइल चुनें।",
+    "Paste a data URI that starts with data:image/…;base64,": "ऐसा Data URI पेस्ट करें जो data:image/…;base64, से शुरू होता हो।",
+    "Keep the content under 1,200 characters so the QR code stays readable.": "QR कोड को आसानी से पढ़ने योग्य रखने के लिए सामग्री 1,200 अक्षरों से कम रखें।",
+    "Remove common document information fields. This does not remove visible text, annotations or hidden content.": "दस्तावेज़ की सामान्य जानकारी वाले फ़ील्ड हटाएँ। इससे दिखाई देने वाला टेक्स्ट, टिप्पणियाँ या छिपी सामग्री नहीं हटती।",
+    "Exports as JPEG. Transparent areas become a solid background. The tool tries several sizes and quality levels.": "फ़ाइल JPEG के रूप में सेव होती है। पारदर्शी हिस्से ठोस बैकग्राउंड में बदल जाते हैं। टूल कई आकार और गुणवत्ता स्तर आज़माता है।",
+    "Keeps the original aspect ratio and never enlarges the image.": "मूल आस्पेक्ट रेशियो बनाए रखता है और इमेज को बड़ा नहीं करता।",
+    "Flatten interactive form fields into page content. Existing non-form annotations may remain interactive.": "इंटरैक्टिव फ़ॉर्म फ़ील्ड को पेज की सामग्री में बदलें। फ़ॉर्म से अलग टिप्पणियाँ इंटरैक्टिव रह सकती हैं।",
+    "The tool estimates each part size; fonts and shared resources can make the final files differ from the target.": "टूल हर हिस्से का आकार अनुमानित करता है; फ़ॉन्ट और साझा संसाधनों के कारण अंतिम फ़ाइलों का आकार लक्ष्य से अलग हो सकता है।",
+    "Decoded locally. The signature is": "ब्राउज़र में डिकोड किया गया। हस्ताक्षर की लंबाई है",
+    "Invalid regular expression:": "रेगुलर एक्सप्रेशन मान्य नहीं है:",
+    "Invalid pattern:": "पैटर्न मान्य नहीं है:",
+    "No changes were made.": "कोई बदलाव नहीं किया गया।",
+    "smaller than the original": "मूल फ़ाइल से छोटा",
+    "Keep original dimensions": "मूल आयाम बनाए रखें",
+    "Maintain aspect ratio": "आस्पेक्ट रेशियो बनाए रखें",
+    "Choose the output quality.": "आउटपुट की गुणवत्ता चुनें।",
+    "Output resolution": "आउटपुट रिज़ॉल्यूशन",
+    "Standard (1×)": "मानक (1×)",
+    "Clear (1.5×)": "स्पष्ट (1.5×)",
+    "High detail (2×)": "उच्च विवरण (2×)",
+    "Smaller file": "छोटी फ़ाइल",
+    "Balanced": "संतुलित",
+    "High quality": "उच्च गुणवत्ता",
+    "PDF file": "PDF फ़ाइल",
+    "JPG quality": "JPG गुणवत्ता",
+    "No file selected.": "कोई फ़ाइल नहीं चुनी गई।",
+    "Select an option": "एक विकल्प चुनें",
+    "Enter a valid number.": "मान्य संख्या दर्ज करें।",
+    "Enter a valid date.": "मान्य तारीख दर्ज करें।",
+    "The value is outside the allowed range.": "दर्ज किया गया मान अनुमत सीमा से बाहर है।"
+  });
+
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
   root.QT_TOOL_TRANSLATIONS = DATA;
 })(typeof window !== "undefined" ? window : this);
