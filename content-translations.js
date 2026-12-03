@@ -28,7 +28,7 @@ module.exports = {
       faq: [["¿Se envía la comparación a algún sitio?","No. El algoritmo de comparación se ejecuta localmente en JavaScript dentro de tu navegador."],["¿Esta herramienta es gratuita?","Sí. Las herramientas de Quicktoolls son gratuitas y no requieren una cuenta ni un plan de pago."],["¿Puedo usarla desde un teléfono?","Sí. Abre la página en un navegador móvil moderno. Los archivos grandes pueden tardar más en dispositivos con memoria limitada."],["¿Necesito instalar una aplicación?","No. Solo necesitas un navegador moderno con JavaScript activado; no hace falta instalar otra aplicación."],["¿Admite texto en árabe?","Sí. Puedes introducir texto en árabe. La conversión entre mayúsculas y minúsculas solo se aplica a los sistemas de escritura que distinguen entre ambas."]]
     },
     "json-formatter": {
-      how: ["Pega el objeto o arreglo JSON en el editor.","Elige dar formato, compactar o validar el contenido según tu objetivo.","Corrige los errores señalados y copia el JSON resultante."],
+      how: ["Pega el objeto o arreglo JSON en el editor.","Elige el nivel de indentación y selecciona Formatear para organizar objetos y arreglos.","Usa Minificar para quitar espacios innecesarios o Ordenar claves para ordenar alfabéticamente las propiedades.","Si el JSON no es válido, revisa el mensaje del analizador y la línea y columna indicadas; corrige el error y vuelve a formatear."],
       who: "Para desarrolladores que depuran respuestas de API, analistas que revisan datos exportados y cualquiera que necesite ordenar un archivo JSON antes de compartirlo.",
       ex: "Por ejemplo, pega una respuesta de una API para indentarla y detectar una coma o una llave que falte.",
       lim: "Solo se admite JSON estándar. Los comentarios, las comas finales y las cadenas entre comillas simples no son válidos y se mostrarán como errores.",
@@ -533,7 +533,7 @@ module.exports = {
       faq: [["هل تُرسل المقارنة إلى أي جهة؟","لا. تعمل خوارزمية مقارنة النصوص محليًا باستخدام JavaScript في متصفحك."],["هل استخدام هذه الأداة مجاني؟","نعم، يمكنك استخدامها مجانًا دون إنشاء حساب أو الاشتراك في خطة مدفوعة."],["هل تعمل على الهاتف؟","نعم، يمكنك فتح الصفحة في متصفح حديث على الهاتف أو الجهاز اللوحي أو الكمبيوتر. وقد تعتمد سرعة معالجة الملفات الكبيرة على إمكانيات الجهاز."],["هل أحتاج إلى تثبيت برنامج؟","لا. افتح الصفحة في متصفح حديث مع تفعيل JavaScript؛ لا يلزم تثبيت تطبيق منفصل."],["هل تدعم الأداة النصوص العربية؟","نعم، يمكنك إدخال النص العربي. وتُطبّق تحويلات الأحرف الكبيرة والصغيرة فقط على اللغات التي تميّز بين حالتي الأحرف."]]
     },
     "json-formatter": {
-      how: ["الصق بيانات JSON في المحرر.", "اختر المسافة البادئة ثم اضغط تنسيق أو ضغط أو ترتيب المفاتيح.", "إذا كانت البيانات غير صحيحة، فستعرض رسالة الخطأ رقم السطر والعمود."],
+      how: ["الصق كائن JSON أو المصفوفة في المحرر.", "اختر مسافتين أو أربع مسافات أو علامات الجدولة للمسافة البادئة، ثم اضغط تنسيق لترتيب البيانات.", "استخدم ضغط لإزالة المسافات غير الضرورية، أو ترتيب المفاتيح لفرز خصائص الكائن أبجديًا.", "إذا كان JSON غير صالح، اقرأ رسالة المحلل ورقم السطر والعمود، وصحح الخطأ ثم أعد التنسيق."],
       who: "تفيد المطورين الذين يفحصون استجابة API، والمحللين الذين يقرؤون البيانات المصدّرة، وكل من يريد جعل ملف JSON واضحًا قبل مشاركته.",
       ex: "تتحول استجابة API المكتوبة في سطر واحد إلى بنية مرتبة بأسطر ومسافات بادئة، ويُحدّد موضع الفاصلة الزائدة في السطر الذي ظهرت فيه.",
       lim: "تُقبل صيغة JSON القياسية فقط. التعليقات والفواصل الختامية والسلاسل المحاطة بعلامات اقتباس مفردة غير صالحة وستظهر كأخطاء.",
