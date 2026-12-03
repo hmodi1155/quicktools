@@ -129,6 +129,52 @@
     });
   }
 
+  var bookmarkButton = document.getElementById("bookmark-toggle");
+  if (bookmarkButton) {
+    var BOOKMARK_COPY = {
+      en: { label:"Save", title:"Add Quicktoolls to your bookmarks", heading:"Keep Quicktoolls close", intro:"Save this website in your browser so you can return to your tools whenever you need them.", desktop:"On a computer: press Ctrl + D (Windows/Linux) or ⌘ + D (Mac), then confirm the bookmark.", mobile:"On a phone or tablet: open your browser menu and choose “Add bookmark” or “Add to bookmarks”.", copy:"Copy website link", copied:"Link copied", close:"Got it" },
+      ar: { label:"المفضلة", title:"أضف Quicktoolls إلى المفضلة", heading:"احتفظ بـ Quicktoolls للرجوع إليه", intro:"احفظ الموقع في متصفحك لتعود إلى أدواتك متى احتجت إليها.", desktop:"على الكمبيوتر: اضغط Ctrl + D في ويندوز أو لينكس، أو ⌘ + D في ماك، ثم أكد الحفظ.", mobile:"على الجوال أو الجهاز اللوحي: افتح قائمة المتصفح واختر «إضافة إلى الإشارات المرجعية» أو «إضافة للمفضلة».", copy:"نسخ رابط الموقع", copied:"تم نسخ الرابط", close:"حسنًا" },
+      es: { label:"Favoritos", title:"Añadir Quicktoolls a favoritos", heading:"Ten Quicktoolls siempre a mano", intro:"Guarda este sitio en tu navegador para volver a tus herramientas cuando quieras.", desktop:"En un ordenador: pulsa Ctrl + D (Windows/Linux) o ⌘ + D (Mac) y confirma el marcador.", mobile:"En un móvil o tableta: abre el menú del navegador y elige «Añadir a marcadores» o «Añadir a favoritos».", copy:"Copiar enlace del sitio", copied:"Enlace copiado", close:"Entendido" },
+      hi: { label:"बुकमार्क", title:"Quicktoolls को बुकमार्क में जोड़ें", heading:"Quicktoolls को पास रखें", intro:"इस वेबसाइट को अपने ब्राउज़र में सेव करें ताकि आप ज़रूरत पड़ने पर वापस आ सकें।", desktop:"कंप्यूटर पर: Ctrl + D (Windows/Linux) या ⌘ + D (Mac) दबाएँ और बुकमार्क सेव करें।", mobile:"फ़ोन या टैबलेट पर: ब्राउज़र मेनू खोलें और “Add bookmark” या “Add to bookmarks” चुनें।", copy:"वेबसाइट लिंक कॉपी करें", copied:"लिंक कॉपी हो गया", close:"ठीक है" }
+    };
+    var bookmarkText = BOOKMARK_COPY[locale] || BOOKMARK_COPY.en;
+    var bookmarkLabel = bookmarkButton.querySelector("[data-bookmark-label]");
+    if (bookmarkLabel) bookmarkLabel.textContent = bookmarkText.label;
+    bookmarkButton.setAttribute("aria-label", bookmarkText.title);
+    bookmarkButton.setAttribute("title", bookmarkText.title);
+    bookmarkButton.addEventListener("click", function () {
+      var dialog = document.getElementById("bookmark-help-dialog");
+      if (!dialog) {
+        dialog = document.createElement("dialog");
+        dialog.id = "bookmark-help-dialog";
+        dialog.className = "bookmark-dialog";
+        dialog.innerHTML = '<div class="bookmark-dialog-inner"><button type="button" class="bookmark-dialog-close" data-bookmark-close aria-label="Close">×</button><div class="bookmark-dialog-icon" aria-hidden="true">★</div><h2 data-bookmark-heading></h2><p data-bookmark-intro></p><div class="bookmark-instructions"><p data-bookmark-desktop></p><p data-bookmark-mobile></p></div><div class="bookmark-dialog-actions"><button type="button" class="btn btn-primary" data-bookmark-copy></button><button type="button" class="btn btn-secondary" data-bookmark-done></button></div></div>';
+        document.body.appendChild(dialog);
+        dialog.querySelector("[data-bookmark-close]").addEventListener("click", function () { dialog.close(); });
+        dialog.querySelector("[data-bookmark-done]").addEventListener("click", function () { dialog.close(); });
+        dialog.addEventListener("click", function (event) { if (event.target === dialog) dialog.close(); });
+        dialog.querySelector("[data-bookmark-copy]").addEventListener("click", function () {
+          var button = this;
+          var link = window.location.href;
+          function copied() { button.textContent = bookmarkText.copied; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(link).then(copied).catch(function () { button.textContent = link; });
+          } else {
+            button.textContent = link;
+          }
+        });
+      }
+      dialog.querySelector("[data-bookmark-heading]").textContent = bookmarkText.heading;
+      dialog.querySelector("[data-bookmark-intro]").textContent = bookmarkText.intro;
+      dialog.querySelector("[data-bookmark-desktop]").textContent = bookmarkText.desktop;
+      dialog.querySelector("[data-bookmark-mobile]").textContent = bookmarkText.mobile;
+      dialog.querySelector("[data-bookmark-copy]").textContent = bookmarkText.copy;
+      dialog.querySelector("[data-bookmark-done]").textContent = bookmarkText.close;
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else dialog.setAttribute("open", "");
+    });
+  }
+
   var menuButton = document.getElementById("menu-toggle");
   var mobileMenu = document.getElementById("mobile-menu");
 
