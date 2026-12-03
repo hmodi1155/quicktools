@@ -25,6 +25,17 @@ function isHindiEditorialReady(id) {
     Array.isArray(entry.faq) && entry.faq.length >= 3
   );
 }
+const hindiArticleSlugByTool = {
+  "compress-image-to-50kb": "make-image-50kb",
+  "compress-image-to-100kb": "reduce-photo-to-100kb",
+  "pdf-merge": "merge-pdf-files-in-order",
+  "pdf-to-jpg": "convert-pdf-pages-to-jpg",
+  "images-to-pdf": "turn-images-into-one-pdf",
+  "png-to-webp": "png-vs-webp-convert"
+};
+function hindiArticleSlug(id) {
+  return hindiArticleSlugByTool[id] || id;
+}
 const cfg = JSON.parse(
   fs.readFileSync(path.join(ROOT, "site.json"), "utf8").replace(/^\uFEFF/, "")
 );
@@ -1281,6 +1292,11 @@ function localize(html, locale, rel) {
         .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(description) + '">')
         .replace(/(<p class="lede">)[\s\S]*?(<\/p>)/, "$1" + esc(description) + "$2")
         .replace(/<p data-seo-intro>[\s\S]*?<\/p>/, '<p data-seo-intro>' + esc(seoIntro) + '</p>');
+      if (locale === "hi" && isHindiEditorialReady(toolRoute[1])) {
+        const guideHref = "/hi/articles/" + hindiArticleSlug(toolRoute[1]) + "/";
+        const guideLink = '<p class="hindi-guide-link"><a href="' + esc(guideHref) + '">इस टूल की चरण-दर-चरण हिंदी गाइड पढ़ें</a></p>';
+        out = out.replace(/(<p data-seo-intro>[\\s\\S]*?<\\/p>)/, "$1" + guideLink);
+      }
       out = out.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (whole, raw) => {
         try {
           const data = JSON.parse(raw);
