@@ -3403,6 +3403,35 @@
     "Hidden network? Enter true or false": "¿Red oculta? Introduce true o false"
   });
 
+
+  /* Spanish translations for QR-code, picker and speech tool states. */
+  Object.assign(DATA.es.ui, {
+    "Email address": "Dirección de correo electrónico",
+    "Email subject": "Asunto del correo electrónico",
+    "Email message": "Mensaje del correo electrónico",
+    "Contact name": "Nombre del contacto",
+    "Organisation (optional)": "Organización (opcional)",
+    "Enter the information for your QR code.": "Introduce la información para tu código QR.",
+    "QR code ready": "Código QR listo",
+    "Download PNG": "Descargar PNG",
+    "Download SVG": "Descargar SVG",
+    "This content is too long for this QR setting. Shorten it or choose a lower error-correction level.": "El contenido es demasiado largo para esta configuración del código QR. Acórtalo o elige un nivel de corrección de errores inferior.",
+    "QR code type": "Tipo de código QR",
+    "Generate QR code": "Generar código QR",
+    "Enter at least one number.": "Introduce al menos un número.",
+    "Use an image under 10 MB for a data URI.": "Utiliza una imagen de menos de 10 MB para crear un URI de datos.",
+    "Download image": "Descargar imagen",
+    "0 names in the list.": "No hay nombres en la lista.",
+    "This browser does not support speech synthesis.": "Este navegador no admite la síntesis de voz.",
+    "Speaking…": "Hablando…",
+    "Finished.": "Finalizado.",
+    "Speech stopped (": "La lectura se ha detenido (",
+    "This browser does not support the Web Speech API. Try a recent Chrome, Edge or Safari.": "Este navegador no admite la API Web Speech. Prueba con una versión reciente de Chrome, Edge o Safari.",
+    "Paused.": "En pausa.",
+    "Resumed.": "Reanudado.",
+    "Stopped.": "Detenido."
+  });
+
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
   root.QT_TOOL_TRANSLATIONS = DATA;
 })(typeof window !== "undefined" ? window : this);
