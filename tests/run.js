@@ -735,6 +735,15 @@ check("only complete English, Arabic, Spanish and reviewed Hindi pages are index
   return locs.length + " indexable URLs; incomplete Hindi pages remain noindex";
 });
 
+check("50 KB image compressor uses a strict 50,000-byte cap", () => {
+  const source = fs.readFileSync(path.join(ROOT, "tools.js"), "utf8");
+  const editorial = fs.readFileSync(path.join(ROOT, "content.js"), "utf8");
+  assert(source.includes("var targetBytes = 50000;"), "compressor target must be 50,000 bytes");
+  assert(!source.includes("var targetBytes = 50 * 1024;"), "binary 51,200-byte target must not return");
+  assert(editorial.includes("50,000-byte cap"), "page must explain the strict decimal limit");
+  return "50,000 bytes, below strict 50 KB upload limits";
+});
+
 check("Hindi image and PDF guides use task-specific advice", () => {
   const expected = {
     "compress-image-to-50kb": ["make-image-50kb", "50 KB की सीमा वाले ऑनलाइन फ़ॉर्म"],
