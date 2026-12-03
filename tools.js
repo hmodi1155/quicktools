@@ -552,8 +552,8 @@
     icon: "{ }",
     added: "2026-11-30",
     updated: "2026-11-30",
-    kw: "json formatter, json validator, json beautifier, json minify, sort json keys",
-    desc: "Format, validate, minify and sort JSON, with the exact line and column of any error.",
+    kw: "json formatter, json formatter online, online json formatter, json validator, json beautifier, json pretty print, pretty print json, json minify, sort json keys, free json formatter",
+    desc: "Format and pretty-print JSON online, validate syntax, minify data and sort keys with clear error locations.",
     intro: "Paste JSON to check that it is valid, then beautify it, minify it or sort its keys alphabetically. Errors come from the browser's own parser and are translated into a line and column you can jump to.",
     related: ["base64", "csv-json-converter", "url-codec"],
     render: function (el) {
