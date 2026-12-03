@@ -449,14 +449,14 @@
    * ================================================================== */
   QT.add({
     id: "text-diff",
-    name: "Text Comparison (Diff)",
+    name: "Text Diff Checker – Compare Text Online",
     cat: "text",
     icon: "⇄",
     added: "2026-11-30",
-    updated: "2026-11-30",
-    kw: "compare text, diff checker, find differences, text diff",
-    desc: "Compare two texts line by line and see exactly what was added, removed or unchanged.",
-    intro: "Paste an original and a changed version. Removed lines are red, added lines are green, and a summary tells you how many lines changed. The comparison runs in your browser, so confidential text stays on your device.",
+    updated: "2026-12-03",
+    kw: "text difference, text differences, text compare, compare two texts, compare text online, text diff checker, diff checker, line by line text comparison, find text changes",
+    desc: "Compare two texts online with a line-by-line diff checker. Find additions, deletions and unchanged lines privately in your browser.",
+    intro: "Paste an original version and an edited version to compare them line by line. Green rows show added text, red rows show removed text, and unchanged rows help you keep the context. Ignore letter case or extra spaces when those details do not matter, or show only changed lines. The comparison runs locally in your browser, so your text stays on your device.";
     related: ["word-counter", "find-replace", "text-cleaner"],
     render: function (el) {
       var original = E("textarea", { class: "area", placeholder: "Original text…", "aria-label": "Original text" });
