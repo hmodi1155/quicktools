@@ -1275,7 +1275,11 @@ check("Hindi homepage, category pages and 21 tool pages keep shared interface co
   for (const phrase of ["रोज़मर्रा के कामों के टूल", "कोई फ़ाइल अपलोड नहीं होती", "सभी टूल देखें", "आपके सवालों के जवाब"]) {
     if (!visibleHome.includes(phrase)) problems.push("Hindi homepage missing: " + phrase);
   }
-  for (const phrase of ["Browse every tool", "Why QuickTools", "Questions, answered", "Are all the tools free?", "Are my files uploaded to a server?"]) {
+  const hindiToolCount = new Intl.NumberFormat("hi-IN").format(tools.length);
+  for (const phrase of ["टेक्स्ट, इमेज, PDF, डेटा और गणना के लिए " + hindiToolCount + " मुफ़्त टूल", 'placeholder="' + hindiToolCount + ' टूल खोजें', "नीचे सभी " + hindiToolCount + " टूल दिए गए हैं", hindiToolCount + " टूल</span>"]) {
+    if (!visibleHome.includes(phrase) && !home.includes(phrase)) problems.push("Hindi homepage dynamic count missing: " + phrase);
+  }
+  for (const phrase of ["Browse every tool", "Why QuickTools", "Questions, answered", "Are all the tools free?", "Are my files uploaded to a server?", " free tools for text, images, PDFs, data and calculations.", 'placeholder="Search ', "All " + tools.length + " tools are listed below."]) {
     if (visibleHome.includes(phrase)) problems.push("Hindi homepage still contains English: " + phrase);
   }
   const categories = ["text","dev","calc","conv","time","design","image","pdf","data","life","productivity"];

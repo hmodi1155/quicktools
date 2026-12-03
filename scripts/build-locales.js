@@ -1247,7 +1247,33 @@ function localize(html, locale, rel) {
   });
   const replacements = phraseMap(locale);
   const sortedEntries = Object.entries(replacements).sort((a, b) => b[0].length - a[0].length);
+
   for (const [from, to] of sortedEntries) out = out.split(from).join(to);
+
+  /* Keep the Hindi homepage copy in sync with the live tool count. */
+  if (locale === "hi" && rel === "index.html") {
+    const hindiCount = raw => new Intl.NumberFormat("hi-IN").format(Number(raw));
+    out = out.replace(
+      /(<p class="lede">)(\d+)( free tools for text, images, PDFs, data and calculations\. Everything runs on your device, so nothing you paste or open is sent to a server\.<\\/p>)/,
+      (_match, prefix, rawCount) => prefix + "टेक्स्ट, इमेज, PDF, डेटा और गणना के लिए " + hindiCount(rawCount) + " मुफ़्त टूल। सब कुछ आपके डिवाइस पर चलता है; आप जो लिखते या खोलते हैं, वह किसी सर्वर पर नहीं भेजा जाता।</p>"
+    );
+    out = out.replace(
+      /placeholder="Search (\d+) tools — try “PDF”, “JSON” or “BMI”"/,
+      (_match, rawCount) => 'placeholder="' + hindiCount(rawCount) + ' टूल खोजें — “PDF”, “JSON” या “BMI” आज़माएँ"'
+    );
+    out = out.replace(
+      /JavaScript is off, so search and sorting are hidden\. All (\d+) tools are listed below\./,
+      (_match, rawCount) => "JavaScript बंद है, इसलिए खोज और क्रमबद्ध करने की सुविधा उपलब्ध नहीं है। नीचे सभी " + hindiCount(rawCount) + " टूल दिए गए हैं।"
+    );
+    out = out.replace(
+      /(<div class="hero-stats">[\s\S]*?<b>)(\d+)(<\\/b>) tools<\\/span>/,
+      (_match, before, rawCount, after) => before + hindiCount(rawCount) + after + " टूल</span>"
+    );
+    out = out.replace(
+      /(<span class="result-count" id="result-count">)(\d+) tools(<\\/span>)/,
+      (_match, before, rawCount, after) => before + hindiCount(rawCount) + " टूल" + after
+    );
+  }
   if (rel === "articles/compress-pdf-to-100kb/index.html" && ["ar", "es", "hi"].includes(locale)) {
     for (let index = 0; index < ldBlocks.length; index += 1) {
       for (const [from, to] of sortedEntries) {
