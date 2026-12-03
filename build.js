@@ -335,7 +335,7 @@ function build(options) {
   // Purpose-built inline SVGs keep every tool card visual, fast and self-contained.
   function toolArtwork(tool) {
     const glyphs = {
-      "compress-image-to-50kb":"50K", "word-counter":"123", "case-converter":"Aa", "text-diff":"≠",
+      "compress-image-to-50kb":"50K", "avif-to-jpg":"AVIF", "word-counter":"123", "case-converter":"Aa", "text-diff":"≠",
       "json-formatter":"{}", "base64":"64", "url-codec":"↗", "password-generator":"KEY",
       "percentage-calculator":"%", "age-calculator":"AGE", "date-calculator":"DATE", "unit-converter":"cm",
       "color-converter":"HEX", "image-tool":"IMG", "discount-calculator":"SALE", "sales-tax-calculator":"TAX",
