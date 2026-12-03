@@ -1101,8 +1101,7 @@ check("Hindi translations cover PDF, OCR, HEIC and newer image tool messages", (
   "One PDF · up to 20 MB and 10 pages · processed on this device.",
   "OCR reads text from scanned PDF pages and images. The first run downloads the selected language model from this site and may take a little longer. Results are editable text, not a searchable replacement PDF.",
   "of",
-  "image",
-  "s",
+  " image(s) selected: ",
   "selected:",
   "Created a PDF with"
 ];
