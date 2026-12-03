@@ -20,18 +20,14 @@ static pages and to run the tests; visitors never download Node code.
   and Twitter cards, JSON-LD (`WebApplication`, `HowTo`, `FAQPage`,
   `BreadcrumbList`, `CollectionPage`), `sitemap.xml` and `robots.txt`.
 - **Privacy by design** — tools process inputs locally without accounts or a file-upload endpoint. Google Analytics is opt-in and loads only after explicit consent. No third-party CDN or web fonts are used; PDF, QR, OCR and HEIC engines are served from this site.
-- **A strict Content-Security-Policy** on every generated page
-  (`default-src 'self'; script-src 'self'; object-src 'none'`), with no inline
-  executable scripts and no inline event handlers.
+- **A restrictive Content Security Policy** on generated pages, with same-origin assets, narrowly allowed origins for consent-gated analytics, WebAssembly support for local processing, no inline executable scripts and no inline event handlers.
 - **Responsive design** with a light and dark theme, keyboard navigation and a
   skip link.
-- **A real test suite** that builds the site, checks 4,300+ internal links and
-  renders every tool in headless Edge or Chrome.
+- **A real test suite** that builds the site, validates thousands of internal links, checks SEO and security rules, and can render every generated tool page in headless Edge or Chrome.
 
 ## Requirements
 
-Node.js 18 or newer (tested with Node 26). No npm packages are required: the
-site and the tests use only Node built-ins.
+Node.js 18 or newer. A normal local build and the tests use Node.js built-ins and the vendored assets already in the repository. The GitHub Actions workflow installs temporary vendor packages to regenerate the local PDF.js, OCR and HEIC assets before building.
 
 ## Build and test
 
@@ -83,13 +79,11 @@ not be edited by hand; edit the source modules instead.
 | --- | --- |
 | `baseUrl` | Public origin and optional repository path, e.g. `https://name.github.io/quicktools`. Leave empty to let GitHub Actions detect it. |
 | `operatorName` | The person or organisation responsible for the site. Used in the legal pages. |
-| `contactEmail` | Public contact address. When empty, the contact page says that no address has been published yet instead of inventing one. |
+| `contactEmail` | Public contact address used on contact and legal pages. Keep it monitored and current. |
 | `address` | Optional postal address shown on the contact page. |
 | `googleSiteVerification` | Optional Google Search Console verification token (content value only). |
 
-No fake contact details are shipped. Fill `contactEmail` and `operatorName`
-before publishing if you want the contact and legal pages to name a real
-operator.
+The current configuration includes an operator name and a contact email. Review these values whenever site ownership or support arrangements change; do not publish an inbox that is not monitored.
 
 ## Project structure
 
@@ -123,7 +117,7 @@ assets/               favicon, app icon, social preview, vendored engines
 ## Adding a tool
 
 1. Add a `QT.add({ id, name, cat, icon, desc, intro, related, render })` block
-   to `tools.js`, `tools2.js` or `tools3.js`. The `render` function receives the
+   to one of `tools.js` through `tools5.js`. The `render` function receives the
    mount element and builds the interface with the `QT.E` / `QT.F` helpers.
 2. Add an entry with the same id to `content.js` (`how`, `who`, `ex`, `lim`,
    `faq`). The build fails if it is missing.
@@ -152,28 +146,18 @@ Cards use `content-visibility: auto` so long grids render cheaply.
 
 ## Licences
 
-The project source has no licence file; add one before redistributing if you
-need a specific licence. The vendored engines are MIT licensed:
-
-- [pdf-lib](https://github.com/Hopding/pdf-lib) 1.17.1 — `assets/vendor/pdf-lib.LICENSE.md`
-- [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4 — `assets/vendor/qrcode.LICENSE.txt`
+The repository includes third-party license files alongside the locally vendored engines. The build workflow copies these from their source distributions into `assets/vendor/`, including `pdf-lib.LICENSE.md`, `qrcode.LICENSE.txt`, `pdfjs.LICENSE`, `tesseract.LICENSE`, `tesseract-core.LICENSE`, `heic-to.LICENSE` and `tessdata_fast.LICENSE`. Review the included license file for each component before redistributing it.
 
 ## Known limitations
 
-`site.json` ships without a contact email or operator name because none were
-provided; the contact page states this honestly instead of showing fake data. A
-sitemap needs an absolute base URL, which GitHub Actions supplies from the
-repository, so a local build without `baseUrl` intentionally skips it. Image,
-PDF and speech tools depend on modern browser APIs (Canvas, FileReader,
-`speechSynthesis`), and the automated browser tests run on Chromium (Edge or
-Chrome) rather than Safari or Firefox.
+The site is currently configured with a custom domain, operator name and contact email. A sitemap needs an absolute base URL; GitHub Actions uses `site.json` or the repository environment to generate it. Image, PDF and speech tools depend on modern browser APIs (Canvas, FileReader and `speechSynthesis`). The optional full browser-rendering phase uses Chromium (Edge or Chrome); the standard GitHub Actions run skips that phase and runs the deterministic build, link, SEO, privacy and deployment tests.
 
 
 ## تعدد اللغات
 
-يبني المشروع 15 شجرة لغة مستقلة تحت `en/` و`ar/` و`fr/` و`es/` و`de/` و`pt/` و`tr/` و`hi/` و`zh/` و`ja/` و`ko/` و`ru/` و`id/` و`bn/` و`ur/`. شغّل `node build.js` ثم `node scripts/build-locales.js`، أو استخدم `npm run build` عندما يتوفر npm. البناء المعتاد في GitHub Actions ينفذ الأمرين تلقائيًا عبر `npm run build`. كل شجرة تحافظ على المسارات الداخلية وتعلن `hreflang`، واختيار اللغة يحفظه المتصفح في `qt-locale`. العربية والأردية RTL.
+يحتوي المشروع على كتالوجات ترجمة لـ15 لغة، لكن مسارات الصفحات المنشورة حاليًا هي الإنجليزية والعربية والإسبانية والهندية. الصفحات الإنجليزية والعربية والإسبانية مفهرسة، أما الهندية فتُفهرس الصفحة الرئيسية والتصنيفات والأدوات والأدلة التي اجتازت مراجعة المحتوى فقط؛ الصفحات الهندية غير المكتملة تبقى `noindex`. يتذكر المتصفح اختيار اللغة في `qt-locale`. صفحات العربية تستخدم اتجاه RTL.
 
-النسخة الحالية تترجم واجهة الموقع والتنقل والعناوين والأوصاف الرئيسية. النصوص التحريرية التفصيلية للأدوات والسياسات ما زالت تستخدم النص الإنجليزي كـ fallback إلى أن تتم مراجعتها وترجمتها بشريًا؛ لا تعتمد على هذه النسخة للإعلان عن اكتمال ترجمة تحريرية كاملة. أداة OCR لملفات PDF تدعم الإنجليزية والعربية والهندية والإسبانية، ونماذج اللغات الأربعة مستضافة على الموقع ولا تُحمّل إلا عند تشغيل OCR.
+الواجهة الديناميكية للأدوات لها قاموس ترجمة مستقل عن النص التحريري. اختبارات المشروع تتحقق من تغطية 344 عبارة ثابتة مستخدمة عبر ملفات الأدوات الخمسة في واجهة الهندية. توجد 21 صفحة أداة هندية مع محتوى تحريري وأدلة مخصصة جاهزة للفهرسة. أداة OCR لملفات PDF تدعم الإنجليزية والعربية والهندية والإسبانية، ونماذج اللغات الأربعة مستضافة محليًا ولا تُحمّل إلا عند تشغيل OCR.
 
 ## الإعلانات والموافقة
 
