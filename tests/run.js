@@ -519,17 +519,17 @@ check("only complete English, Arabic, Spanish and reviewed Hindi pages are index
 
 check("Hindi image and PDF guides use task-specific advice", () => {
   const expected = {
-    "compress-image-to-50kb": "50 KB की सीमा वाले ऑनलाइन फ़ॉर्म",
-    "compress-image-to-100kb": "100 KB की सीमा के लिए फोटो",
-    "compress-pdf-to-100kb": "100 KB का PDF लक्ष्य",
-    "compress-pdf-to-200kb": "200 KB की सीमा वाले आवेदन",
-    "pdf-merge": "PDF जोड़ने से पहले फ़ाइलों को सही क्रम",
-    "pdf-to-jpg": "PDF को JPG में बदलते समय पेज की पठनीयता",
-    "images-to-pdf": "इमेज से PDF बनाने से पहले तस्वीरों का क्रम",
-    "heic-to-jpg": "iPhone से आई HEIC फोटो"
+    "compress-image-to-50kb": ["make-image-50kb", "50 KB की सीमा वाले ऑनलाइन फ़ॉर्म"],
+    "compress-image-to-100kb": ["reduce-photo-to-100kb", "100 KB की सीमा के लिए फोटो"],
+    "compress-pdf-to-100kb": ["compress-pdf-to-100kb", "100 KB का PDF लक्ष्य"],
+    "compress-pdf-to-200kb": ["compress-pdf-to-200kb", "200 KB की सीमा वाले आवेदन"],
+    "pdf-merge": ["merge-pdf-files-in-order", "PDF जोड़ने से पहले फ़ाइलों को सही क्रम"],
+    "pdf-to-jpg": ["convert-pdf-pages-to-jpg", "PDF को JPG में बदलते समय पेज की पठनीयता"],
+    "images-to-pdf": ["turn-images-into-one-pdf", "इमेज से PDF बनाने से पहले तस्वीरों का क्रम"],
+    "heic-to-jpg": ["heic-to-jpg", "iPhone से आई HEIC फोटो"]
   };
-  for (const [id, phrase] of Object.entries(expected)) {
-    const html = read("hi/articles/" + id + "/index.html");
+  for (const [id, [slug, phrase]] of Object.entries(expected)) {
+    const html = read("hi/articles/" + slug + "/index.html");
     assert(html.includes(phrase), "Hindi article lacks tool-specific advice: " + id);
     assert(!html.includes("यदि आप यह काम बार-बार करते हैं"), "Hindi article still uses generic workflow advice: " + id);
   }
