@@ -290,7 +290,7 @@ function build(options) {
       '<a class="logo" href="' + root + '" aria-label="' + SITE_NAME + ' home"><span class="logo-mark" aria-hidden="true">' + LOGO_SVG + "</span><span>Quick<b>toolls</b></span></a>\n" +
       '<nav class="nav-links" aria-label="Main">' + nav + "</nav>\n" +
       '<div class="nav-tools">\n' +
-      '<label class="language-picker"><span class="sr-only">Language</span><select id="locale-select" data-locale-select aria-label="Language">' + languageOptions + '</select></label>\n' +
+      '<label class="language-picker"><span class="language-label">Language</span><select id="locale-select" data-locale-select aria-label="Language">' + languageOptions + '</select></label>\n' +
       '<button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch theme" title="Switch theme">' + SUN_SVG + MOON_SVG + "</button>\n" +
       '<button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">' + MENU_SVG + "</button>\n" +
       "</div>\n</div>\n" +
