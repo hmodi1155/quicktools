@@ -28,7 +28,7 @@ window.QT_PAGES_EN = {
   ].join("")],
 
   privacy: ["Privacy Policy", [
-    "<p><b>Summary:</b> Quicktoolls processes tool inputs in your browser. Text, images and PDF files are not uploaded to Quicktoolls. Google Analytics is used to measure site usage, but it stays disabled until you choose to allow analytics in the privacy controls. The site does not currently display advertisements.</p>",
+    "<p><b>Summary:</b> Quicktoolls processes tool inputs in your browser. Text, images and PDF files are not uploaded to Quicktoolls. Google Analytics is used to measure site usage, but it stays disabled until you choose to allow analytics in the privacy controls. Google AdSense ads are not currently enabled.</p>",
     "<h2>Files and text used in a tool</h2>",
     "<p>Text is processed in JavaScript memory in the current page. Images are decoded by your browser and redrawn on a canvas. PDF files are read with an open-source engine hosted on this website, not a third-party CDN. These operations do not send your content to a server operated by Quicktoolls; the site does not provide a file-upload endpoint.</p>",
     "<h2>Data stored on your device</h2>",

@@ -26,7 +26,7 @@ window.QT_PAGES_ES = {
     "<p>Si nos escribes, utilizaremos tu mensaje para responder a la consulta. No envíes contraseñas, claves privadas, documentos de identidad ni archivos confidenciales.</p>"
   ].join("")],
   privacy: ["Política de privacidad", [
-    "<p><b>Resumen:</b> Quicktoolls procesa los datos introducidos en las herramientas directamente en tu navegador. El texto, las imágenes y los archivos PDF no se cargan en Quicktoolls. Google Analytics permanece desactivado hasta que aceptes las analíticas en los controles de privacidad. Actualmente el sitio no muestra anuncios.</p>",
+    "<p><b>Resumen:</b> Quicktoolls procesa los datos introducidos en las herramientas directamente en tu navegador. El texto, las imágenes y los archivos PDF no se cargan en Quicktoolls. Google Analytics permanece desactivado hasta que aceptes las analíticas en los controles de privacidad. Actualmente no están activados los anuncios de Google AdSense.</p>",
     "<h2>Texto y archivos utilizados en las herramientas</h2>",
     "<p>El texto se procesa en la memoria JavaScript de la página actual. El navegador decodifica las imágenes y las dibuja en Canvas. Los PDF se leen con un motor de código abierto alojado en este sitio. Estas operaciones no envían el contenido a un servidor de Quicktoolls y el sitio no ofrece un punto de carga de archivos.</p>",
     "<h2>Datos guardados en tu dispositivo</h2>",
