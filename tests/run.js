@@ -1300,7 +1300,7 @@ check("Hindi-ready guides are indexable with reciprocal four-language metadata",
     "image-resizer":"image-resizer",
     "png-to-webp":"png-vs-webp-convert",
     "image-crop-rotate":"image-crop-rotate",
-    "image-watermark":"image-watermark","avif-to-jpg",
+    "image-watermark":"image-watermark",
     "pdf-extract-pages":"pdf-extract-pages",
     "pdf-rotate":"pdf-rotate",
     "pdf-organize-pages":"pdf-organize-pages",
@@ -1396,7 +1396,7 @@ check("Hindi homepage, category pages and 22 tool pages keep shared interface co
   const ids = [
     "compress-image-to-50kb","compress-image-to-100kb","compress-pdf-to-100kb",
     "compress-pdf-to-200kb","pdf-merge","pdf-to-jpg","images-to-pdf","heic-to-jpg",
-    "image-resizer","png-to-webp","image-crop-rotate","image-watermark",
+    "image-resizer","png-to-webp","image-crop-rotate","image-watermark","avif-to-jpg",
     "pdf-extract-pages","pdf-rotate","pdf-organize-pages","sign-pdf",
     "pdf-page-numbers","pdf-watermark","pdf-split-by-size","pdf-metadata-remover","pdf-flattener"
   ];
