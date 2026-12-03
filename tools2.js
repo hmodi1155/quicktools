@@ -2111,7 +2111,7 @@
 
       input.addEventListener("change", function () {
         var files = Array.prototype.slice.call(input.files || []);
-        list.textContent = files.length ? files.length + QT.t(" image") + (files.length === 1 ? "" : QT.t("s")) + QT.t(" selected: ") + files.map(function (f) { return f.name; }).join(", ") : "";
+        list.textContent = files.length ? files.length + QT.t(" image(s) selected: ") + files.map(function (f) { return f.name; }).join(", ") : "";
       });
 
       function loadImage(file) {
