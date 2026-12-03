@@ -196,6 +196,40 @@ check("Arabic and Spanish runtime translations cover all five tool modules", () 
   return total.size + " unique runtime phrases covered in Arabic and Spanish";
 });
 
+check("Spanish translations cover runtime messages in the original tool modules", () => {
+  const ui = (translations.es && translations.es.ui) || {};
+  const required = [
+    "That is not valid Base64 for this mode. Check for missing characters or padding.",
+    "Full URL mode keeps : / ? # & = intact.",
+    "Component mode escapes every reserved character.",
+    "Decoded. A plus sign is treated as a space, as in form data.",
+    "That text contains malformed percent-encoding (for example a lone % or an incomplete %XX).",
+    "Enter both numbers",
+    "0 L/100 km means no fuel used",
+    "✓ The SHA-256 hash matches.",
+    "✗ The SHA-256 hash does not match.",
+    "No rows yet.",
+    "Files over 20 MB are not supported here.",
+    "json",
+    "CSV to JSON",
+    "JSON to CSV",
+    "Nothing to download yet.",
+    "Time is up",
+    "Set a time above 0",
+    "No tasks yet — add the first one above.",
+    "Enter something to find.",
+    "Enter a pattern to begin.",
+    "The test text will appear here.",
+    "Paste a token to decode it.",
+    "This looks like an encrypted JWT (JWE), which this decoder cannot read.",
+    "A JWT must have three parts separated by dots (header.payload.signature).",
+    "present"
+  ];
+  const missing = required.filter((phrase) => typeof ui[phrase] !== "string" || !ui[phrase].trim() || ui[phrase] === phrase);
+  assert(missing.length === 0, "Spanish runtime phrases missing or untranslated: " + missing.join(", "));
+  return required.length + " Spanish runtime messages translated";
+});
+
 check("all static tool-runtime phrases have Hindi translations", () => {
   const sourceFiles = ["tools.js", "tools2.js", "tools3.js", "tools4.js", "tools5.js"];
   const ui = (translations.hi && translations.hi.ui) || {};
