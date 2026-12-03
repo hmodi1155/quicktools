@@ -1717,7 +1717,7 @@ function localize(html, locale, rel) {
       if (!out.includes(assetPrefix + "ui.js")) {
         out = out.replace("</body>", '<script src="' + assetPrefix + 'ui.js"></script></body>');
       }
-      out = out.replace("</style>", ".article-nav-tools{display:flex;align-items:center;gap:10px;margin-inline-start:auto}.article-theme-toggle{flex:0 0 auto}@media(max-width:650px){.article-nav-tools{width:100%;justify-content:flex-end;margin-top:10px}}\\n</style>");
+      out = out.replace("</style>", ".article-nav-tools{display:flex;align-items:center;gap:10px;margin-inline-start:auto}.article-theme-toggle{flex:0 0 auto}@media(max-width:650px){.article-nav-tools{width:100%;justify-content:flex-end;margin-top:10px}}\n</style>");
     }
 
     const footer = '<footer class="site article-site-footer"><div class="w"><p>Quicktoolls · ' + footerTagline + '</p><nav class="article-footer-links" aria-label="' + (locale === "ar" ? "روابط التذييل" : locale === "es" ? "Enlaces del pie" : "Footer links") + '"><a href="' + esc(urlFor(locale, "pages/about/index.html")) + '">' + footerAbout + '</a><a href="' + esc(urlFor(locale, "pages/privacy/index.html")) + '">' + footerPrivacy + '</a><a href="' + esc(urlFor(locale, "pages/contact/index.html")) + '">' + footerContact + '</a><a href="' + esc(hubHref) + '">' + articles + '</a></nav></div></footer>';
@@ -1891,13 +1891,13 @@ const canonicalDesignUrl = (base || "https://quicktoolls.com") + "/categories/de
 fs.mkdirSync(path.dirname(legacyDesignAlias), { recursive: true });
 fs.writeFileSync(
   legacyDesignAlias,
-  "<!doctype html>\\n" +
+  "<!doctype html>\n" +
     '<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow">' +
     '<link rel="canonical" href="' + canonicalDesignUrl + '">' +
     '<meta http-equiv="refresh" content="0;url=' + canonicalDesignUrl + '">' +
     '<title>Redirecting to Design Tools | Quicktoolls</title></head>' +
     '<body><p>This page has moved. <a href="' + canonicalDesignUrl + '">Open Design Tools</a>.</p>' +
-    '<script>location.replace(' + JSON.stringify(canonicalDesignUrl) + ');</script></body></html>\\n',
+    '<script>location.replace(' + JSON.stringify(canonicalDesignUrl) + ');</script></body></html>\n',
   "utf8"
 );
 
