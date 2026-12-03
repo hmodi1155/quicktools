@@ -19,8 +19,7 @@ static pages and to run the tests; visitors never download Node code.
 - **SEO built in** — unique titles and descriptions, canonical URLs, Open Graph
   and Twitter cards, JSON-LD (`WebApplication`, `HowTo`, `FAQPage`,
   `BreadcrumbList`, `CollectionPage`), `sitemap.xml` and `robots.txt`.
-- **Privacy by design** — no analytics, no cookies, no external CDN and no web
-  fonts. PDF and QR engines are served from this site with their MIT licences.
+- **Privacy by design** — tools process inputs locally without accounts or a file-upload endpoint. Google Analytics is opt-in and loads only after explicit consent. No third-party CDN or web fonts are used; PDF, QR, OCR and HEIC engines are served from this site.
 - **A strict Content-Security-Policy** on every generated page
   (`default-src 'self'; script-src 'self'; object-src 'none'`), with no inline
   executable scripts and no inline event handlers.
@@ -97,10 +96,10 @@ operator.
 ```
 index.html            generated home page (do not edit by hand)
 build.js              static site generator
-registry.js           shared runtime: DOM helpers, CSV, colour, images, PDF/QR loaders
+registry.js           shared runtime: DOM helpers, CSV, colour, images, PDF/QR/OCR/HEIC loaders
 tools.js              original tools 1–13
 tools2.js             original tools 14–34
-tools3.js             new tools 35–61
+tools3.js–tools5.js    new tools 35–81
 content.js            unique editorial content for every tool
 pages.js              about, contact, privacy, terms, disclaimer, cookies,
                       accessibility and editorial pages
@@ -134,17 +133,13 @@ assets/               favicon, app icon, social preview, vendored engines
 
 ## Security and privacy model
 
-All processing is client-side. The runtime contains no `fetch`,
-`XMLHttpRequest`, `WebSocket` or `sendBeacon` calls, and the test suite enforces
-this. The only third-party code is `pdf-lib` and `qrcode-generator`, both MIT
-licensed and stored in `assets/vendor/` with their licence files; they load
-lazily, only when a PDF or QR tool is used.
+All tool inputs are processed client-side. The core tool runtime contains no `fetch`, `XMLHttpRequest`, `WebSocket` or `sendBeacon` calls, and the test suite enforces this.
 
-Generated pages use a CSP with `script-src 'self'`, `object-src 'none'`,
-`base-uri 'self'` and `frame-ancestors 'none'`. Preferences are stored in
-`localStorage` only (`qt-theme`, `qt-fav`, `qt-checklist`); nothing is
-transmitted. There are no analytics, advertising, cookies, tracking pixels or
-social embeds.
+Third-party components are vendored locally, including `pdf-lib`, PDF.js, `qrcode-generator`, Tesseract.js, its WebAssembly core, the HEIC converter and OCR language data. Their licence files are stored in `assets/vendor/`.
+
+Generated pages use a restrictive Content Security Policy. Google Analytics is loaded only after a visitor explicitly accepts analytics; until then, no Analytics request is made. After consent, Google may use analytics cookies. Tool input is not sent to Analytics. Browser preferences are stored locally (`qt-theme`, `qt-fav`, `qt-checklist` and the analytics consent choice).
+
+The current policy pages state that advertising is disabled. Tool templates contain reserved ad-slot placeholders.
 
 ## Performance notes
 
@@ -178,7 +173,7 @@ Chrome) rather than Safari or Firefox.
 
 يبني المشروع 15 شجرة لغة مستقلة تحت `en/` و`ar/` و`fr/` و`es/` و`de/` و`pt/` و`tr/` و`hi/` و`zh/` و`ja/` و`ko/` و`ru/` و`id/` و`bn/` و`ur/`. شغّل `node build.js` ثم `node scripts/build-locales.js`، أو استخدم `npm run build` عندما يتوفر npm. البناء المعتاد في GitHub Actions ينفذ الأمرين تلقائيًا عبر `npm run build`. كل شجرة تحافظ على المسارات الداخلية وتعلن `hreflang`، واختيار اللغة يحفظه المتصفح في `qt-locale`. العربية والأردية RTL.
 
-النسخة الحالية تترجم واجهة الموقع والتنقل والعناوين والأوصاف الرئيسية. النصوص التحريرية التفصيلية للأدوات والسياسات ما زالت تستخدم النص الإنجليزي كـ fallback إلى أن تتم مراجعتها وترجمتها بشريًا؛ لا تعتمد على هذه النسخة للإعلان عن اكتمال ترجمة تحريرية كاملة.
+النسخة الحالية تترجم واجهة الموقع والتنقل والعناوين والأوصاف الرئيسية. النصوص التحريرية التفصيلية للأدوات والسياسات ما زالت تستخدم النص الإنجليزي كـ fallback إلى أن تتم مراجعتها وترجمتها بشريًا؛ لا تعتمد على هذه النسخة للإعلان عن اكتمال ترجمة تحريرية كاملة. أداة OCR لملفات PDF تدعم الإنجليزية والعربية والهندية والإسبانية، ونماذج اللغات الأربعة مستضافة على الموقع ولا تُحمّل إلا عند تشغيل OCR.
 
 ## الإعلانات والموافقة
 

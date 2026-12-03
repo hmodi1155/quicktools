@@ -43,7 +43,7 @@ async function main() {
   copy("heic-to/LICENSE", path.join(vendor, "heic-to.LICENSE"), 1000);
 
   const base = "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/";
-  for (const language of ["eng", "ara", "spa"]) {
+  for (const language of ["eng", "ara", "spa", "hin"]) {
     await download(base + language + ".traineddata", path.join(tessdata, language + ".traineddata"), 500000);
   }
   await download(base + "LICENSE", path.join(vendor, "tessdata_fast.LICENSE"), 1000);

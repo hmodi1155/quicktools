@@ -375,9 +375,10 @@
   function renderOcrPdf(el) {
     var input = E("input", { type: "file", class: "file", accept: "application/pdf,.pdf", "aria-label": "PDF file" });
     var language = E("select", { "aria-label": "OCR language" },
-      E("option", { value: "eng", selected: QT.locale !== "ar" && QT.locale !== "es" }, QT.t("English")),
+      E("option", { value: "eng", selected: QT.locale !== "ar" && QT.locale !== "es" && QT.locale !== "hi" }, QT.t("English")),
       E("option", { value: "ara", selected: QT.locale === "ar" }, QT.t("Arabic")),
-      E("option", { value: "spa", selected: QT.locale === "es" }, QT.t("Spanish"))
+      E("option", { value: "spa", selected: QT.locale === "es" }, QT.t("Spanish")),
+      E("option", { value: "hin", selected: QT.locale === "hi" }, QT.t("Hindi"))
     );
     var result = E("textarea", { class: "area tall", readonly: "", rows: "12", "aria-label": "Recognized text" });
     var out = OUT();
@@ -472,10 +473,10 @@
     cat: "pdf",
     icon: "🔎",
     added: "2026-12-02",
-    updated: "2026-12-02",
-    kw: "ocr pdf, pdf ocr, extract text from scanned pdf, searchable pdf text, scan to text, arabic pdf ocr, image to text",
-    desc: "Extract text from scanned PDF pages with browser-based OCR. Recognize English, Arabic or Spanish and download the text without uploading your PDF.",
-    intro: "Turn scanned PDF pages into editable text with optical character recognition (OCR). Choose English, Arabic or Spanish, process up to ten pages and copy or download the recognized text. The PDF, OCR engine and selected language model are processed locally in your browser.",
+    updated: "2026-12-03",
+    kw: "ocr pdf, pdf ocr, extract text from scanned pdf, searchable pdf text, scan to text, arabic pdf ocr, hindi pdf ocr, devanagari ocr, image to text",
+    desc: "Extract text from scanned PDF pages with browser-based OCR. Recognize English, Arabic, Hindi or Spanish and download the text without uploading your PDF.",
+    intro: "Turn scanned PDF pages into editable text with optical character recognition (OCR). Choose English, Arabic, Hindi or Spanish, process up to ten pages and copy or download the recognized text. The PDF, OCR engine and selected language model are processed locally in your browser.",
     related: ["pdf-to-jpg", "pdf-organize-pages", "images-to-pdf"],
     render: renderOcrPdf
   });

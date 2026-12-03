@@ -417,7 +417,8 @@ check("HEIC and OCR engines and local language data are vendored", () => {
     ["assets/vendor/tesseract-core-lstm.wasm", 100000],
     ["assets/vendor/tessdata/eng.traineddata", 500000],
     ["assets/vendor/tessdata/ara.traineddata", 500000],
-    ["assets/vendor/tessdata/spa.traineddata", 500000]
+    ["assets/vendor/tessdata/spa.traineddata", 500000],
+    ["assets/vendor/tessdata/hin.traineddata", 500000]
   ];
   for (const [file, minimum] of files) {
     assert(exists(file), "missing " + file);
@@ -429,7 +430,23 @@ check("HEIC and OCR engines and local language data are vendored", () => {
   const loader = read("registry.js");
   assert(loader.includes('asset("vendor/heic-to.mjs'), "HEIC converter is not loaded from local assets");
   assert(loader.includes('asset("vendor/tesseract.min.js'), "OCR engine is not loaded from local assets");
-  return "HEIC converter, Tesseract.js, WebAssembly core and English/Arabic/Spanish models";
+  return "HEIC converter, Tesseract.js, WebAssembly core and English/Arabic/Spanish/Hindi models";
+});
+
+check("Hindi OCR is selectable and defaults on Hindi pages", () => {
+  const source = read("tools4.js");
+  const item = content["ocr-pdf"];
+  const hindi = (translations.hi && translations.hi.ui) || {};
+  const arabic = (translations.ar && translations.ar.ui) || {};
+  const spanish = (translations.es && translations.es.ui) || {};
+  assert(source.includes('value: "hin"'), "OCR language selector has no Hindi model option");
+  assert(source.includes('selected: QT.locale === "hi"'), "Hindi pages do not default OCR to Hindi");
+  assert(item.how.includes("Hindi"), "OCR instructions do not list Hindi");
+  assert(item.faq.some((pair) => pair[0].includes("Hindi") && pair[1].includes("Hindi")), "OCR FAQ does not confirm Hindi support");
+  assert(hindi.Hindi === "हिन्दी", "Hindi UI label is missing or incorrect");
+  assert(arabic.Hindi === "الهندية", "Arabic UI label for Hindi is missing");
+  assert(spanish.Hindi === "Hindi", "Spanish UI label for Hindi is missing");
+  return "Hindi OCR option, default locale, instructions and translated labels";
 });
 
 check("vendored engines expose their APIs", () => {
