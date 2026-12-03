@@ -2084,9 +2084,9 @@
     icon: "🖼️",
     added: "2026-12-01",
     updated: "2026-12-01",
-    kw: "images to pdf, jpg to pdf, png to pdf, photo to pdf, combine images",
-    desc: "Turn JPG, PNG and WebP images into a single PDF, one image per page.",
-    intro: "Combine photos, scans or screenshots into one PDF. Choose a page size, orientation and margin, and the images are scaled to fit without being stretched. The conversion happens locally with the bundled PDF engine.",
+    kw: "jpg to pdf, jpg to pdf converter, convert jpg to pdf, image to pdf, image to pdf converter, images to pdf, png to pdf, convert png to pdf, photo to pdf, combine images",
+    desc: "Convert JPG, PNG and WebP images to PDF online. Combine photos into one document, with one image per page.",
+    intro: "Use this JPG to PDF converter to turn JPG, PNG and WebP photos, scans or screenshots into one PDF. Add multiple images, choose a page size, orientation and margin, and create a document with one image per page. Images are scaled without stretching, and conversion happens locally with the bundled PDF engine.",
     related: ["pdf-merge", "pdf-extract-pages", "image-tool"],
     render: function (el) {
       var input = E("input", { type: "file", class: "file", accept: "image/png,image/jpeg,image/webp,image/gif,image/bmp", multiple: true, "aria-label": "Images" });
