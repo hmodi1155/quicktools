@@ -1442,7 +1442,7 @@
     kw: "image compressor, resize image, convert image, jpg to webp, png to jpg, compress photo",
     desc: "Open AVIF, JPG, PNG and WebP images in your browser, then compress, resize or convert them without uploading files.",
     intro: "Open JPG, PNG, WebP, GIF, BMP or AVIF images (AVIF requires browser support), then resize, set a target file size or convert to JPG, PNG, WebP or AVIF. Processing stays in your browser and the original image is never uploaded.",
-    related: ["compress-image-to-50kb", "image-crop-rotate", "image-filters", "image-watermark"],
+    related: ["compress-image-to-50kb", "avif-to-jpg", "image-crop-rotate", "image-filters", "image-watermark"],
     render: function (el) {
       var out = OUT();
       var preview = E("div", { class: "preview-wrap" });
