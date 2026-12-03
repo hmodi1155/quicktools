@@ -452,7 +452,14 @@ check("sitemap and robots are consistent", () => {
   assert(sitemap.indexOf("<urlset") !== -1, "sitemap has no urlset");
   const locs = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)).map((match) => match[1]);
   const expected = 1 + tools.length + catKeys.length + 1 + Object.keys(pages).length + 1; // standalone Studio route
-  const expectedWithLocales = (expected + tools.length + 1) * QT_SEO_LOCALE_ORDER.length; // articles index + one guide per tool
+  const hindiReadyTools = tools.filter(tool => {
+    const entry = (contentTranslations.hi || {})[tool.id];
+    const metadata = (require("../tool-translations.js").hi.tools || {})[tool.id];
+    return !!(metadata && entry && typeof entry.intro === "string" && entry.intro.trim().length >= 80 &&
+      Array.isArray(entry.how) && entry.how.length >= 2 && entry.who && entry.ex && entry.lim &&
+      Array.isArray(entry.faq) && entry.faq.length >= 3);
+  });
+  const expectedWithLocales = (expected + tools.length + 1) * QT_SEO_LOCALE_ORDER.length + hindiReadyTools.length * 2;
   assert(locs.length === expectedWithLocales, locs.length + " URLs instead of " + expectedWithLocales);
   assert(new Set(locs).size === locs.length, "duplicate URLs in sitemap");
   for (const loc of locs) assert(/^https:\/\//.test(loc), "non-absolute URL: " + loc);
@@ -475,7 +482,7 @@ check("sitemap and robots are consistent", () => {
   return locs.length + " URLs";
 });
 
-check("only complete English, Arabic and Spanish versions are indexable", () => {
+check("only complete English, Arabic, Spanish and reviewed Hindi pages are indexable", () => {
   if (!exists("sitemap.xml")) return "skipped (no base URL)";
   const cfg = JSON.parse(read("site.json"));
   const base = String(cfg.baseUrl || "").replace(/\/+$/, "");
@@ -488,11 +495,26 @@ check("only complete English, Arabic and Spanish versions are indexable", () => 
   }
   assert(locs.every(loc => loc.indexOf(base + "/fr/") !== 0 && loc.indexOf(base + "/de/") !== 0), "incomplete locales are in the sitemap");
   assert(locs.some(loc => loc === base + "/es/"), "Spanish homepage is missing from sitemap");
-  for (const locale of QT_LOCALE_ORDER.filter(code => !QT_SEO_LOCALE_ORDER.includes(code))) {
+  const hindiReadyIds = new Set(tools.filter(tool => {
+    const entry = (contentTranslations.hi || {})[tool.id];
+    const metadata = (require("../tool-translations.js").hi.tools || {})[tool.id];
+    return !!(metadata && entry && typeof entry.intro === "string" && entry.intro.trim().length >= 80 &&
+      Array.isArray(entry.how) && entry.how.length >= 2 && entry.who && entry.ex && entry.lim &&
+      Array.isArray(entry.faq) && entry.faq.length >= 3);
+  }).map(tool => tool.id));
+  for (const tool of tools) {
+    const html = read("hi/tools/" + tool.id + "/index.html");
+    const indexed = /name="robots" content="index,follow/.test(html);
+    assert(indexed === hindiReadyIds.has(tool.id), "Hindi tool indexability mismatch for " + tool.id);
+    const inSitemap = locs.some(loc => loc === base + "/hi/tools/" + tool.id + "/");
+    assert(inSitemap === hindiReadyIds.has(tool.id), "Hindi tool sitemap mismatch for " + tool.id);
+  }
+  assert(hindiReadyIds.size > 0, "no reviewed Hindi pages were approved for indexing");
+  for (const locale of QT_LOCALE_ORDER.filter(code => !QT_SEO_LOCALE_ORDER.includes(code) && code !== "hi")) {
     const html = read(locale + "/tools/word-counter/index.html");
     assert(/name="robots" content="noindex,follow"/.test(html), locale + " should be noindex until fully translated");
   }
-  return locs.length + " indexable URLs; incomplete locales remain accessible but noindex";
+  return locs.length + " indexable URLs; incomplete Hindi pages remain noindex";
 });
 
 check("Spanish editorial translations cover every public tool", () => {
