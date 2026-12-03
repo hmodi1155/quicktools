@@ -818,31 +818,14 @@ function phraseMap(locale) {
 }
 
 function fitMetaTitle(value, locale) {
-  let title = String(value || "").replace(/\\s+/g, " ").trim();
-  const suffix = locale === "ar" ? " | Quicktoolls" : " | Quicktoolls";
-  if (title.length > 60) {
-    const tail = suffix;
-    title = title.slice(0, 60 - tail.length - 1).trim().replace(/[|·,:;\\-]+$/, "") + tail;
-  }
-  while (title.length < 55) title += locale === "ar" ? " · أداة مجانية" : locale === "es" ? " · gratis" : locale === "hi" ? " · मुफ़्त टूल" : " · Free";
-  return title.slice(0, 60);
+  const title = String(value || "").replace(/\\s+/g, " ").trim();
+  const brand = " | Quicktoolls";
+  if (title.length <= 60) return title;
+  const core = title.endsWith(brand) ? title.slice(0, -brand.length).trim() : title;
+  return clampText(core, 60 - brand.length) + brand;
 }
 function fitMetaDescription(value, locale) {
-  let description = String(value || "").replace(/\\s+/g, " ").trim();
-  const additions = locale === "ar"
-    ? " تعمل مباشرة على جهازك دون تسجيل."
-    : locale === "es"
-      ? " Funciona directamente en tu dispositivo, sin registro."
-      : locale === "hi"
-        ? " बिना पंजीकरण आपके डिवाइस पर काम करता है।"
-        : " Works directly on your device, with no sign-up.";
-  while (description.length < 145) description += additions;
-  if (description.length > 155) {
-    const cut = description.slice(0, 154);
-    const space = cut.lastIndexOf(" ");
-    description = (space > 125 ? cut.slice(0, space) : cut).replace(/[,;:.\\-]+$/, "") + ".";
-  }
-  return description.slice(0, 155);
+  return clampText(String(value || "").replace(/\\s+/g, " ").trim(), 155);
 }
 
 const hindiSeoMetadata = {
@@ -972,12 +955,10 @@ function seoMetaTitle(name, locale, toolId) {
     if (locale === "ar") return "مولّد رموز QR وباركود مجاني للروابط وWi-Fi | Quicktoolls";
     if (locale === "es") return "Generador de códigos QR gratis: Wi-Fi y URL | Quicktoolls";
   }
-  const suffix = locale === "ar" ? " | مجاني وخاص | Quicktoolls" : locale === "es" ? " | Gratis y privado | Quicktoolls" : locale === "hi" ? " | मुफ़्त | Quicktoolls" : " | Free & Private | Quicktoolls";
-  let title = String(name) + suffix;
-  if (title.length < 55) title = String(name) + (locale === "ar" ? " أداة مجانية" : locale === "es" ? " herramienta gratis" : locale === "hi" ? " ऑनलाइन टूल" : " Online Tool") + suffix;
-  if (title.length > 60) { const shortSuffix = locale === "ar" ? " | مجاني | Quicktoolls" : locale === "es" ? " | Gratis | Quicktoolls" : locale === "hi" ? " | मुफ़्त | Quicktoolls" : " | Free | Quicktoolls"; title = String(name).slice(0, Math.max(12, 60 - shortSuffix.length - 1)).trim() + "…" + shortSuffix; }
-  while (title.length < 55) title += locale === "ar" ? " · سريع" : locale === "es" ? " · rápido" : locale === "hi" ? " · तेज़" : " · Fast";
-  return title.slice(0, 60);
+  const suffix = locale === "ar" ? " | مجاني | Quicktoolls" : locale === "es" ? " | Gratis | Quicktoolls" : locale === "hi" ? " | मुफ़्त | Quicktoolls" : " | Free | Quicktoolls";
+  const title = String(name) + suffix;
+  if (title.length <= 60) return title;
+  return clampText(String(name), 60 - suffix.length) + suffix;
 }
 function seoMetaDescription(description, locale, toolId) {
   if (locale === "hi" && hindiSeoMetadata[toolId]) return hindiSeoMetadata[toolId].description;
@@ -1017,11 +998,9 @@ function seoMetaDescription(description, locale, toolId) {
     if (locale === "ar") return "أنشئ رمز QR أو باركود مجانًا للروابط وشبكة Wi-Fi والنصوص والبريد والهاتف وجهات الاتصال. خصّص الألوان ونزّل PNG أو SVG بسرعة دون تسجيل أو رفع بيانات.";
     if (locale === "es") return "Crea códigos QR gratis para enlaces, Wi-Fi, texto, email y contactos. Personaliza colores y descarga PNG o SVG al instante. Gratis y sin registro.";
   }
-  const tail = locale === "ar" ? " أداة مجانية وسريعة وخاصة في المتصفح، دون رفع ملفات أو حساب أو تثبيت. استخدمها على الهاتف أو الكمبيوتر." : locale === "es" ? " Gratis, rápida y privada en tu navegador, sin subir archivos, crear una cuenta ni instalar nada. Úsala en móvil o PC." : locale === "hi" ? " मुफ़्त और निजी ब्राउज़र टूल। फ़ाइल अपलोड या अकाउंट की ज़रूरत नहीं। मोबाइल और कंप्यूटर पर उपयोग करें।" : " Free, fast and private in your browser. No uploads, account or installation. Use it on mobile or desktop with Quicktoolls.";
-  let value = String(description || "").replace(/[.。]+$/, "") + "." + tail;
-  if (value.length > 155) { const cut = value.slice(0, 155); const space = cut.lastIndexOf(" "); value = (space > 125 ? cut.slice(0, space) : cut).replace(/[,;:.—-]$/, "") + "."; }
-  while (value.length < 145) value += locale === "ar" ? " سهلة وسريعة." : locale === "es" ? " Fácil y rápida." : locale === "hi" ? " आसान और तेज़।" : " Fast and simple.";
-  return value.slice(0, 155);
+  const tail = locale === "ar" ? " مجانية وتعمل في المتصفح دون رفع الملفات أو إنشاء حساب." : locale === "es" ? " Gratis y privada en tu navegador, sin subir archivos ni crear una cuenta." : locale === "hi" ? " मुफ़्त और निजी; फ़ाइलें अपलोड किए बिना सीधे आपके ब्राउज़र में।" : " Free and private in your browser; no upload or account required.";
+  const value = String(description || "").replace(/[.。]+$/, "").trim() + "." + tail;
+  return clampText(value, 155);
 }
 function localizedSeoParagraph(locale, name, description, editorial) {
   const who = editorial.who || ""; const example = editorial.ex || ""; const limits = editorial.lim || "";
