@@ -126,6 +126,24 @@ check("all literal form labels have Arabic and Spanish translations", () => {
   return "Arabic and Spanish labels covered";
 });
 
+check("all static tool-runtime phrases have Hindi translations", () => {
+  const sourceFiles = ["tools.js", "tools2.js", "tools3.js", "tools4.js", "tools5.js"];
+  const ui = (translations.hi && translations.hi.ui) || {};
+  const missing = [];
+  const seen = new Set();
+  for (const file of sourceFiles) {
+    const source = read(file);
+    for (const match of source.matchAll(/QT\.t\(\s*(["'])([\s\S]*?)\1\s*\)/g)) {
+      const phrase = match[2];
+      if (!/[A-Za-z]/.test(phrase) || seen.has(phrase)) continue;
+      seen.add(phrase);
+      if (!Object.prototype.hasOwnProperty.call(ui, phrase)) missing.push(file + ": " + phrase);
+    }
+  }
+  assert(missing.length === 0, "Hindi tool runtime phrases missing: " + missing.slice(0, 20).join(", "));
+  return seen.size + " unique runtime phrases covered across all five tool modules";
+});
+
 check("images-to-PDF success message is translated with localized page counts", () => {
   const source = read("tools2.js");
   assert(source.includes('QT.t("Created a PDF with") + " " + QT.quantity(files.length, "page")'), "images-to-PDF success message is not built from translated phrases");
