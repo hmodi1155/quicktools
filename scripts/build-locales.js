@@ -1899,7 +1899,6 @@ const legacyRedirects = [
   ["fr/tools/word-counter/", "tools/word-counter/"],
   ["ko/tools/stopwatch-timer/", "tools/stopwatch-timer/"],
   ["zh/categories/text/", "categories/text/"],
-  ["hi/tools/unit-converter/", "tools/unit-converter/"],
   ["tr/tools/timestamp-converter/", "tools/timestamp-converter/"],
   ["pt/tools/age-calculator/", "tools/age-calculator/"],
   ["zh/categories/calc/", "categories/calc/"],
