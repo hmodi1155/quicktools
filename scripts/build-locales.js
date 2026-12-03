@@ -1907,7 +1907,7 @@ const legacyRedirects = [
   ["bn/tools/base64/", "tools/base64/"],
   ["ja/tools/color-converter/", "tools/color-converter/"]
 ];
-const redirectBase = (base || "https://quicktoolls.com").replace(/\\/$/, "");
+const redirectBase = (base || "https://quicktoolls.com").replace(/\/$/, "");
 for (const [legacyPath, targetPath] of legacyRedirects) {
   const legacyFile = path.join(ROOT, legacyPath, "index.html");
   const targetUrl = redirectBase + "/" + targetPath;
