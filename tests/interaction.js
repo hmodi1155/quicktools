@@ -41,7 +41,7 @@ function run() {
   }));
   return {
     available: true,
-    ok: !!summaryMatch && /^PASS/.test(summaryMatch[1].trim()) && rows.length === 5 && rows.every((row) => row.ok),
+    ok: !!summaryMatch && /^PASS/.test(summaryMatch[1].trim()) && rows.length === 6 && rows.every((row) => row.ok),
     summary: summaryMatch ? summaryMatch[1].trim() : "no summary",
     rows
   };
