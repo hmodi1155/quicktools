@@ -174,6 +174,28 @@ check("Hindi future date quantities use a localized connector", () => {
   return "future quantities use Hindi word order";
 });
 
+check("Arabic and Spanish runtime translations cover all five tool modules", () => {
+  const sourceFiles = ["tools.js", "tools2.js", "tools3.js", "tools4.js", "tools5.js"];
+  const missing = [];
+  const total = new Set();
+  for (const locale of ["ar", "es"]) {
+    const ui = (translations[locale] && translations[locale].ui) || {};
+    const seen = new Set();
+    for (const file of sourceFiles) {
+      const source = read(file);
+      for (const match of source.matchAll(/QT\.t\(\s*(["'])([\s\S]*?)\1\s*\)/g)) {
+        const phrase = match[2];
+        if (!/[A-Za-z]/.test(phrase) || seen.has(phrase)) continue;
+        seen.add(phrase);
+        total.add(phrase);
+        if (!Object.prototype.hasOwnProperty.call(ui, phrase)) missing.push(locale + ": " + phrase);
+      }
+    }
+  }
+  assert(missing.length === 0, "Arabic/Spanish tool runtime translations missing: " + missing.slice(0, 25).join(", "));
+  return total.size + " unique runtime phrases covered in Arabic and Spanish";
+});
+
 check("all static tool-runtime phrases have Hindi translations", () => {
   const sourceFiles = ["tools.js", "tools2.js", "tools3.js", "tools4.js", "tools5.js"];
   const ui = (translations.hi && translations.hi.ui) || {};
