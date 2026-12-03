@@ -2338,6 +2338,22 @@
   "Image compressed below 100 KB.": "تم ضغط الصورة إلى أقل من 100 كيلوبايت.",
   "Exports as JPEG. Transparent areas become a solid background. The tool tries several sizes and quality levels.": "يتم التصدير بصيغة JPEG. تتحول المناطق الشفافة إلى خلفية بلون ثابت. وتجرّب الأداة عدة أحجام ومستويات جودة."
 });
+
+  /* Hindi grammar and final interface fragments. */
+  Object.assign(DATA.hi.ui, {
+  "Loaded": "लोड हो गया",
+  "✓ The SHA-256 hash matches.": "✓ SHA-256 हैश मेल खाता है।",
+  "✗ The SHA-256 hash does not match.": "✗ SHA-256 हैश मेल नहीं खाता।",
+  "done (": "पूरा हुआ (",
+  "present": "मौजूद है",
+  "missing": "मौजूद नहीं है",
+  "none": "कोई नहीं",
+  "Paste your code here…": "अपना कोड यहाँ पेस्ट करें…",
+  "es": "",
+  "s": "",
+  " of ": " में से ",
+  " · ": " · "
+});
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
   root.QT_TOOL_TRANSLATIONS = DATA;
 })(typeof window !== "undefined" ? window : this);
