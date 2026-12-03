@@ -1461,7 +1461,7 @@
         }).then(function (blob) {
           if (!blob) return;
           if (targetKB && blob.size / 1024 > targetKB * 1.02) {
-            M(out, QT.t("Even at the lowest quality this image is") + " " + bytes(blob.size) + ", " + QT.t("above the target size") + " " + targetKB + " KB. " + QT.t("Try resizing it first."), "er");
+            M(out, QT.t("The image is larger than the target size even at the lowest quality.") + " " + bytes(blob.size) + " > " + targetKB + " KB. " + QT.t("Try resizing it first."), "er");
           } else {
             M(out, QT.t("Ready:") + " " + w + " × " + h + " px · " + bytes(blob.size) +
               (originalSize ? " · " + Math.round((1 - blob.size / originalSize) * 100) + QT.t("% smaller than the original") : ""), "ok");
