@@ -141,7 +141,7 @@ check("Hindi form and action labels are translated across all tools", () => {
   const seen = new Set();
   for (const file of sourceFiles) {
     const source = read(file);
-    for (const match of source.matchAll(/\\b(?:F|btn|ck|radioGroup|button)\\(\\s*(["'])(.*?)\\1/g)) {
+    for (const match of source.matchAll(/\b(?:F|btn|ck|radioGroup|button)\(\s*(["'])(.*?)\1/g)) {
       const label = match[2];
       if (!/[A-Za-z]/.test(label) || seen.has(label)) continue;
       seen.add(label);
