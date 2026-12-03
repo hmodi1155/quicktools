@@ -265,6 +265,14 @@ module.exports = {
       lim: "La herramienta coloca una imagen de la firma en una página seleccionada; no crea una firma digital basada en certificados, no verifica la identidad ni genera un registro de firma a prueba de alteraciones. Comprueba si el destinatario exige un servicio de firma electrónica específico.",
       faq: [["¿Es una firma digital certificada?","No. Añade al PDF una imagen de la firma que dibujas. No crea una firma digital con certificado ni verifica de forma independiente quién firmó el archivo."],["¿Puedo firmar desde un teléfono o una tableta?","Sí. Dibuja con el dedo o un lápiz táctil en el recuadro y después elige la página y la posición."],["¿Puedo elegir la página que recibe la firma?","Sí. Introduce un número de página del PDF y la firma se colocará únicamente en esa página."],["¿Se suben mis archivos PDF?","No. El documento y la imagen de la firma se procesan localmente en tu navegador y no se suben a Quicktoolls."],["¿Se sobrescribe mi PDF original?","No. La herramienta descarga una copia firmada independiente y deja intacto el archivo original."]]
     },
+    "avif-to-jpg": {
+      intro:"Convierte imágenes AVIF a JPG para poder usarlas en sitios web, formularios y aplicaciones que aceptan JPEG. La conversión se realiza localmente en tu navegador; la decodificación AVIF requiere un navegador compatible.",
+      how:["Selecciona un archivo AVIF de tu dispositivo.","Espera a que el navegador cargue la imagen y muestre sus dimensiones.","Ajusta la calidad JPG, pulsa Convertir a JPG y descarga el resultado."],
+      who:"Útil para quienes necesitan enviar una imagen AVIF a un portal, formulario o aplicación que solo acepta JPG o JPEG.",
+      ex:"Convierte una imagen AVIF descargada de una web a JPG antes de adjuntarla a una solicitud que no admite AVIF.",
+      lim:"La lectura de AVIF depende del navegador. Usa una versión moderna compatible con AVIF. JPG utiliza compresión con pérdida y no conserva la transparencia; las zonas transparentes se rellenan con el fondo elegido. El archivo AVIF original no se modifica.",
+      faq:[["¿Puedo convertir AVIF a JPG desde el móvil?","Sí, con un navegador móvil moderno que pueda abrir AVIF. Las imágenes grandes pueden tardar más en teléfonos antiguos."],["¿JPG conserva la transparencia de AVIF?","No. JPG no admite transparencia; las zonas transparentes se rellenan con el color de fondo elegido."],["¿La imagen JPG será idéntica al AVIF?","No siempre. JPG usa compresión con pérdida; elige una calidad mayor si necesitas conservar más detalle."],["¿Se suben mis imágenes?","No. El navegador abre el AVIF y crea el JPG localmente en tu dispositivo."],["¿Qué hago si mi navegador no abre AVIF?","Actualiza el navegador o abre el archivo en uno moderno que admita AVIF y vuelve a intentarlo."]]
+    },
     "heic-to-jpg": {
       how: ["Selecciona una o varias fotos HEIC o HEIF de tu dispositivo.", "Elige la calidad JPG: archivo más pequeño, equilibrada o alta calidad.", "Pulsa Convertir HEIC a JPG y descarga cada imagen convertida."],
       who: "Útil para usuarios de iPhone que necesitan subir fotos a sitios web, solicitudes de empleo, formularios escolares o servicios que aceptan JPG pero no HEIC.",
@@ -762,6 +770,14 @@ module.exports = {
       lim: "تضع الأداة صورة للتوقيع على صفحة واحدة محددة؛ ولا تنشئ توقيعًا رقميًا معتمدًا بشهادة، ولا تتحقق من هوية الموقّع أو توفر سجلًا يمنع العبث بالمستند. تحقق مما إذا كان المستلم يشترط خدمة توقيع إلكتروني محددة أو طريقة توقيع نظامية.",
       faq: [["هل هذا توقيع رقمي موثق؟","لا. تضيف الأداة صورة للتوقيع الذي ترسمه داخل ملف PDF. ولا تنشئ توقيعًا رقميًا قائمًا على شهادة ولا تتحقق بصورة مستقلة من هوية من وقّع الملف."],["هل يمكنني التوقيع من الهاتف أو الجهاز اللوحي؟","نعم. ارسم بإصبعك أو قلم اللمس داخل المربع، ثم اختر الصفحة والموضع."],["هل أستطيع تحديد الصفحة التي يظهر عليها التوقيع؟","نعم. أدخل رقم الصفحة من ملف PDF، وسيُضاف التوقيع إلى تلك الصفحة فقط."],["هل تُرفع ملفات PDF إلى خادم؟","لا. تتم معالجة المستند وصورة التوقيع محليًا في متصفحك ولا تُرفع إلى Quicktoolls."],["هل يتم استبدال ملف PDF الأصلي؟","لا. تنزّل الأداة نسخة موقعة منفصلة وتترك الملف الأصلي كما هو."]]
     },
+    "avif-to-jpg": {
+      intro:"حوّل صور AVIF إلى JPG لتتمكن من استخدامها في المواقع والنماذج والتطبيقات التي تقبل JPEG. تتم عملية التحويل محليًا داخل المتصفح، ويتطلب فتح AVIF متصفحًا يدعم هذا التنسيق.",
+      how:["اختر ملف AVIF من جهازك.","انتظر حتى يفتح المتصفح الصورة ويعرض أبعادها.","اضبط جودة JPG، واضغط تحويل إلى JPG، ثم نزّل النتيجة."],
+      who:"مفيدة لمن يحتاج إلى إرسال صورة AVIF إلى بوابة أو نموذج أو تطبيق لا يقبل إلا JPG أو JPEG.",
+      ex:"حوّل صورة AVIF محفوظة من موقع إلى JPG قبل إرفاقها بطلب إلكتروني لا يقبل تنسيق AVIF.",
+      lim:"يعتمد فتح AVIF على دعم المتصفح؛ استخدم إصدارًا حديثًا يدعم التنسيق. يستخدم JPG ضغطًا مع فقدان بعض التفاصيل ولا يحافظ على الشفافية، لذلك تُملأ المناطق الشفافة بلون الخلفية المحدد. لا يتغير ملف AVIF الأصلي.",
+      faq:[["هل يمكن تحويل AVIF إلى JPG من الهاتف؟","نعم، باستخدام متصفح هاتف حديث يدعم فتح AVIF. قد تستغرق الصور الكبيرة وقتًا أطول على الهواتف القديمة."],["هل يحافظ JPG على شفافية AVIF؟","لا. لا يدعم JPG الشفافية، وتُملأ المناطق الشفافة بلون الخلفية الذي تختاره."],["هل ستكون صورة JPG مطابقة تمامًا لصورة AVIF؟","ليس دائمًا. يستخدم JPG ضغطًا مع فقدان؛ اختر جودة أعلى إذا كنت تريد الاحتفاظ بتفاصيل أكثر."],["هل تُرفع صوري إلى خادم؟","لا. يفتح المتصفح ملف AVIF وينشئ JPG محليًا على جهازك."],["ماذا أفعل إذا لم يفتح المتصفح ملف AVIF؟","حدّث المتصفح أو افتح الملف في متصفح حديث يدعم AVIF ثم حاول مرة أخرى."]]
+    },
     "heic-to-jpg": {
       how: ["اختر صورة واحدة أو عدة صور بصيغة HEIC أو HEIF من جهازك.", "حدد جودة JPG: حجم أصغر أو جودة متوازنة أو عالية.", "اضغط تحويل HEIC إلى JPG ثم نزّل كل صورة بعد تحويلها."],
       who: "تفيد مستخدمي iPhone الذين يحتاجون إلى رفع الصور إلى مواقع أو طلبات وظائف أو نماذج مدرسية أو خدمات تقبل JPG ولا تقبل HEIC.",
@@ -1055,6 +1071,14 @@ module.exports = {
       ex:"कागज़ के कई पन्नों की तस्वीरें लेकर उन्हें सही क्रम में एक PDF में बदलें और एक दस्तावेज़ के रूप में साझा करें।",
       lim:"इमेज की स्पष्टता अंतिम PDF को प्रभावित करती है। बहुत बड़ी तस्वीरों से फ़ाइल का आकार बढ़ सकता है।",
       faq:[["क्या कई इमेज एक PDF में जोड़ सकता हूँ?","हाँ, चुनी गई इमेज एक ही PDF दस्तावेज़ में रखी जाती हैं।"],["क्या इमेज का क्रम मायने रखता है?","हाँ, PDF बनाने से पहले क्रम जाँचें।"],["क्या इमेज का टेक्स्ट खोजा जा सकेगा?","इमेज-आधारित PDF में टेक्स्ट खोजने के लिए OCR की आवश्यकता हो सकती है।"],["क्या मूल तस्वीरें सुरक्षित रहती हैं?","तैयार PDF अलग फ़ाइल होती है; फिर भी मूल इमेज की कॉपी रखें।"]]
+    },
+    "avif-to-jpg": {
+      intro:"यह टूल AVIF इमेज को JPG में बदलता है ताकि आप उसे उन वेबसाइटों और फ़ॉर्म में अपलोड कर सकें जो JPG स्वीकार करते हैं। पूरी प्रक्रिया आपके ब्राउज़र में होती है; AVIF खोलने के लिए आधुनिक ब्राउज़र में समर्थन आवश्यक है।",
+      how:["अपने डिवाइस से AVIF इमेज चुनें।","ब्राउज़र द्वारा इमेज खोलने और उसके आयाम दिखाने तक प्रतीक्षा करें।","JPG गुणवत्ता समायोजित करें, JPG में बदलें दबाएँ और परिणाम डाउनलोड करें।"],
+      who:"उन लोगों के लिए उपयोगी जिन्हें AVIF इमेज ऐसी वेबसाइट, आवेदन फ़ॉर्म या ऐप पर भेजनी होती है जो केवल JPG या JPEG स्वीकार करता है।",
+      ex:"किसी वेबसाइट से सेव की गई AVIF इमेज को उस ऑनलाइन फ़ॉर्म में लगाने से पहले JPG में बदलें जो AVIF स्वीकार नहीं करता।",
+      lim:"AVIF खोलना ब्राउज़र के समर्थन पर निर्भर करता है। AVIF समर्थन वाला आधुनिक ब्राउज़र इस्तेमाल करें। JPG में हानिपूर्ण संपीड़न होता है और पारदर्शिता सुरक्षित नहीं रहती; पारदर्शी हिस्सों में चुना गया बैकग्राउंड रंग भर दिया जाता है। मूल AVIF फ़ाइल नहीं बदलती।",
+      faq:[["क्या मोबाइल पर AVIF को JPG में बदल सकता हूँ?","हाँ, ऐसे आधुनिक मोबाइल ब्राउज़र में जो AVIF खोल सकता है। पुराने फ़ोन पर बड़ी इमेज को बदलने में अधिक समय लग सकता है।"],["क्या JPG में AVIF की पारदर्शिता बनी रहती है?","नहीं। JPG पारदर्शिता का समर्थन नहीं करता; पारदर्शी हिस्सों में चुना गया बैकग्राउंड रंग भर दिया जाता है।"],["क्या JPG इमेज AVIF जैसी ही दिखेगी?","हमेशा नहीं। JPG में हानिपूर्ण संपीड़न होता है; अधिक विवरण बचाने के लिए उच्च गुणवत्ता चुनें।"],["क्या मेरी इमेज अपलोड होती है?","नहीं। ब्राउज़र AVIF खोलता है और JPG फ़ाइल आपके डिवाइस पर ही बनाता है।"],["अगर मेरा ब्राउज़र AVIF नहीं खोलता तो क्या करूँ?","ब्राउज़र अपडेट करें या AVIF समर्थन वाले आधुनिक ब्राउज़र में फ़ाइल खोलकर फिर कोशिश करें।"]]
     },
     "heic-to-jpg": {
       intro:"यह टूल HEIC या HEIF तस्वीरों को JPG फ़ॉर्मैट में बदलता है। JPG फ़ाइलें कई वेबसाइटों, फ़ॉर्म और डिवाइसों के साथ व्यापक रूप से संगत होती हैं।",
