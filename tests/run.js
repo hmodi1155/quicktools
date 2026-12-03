@@ -7,8 +7,8 @@
  *   node tests/run.js --no-browser
  *
  * The browser phase opens every generated page in headless Edge or Chrome and
- * checks that the tool actually rendered. If no browser is installed the phase
- * is skipped with a warning instead of failing the build.
+ * checks that the tool actually rendered. CI sets QT_REQUIRE_BROWSER=1 so a
+ * missing browser is a hard failure; --no-browser is for local diagnostics only.
  */
 "use strict";
 
@@ -1228,6 +1228,104 @@ check("21 Hindi image and PDF tool pages have focused SEO titles and description
   }
   assert(problems.length === 0, problems.join("; "));
   return Object.keys(expected).length + " Hindi tool titles and descriptions";
+});
+
+check("all tool pages have correct localized canonical and reciprocal hreflang links", () => {
+  const cfg = JSON.parse(read("site.json"));
+  const base = String(cfg.baseUrl || "").replace(/\/+$/, "");
+  const ready = tools.filter((tool) => {
+    const entry = (contentTranslations.hi || {})[tool.id];
+    return !!(
+      entry &&
+      typeof entry.intro === "string" && entry.intro.trim().length >= 80 &&
+      Array.isArray(entry.how) && entry.how.length >= 2 &&
+      typeof entry.who === "string" && entry.who.trim() &&
+      typeof entry.ex === "string" && entry.ex.trim() &&
+      typeof entry.lim === "string" && entry.lim.trim() &&
+      Array.isArray(entry.faq) && entry.faq.length >= 3
+    );
+  });
+  const readyIds = new Set(ready.map((tool) => tool.id));
+  const problems = [];
+  for (const tool of tools) {
+    const route = "tools/" + tool.id + "/";
+    const alternates = readyIds.has(tool.id) ? ["en","ar","es","hi"] : ["en","ar","es"];
+    for (const locale of ["en","ar","es"]) {
+      const prefix = locale === "en" ? "" : locale + "/";
+      const file = prefix + route + "index.html";
+      const html = read(file);
+      const canonical = /<link rel="canonical" href="([^"]+)">/.exec(html);
+      if (!canonical || canonical[1] !== base + "/" + prefix + route) problems.push(file + ": canonical mismatch");
+      for (const alternate of alternates) {
+        const altPrefix = alternate === "en" ? "" : alternate + "/";
+        const expected = "hreflang=\"" + alternate + "\" href=\"" + base + "/" + altPrefix + route + "\"";
+        if (!html.includes(expected)) problems.push(file + ": missing " + alternate + " alternate");
+      }
+      const defaultExpected = "hreflang=\"x-default\" href=\"" + base + "/" + route + "\"";
+      if (!html.includes(defaultExpected)) problems.push(file + ": x-default mismatch");
+    }
+    if (readyIds.has(tool.id)) {
+      const file = "hi/" + route + "index.html";
+      const html = read(file);
+      const canonical = /<link rel="canonical" href="([^"]+)">/.exec(html);
+      if (!/<meta name="robots" content="index,follow/.test(html)) problems.push(file + ": Hindi tool not indexable");
+      if (!canonical || canonical[1] !== base + "/hi/" + route) problems.push(file + ": canonical mismatch");
+      for (const alternate of ["en","ar","es","hi"]) {
+        const altPrefix = alternate === "en" ? "" : alternate + "/";
+        const expected = "hreflang=\"" + alternate + "\" href=\"" + base + "/" + altPrefix + route + "\"";
+        if (!html.includes(expected)) problems.push(file + ": missing " + alternate + " alternate");
+      }
+    }
+  }
+  assert(problems.length === 0, problems.slice(0, 16).join("; "));
+  return "243 English/Arabic/Spanish pages and " + ready.length + " qualified Hindi tool pages checked";
+});
+
+check("Hindi-ready guides are indexable with reciprocal four-language metadata", () => {
+  const cfg = JSON.parse(read("site.json"));
+  const base = String(cfg.baseUrl || "").replace(/\/+$/, "");
+  const slugs = {
+    "compress-image-to-50kb":"make-image-50kb",
+    "compress-image-to-100kb":"reduce-photo-to-100kb",
+    "compress-pdf-to-100kb":"compress-pdf-to-100kb",
+    "compress-pdf-to-200kb":"compress-pdf-to-200kb",
+    "pdf-merge":"merge-pdf-files-in-order",
+    "pdf-to-jpg":"convert-pdf-pages-to-jpg",
+    "images-to-pdf":"turn-images-into-one-pdf",
+    "heic-to-jpg":"heic-to-jpg",
+    "image-resizer":"image-resizer",
+    "png-to-webp":"png-vs-webp-convert",
+    "image-crop-rotate":"image-crop-rotate",
+    "image-watermark":"image-watermark",
+    "pdf-extract-pages":"pdf-extract-pages",
+    "pdf-rotate":"pdf-rotate",
+    "pdf-organize-pages":"pdf-organize-pages",
+    "sign-pdf":"sign-pdf",
+    "pdf-page-numbers":"pdf-page-numbers",
+    "pdf-watermark":"pdf-watermark",
+    "pdf-split-by-size":"pdf-split-by-size",
+    "pdf-metadata-remover":"pdf-metadata-remover",
+    "pdf-flattener":"pdf-flattener"
+  };
+  const problems = [];
+  for (const [id, slug] of Object.entries(slugs)) {
+    const route = "articles/" + slug + "/";
+    for (const locale of ["en","ar","es","hi"]) {
+      const prefix = locale === "en" ? "" : locale + "/";
+      const file = prefix + route + "index.html";
+      const html = read(file);
+      const canonical = /<link rel="canonical" href="([^"]+)">/.exec(html);
+      if (!canonical || canonical[1] !== base + "/" + prefix + route) problems.push(file + ": canonical mismatch");
+      if (!/<meta name="robots" content="index,follow/.test(html)) problems.push(file + ": guide is not indexable");
+      for (const alternate of ["en","ar","es","hi"]) {
+        const altPrefix = alternate === "en" ? "" : alternate + "/";
+        const expected = "hreflang=\"" + alternate + "\" href=\"" + base + "/" + altPrefix + route + "\"";
+        if (!html.includes(expected)) problems.push(file + ": missing " + alternate + " alternate");
+      }
+    }
+  }
+  assert(problems.length === 0, problems.slice(0, 16).join("; "));
+  return Object.keys(slugs).length + " Hindi guide sets checked across four languages";
 });
 
 check("Hindi tool pages and guides are connected with valid contextual links", () => {
