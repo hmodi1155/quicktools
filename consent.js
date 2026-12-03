@@ -10,6 +10,7 @@
   var STORAGE_KEY = "qt-analytics-consent-v1";
   var choice = "";
   var locale = String(document.documentElement.lang || "en").toLowerCase().split("-")[0];
+  var isArabic = locale === "ar";
   var copyByLocale = {
     ar: {
       title: "إعدادات الخصوصية",

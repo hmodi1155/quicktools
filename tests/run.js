@@ -680,6 +680,12 @@ check("English and Arabic static pages have matching language content", () => {
   return "English and Arabic copy, headings and language attributes match";
 });
 
+check("analytics consent state transitions work in an isolated browser runtime", () => {
+  const result = require("./consent.js").run();
+  assert(result.ok, result.failures.join("; "));
+  return result.summary;
+});
+
 check("withdrawing analytics consent updates Google consent and clears first-party cookies", () => {
   const source = read("consent.js");
   assert(source.includes('window.gtag("consent", "update"'), "consent withdrawal does not update Google consent");
