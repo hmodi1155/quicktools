@@ -109,6 +109,23 @@ function phraseMap(locale) {
     "Language": l.nav.language
   };
 
+  if (locale === "hi") Object.assign(map, {
+    "Home":"होम","All tools":"सभी टूल","All categories":"सभी श्रेणियाँ","Popular tasks":"लोकप्रिय काम",
+    "Categories":"श्रेणियाँ","About":"हमारे बारे में","Contact":"संपर्क","Privacy":"गोपनीयता","Privacy Policy":"गोपनीयता नीति",
+    "Search tools":"टूल खोजें","Favourites only":"केवल पसंदीदा","Sort by":"क्रम से दिखाएँ","Newest first":"सबसे नए पहले",
+    "No tools match that search.":"इस खोज से कोई टूल नहीं मिला।","Try a shorter word, or clear the filters.":"छोटा शब्द आज़माएँ या फ़िल्टर हटाएँ।",
+    "Language":"भाषा","About this tool":"इस टूल के बारे में","Articles and guides":"लेख और गाइड",
+    "Practical tips, step-by-step guides, and answers to everyday digital tasks.":"रोज़मर्रा के डिजिटल कामों के लिए उपयोगी सुझाव और चरण-दर-चरण गाइड।",
+    "Studio":"वर्कस्पेस","Quicktoolls Studio":"Quicktoolls वर्कस्पेस","PRIVATE WORKSPACE · BROWSER-BASED":"निजी वर्कस्पेस · ब्राउज़र में काम करता है",
+    "These are the tools people open most often.":"ये वे टूल हैं जिन्हें लोग अक्सर इस्तेमाल करते हैं।",
+    "Not sure where to start?":"शुरुआत कहाँ से करें, समझ नहीं आ रहा?","Choosing the right tool":"सही टूल कैसे चुनें",
+    "Other categories":"अन्य श्रेणियाँ","Jump to another group of tools.":"टूल के दूसरे समूह पर जाएँ।",
+    "Ads help keep this tool free.":"विज्ञापन इस टूल को मुफ़्त रखने में मदद करते हैं।",
+    "Open the free tool":"मुफ़्त टूल खोलें","Read the guide":"गाइड पढ़ें",
+    "Text":"टेक्स्ट","Image":"इमेज","Images":"इमेज","PDF":"PDF","Download":"डाउनलोड","Copy":"कॉपी करें",
+    "Choose a file":"फ़ाइल चुनें","Choose files":"फ़ाइलें चुनें","Upload":"अपलोड","Result":"परिणाम","Input":"इनपुट","Output":"आउटपुट"
+  });
+
   map["About this tool"] = locale === "ar" ? "نبذة عن الأداة" : locale === "es" ? "Acerca de esta herramienta" : "About this tool";
 
   /* Translate category names, descriptions and category-page interface copy. */
