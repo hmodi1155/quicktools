@@ -154,7 +154,7 @@ function buildArticle(tool,locale){
   const title=locale==="ar"?"كيفية استخدام "+name+" | دليل عملي":locale==="es"?"Cómo usar "+name+" | Guía práctica":locale==="hi"?name+" का उपयोग कैसे करें | आसान गाइड":"How to Use "+name+" | Practical Guide";
   const metaBase=locale==="ar"?"تعرف على طريقة "+name+" خطوة بخطوة. "+desc:locale==="es"?"Aprende a utilizar "+name+" paso a paso. "+desc:locale==="hi"?name+" का उपयोग करने का तरीका जानें। "+desc:"Learn how to use "+name+" step by step. "+desc;
   const meta=metaBase.length>158?metaBase.slice(0,155).replace(/\s+\S*$/,"")+"…":metaBase;
-  const canonical=BASE+(locale==="en"?"":"/"+locale)+"/articles/"+tool.id+"/";
+  const canonical=BASE+(locale==="en"?"":"/"+locale)+"/articles/"+articleSlug(tool.id)+"/";
   const howSteps=how.length?how:[desc,intro,t.use(name)];
   const related=(tool.related||[]).filter(id=>tools.some(x=>x.id===id)).slice(0,4);
   const relatedLinks=related.map(id=>{
@@ -193,7 +193,7 @@ for(const locale of ["en","ar","es","hi"]){
   fs.mkdirSync(articleRoot,{recursive:true});
   for(const tool of (locale==="hi"?tools:missing)){
     const built=buildArticle(tool,locale);
-    const dest=path.join(articleRoot,tool.id,"index.html");
+    const dest=path.join(articleRoot,articleSlug(tool.id),"index.html");
     fs.mkdirSync(path.dirname(dest),{recursive:true});
     fs.writeFileSync(dest,built.html,"utf8");
   }
