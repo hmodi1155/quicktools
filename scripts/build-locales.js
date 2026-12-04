@@ -1890,6 +1890,7 @@ for (const locale of QT_LOCALE_ORDER) {
 /* Redirect every retired locale URL to its current canonical-language page.
    Only create a redirect when the destination page is generated in this build. */
 const legacyRedirects = [
+  ["en/", ""],
   ["en/categories/design/", "categories/design/"],
   ["bn/tools/word-counter/", "tools/word-counter/"],
   ["zh/tools/word-counter/", "tools/word-counter/"],
