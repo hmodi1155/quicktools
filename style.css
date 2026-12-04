@@ -1449,3 +1449,87 @@ html { scroll-padding-top: calc(var(--header, 64px) + 14px); }
 .bookmark-dialog-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
 .bookmark-dialog-actions .btn { cursor:pointer; }
 @media(max-width:600px) { .bookmark-btn { padding:0 9px; font-size:.78rem; } .bookmark-btn span { display:none; } .bookmark-dialog-inner { padding:23px 19px; } }
+
+ 
+/* Mobile-first refinement: prevent overflow and improve touch layouts. */
+html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+body { min-width: 0; }
+.w { width: 100%; min-width: 0; }
+main, section, header, footer, .tool-layout, .tool-panel, .subtool { min-width: 0; max-width: 100%; }
+pre, code, .out, .code-block, .diff, .table-wrap { max-width: 100%; }
+pre, .code-block { overflow-x: auto; }
+input, select, textarea { max-width: 100%; min-width: 0; }
+button, .btn, select { touch-action: manipulation; }
+img, canvas, video, iframe { max-width: 100%; }
+
+@media (max-width: 640px) {
+  :root { --header: 58px; }
+  body { font-size: 15px; line-height: 1.58; }
+  .w { padding-inline: 14px; }
+  .nav { gap: 8px; height: var(--header); }
+  .logo { gap: 7px; font-size: 1.02rem; }
+  .logo-mark { width: 31px; height: 31px; border-radius: 10px; }
+  .nav-tools { gap: 6px; }
+  .icon-btn { width: 40px; height: 40px; flex: 0 0 40px; }
+  .mobile-menu { padding: 8px 14px 14px; }
+  .mobile-menu a { padding: 12px 4px; }
+  .hero { padding: 28px 0 22px; }
+  .hero h1 { font-size: clamp(1.8rem, 8vw, 2.35rem); line-height: 1.13; }
+  .hero .lede { font-size: .96rem; margin: 13px auto 20px; padding-inline: 4px; }
+  .badge { font-size: .72rem; margin-bottom: 13px; }
+  .search { width: 100%; }
+  .search input { height: 50px; padding-inline: 46px 14px; font-size: 16px; }
+  [dir="rtl"] .search input { padding-inline: 14px 46px; }
+  .search svg { left: 14px; }
+  [dir="rtl"] .search svg { left: auto; right: 14px; }
+  .hero-stats { gap: 8px 14px; margin-top: 16px; font-size: .78rem; }
+  .section { padding-block: 24px; }
+  .section-head { align-items: flex-start; gap: 8px; margin-bottom: 14px; }
+  h2 { font-size: 1.35rem; }
+  .grid, .grid.compact { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  .card { min-height: 0; padding: 14px; border-radius: 15px; gap: 9px; }
+  .card .title { font-size: .98rem; }
+  .card p { font-size: .86rem; }
+  .card .fav { opacity: 1; }
+  .cat-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .cat-card { padding: 15px; }
+  .toolbar { gap: 8px; }
+  .toolbar .field { width: 100%; min-width: 0; }
+  .toolbar .result-count { width: 100%; margin-left: 0; }
+  .chips { gap: 7px; }
+  .chip { padding: 7px 11px; }
+  .page-head { padding-top: 24px; }
+  .page-head h1 { font-size: clamp(1.7rem, 7vw, 2.2rem); overflow-wrap: anywhere; }
+  .page-head .lede { font-size: .96rem; }
+  .tool-layout { gap: 14px; }
+  .tool-panel { padding: 14px; border-radius: 15px; overflow-x: clip; }
+  .subtool { padding: 12px; }
+  .row { gap: 10px; }
+  .row > *, .row.four > * { flex: 1 1 100%; min-width: 0; }
+  .grid-2, .calc-grid, .split, .slider-grid { grid-template-columns: minmax(0, 1fr); }
+  .btn-row, .tool-actions { gap: 8px; }
+  .btn-row .btn, .tool-actions .btn { min-height: 42px; }
+  .btn { max-width: 100%; }
+  .field input, .field select, .field textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea {
+    font-size: 16px;
+  }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .table { min-width: 520px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kv { grid-template-columns: minmax(0, 1fr); }
+  .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .footer-grid > div { min-width: 0; }
+  .footer-bottom { gap: 8px; flex-direction: column; }
+  .articles-promo-card { align-items: flex-start; }
+  .bookmark-dialog { width: calc(100vw - 28px); max-width: 470px; }
+}
+
+@media (max-width: 380px) {
+  .w { padding-inline: 12px; }
+  .logo { font-size: .96rem; }
+  .nav { gap: 6px; }
+  .nav-tools { gap: 5px; }
+  .hero h1 { font-size: 1.75rem; }
+  .stats { grid-template-columns: minmax(0, 1fr); }
+  .countdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
