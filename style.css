@@ -1533,3 +1533,33 @@ img, canvas, video, iframe { max-width: 100%; }
   .stats { grid-template-columns: minmax(0, 1fr); }
   .countdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+
+/* Make the mobile menu icon clearly visible and easy to tap. */
+@media (max-width: 640px) {
+  .menu-btn {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    color: var(--text);
+    background: var(--surface);
+    border: 2px solid var(--text-soft);
+    border-radius: 12px;
+    opacity: 1;
+  }
+  .menu-btn svg {
+    display: block;
+    width: 26px;
+    height: 26px;
+    stroke: currentColor;
+    stroke-width: 2.8;
+  }
+  .menu-btn:hover,
+  .menu-btn:focus-visible {
+    color: var(--text);
+    border-color: var(--text);
+    outline: 2px solid var(--border-strong);
+    outline-offset: 2px;
+  }
+}
