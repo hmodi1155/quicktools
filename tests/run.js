@@ -706,7 +706,11 @@ check("only complete English, Arabic, Spanish and reviewed Hindi pages are index
   const base = String(cfg.baseUrl || "").replace(/\/+$/, "");
   const sitemap = read("sitemap.xml");
   const locs = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)).map(match => match[1]);
-  assert(!exists("en/index.html"), "duplicate /en/ route still exists");
+  if (exists("en/index.html")) {
+    const englishRedirect = read("en/index.html");
+    assert(/name="robots" content="noindex,follow"/.test(englishRedirect), "/en/ must be a non-indexable redirect");
+    assert(/http-equiv="refresh"/.test(englishRedirect) && englishRedirect.includes(base + "/"), "/en/ must redirect to the canonical English homepage");
+  }
   assert(QT_LOCALE_ORDER.join(",") === "en,ar,es,hi", "English, Arabic, Spanish and Hindi should be available; only reviewed locales are indexable");
   const retiredLocales = ["fr", "de", "pt", "tr", "zh", "ja", "ko", "ru", "id", "bn", "ur"];
   for (const locale of retiredLocales) {
