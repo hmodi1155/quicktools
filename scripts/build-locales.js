@@ -14,6 +14,17 @@ const ROOT = path.resolve(__dirname, "..");
 const sourceRegistry = loadRegistry(ROOT);
 const sourceTools = sourceRegistry.tools;
 const publicToolCount = sourceTools.filter(tool => tool.status !== "draft" && tool.status !== "hidden").length;
+const publishedArticleRoutes = (() => {
+  const file = path.join(ROOT, "seo", "published-article-routes.json");
+  if (!fs.existsSync(file)) return new Set();
+  try {
+    const value = JSON.parse(fs.readFileSync(file, "utf8"));
+    const routes = Array.isArray(value) ? value : value.routes;
+    return new Set(Array.isArray(routes) ? routes : []);
+  } catch (_) {
+    return new Set();
+  }
+})();
 function localizedHomeDesc(locale) {
   const source = String((QT_LOCALES[locale] || {}).homeDesc || "");
   return source.replace(/[0-9]+/, String(publicToolCount));
@@ -1410,7 +1421,9 @@ function localize(html, locale, rel) {
         .replace(/<p data-seo-intro>[\s\S]*?<\/p>/, '<p data-seo-intro>' + esc(seoIntro) + '</p>');
       if (locale === "hi" && isHindiEditorialReady(toolRoute[1])) {
         const guideRoute = "articles/" + hindiArticleSlug(toolRoute[1]) + "/index.html";
-        const guideHref = sourceHtml.has(guideRoute) ? urlFor("hi", guideRoute) : null;
+        const publishedRoute = "/hi/articles/" + hindiArticleSlug(toolRoute[1]) + "/";
+        const guideHref = sourceHtml.has(guideRoute) || publishedArticleRoutes.has(publishedRoute)
+          ? urlFor("hi", guideRoute) : null;
         const guideLink = '<p class="hindi-guide-link"><a href="' + esc(guideHref) + '">इस टूल की चरण-दर-चरण हिंदी गाइड पढ़ें</a></p>';
         if (guideHref) out = out.replace(/(<p data-seo-intro>[\s\S]*?<\/p>)/, "$1" + guideLink);
       }
