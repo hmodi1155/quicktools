@@ -291,9 +291,13 @@ function phraseMap(locale) {
     const source = sourceCategories[key] || {};
     const target = targetCategories[key] || {};
     [["name", "name"], ["short", "short"], ["blurb", "blurb"]].forEach(([fromKey, toKey]) => {
-      if (!source[fromKey] || !target[toKey]) return;
-      map[source[fromKey]] = target[toKey];
-      map[esc(source[fromKey])] = esc(target[toKey]);
+      if (!target[toKey]) return;
+      const english = ((QT_LOCALES.en.categories || {})[key] || {})[fromKey];
+      for (const from of [source[fromKey], english]) {
+        if (!from) continue;
+        map[from] = target[toKey];
+        map[esc(from)] = esc(target[toKey]);
+      }
     });
   }
   Object.assign(map, {
@@ -2050,7 +2054,14 @@ if (base) {
     rel !== "404.html" && rel.endsWith("index.html") &&
     approvedRoutes.has(rel.replace(/index\.html$/, ""))
   );
-  const lastmod = new Date().toISOString().slice(0, 10);
+  const lastmodByUrl = new Map(existingBlocks.map(block => [
+    visibleText((block.match(/<loc>(.*?)<\/loc>/) || [, ""])[1]),
+    (block.match(/<lastmod>(.*?)<\/lastmod>/) || [, ""])[1]
+  ]));
+  const lastmodXml = rel => {
+    const value = lastmodByUrl.get(urlFor("en", rel));
+    return value ? "<lastmod>" + esc(value) + "</lastmod>" : "";
+  };
   const translatedBlocks = [];
 
   for (const locale of QT_SEO_LOCALE_ORDER) {
@@ -2059,8 +2070,8 @@ if (base) {
       if (existingLocs.has(loc)) continue;
       existingLocs.add(loc);
       translatedBlocks.push(
-        "<url><loc>" + esc(loc) + "</loc><lastmod>" + lastmod +
-        "</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>"
+        "<url><loc>" + esc(loc) + "</loc>" + lastmodXml(rel) +
+        "<changefreq>monthly</changefreq><priority>0.5</priority></url>"
       );
     }
   }
@@ -2071,8 +2082,8 @@ if (base) {
     if (existingLocs.has(loc)) continue;
     existingLocs.add(loc);
     translatedBlocks.push(
-      "<url><loc>" + esc(loc) + "</loc><lastmod>" + lastmod +
-      "</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>"
+      "<url><loc>" + esc(loc) + "</loc>" + lastmodXml(rel) +
+      "<changefreq>monthly</changefreq><priority>0.5</priority></url>"
     );
   }
 

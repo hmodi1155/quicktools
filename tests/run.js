@@ -396,17 +396,19 @@ check("localized SEO introductions use the correct language", () => {
     for (const tool of tools) {
       const html = read(locale + "/tools/" + tool.id + "/index.html");
       const intro = (html.match(/<p data-seo-intro>([\s\S]*?)<\/p>/) || [])[1] || "";
-      assert(intro.length > 100, locale + " SEO intro missing for " + tool.id);
+      assert(textOf(intro).length >= 30, locale + " SEO intro missing for " + tool.id);
       if (locale === "ar") {
         assert(/[\u0600-\u06FF]/.test(intro), tool.id + " Arabic SEO intro has no Arabic text");
         assert(!/\bUse\b|\bThis free online tool\b|\bFor example\b|\bKeep these limitations\b/.test(intro), tool.id + " Arabic SEO intro contains English template text");
       } else {
-        assert(/La herramienta/.test(intro), tool.id + " Spanish SEO intro is not localized");
+        const translated = (contentTranslations.es || {})[tool.id];
+        const metadata = ((translations.es || {}).tools || {})[tool.id];
+        assert(textOf(intro) === textOf(escapeHtml((translated && translated.intro) || (metadata && metadata[1]) || "")), tool.id + " Spanish SEO intro does not match authored Spanish copy");
         assert(!/\bUse\b|\bThis free online tool\b|\bFor example\b/.test(intro), tool.id + " Spanish SEO intro contains English template text");
       }
     }
   }
-  return "Arabic and Spanish SEO introductions use localized templates";
+  return "Arabic and Spanish SEO introductions use authored localized copy without filler";
 });
 check("Arabic tool pages display translated editorial content", () => {
   const missing = [];
@@ -415,7 +417,7 @@ check("Arabic tool pages display translated editorial content", () => {
     assert(exists(file), "missing Arabic route: " + file);
     const html = read(file);
     const translated = (contentTranslations.ar || {})[tool.id];
-    if (!html.includes("طريقة الاستخدام")) missing.push(tool.id + ": heading");
+    if (!/<h2>طريقة استخدام [^<]+<\/h2>/.test(html)) missing.push(tool.id + ": tool-specific heading");
     if (translated && translated.how && translated.how[0] && !html.includes(translated.how[0])) missing.push(tool.id + ": first step");
     if (translated && translated.who && !html.includes(escapeHtml(translated.who))) missing.push(tool.id + ": audience");
   }
@@ -993,10 +995,17 @@ check("English and Arabic homepage titles and descriptions target relevant searc
   const problems = [];
   for (const [file, locale] of cases) {
     const html = read(file);
-    const expectedTitle = QT_LOCALES[locale].homeTitle + " | Quicktoolls";
-    const expectedDescription = QT_LOCALES[locale].homeDesc.replace(/[0-9]+/, String(tools.length));
-    if (html.indexOf("<title>" + escapeHtml(expectedTitle) + "</title>") === -1) problems.push(file + ": title");
-    if (html.indexOf('<meta name="description" content="' + escapeHtml(expectedDescription) + '">') === -1) problems.push(file + ": description");
+    if (locale === "en") {
+      const title = textOf((html.match(/<title>(.*?)<\/title>/) || [, ""])[1]);
+      const desc = textOf((html.match(/<meta name="description" content="([^"]*)"/) || [, ""])[1]);
+      if (!/Free Online Tools.*Text.*PDF.*Images.*Quicktoolls/.test(title) || /[\u0600-\u06FF]/.test(title)) problems.push(file + ": English title");
+      if (!desc.startsWith(tools.length + " free online tools for text, images, PDFs and calculations.") || desc.length > 158) problems.push(file + ": task-focused English description");
+    } else {
+      const expectedTitle = QT_LOCALES[locale].homeTitle + " | Quicktoolls";
+      const expectedDescription = QT_LOCALES[locale].homeDesc.replace(/[0-9]+/, String(tools.length));
+      if (html.indexOf("<title>" + escapeHtml(expectedTitle) + "</title>") === -1) problems.push(file + ": title");
+      if (html.indexOf('<meta name="description" content="' + escapeHtml(expectedDescription) + '">') === -1) problems.push(file + ": description");
+    }
   }
   assert(problems.length === 0, problems.join(", "));
   return "homepage title and meta description localized";
@@ -1379,8 +1388,12 @@ check("Hindi tool pages and guides are connected with valid contextual links", (
   for (const [id, slug] of Object.entries(slugs)) {
     const toolHtml = read("hi/tools/" + id + "/index.html");
     const articleHtml = read("hi/articles/" + slug + "/index.html");
-    if (!toolHtml.includes('href="/hi/articles/' + slug + '/"')) problems.push(id + ": tool page has no matching Hindi guide link");
-    if (!articleHtml.includes('href="/hi/tools/' + id + '/"')) problems.push(id + ": guide has no link back to its tool");
+    const linksTo = (html, pathname) => [...html.matchAll(/href="([^"]+)"/g)].some(match => {
+      const target = new URL(textOf(match[1]), "https://quicktoolls.com/hi/tools/" + id + "/");
+      return target.origin === "https://quicktoolls.com" && target.pathname === pathname;
+    });
+    if (!linksTo(toolHtml, "/hi/articles/" + slug + "/")) problems.push(id + ": tool page has no matching Hindi guide link");
+    if (!linksTo(articleHtml, "/hi/tools/" + id + "/")) problems.push(id + ": guide has no link back to its tool");
     for (const match of articleHtml.matchAll(/href="\/hi\/articles\/([^/]+)\/"/g)) {
       if (!exists("hi/articles/" + match[1] + "/index.html")) problems.push(id + ": related guide target missing: " + match[1]);
     }

@@ -187,7 +187,9 @@ function build(options) {
   const tools = allTools.filter((tool) => tool.status !== "draft" && tool.status !== "hidden");
   const content = registry.content;
   const pages = registry.pagesEn && Object.keys(registry.pagesEn).length ? registry.pagesEn : registry.pages;
-  const cats = registry.catInfo;
+  const cats = Object.fromEntries(Object.entries(registry.catInfo).map(([key, category]) =>
+    [key, { ...category, ...((LOCALES.en.categories || {})[key] || {}) }]
+  ));
   const origin = registry.origin;
   const byId = {};
   tools.forEach((tool) => { byId[tool.id] = tool; });
@@ -432,7 +434,7 @@ function build(options) {
   }
 
   /* ------------------------------ home ------------------------------ */
-  const homeTitle = "Free Online Tools for Text, PDF, Images & More";
+  const homeTitle = "Free Online Tools for Text, PDF, Images & More | " + SITE_NAME;
   const homeDesc = clamp(tools.length + " free online tools for text, images, PDFs and calculations. No sign-up or daily quota. Fast browser-based tools designed with privacy in mind.", 158);
   const homeLd = [{
     "@context": "https://schema.org",
@@ -782,7 +784,7 @@ function build(options) {
     const isContact = key === "contact";
     const body =
       '<div class="w">' + crumbs([{ label: "Home", href: "../../" }, { label: title }]) +
-      '<header class="page-head"><h1>' + esc(title) + "</h1><p class=\"meta-line\">Updated " + prettyDate(BUILD_DATE) + "</p></header>" +
+      '<header class="page-head"><h1>' + esc(title) + "</h1></header>" +
       '<article class="prose">' + html + "</article>" +
       (isContact && !String(cfg.contactEmail || "").trim()
         ? '<p class="msg warn">The site owner has not configured a contact address yet. Set <code>contactEmail</code> in <code>site.json</code> and rebuild to publish one.</p>'
@@ -896,19 +898,18 @@ function build(options) {
         changefreq: "monthly",
         priority: "0.6"
       })),
-      { loc: abs("categories/"), lastmod: BUILD_DATE, changefreq: "monthly", priority: "0.6" },
-      { loc: abs("pages/studio/"), lastmod: BUILD_DATE, changefreq: "monthly", priority: "0.6" },
-      { loc: abs("articles/"), lastmod: BUILD_DATE, changefreq: "weekly", priority: "0.7" },
-      ...["compress-pdf-to-100kb","compress-pdf-to-200kb","merge-pdf-files-in-order","convert-pdf-pages-to-jpg","turn-images-into-one-pdf","make-image-50kb","reduce-photo-to-100kb","png-vs-webp-convert","create-qr-code-that-scans","fix-common-json-errors"].map((slug) => ({ loc: abs("articles/" + slug + "/"), lastmod: BUILD_DATE, changefreq: "monthly", priority: "0.6" })),
+      { loc: abs("categories/"), changefreq: "monthly", priority: "0.6" },
+      { loc: abs("pages/studio/"), changefreq: "monthly", priority: "0.6" },
+      { loc: abs("articles/"), changefreq: "weekly", priority: "0.7" },
+      ...["compress-pdf-to-100kb","compress-pdf-to-200kb","merge-pdf-files-in-order","convert-pdf-pages-to-jpg","turn-images-into-one-pdf","make-image-50kb","reduce-photo-to-100kb","png-vs-webp-convert","create-qr-code-that-scans","fix-common-json-errors"].map((slug) => ({ loc: abs("articles/" + slug + "/"), changefreq: "monthly", priority: "0.6" })),
       ...Object.keys(staticPages).map((key) => ({
         loc: abs("pages/" + key + "/"),
-        lastmod: BUILD_DATE,
         changefreq: "yearly",
         priority: ["about", "contact"].indexOf(key) === -1 ? "0.3" : "0.4"
       }))
     ];
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-      urls.map((url) => "<url><loc>" + esc(url.loc) + "</loc><lastmod>" + url.lastmod + "</lastmod><changefreq>" + url.changefreq + "</changefreq><priority>" + url.priority + "</priority></url>").join("\n") +
+      urls.map((url) => "<url><loc>" + esc(url.loc) + "</loc>" + (url.lastmod ? "<lastmod>" + url.lastmod + "</lastmod>" : "") + "<changefreq>" + url.changefreq + "</changefreq><priority>" + url.priority + "</priority></url>").join("\n") +
       "\n</urlset>\n");
   } else {
     fs.rmSync(path.join(ROOT, "sitemap.xml"), { force: true });
