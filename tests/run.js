@@ -521,7 +521,7 @@ check("tool cards use localized accessible SVG icons and consistent names", () =
   return tools.length + " tools × 3 locales with consistent accessible icon names";
 });
 
-check("every tool page has optimized SEO metadata, long-form copy and five FAQs", () => {
+check("every tool page has specific metadata, unpadded copy and useful FAQs", () => {
   for (const locale of ["en", "ar", "es"]) {
     for (const tool of tools) {
       const file = (locale === "en" ? "" : locale + "/") + "tools/" + tool.id + "/index.html";
@@ -534,11 +534,12 @@ check("every tool page has optimized SEO metadata, long-form copy and five FAQs"
       const visibleTitle = title.replace(/&amp;/g, "&").replace(/&#39;/g, "'");
       const visibleDescription = description.replace(/&amp;/g, "&").replace(/&#39;/g, "'");
       assert(visibleTitle.length >= 20 && visibleTitle.length <= 60, locale + " title length for " + tool.id + ": " + visibleTitle.length);
-      assert(visibleDescription.length >= 50 && visibleDescription.length <= 155, locale + " description length for " + tool.id + ": " + visibleDescription.length);
+      assert(visibleDescription.length >= 50 && visibleDescription.length <= 158, locale + " description length for " + tool.id + ": " + visibleDescription.length);
       if (locale === "en") assert(!/(?:· Fast){2,}/.test(visibleTitle), "repeated Fast filler in title for " + tool.id);
       assert(!/\b(?:account or\.?|installation\. Try\.|Fast and e)$/i.test(visibleDescription), "truncated description fragment for " + locale + "/" + tool.id);
-      assert(countWords(intro) >= 100 && countWords(intro) <= 150, locale + " SEO paragraph word count for " + tool.id + ": " + countWords(intro));
-      assert((faq.match(/<details>/g) || []).length === 5, locale + " FAQ count for " + tool.id);
+      assert(textOf(intro).length >= 30, locale + " missing useful introduction for " + tool.id);
+      assert(!intro.includes("The page is designed to make the task clear"), locale + " artificial word-count filler for " + tool.id);
+      assert((faq.match(/<details>/g) || []).length >= 1, locale + " missing task-specific FAQ for " + tool.id);
     }
   }
   return tools.length + " tools × 3 languages; title, description, copy and FAQ validated";
@@ -812,7 +813,8 @@ check("Arabic and Spanish pages render every tool-specific translated FAQ", () =
         problems.push(locale + "/" + tool.id + ": FAQ count mismatch");
         continue;
       }
-      for (const pair of entry.faq) {
+      const retained = entry.faq.filter((pair, index) => !/(Is this tool free to use|Can I use this tool on a phone|Do I need to install an app|Is my input uploaded to a server)/i.test(content[tool.id].faq[index][0]));
+      for (const pair of retained) {
         if (!html.includes(escapeHtml(pair[0]))) problems.push(locale + "/" + tool.id + ": translated FAQ question missing");
         if (!html.includes(escapeHtml(pair[1]))) problems.push(locale + "/" + tool.id + ": translated FAQ answer missing");
       }

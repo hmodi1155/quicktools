@@ -123,3 +123,9 @@ window.QT_PAGES_EN = {
     "<p>When a result or explanation is found to be wrong, we aim to correct the page and update its revision date. Reports can be sent through the Contact page.</p>"
   ].join("")]
 };
+
+/* Task-relevant cross-links: keep policy and support information easy to find. */
+window.QT_PAGES_EN.about[1] += "<p>Read <a href='../editorial/'>how we build and test tools</a> and our <a href='../privacy/'>privacy policy</a>, or <a href='../contact/'>contact the site operator</a>.</p>";
+window.QT_PAGES_EN.contact[1] += "<p>Before sending a message, review our <a href='../privacy/'>privacy policy</a>. For calculation and file-processing limitations, read the <a href='../disclaimer/'>disclaimer</a>.</p>";
+window.QT_PAGES_EN.privacy[1] += "<p>For privacy questions, use the <a href='../contact/'>contact page</a>. See also our <a href='../cookies/'>cookie policy</a> and <a href='../terms/'>terms of use</a>.</p>";
+window.QT_PAGES_EN.terms[1] += "<p>Read the <a href='../privacy/'>privacy policy</a> and <a href='../disclaimer/'>tool disclaimer</a>. Questions about these terms can be sent through the <a href='../contact/'>contact page</a>.</p>";

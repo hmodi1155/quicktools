@@ -112,3 +112,9 @@ window.QT_PAGES_ES = {
     "<p>El contenido del sitio es gestionado por {{OPERATOR}}. Puedes enviar comentarios a {{EMAIL_REF}}.</p>"
   ].join("")]
 };
+
+/* Enlaces de ayuda entre las páginas de información, soporte y políticas. */
+window.QT_PAGES_ES.about[1] += "<p>Consulta <a href='../editorial/'>cómo creamos y probamos las herramientas</a> y nuestra <a href='../privacy/'>política de privacidad</a>, o <a href='../contact/'>contacta con el responsable del sitio</a>.</p>";
+window.QT_PAGES_ES.contact[1] += "<p>Lee la <a href='../privacy/'>política de privacidad</a> antes de escribirnos. Consulta el <a href='../disclaimer/'>aviso legal</a> para conocer los límites de los cálculos y archivos procesados.</p>";
+window.QT_PAGES_ES.privacy[1] += "<p>Para dudas de privacidad, usa la <a href='../contact/'>página de contacto</a>. Consulta también la <a href='../cookies/'>política de cookies</a> y los <a href='../terms/'>términos de uso</a>.</p>";
+window.QT_PAGES_ES.terms[1] += "<p>Lee la <a href='../privacy/'>política de privacidad</a> y el <a href='../disclaimer/'>aviso sobre las herramientas</a>. Puedes enviar preguntas desde la <a href='../contact/'>página de contacto</a>.</p>";
