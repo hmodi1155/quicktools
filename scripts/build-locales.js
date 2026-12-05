@@ -47,11 +47,8 @@ const cfg = JSON.parse(
 
 const base = String(
   process.env.SITE_BASE_URL ||
-  cfg.baseUrl ||
-  (process.env.GITHUB_REPOSITORY
-    ? `https://${process.env.GITHUB_REPOSITORY.split("/")[0]}.github.io/${process.env.GITHUB_REPOSITORY.split("/")[1]}`
-    : "")
-).replace(/\/$/, "");
+  cfg.baseUrl || ""
+).replace(/\/+$/, "");
 
 const runtime = [
   "style.css", "theme.js", "ui.js", "app.js", "page.js", "content.js", "studio.js",
@@ -61,9 +58,7 @@ const runtime = [
 
 const roots = ["assets", "categories", "pages", "tools"];
 
-for (const stale of Object.keys(QT_LOCALES)) {
-  fs.rmSync(path.join(ROOT, stale), { recursive: true, force: true });
-}
+/* Overwrite generated files individually; locale trees may contain custom files. */
 
 const htmlFiles = [];
 
@@ -104,12 +99,87 @@ function esc(s) {
 function urlFor(locale, rel) {
   const route = rel.replace(/index\.html$/, "");
   const prefix = locale === "en" ? "" : locale + "/";
-  return base ? base + "/" + prefix + route : "./";
+  return base + "/" + prefix + route;
 }
 
 function relativeHome(rel) {
   const depth = rel.split("/").length - 1;
   return "../".repeat(depth);
+}
+
+const GENERIC_TOOL_FAQ = /(Is this tool free to use|Can I use this tool on a phone|Do I need to install an app|Is my input uploaded to a server)/i;
+function retainedFaqPairs(source, target) {
+  const sourceFaq = Array.isArray(source && source.faq) ? source.faq : [];
+  const targetFaq = Array.isArray(target && target.faq) ? target.faq : [];
+  return sourceFaq.map((pair, index) => ({ source: pair, target: targetFaq[index], index }))
+    .filter(entry => Array.isArray(entry.source) && !GENERIC_TOOL_FAQ.test(entry.source[0]));
+}
+
+function isIndexableRoute(locale, rel) {
+  if (!QT_LOCALE_ORDER.includes(locale) || rel === "404.html" || !sourceHtml.has(rel)) return false;
+  if (/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(sourceHtml.get(rel))) return false;
+  if (QT_SEO_LOCALE_ORDER.includes(locale)) return true;
+  const toolRoute = /^tools\/([^/]+)\/index\.html$/.exec(rel);
+  return locale === "hi" && !!toolRoute && isHindiEditorialReady(toolRoute[1]);
+}
+
+function replaceCopy(html, pairs) {
+  const protectedCopy = [];
+  const protect = value => {
+    const token = "__QT_PROTECTED_" + protectedCopy.length + "__";
+    protectedCopy.push(value);
+    return token;
+  };
+  let out = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, protect)
+    .replace(/\b(?:href|src|action|data-root)="[^"]*"/gi, protect)
+    .replace(/https?:\/\/[^\s"'<>]+/gi, protect);
+  for (const [from, to] of pairs) {
+    if (from && to != null) out = out.split(String(from)).join(String(to));
+  }
+  return out.replace(/__QT_PROTECTED_(\d+)__/g, (_, index) => protectedCopy[Number(index)]);
+}
+
+function visibleText(html) {
+  return String(html).replace(/<[^>]*>/g, "").replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
+    .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").trim();
+}
+
+function alignVisibleSchema(html, locale, rel) {
+  const description = visibleText((html.match(/<meta name="description" content="([^"]*)">/) || [, ""])[1]);
+  const heading = visibleText((html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/) || [, ""])[1]);
+  const steps = (html.match(/<ol class="steps">([\s\S]*?)<\/ol>/) || [, ""])[1];
+  const howHeading = visibleText((html.match(/<h2>([^<]*)<\/h2>\s*<ol class="steps">/) || [, ""])[1]);
+  const faq = Array.from(html.matchAll(/<div class="faq">([\s\S]*?)<\/div>/g))
+    .flatMap(block => Array.from(block[1].matchAll(/<details>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g)))
+    .map(pair => ({ "@type": "Question", name: visibleText(pair[1]), acceptedAnswer: { "@type": "Answer", text: visibleText(pair[2]) } }));
+  return html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (whole, raw) => {
+    try {
+      const data = JSON.parse(raw);
+      const visit = node => {
+        if (!node || typeof node !== "object") return;
+        const type = node["@type"];
+        if (["WebSite", "WebPage", "CollectionPage", "WebApplication", "HowTo", "FAQPage", "Article", "BlogPosting"].includes(type) || node.inLanguage) node.inLanguage = locale;
+        if (["WebSite", "WebPage", "CollectionPage", "WebApplication", "Article", "BlogPosting"].includes(type)) {
+          node.description = description;
+          if (base && rel !== "404.html") node.url = urlFor(locale, rel);
+        }
+        if (type === "WebApplication" && heading) node.name = heading;
+        if (type === "HowTo" && steps) {
+          node.name = howHeading || node.name;
+          node.step = Array.from(steps.matchAll(/<li>([\s\S]*?)<\/li>/g)).map((step, index) => ({ "@type": "HowToStep", position: index + 1, text: visibleText(step[1]) }));
+        }
+        if (type === "FAQPage") node.mainEntity = faq;
+        Object.values(node).forEach(value => {
+          if (Array.isArray(value)) value.forEach(visit);
+          else if (value && typeof value === "object") visit(value);
+        });
+      };
+      visit(data);
+      return '<script type="application/ld+json">' + JSON.stringify(data).replace(/</g, "\\u003c") + '</script>';
+    } catch (_) { return whole; }
+  });
 }
 
 function phraseMap(locale) {
@@ -271,15 +341,11 @@ function phraseMap(locale) {
       sourceSteps.forEach((phrase, index) => addEditorialPhrase(phrase, targetSteps[index]));
     }
     ["who", "ex", "lim"].forEach(key => addEditorialPhrase(source[key], target[key]));
-    const sourceFaq = Array.isArray(source.faq) ? source.faq : [];
-    const targetFaq = Array.isArray(target.faq) ? target.faq : [];
-    if (sourceFaq.length === targetFaq.length) {
-      sourceFaq.forEach((pair, index) => {
-        if (!Array.isArray(pair) || !Array.isArray(targetFaq[index])) return;
-        addEditorialPhrase(pair[0], targetFaq[index][0]);
-        addEditorialPhrase(pair[1], targetFaq[index][1]);
-      });
-    }
+    retainedFaqPairs(source, target).forEach(entry => {
+      if (!Array.isArray(entry.target)) return;
+      addEditorialPhrase(entry.source[0], entry.target[0]);
+      addEditorialPhrase(entry.source[1], entry.target[1]);
+    });
   }
 
   /* Keep the Data URI FAQ aligned even if source copy changes punctuation or casing. */
@@ -1009,19 +1075,8 @@ function seoMetaDescription(description, locale, toolId) {
   return clampText(value, 155);
 }
 function localizedSeoParagraph(locale, name, description, editorial) {
-  const who = editorial.who || ""; const example = editorial.ex || ""; const limits = editorial.lim || "";
-  let value;
-  if (locale === "ar") {
-    value = "تساعدك أداة " + name + " على " + description + ". هذه أداة مجانية عبر الإنترنت لإنجاز المهمة مباشرة من المتصفح دون تثبيت برنامج أو إنشاء حساب. " + who + " مثال عملي: " + example + " ومن المهم الانتباه إلى القيود التالية: " + limits + " تتم معالجة المدخلات داخل المتصفح ولا تُرفع إلى خوادم Quicktoolls. تعمل الصفحة على المتصفحات الحديثة في الكمبيوتر والهاتف والجهاز اللوحي، وقد تختلف السرعة بحسب إمكانيات الجهاز وحجم البيانات. راجع النتيجة قبل استخدامها في عمل مهم، واحتفظ بنسخة أصلية من الملفات عند الحاجة. يمكنك متابعة خطوات العمل باستخدام الأدوات ذات الصلة المقترحة أسفل الصفحة.";
-  } else if (locale === "es") {
-    value = "La herramienta " + name + " te permite " + description + ". Es una herramienta online gratuita para realizar esta tarea directamente en el navegador, sin instalar programas ni crear una cuenta. " + who + " Ejemplo práctico: " + example + " Ten en cuenta estas limitaciones: " + limits + " Los datos se procesan en el navegador y no se suben a los servidores de Quicktoolls. La página funciona en navegadores modernos de escritorio, tabletas y móviles; la velocidad puede variar según el dispositivo y el tamaño de los datos. Revisa el resultado antes de utilizarlo en tareas importantes y conserva una copia original de los archivos cuando sea necesario. Puedes continuar el flujo de trabajo con las herramientas relacionadas que aparecen abajo.";
-  } else if (locale === "hi") {
-    value = name + " का उपयोग " + description + " के लिए करें। यह मुफ़्त ऑनलाइन टूल बिना अलग सॉफ़्टवेयर या Quicktoolls अकाउंट के सीधे आपके ब्राउज़र में काम करता है। " + who + " उदाहरण: " + example + " इन सीमाओं का ध्यान रखें: " + limits + " आपका इनपुट ब्राउज़र में प्रोसेस होता है और Quicktoolls पर अपलोड नहीं किया जाता। यह पेज आधुनिक कंप्यूटर, टैबलेट और मोबाइल ब्राउज़र में काम करता है; गति डिवाइस और डेटा के आकार पर निर्भर कर सकती है। महत्वपूर्ण काम में उपयोग से पहले परिणाम जाँचें और ज़रूरत पड़ने पर मूल फ़ाइल की कॉपी रखें। नीचे दिए संबंधित टूल से अपना काम आगे बढ़ाएँ।";
-  } else {
-    value = "Use " + name + " to " + description + ". This free online tool performs the task in your browser without a separate installation or a Quicktoolls account. " + who + " For example, " + example + " Keep these limitations in mind: " + limits + " Your input is processed in the browser and is not uploaded to Quicktoolls. The page works in modern desktop, tablet and mobile browsers; speed may vary with device capabilities and data size. Review the result before using it for important work, and keep an original copy of files when needed. Continue your workflow with the related tools listed below.";
-  }
-  if (value.trim().split(/\s+/).filter(Boolean).length < 100) value += locale === "ar" ? " يمكنك تعديل المدخلات وإعادة المحاولة للوصول إلى النتيجة المطلوبة، كما تساعدك التعليمات والملاحظات التقنية على اختيار الإعدادات المناسبة." : locale === "es" ? " Puedes cambiar los datos y repetir el proceso; las instrucciones y notas te ayudan a elegir las opciones adecuadas." : locale === "hi" ? " सही परिणाम पाने के लिए इनपुट बदलकर दोबारा प्रयास करें। निर्देश और तकनीकी टिप्पणियाँ उपयुक्त सेटिंग चुनने में मदद करती हैं।" : " You can adjust the input and repeat the process; the instructions and notes help you choose suitable settings.";
-  return value.trim().split(/\s+/).slice(0, 145).join(" ");
+  const intro = typeof editorial.intro === "string" ? editorial.intro.trim() : "";
+  return intro || String(description || "").trim();
 }
 function clampText(value, max) {
   const text = String(value || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
@@ -1119,15 +1174,15 @@ function localize(html, locale, rel) {
   const depthRoot = relativeHome(rel);
   const canonical = urlFor(locale, rel);
   const hindiToolRoute = /^tools\/([^/]+)\/index\.html$/.exec(rel);
-  const indexableLocales = QT_SEO_LOCALE_ORDER.slice();
-  if (hindiToolRoute && isHindiEditorialReady(hindiToolRoute[1])) indexableLocales.push("hi");
-  const alternates =
+  const indexable = isIndexableRoute(locale, rel);
+  const indexableLocales = QT_LOCALE_ORDER.filter(code => isIndexableRoute(code, rel));
+  const alternates = base && indexable ?
     indexableLocales.map(code =>
       '<link rel="alternate" hreflang="' + code + '" href="' +
       esc(urlFor(code, rel)) + '">'
     ).join("\n") +
-    '<link rel="alternate" hreflang="x-default" href="' +
-    esc(urlFor("en", rel)) + '">';
+    (indexableLocales.includes("en") ? '<link rel="alternate" hreflang="x-default" href="' +
+    esc(urlFor("en", rel)) + '">' : '') : '';
 
   let out = html
     .replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]*">\n?/g, "")
@@ -1139,16 +1194,25 @@ function localize(html, locale, rel) {
     )
     .replace(
       /<meta name="robots" content="[^"]*">/,
-      '<meta name="robots" content="' + (rel !== "404.html" && (QT_SEO_LOCALE_ORDER.includes(locale) || (locale === "hi" && hindiToolRoute && isHindiEditorialReady(hindiToolRoute[1]))) ? "index,follow,max-image-preview:large,max-snippet:-1" : "noindex,follow") + '">'
+      '<meta name="robots" content="' + (indexable ? "index,follow,max-image-preview:large,max-snippet:-1" : "noindex,follow") + '">'
     )
     .replace(
       /<link rel="canonical" href="[^"]*">/,
-      '<link rel="canonical" href="' + esc(canonical) + '">' + "\n" + alternates
+      base && rel !== "404.html" ? '<link rel="canonical" href="' + esc(canonical) + '">' : ''
     )
     .replace(
       /<meta property="og:url" content="[^"]*">/,
       '<meta property="og:url" content="' + esc(canonical) + '">'
     );
+  if (alternates) out = out.replace("</head>", alternates + "\n</head>");
+
+  /* Never translate JSON strings with raw HTML replacements. */
+  const ldBlocks = [];
+  out = out.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, block => {
+    const token = "__QT_LD_BLOCK_" + ldBlocks.length + "__";
+    ldBlocks.push(block);
+    return token;
+  });
 
   /* Translate the all-categories directory introduction. */
   if (rel === "categories/index.html" && locale === "ar") {
@@ -1170,19 +1234,13 @@ function localize(html, locale, rel) {
   /* Apply page-specific editorial text before shared phrase replacements. */
   const editorialRoute = /^tools\/([^/]+)\/index\.html$/.exec(rel);
   const toolRoute = editorialRoute;
-  if (editorialRoute) {
+  let visibleEditorial = null;
+  if (editorialRoute && locale !== "en") {
     const id = editorialRoute[1];
     const source = (sourceRegistry.content || {})[id];
     const hindiTool = ((TOOL_TRANSLATIONS.hi || {}).tools || {})[id] || [];
     const hindiName = hindiTool[0] || "यह टूल";
     const hindiDesc = hindiTool[1] || "यह टूल ब्राउज़र में एक सामान्य कार्य पूरा करने में मदद करता है।";
-    const genericHindiFaq = [
-      ["क्या यह टूल मुफ़्त है?","हाँ। Quicktoolls के टूल ब्राउज़र में मुफ़्त उपलब्ध हैं और इनके लिए अकाउंट बनाने की ज़रूरत नहीं है।"],
-      ["क्या मेरी फ़ाइल Quicktoolls सर्वर पर अपलोड होती है?","नहीं। टूल का इनपुट आपके ब्राउज़र में प्रोसेस होता है और Quicktoolls के फ़ाइल सर्वर पर अपलोड नहीं किया जाता।"],
-      ["क्या मैं इस टूल का उपयोग मोबाइल पर कर सकता हूँ?","हाँ। यह टूल आधुनिक मोबाइल और डेस्कटॉप ब्राउज़र में काम करने के लिए बनाया गया है।"],
-      ["क्या मुझे परिणाम जाँचना चाहिए?","हाँ। उपयोग करने या साझा करने से पहले परिणाम खोलकर जाँचें कि वह आपकी ज़रूरत के अनुसार है।"],
-      ["क्या कोई सॉफ़्टवेयर इंस्टॉल करना होगा?","नहीं। JavaScript सक्षम आधुनिक ब्राउज़र पर्याप्त है।"]
-    ];
     const hindiFallback = locale === "hi" && source ? {
       how: String(source.how || "").split("|").filter(Boolean).map((step, index) =>
         index === 0 ? hindiName + " खोलें और आवश्यक टेक्स्ट, मान या फ़ाइल जोड़ें।" :
@@ -1192,9 +1250,10 @@ function localize(html, locale, rel) {
       who: "यह टूल उन लोगों के लिए उपयोगी है जिन्हें " + hindiDesc,
       ex: "उदाहरण के लिए, " + hindiName + " में आवश्यक इनपुट दें, प्रक्रिया पूरी करें और उपयोग से पहले तैयार परिणाम की जाँच करें।",
       lim: "परिणाम इनपुट की गुणवत्ता, चुनी गई सेटिंग और ब्राउज़र की क्षमता पर निर्भर कर सकता है। महत्वपूर्ण फ़ाइल या डेटा पर भरोसा करने से पहले परिणाम की पुष्टि करें और मूल कॉपी सुरक्षित रखें।",
-      faq: (Array.isArray(source.faq) ? source.faq : []).map((pair, index) => genericHindiFaq[index % genericHindiFaq.length])
+      faq: source.faq
     } : null;
     const target = ((CONTENT_TRANSLATIONS[locale] || {})[id]) || hindiFallback;
+    visibleEditorial = target;
     if (source && target) {
       const exactPairs = [];
       const sourceSteps = String(source.how || "").split("|");
@@ -1205,35 +1264,23 @@ function localize(html, locale, rel) {
       ["who", "ex", "lim"].forEach(key => {
         if (source[key] && target[key]) exactPairs.push([source[key], target[key]]);
       });
-      const sourceFaq = Array.isArray(source.faq) ? source.faq : [];
-      const targetFaq = Array.isArray(target.faq) ? target.faq : [];
-      if (sourceFaq.length === targetFaq.length) {
-        sourceFaq.forEach((pair, index) => {
-          if (Array.isArray(pair) && Array.isArray(targetFaq[index])) {
-            exactPairs.push([pair[0], targetFaq[index][0]]);
-            exactPairs.push([pair[1], targetFaq[index][1]]);
-          }
-        });
-      }
+      retainedFaqPairs(source, target).forEach(entry => {
+        if (!Array.isArray(entry.target)) return;
+        exactPairs.push([entry.source[0], entry.target[0]]);
+        exactPairs.push([entry.source[1], entry.target[1]]);
+      });
       exactPairs.sort((a, b) => String(b[0]).length - String(a[0]).length);
       for (const [from, to] of exactPairs) {
         if (!from || to == null) continue;
-        out = out.split(esc(String(from))).join(esc(String(to)));
-        out = out.split(String(from)).join(String(to));
+        out = replaceCopy(out, [[esc(String(from)), esc(String(to))], [String(from), String(to)]]);
       }
     }
   }
 
-  const ldBlocks = [];
-  out = out.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, block => {
-    const token = "__QT_LD_BLOCK_" + ldBlocks.length + "__";
-    ldBlocks.push(block);
-    return token;
-  });
   const replacements = phraseMap(locale);
   const sortedEntries = Object.entries(replacements).sort((a, b) => b[0].length - a[0].length);
 
-  for (const [from, to] of sortedEntries) out = out.split(from).join(to);
+  out = replaceCopy(out, sortedEntries);
 
   /* Keep the Hindi homepage copy in sync with the live tool count. */
   if (locale === "hi" && rel === "index.html") {
@@ -1330,8 +1377,20 @@ function localize(html, locale, rel) {
   if (toolRoute) {
     const sourceTool = sourceTools.find(item => item.id === toolRoute[1]);
     const catalog = (TOOL_TRANSLATIONS[locale] || {}).tools || {};
-    localizedTool = sourceTool && catalog[sourceTool.id];
+    localizedTool = sourceTool && (catalog[sourceTool.id] || [sourceTool.name, sourceTool.desc]);
+    const sourceEditorial = (sourceRegistry.content || {})[toolRoute[1]];
+    if (sourceEditorial) {
+      const faq = retainedFaqPairs(sourceEditorial, locale === "en" ? sourceEditorial : visibleEditorial)
+        .map(entry => Array.isArray(entry.target) ? entry.target : entry.source);
+      out = out.replace(/<div class="faq">[\s\S]*?<\/div>/, '<div class="faq">' + faq.map(pair => '<details><summary>' + esc(pair[0]) + '</summary><p>' + esc(pair[1]) + '</p></details>').join('') + '</div>');
+    }
     if (localizedTool) {
+      const aboutTitle = (locale === "ar" ? "نبذة عن " : locale === "es" ? "Acerca de " : locale === "hi" ? "" : "About ") + localizedTool[0] + (locale === "hi" ? " के बारे में" : "");
+      const howTitle = (locale === "ar" ? "طريقة استخدام " : locale === "es" ? "Cómo utilizar " : locale === "hi" ? "" : "How to use ") + localizedTool[0] + (locale === "hi" ? " का उपयोग कैसे करें" : "");
+      out = out.replace('<h2>' + esc(replacements["About this tool"] || "About this tool") + '</h2>', '<h2>' + esc(aboutTitle) + '</h2>')
+        .replace('<h2>' + esc(replacements["How to use it"] || "How to use it") + '</h2>', '<h2>' + esc(howTitle) + '</h2>');
+    }
+    if (localizedTool && locale !== "en") {
       const title = fitMetaTitle(seoMetaTitle(localizedTool[0], locale, toolRoute[1]), locale);
       const description = fitMetaDescription(seoMetaDescription(localizedTool[1], locale, toolRoute[1]), locale);
       const editorial = ((CONTENT_TRANSLATIONS[locale] || {})[toolRoute[1]]) || {};
@@ -1343,12 +1402,13 @@ function localize(html, locale, rel) {
         .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(description) + '">')
         .replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="' + esc(title) + '">')
         .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(description) + '">')
-        .replace(/(<p class="lede">)[\s\S]*?(<\/p>)/, "$1" + esc(description) + "$2")
+        .replace(/(<p class="lede">)[\s\S]*?(<\/p>)/, "$1" + esc(localizedTool[1]) + "$2")
         .replace(/<p data-seo-intro>[\s\S]*?<\/p>/, '<p data-seo-intro>' + esc(seoIntro) + '</p>');
       if (locale === "hi" && isHindiEditorialReady(toolRoute[1])) {
-        const guideHref = "/hi/articles/" + hindiArticleSlug(toolRoute[1]) + "/";
+        const guideRoute = "articles/" + hindiArticleSlug(toolRoute[1]) + "/index.html";
+        const guideHref = sourceHtml.has(guideRoute) ? urlFor("hi", guideRoute) : null;
         const guideLink = '<p class="hindi-guide-link"><a href="' + esc(guideHref) + '">इस टूल की चरण-दर-चरण हिंदी गाइड पढ़ें</a></p>';
-        out = out.replace(/(<p data-seo-intro>[\s\S]*?<\/p>)/, "$1" + guideLink);
+        if (guideHref) out = out.replace(/(<p data-seo-intro>[\s\S]*?<\/p>)/, "$1" + guideLink);
       }
       out = out.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (whole, raw) => {
         try {
@@ -1409,7 +1469,7 @@ function localize(html, locale, rel) {
   }
 
   /* Match structured-data language, URL and localized tool content to the HTML. */
-  const editorialForSchema = toolRoute && ((CONTENT_TRANSLATIONS[locale] || {})[toolRoute[1]]);
+  const editorialForSchema = visibleEditorial;
   out = out.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, function (whole, raw) {
     try {
       const data = JSON.parse(raw);
@@ -1439,7 +1499,7 @@ function localize(html, locale, rel) {
         }
         if (toolRoute && node["@type"] === "WebApplication" && localizedTool) {
           node.name = localizedTool[0];
-          node.description = seoMetaDescription(localizedTool[1], locale, toolRoute[1]);
+          node.description = visibleText((out.match(/<meta name="description" content="([^"]*)">/) || [, ""])[1]);
           node.url = urlFor(locale, rel);
         }
         if (toolRoute && node["@type"] === "HowTo" && editorialForSchema) {
@@ -1450,8 +1510,9 @@ function localize(html, locale, rel) {
             });
           }
         }
-        if (toolRoute && node["@type"] === "FAQPage" && editorialForSchema && Array.isArray(editorialForSchema.faq)) {
-          node.mainEntity = editorialForSchema.faq.map(function (pair) {
+        if (toolRoute && node["@type"] === "FAQPage" && editorialForSchema) {
+          node.mainEntity = retainedFaqPairs((sourceRegistry.content || {})[toolRoute[1]], editorialForSchema).map(function (entry) {
+            const pair = Array.isArray(entry.target) ? entry.target : entry.source;
             return { "@type": "Question", name: pair[0], acceptedAnswer: { "@type": "Answer", text: pair[1] } };
           });
         }
@@ -1468,7 +1529,10 @@ function localize(html, locale, rel) {
         if (node["@type"] === "BreadcrumbList" && base && locale !== "en" && Array.isArray(node.itemListElement)) {
           node.itemListElement.forEach(function (crumb) {
             if (crumb && typeof crumb.item === "string" && crumb.item.indexOf(base + "/") === 0) {
-              crumb.item = base + "/" + locale + "/" + crumb.item.slice(base.length + 1);
+              let route = crumb.item.slice(base.length + 1);
+              const firstPart = route.split("/")[0];
+              if (Object.prototype.hasOwnProperty.call(QT_LOCALES, firstPart)) route = route.slice(firstPart.length + 1);
+              crumb.item = urlFor(locale, route);
             }
           });
         }
@@ -1846,7 +1910,19 @@ function localize(html, locale, rel) {
     }
   }
 
-  return out;
+  /* Keep the existing picker design and expose real route links without JavaScript. */
+  const languageLinks = QT_LOCALE_ORDER.filter(code => sourceHtml.has(rel)).map(code =>
+    '<a href="' + esc(urlFor(code, rel)) + '" lang="' + esc(code) + '"' + (code === locale ? ' aria-current="page"' : '') + '>' + esc(QT_LOCALES[code].native) + '</a>'
+  ).join(' · ');
+  out = out.replace(/(<label class="language-picker">[\s\S]*?<\/label>)/, '$1<noscript><span class="language-picker">' + languageLinks + '</span></noscript>');
+  if (locale === "en") {
+    /* build.js owns English metadata, including curated static and tool descriptions. */
+    for (const pattern of [/<title>[\s\S]*?<\/title>/, /<meta name="description" content="[^"]*">/, /<meta property="og:title" content="[^"]*">/, /<meta property="og:description" content="[^"]*">/, /<meta name="twitter:title" content="[^"]*">/, /<meta name="twitter:description" content="[^"]*">/]) {
+      const original = html.match(pattern);
+      if (original) out = out.replace(pattern, () => original[0]);
+    }
+  }
+  return alignVisibleSchema(out, locale, rel);
 }
 
 function copyFile(src, dest) {
@@ -1856,7 +1932,6 @@ function copyFile(src, dest) {
 
 for (const locale of QT_LOCALE_ORDER) {
   const dir = path.join(ROOT, locale);
-  fs.rmSync(dir, { recursive: true, force: true });
 
   if (locale === "en") {
     /* Localize English in place at the canonical root URLs. */
@@ -1910,7 +1985,7 @@ const legacyRedirects = [
   ["ja/tools/color-converter/", "tools/color-converter/"]
 ];
 
-const redirectBase = (base || "https://quicktoolls.com").replace(/\/$/, "");
+const redirectBase = base;
 const availableRoutes = new Set(
   htmlFiles
     .filter(rel => rel !== "404.html" && rel.endsWith("index.html"))
@@ -1920,7 +1995,7 @@ const availableRoutes = new Set(
 /* Build redirects for all routes in languages that are no longer published. */
 const redirectsToWrite = new Map();
 for (const locale of Object.keys(QT_LOCALES)) {
-  if (QT_LOCALE_ORDER.includes(locale)) continue;
+  if (locale !== "en" && QT_LOCALE_ORDER.includes(locale)) continue;
   for (const targetPath of availableRoutes) {
     redirectsToWrite.set(locale + "/" + targetPath, targetPath);
   }
@@ -1941,10 +2016,10 @@ for (const [legacyPath, targetPath] of redirectsToWrite) {
     legacyFile,
     "<!doctype html>\n" +
       '<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow">' +
-      '<link rel="canonical" href="' + targetUrl + '">' +
-      '<meta http-equiv="refresh" content="0;url=' + targetUrl + '">' +
+      (base ? '<link rel="canonical" href="' + esc(targetUrl) + '">' : '') +
+      '<meta http-equiv="refresh" content="0;url=' + esc(targetUrl) + '">' +
       '<title>Page moved | Quicktoolls</title></head>' +
-      '<body><p>This page has moved. <a href="' + targetUrl + '">Continue to Quicktoolls</a>.</p>' +
+      '<body><p>This page has moved. <a href="' + esc(targetUrl) + '">Continue to Quicktoolls</a>.</p>' +
       '<script>location.replace(' + JSON.stringify(targetUrl) + ');</script></body></html>\n',
     "utf8"
   );
