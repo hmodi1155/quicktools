@@ -187,7 +187,9 @@ function build(options) {
   const tools = allTools.filter((tool) => tool.status !== "draft" && tool.status !== "hidden");
   const content = registry.content;
   const pages = registry.pagesEn && Object.keys(registry.pagesEn).length ? registry.pagesEn : registry.pages;
-  const cats = registry.catInfo;
+  const cats = Object.fromEntries(Object.entries(registry.catInfo).map(([key, category]) =>
+    [key, { ...category, ...((LOCALES.en.categories || {})[key] || {}) }]
+  ));
   const origin = registry.origin;
   const byId = {};
   tools.forEach((tool) => { byId[tool.id] = tool; });
@@ -266,8 +268,8 @@ function build(options) {
        (cfg.googleAdSenseAccount ? '<meta name="google-adsense-account" content="' + esc(cfg.googleAdSenseAccount) + '">\n' : "") +
       '<link rel="icon" href="' + o.root + 'assets/favicon.svg" type="image/svg+xml">\n' +
       '<link rel="manifest" href="' + o.root + 'manifest.webmanifest">\n' +
-      '<script src="' + o.root + 'locales.js' + v("locales.js") + '"></script>\n' +
-      '<script src="' + o.root + 'consent.js' + v("consent.js") + '"></script>\n' +
+      '<script defer src="' + o.root + 'locales.js' + v("locales.js") + '"></script>\n' +
+      '<script defer src="' + o.root + 'consent.js' + v("consent.js") + '"></script>\n' +
       '<script src="' + o.root + 'theme.js' + v("theme.js") + '"></script>\n' +
       '<link rel="stylesheet" href="' + o.root + 'style.css' + v("style.css") + '">\n' +
       ld + "\n" +
@@ -427,11 +429,12 @@ function build(options) {
   }
 
   function pageHtml(o) {
-    return head(o) + "<body" + (o.bodyAttrs ? " " + o.bodyAttrs : "") + ">\n" + header(o.root, o.current) + '<main id="main">' + o.body + "</main>\n" + footer(o.root) + o.scripts + "</body>\n</html>\n";
+    const scripts = String(o.scripts || "").replace(/<script src=/g, "<script defer src=");
+    return head(o) + "<body" + (o.bodyAttrs ? " " + o.bodyAttrs : "") + ">\n" + header(o.root, o.current) + '<main id="main">' + o.body + "</main>\n" + footer(o.root) + scripts + "</body>\n</html>\n";
   }
 
   /* ------------------------------ home ------------------------------ */
-  const homeTitle = "Free Online Tools for Text, PDF, Images & More";
+  const homeTitle = "Free Online Tools for Text, PDF, Images & More | " + SITE_NAME;
   const homeDesc = clamp(tools.length + " free online tools for text, images, PDFs and calculations. No sign-up or daily quota. Fast browser-based tools designed with privacy in mind.", 158);
   const homeLd = [{
     "@context": "https://schema.org",
@@ -623,9 +626,9 @@ function build(options) {
     if (toolId === "compress-pdf-to-200kb") return "Compress PDF to 200KB Online Free & Private | Quicktoolls";
     if (toolId === "compress-image-to-50kb") return "Compress Image to 50KB Online Free & Private | Quicktoolls";
     const brand = " | Quicktoolls";
-    const preferred = name + " Online Tool | Free & Private" + brand;
+    const preferred = name + " — Free Online" + brand;
     if (preferred.length <= 60) return preferred;
-    const compact = name + " | Free" + brand;
+    const compact = name + " — Free" + brand;
     if (compact.length <= 60) return compact;
     const plain = name + brand;
     if (plain.length <= 60) return plain;
@@ -640,10 +643,10 @@ function build(options) {
     if (tool.id === "ocr-pdf") return "Extract text from scanned PDFs with OCR. Recognize English, Arabic, Hindi or Spanish and download editable text files. Free, private and processed locally.";
 
     if (tool.id === "compress-pdf-to-100kb") {
-      return "Compress a PDF to 100 KB online for strict upload limits. Free, private and browser-based. No sign-up or file uploads; download a smaller PDF in seconds.";
+      return "Reduce PDF size toward a 100 KB upload limit in your browser. Adjust quality and check readability before downloading. Exact target size is not guaranteed.";
     }
     if (tool.id === "compress-pdf-to-200kb") {
-      return "Compress a PDF to 200 KB online for application forms and uploads. Free, private and browser-based. No sign-up or file uploads; download your PDF quickly.";
+      return "Compress PDF files toward a 200 KB limit for forms and attachments. Process locally, then check file size and page quality. No account or upload required.";
     }
     if (tool.id === "compress-image-to-50kb") {
       return "Compress an image to 50 KB online for forms and websites. Resize and adjust JPG quality in your browser. Free, private and no upload or sign-up required.";
@@ -651,15 +654,13 @@ function build(options) {
     if (tool.id === "qr-code-generator") {
       return "Create free QR codes for websites, Wi-Fi, text, phone numbers and contacts. Customize colors, then download PNG or SVG in seconds. No sign-up or uploads.";
     }
-    const value = tool.desc.replace(/[.。]+$/, "") + ". Free and private in your browser.";
-    return clamp(value, 155);
+    const description = tool.desc.replace(/[.。]+$/, "") + ".";
+    const value = description + " No account required.";
+    return value.length <= 158 ? value : clamp(description, 158);
   }
   function seoParagraph(tool, item, privacy) {
-    const first = tool.desc.charAt(0).toLowerCase() + tool.desc.slice(1).replace(/[.]+$/, "");
-    let value = ["Use " + tool.name + " to " + first + ".", "This free online tool is designed for a focused task in a modern browser, without a separate desktop installation or a Quicktoolls account.", tool.intro, "It is useful for " + item.who, "For example, " + item.ex, "Before relying on the result, note that " + item.lim, privacy, "Review the output before using it in important work, and keep an original copy when editing files."].join(" ");
-    const extra = "The page is designed to make the task clear on desktop, tablet and mobile browsers. You can continue a related workflow with the suggested tools below.";
-    while (wordCount(value) < 100) value += " " + extra;
-    return value.split(/\s+/).slice(0, 145).join(" ");
+    // Existing authored introductions describe real capabilities; never pad or cut sentences.
+    return String(tool.intro || tool.desc).trim();
   }
   /* ------------------------------ tool pages ------------------------------ */
   const toolPages = {};
@@ -668,9 +669,14 @@ function build(options) {
     const cat = cats[tool.cat];
     const root = "../../";
     const urlPath = "tools/" + tool.id + "/";
+    const toolFaq = item.faq.filter(pair => !/(Is this tool free to use|Can I use this tool on a phone|Do I need to install an app|Is my input uploaded to a server)/i.test(pair[0]));
     const steps = String(item.how).split("|").map((step) => step.trim()).filter(Boolean);
     const updated = tool.updated || tool.added || BUILD_DATE;
-    const related = (tool.related || []).map((id) => byId[id]).filter(Boolean);
+    const relatedIds = new Set(tool.related || []);
+    tools.filter(other => other.cat === tool.cat && other.id !== tool.id).slice(0, 3).forEach(other => {
+      if (relatedIds.size < 3) relatedIds.add(other.id);
+    });
+    const related = Array.from(relatedIds).map(id => byId[id]).filter(Boolean);
     const privacy = tool.cat === "image" || tool.cat === "pdf"
       ? "Files you open are read by your browser and processed on this device. They are not uploaded to Quicktoolls or to any third party. Closing the tab discards them."
       : "What you type or paste is processed in memory in this tab. It is not sent to a server, and nothing is saved after you close the page unless the tool says otherwise.";
@@ -696,13 +702,13 @@ function build(options) {
       name: "How to use the " + tool.name,
       step: steps.map((step, index) => ({ "@type": "HowToStep", position: index + 1, text: step }))
     },
-    faqLd(item.faq)];
+    faqLd(toolFaq)];
 
     const body =
       '<div class="w">' +
       crumbs([{ label: "Home", href: root }, { label: cat.name, href: root + "categories/" + tool.cat + "/" }, { label: tool.name }]) +
       '<header class="page-head"><span class="badge">' + esc(cat.name) + "</span><h1>" + esc(tool.name) + "</h1>" +
-      '<p class="lede">' + esc(tool.intro || tool.desc) + "</p>" +
+      '<p class="lede">' + esc(tool.desc) + "</p>" +
       '<p class="meta-line">Updated <time datetime="' + esc(updated) + '">' + esc(prettyDate(updated)) + "</time> · Free · No sign-up · Runs on your device</p></header>" +
       '<div class="tool-layout">' +
       '<div class="tool-panel"><div id="tool-mount"><p class="loading">Loading the tool…</p>' +
@@ -715,7 +721,7 @@ function build(options) {
       "<h2>Worked example</h2><p>" + esc(item.ex) + "</p>" +
       "<h2>Limitations</h2><p>" + esc(item.lim) + "</p>" +
       "<h2>Privacy</h2><p>" + esc(privacy) + "</p>" +
-      "<h2>FAQ</h2>" + faqHtml(item.faq) +
+      "<h2>FAQ</h2>" + faqHtml(toolFaq) +
       "<h2>Quick facts</h2>" + kvHtml([
         ["Category", '<a href="' + root + "categories/" + tool.cat + '/">' + esc(cat.name) + "</a>"],
         ["Works on", "Phone, tablet and desktop"],
@@ -746,6 +752,12 @@ function build(options) {
   }
 
   /* ------------------------------ static pages ------------------------------ */
+  const staticDescriptions = {
+    about: "Learn how Quicktoolls builds free browser-based tools, who operates the site, how tools are tested and how to report a problem or suggest improvements.",
+    contact: "Contact Quicktoolls to report a tool error, suggest a useful feature or ask a privacy question. Include your browser and steps, not confidential files.",
+    privacy: "Read how Quicktoolls handles tool inputs, browser storage and consent-based analytics, plus your privacy choices and how to contact the site operator.",
+    terms: "Review the terms for using Quicktoolls: permitted use, ownership of your files, tool limitations, availability and responsibility for checking results."
+  };
   function renderPageHtml(html) {
     const email = String(cfg.contactEmail || "").trim();
     const operator = String(cfg.operatorName || "").trim();
@@ -768,10 +780,11 @@ function build(options) {
     const html = renderPageHtml(entry[1]);
     if (/\{\{[A-Z_]+\}\}/.test(html)) fail("page " + key + " still contains an unresolved placeholder");
     const text = stripTags(html);
+    const description = staticDescriptions[key] || clamp(text, 158);
     const isContact = key === "contact";
     const body =
       '<div class="w">' + crumbs([{ label: "Home", href: "../../" }, { label: title }]) +
-      '<header class="page-head"><h1>' + esc(title) + "</h1><p class=\"meta-line\">Updated " + prettyDate(BUILD_DATE) + "</p></header>" +
+      '<header class="page-head"><h1>' + esc(title) + "</h1></header>" +
       '<article class="prose">' + html + "</article>" +
       (isContact && !String(cfg.contactEmail || "").trim()
         ? '<p class="msg warn">The site owner has not configured a contact address yet. Set <code>contactEmail</code> in <code>site.json</code> and rebuild to publish one.</p>'
@@ -781,13 +794,13 @@ function build(options) {
       root: "../../",
       current: key === "about" ? "about" : key === "contact" ? "contact" : "",
       title: title + " | " + SITE_NAME,
-      desc: clamp(text, 158),
+      desc: description,
       path: "pages/" + key + "/",
       ld: [{
         "@context": "https://schema.org",
-        "@type": "WebPage",
+        "@type": key === "about" ? "AboutPage" : key === "contact" ? "ContactPage" : "WebPage",
         name: title,
-        description: clamp(text, 158),
+        description,
         inLanguage: "en",
         ...(base ? { url: abs("pages/" + key + "/") } : {})
       }, breadcrumbLd([{ name: "Home", path: "" }, { name: title, path: "pages/" + key + "/" }])],
@@ -845,8 +858,7 @@ function build(options) {
     "</body>\n</html>\n";
 
   /* ------------------------------ files ------------------------------ */
-  const outDirs = ["tools", "pages", "categories"].map((dir) => path.join(ROOT, dir));
-  for (const dir of outDirs) fs.rmSync(dir, { recursive: true, force: true });
+  // Overwrite only owned generated files; preserve custom and historical pages.
 
   let written = 0;
   function write(rel, data) {
@@ -886,19 +898,18 @@ function build(options) {
         changefreq: "monthly",
         priority: "0.6"
       })),
-      { loc: abs("categories/"), lastmod: BUILD_DATE, changefreq: "monthly", priority: "0.6" },
-      { loc: abs("pages/studio/"), lastmod: BUILD_DATE, changefreq: "monthly", priority: "0.6" },
-      { loc: abs("articles/"), lastmod: BUILD_DATE, changefreq: "weekly", priority: "0.7" },
-      ...["compress-pdf-to-100kb","compress-pdf-to-200kb","merge-pdf-files-in-order","convert-pdf-pages-to-jpg","turn-images-into-one-pdf","make-image-50kb","reduce-photo-to-100kb","png-vs-webp-convert","create-qr-code-that-scans","fix-common-json-errors"].map((slug) => ({ loc: abs("articles/" + slug + "/"), lastmod: BUILD_DATE, changefreq: "monthly", priority: "0.6" })),
+      { loc: abs("categories/"), changefreq: "monthly", priority: "0.6" },
+      { loc: abs("pages/studio/"), changefreq: "monthly", priority: "0.6" },
+      { loc: abs("articles/"), changefreq: "weekly", priority: "0.7" },
+      ...["compress-pdf-to-100kb","compress-pdf-to-200kb","merge-pdf-files-in-order","convert-pdf-pages-to-jpg","turn-images-into-one-pdf","make-image-50kb","reduce-photo-to-100kb","png-vs-webp-convert","create-qr-code-that-scans","fix-common-json-errors"].map((slug) => ({ loc: abs("articles/" + slug + "/"), changefreq: "monthly", priority: "0.6" })),
       ...Object.keys(staticPages).map((key) => ({
         loc: abs("pages/" + key + "/"),
-        lastmod: BUILD_DATE,
         changefreq: "yearly",
         priority: ["about", "contact"].indexOf(key) === -1 ? "0.3" : "0.4"
       }))
     ];
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-      urls.map((url) => "<url><loc>" + esc(url.loc) + "</loc><lastmod>" + url.lastmod + "</lastmod><changefreq>" + url.changefreq + "</changefreq><priority>" + url.priority + "</priority></url>").join("\n") +
+      urls.map((url) => "<url><loc>" + esc(url.loc) + "</loc>" + (url.lastmod ? "<lastmod>" + url.lastmod + "</lastmod>" : "") + "<changefreq>" + url.changefreq + "</changefreq><priority>" + url.priority + "</priority></url>").join("\n") +
       "\n</urlset>\n");
   } else {
     fs.rmSync(path.join(ROOT, "sitemap.xml"), { force: true });

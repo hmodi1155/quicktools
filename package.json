@@ -7,6 +7,7 @@
     "build": "node build.js && node scripts/build-locales.js && node scripts/build-articles.js",
     "test": "node tests/run.js",
     "test:fast": "node tests/run.js --no-browser",
+    "test:seo": "node tests/seo-locales.js && node tests/seo-articles.js && node tests/seo.js",
     "test:deploy": "node tests/deploy.js",
     "serve": "node tests/server.js"
   },
