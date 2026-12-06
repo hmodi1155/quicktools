@@ -670,6 +670,18 @@ function build(options) {
       title: "Image Compressor & Converter Online Free | Quicktoolls",
       desc: "Compress, resize and convert images in your browser. Set a maximum width or target file size and download the result. Free, private and no sign-up."
     },
+    "unit-converter": {
+      title: "Unit Converter — Length, Weight & More | Quicktoolls",
+      desc: "Convert length, weight, temperature, area, volume, speed, data and pressure in one clear unit converter. Free online tool with no account required."
+    },
+    "checklist": {
+      title: "Checklist Maker & Builder Online | Quicktoolls",
+      desc: "Create a checklist online, add tasks and mark them complete with a private checklist maker. Your list stays in this browser; no account required."
+    },
+    "case-converter": {
+      title: "Text Case Converter — Free Online | Quicktoolls",
+      desc: "Convert text to UPPERCASE, lowercase, Title Case, camelCase, snake_case or kebab-case, then copy or download the result. Free and private."
+    },
     "pdf-extract-pages": {
       title: "Extract Pages from PDF Online — Free | Quicktoolls",
       desc: "Extract selected pages from a PDF and download a new document in your browser. Preview page numbers first; free, private and no upload required."
