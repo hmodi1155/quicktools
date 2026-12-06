@@ -1,7 +1,9 @@
+
 /*!
- * QuickTools core runtime
- * Shared helpers used by every tool. No dependencies, no network requests.
- * Loaded before the tool modules on tool pages; not loaded on the homepage.
+ * QuickTools - محرك التشغيل الأساسي
+ * أدوات مساعدة مشتركة لجميع الأدوات.
+ * بدون مكتبات خارجية أو طلبات شبكة.
+ * يتم تحميله قبل وحدات الأدوات في صفحات الأدوات فقط.
  */
 (function () {
   "use strict";
@@ -9,66 +11,120 @@
   var QT = (window.QT = window.QT || {});
   QT.version = "3.0.0";
 
+  /* Shared translation lookup for the selected tool-page locale. */
+  var locale = String(
+    document.documentElement.getAttribute("data-locale") ||
+    document.documentElement.getAttribute("lang") || "en"
+  ).toLowerCase().split("-")[0];
+  var localeCatalog = (window.QT_TOOL_TRANSLATIONS || {})[locale] || {};
+  var uiTranslations = localeCatalog.ui || {};
+  var unitTranslations = localeCatalog.units || {};
+  var numberLocale = locale === "ar" ? "ar-u-nu-arab" : locale === "es" ? "es-ES" : locale;
+  var dateLocale = locale === "ar" ? "ar-u-ca-gregory-nu-arab" : locale === "es" ? "es-ES" : locale;
+  QT.locale = locale;
+  QT.numberLocale = numberLocale;
+  QT.dateLocale = dateLocale;
+  QT.formatDate = function (value, options) {
+    return new Intl.DateTimeFormat(dateLocale, options || {}).format(value);
+  };
+  QT.formatDateTime = function (value, options) {
+    return new Intl.DateTimeFormat(dateLocale, options || {}).format(value);
+  };
+  /* Fragments are used when a status message is assembled from several values. */
+  var translationFragments = Object.keys(uiTranslations)
+    .filter(function (key) {
+      return key.length > 1 && (key.charAt(0) === " " || key.charAt(key.length - 1) === " ");
+    })
+    .sort(function (a, b) { return b.length - a.length; });
+
+  QT.t = function (value) {
+    var source = String(value == null ? "" : value);
+    if (Object.prototype.hasOwnProperty.call(uiTranslations, source)) {
+      return uiTranslations[source];
+    }
+    var leading = (source.match(/^\\s*/) || [""])[0];
+    var trailing = (source.match(/\\s*$/) || [""])[0];
+    var trimmed = source.slice(leading.length, source.length - trailing.length);
+    if (trimmed && Object.prototype.hasOwnProperty.call(uiTranslations, trimmed)) {
+      return leading + uiTranslations[trimmed] + trailing;
+    }
+
+    var result = source;
+    translationFragments.forEach(function (fragment) {
+      if (result.indexOf(fragment) !== -1) {
+        result = result.split(fragment).join(uiTranslations[fragment]);
+      }
+    });
+    return result;
+  };
+
   /* ------------------------------------------------------------------ *
-   * Categories
+   * الأقسام
    * ------------------------------------------------------------------ */
   var CATS = {
     text: {
-      name: "Text tools",
-      short: "Text",
-      blurb: "Count, clean, convert, compare and analyse text without sending it anywhere."
+      name: "أدوات النصوص",
+      short: "النصوص",
+      blurb: "عدّ النصوص ونظّفها وحوّلها وقارن بينها وحلّلها بسهولة."
     },
     dev: {
-      name: "Developer tools",
-      short: "Developer",
-      blurb: "JSON, Base64, hashes, regex, URLs, timestamps and other everyday developer chores."
+      name: "أدوات المطورين",
+      short: "المطورون",
+      blurb: "أدوات JSON وBase64 والتجزئة والتعبيرات النمطية والروابط والطوابع الزمنية."
     },
     calc: {
-      name: "Calculators",
-      short: "Calculators",
-      blurb: "Percentages, money, health and statistics calculators that show their working."
+      name: "الحاسبات",
+      short: "الحسابات",
+      blurb: "حاسبات النسب المئوية والمال والصحة والإحصائيات مع توضيح خطوات الحساب."
     },
     conv: {
-      name: "Unit converters",
-      short: "Converters",
-      blurb: "Length, mass, temperature, data, energy and many more units, converted exactly."
+      name: "محولات الوحدات",
+      short: "التحويل",
+      blurb: "حوّل وحدات الطول والكتلة والحرارة والبيانات والطاقة وغيرها بدقة."
     },
     time: {
-      name: "Date & time tools",
-      short: "Date & time",
-      blurb: "Ages, date differences, time zones, working days and countdowns."
+      name: "أدوات التاريخ والوقت",
+      short: "التاريخ والوقت",
+      blurb: "احسب الأعمار وفروق التواريخ والمناطق الزمنية وأيام العمل والعد التنازلي."
     },
     design: {
-      name: "Color & design tools",
-      short: "Design",
-      blurb: "Colour conversion, palettes, contrast, gradients and CSS shadows."
+      name: "أدوات الألوان والتصميم",
+      short: "التصميم",
+      blurb: "حوّل الألوان وأنشئ لوحات لونية وتدرجات وظلال CSS."
     },
     image: {
-      name: "Image tools",
-      short: "Images",
-      blurb: "Compress, resize, crop, filter and convert images entirely on your device."
+      name: "أدوات الصور",
+      short: "الصور",
+      blurb: "اضغط الصور وغيّر أحجامها واقصصها، وحوّل صور HEIC وHEIF إلى JPG مباشرة على جهازك."
     },
     pdf: {
-      name: "PDF tools",
+      name: "أدوات PDF",
       short: "PDF",
-      blurb: "Merge, split, rotate and build PDF files in the browser."
+      blurb: "نظّم صفحات PDF ووقّعها وادمجها واضغطها واستخرج النص منها باستخدام OCR وحوّل صفحاتها إلى JPG من المتصفح."
     },
     data: {
-      name: "Data & CSV tools",
-      short: "Data",
-      blurb: "Inspect CSV files and convert between CSV and JSON."
+      name: "أدوات البيانات وCSV",
+      short: "البيانات",
+      blurb: "استعرض ملفات CSV وحوّل البيانات بين CSV وJSON."
     },
     life: {
-      name: "Everyday tools",
-      short: "Everyday",
-      blurb: "Passwords, QR codes, random picks and browser speech."
+      name: "أدوات يومية",
+      short: "يوميّات",
+      blurb: "أنشئ كلمات مرور ورموز QR واختيارات عشوائية واستخدم النطق في المتصفح."
     },
     productivity: {
-      name: "Productivity tools",
-      short: "Productivity",
-      blurb: "Timers and checklists that keep working while you stay focused."
+      name: "أدوات الإنتاجية",
+      short: "الإنتاجية",
+      blurb: "مؤقتات وقوائم مهام تساعدك على التركيز وإنجاز أعمالك."
     }
   };
+
+  /* Category labels are authored in Arabic in the shared registry; localize them for each tool page. */
+  Object.keys(CATS).forEach(function (key) {
+    CATS[key].name = QT.t(CATS[key].name);
+    CATS[key].short = QT.t(CATS[key].short);
+    CATS[key].blurb = QT.t(CATS[key].blurb);
+  });
 
   QT.cats = CATS;
   window.QT_CATS = Object.keys(CATS).reduce(function (out, key) {
@@ -77,7 +133,7 @@
   }, {});
 
   /* ------------------------------------------------------------------ *
-   * Registry
+   * سجل الأدوات
    * ------------------------------------------------------------------ */
   QT.tools = QT.tools || [];
   QT.add = function (tool) {
@@ -87,7 +143,7 @@
   window.QT_TOOLS = QT.tools;
 
   /* ------------------------------------------------------------------ *
-   * Small utilities
+   * أدوات مساعدة
    * ------------------------------------------------------------------ */
   var uid = 0;
   function nextId(prefix) {
@@ -108,14 +164,14 @@
       } else if (isNode(child)) {
         parent.appendChild(child);
       } else {
-        parent.appendChild(document.createTextNode(String(child)));
+        parent.appendChild(document.createTextNode(QT.t(String(child))));
       }
     }
   }
 
   /**
-   * Create an element.
-   * E("div", { class: "card", onclick: fn }, "text", childNode)
+   * إنشاء عنصر.
+   * E("div", { class: "card", onclick: fn }, "نص", childNode)
    */
   function E(tag, attrs) {
     var el = document.createElement(tag);
@@ -126,7 +182,7 @@
         if (key === "class") {
           el.className = value;
         } else if (key === "text") {
-          el.textContent = value;
+          el.textContent = QT.t(value);
         } else if (key === "dataset") {
           Object.keys(value).forEach(function (dataKey) {
             el.dataset[dataKey] = value[dataKey];
@@ -140,7 +196,9 @@
         } else if (value === true) {
           el.setAttribute(key, "");
         } else {
-          el.setAttribute(key, value);
+          var translatedValue = /^(placeholder|aria-label|aria-description|title|alt)$/.test(key)
+            ? QT.t(value) : value;
+          el.setAttribute(key, translatedValue);
         }
       });
     }
@@ -206,14 +264,14 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Numbers
+   * الأرقام
    * ------------------------------------------------------------------ */
   function num(value) {
     if (typeof value === "number") return isFinite(value) ? value : null;
     if (value === null || value === undefined) return null;
     var text = String(value).trim();
     if (!text) return null;
-    // Accept "1,000" and "1 000" but not "1,5" (which is a decimal comma).
+    // يقبل "1,000" و"1 000"، ولا يقبل "1,5" كفاصل عشري.
     if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(text)) text = text.replace(/,/g, "");
     text = text.replace(/\s+/g, "");
     if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(text)) return null;
@@ -228,7 +286,7 @@
 
   function nf(value, digits) {
     if (!isFinite(value)) return "—";
-    return Number(value).toLocaleString("en-US", {
+    return Number(value).toLocaleString(numberLocale, {
       minimumFractionDigits: 0,
       maximumFractionDigits: digits === undefined ? 4 : digits
     });
@@ -236,11 +294,36 @@
 
   function mny(value) {
     if (!isFinite(value)) return "—";
-    return Number(value).toLocaleString("en-US", {
+    return Number(value).toLocaleString(numberLocale, {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
     });
   }
+
+  function quantity(value, unit) {
+    if (!isFinite(value)) return "—";
+    var category = "other";
+    try { category = new Intl.PluralRules(locale).select(value); } catch (err) {}
+    var forms = unitTranslations[unit] || {};
+    var fallback = {
+      year: { one: "year", other: "years" },
+      month: { one: "month", other: "months" },
+      week: { one: "week", other: "weeks" },
+      day: { one: "day", other: "days" },
+      businessDay: { one: "business day", other: "business days" },
+      hour: { one: "hour", other: "hours" },
+      minute: { one: "minute", other: "minutes" },
+      second: { one: "second", other: "seconds" },
+      page: { one: "page", other: "pages" }
+    }[unit] || { other: unit };
+    var label = forms[category] || forms.other || forms.one || fallback[category] || fallback.other || fallback.one || unit;
+    return nf(value, Number.isInteger(value) ? 0 : 2) + " " + label;
+  }
+  QT.quantity = quantity;
+  QT.futureQuantity = function (value, unit) {
+    var amount = quantity(value, unit);
+    return locale === "ar" ? "بعد " + amount : locale === "es" ? "en " + amount : locale === "hi" ? amount + " بعد" : "in " + amount;
+  };
 
   function bytes(value) {
     if (!isFinite(value) || value < 0) return "—";
@@ -251,20 +334,76 @@
       n /= 1024;
       i += 1;
     }
-    return (i === 0 ? Math.round(n) : n.toFixed(n >= 100 ? 0 : n >= 10 ? 1 : 2)) + " " + units[i];
+    var digits = i === 0 || n >= 100 ? 0 : n >= 10 ? 1 : 2;
+    return nf(i === 0 ? Math.round(n) : n, digits) + " " + units[i];
   }
 
   /* ------------------------------------------------------------------ *
-   * Form building blocks
+   * عناصر إنشاء النماذج
    * ------------------------------------------------------------------ */
   function F(label, input, hint) {
     if (!input.id) input.id = nextId("field");
     var wrap = E("label", { class: "field", for: input.id });
-    wrap.appendChild(E("span", { class: "field-label" }, label));
+    wrap.appendChild(E("span", { class: "field-label" }, QT.t(label)));
     wrap.appendChild(input);
-    if (hint) wrap.appendChild(E("small", { class: "hint" }, hint));
+    if (hint) wrap.appendChild(E("small", { class: "hint" }, QT.t(hint)));
     return wrap;
   }
+
+  /* Replace browser-native file chooser captions with localized site controls. */
+  QT.decorateFileInputs = function (rootNode) {
+    if (!rootNode || !rootNode.querySelectorAll) return;
+
+    function decorate(input) {
+      if (input.dataset.qtFilePicker === "true") return;
+      var wrapper = document.createElement("div");
+      wrapper.className = "qt-file-picker";
+
+      var button = document.createElement("span");
+      button.className = "qt-file-picker-button";
+      button.textContent = QT.t(input.multiple ? "Choose files" : "Choose a file");
+
+      var fileName = document.createElement("span");
+      fileName.className = "qt-file-picker-name";
+      fileName.textContent = QT.t(input.multiple ? "No files selected" : "No file chosen");
+
+      var parent = input.parentNode;
+      if (!parent) return;
+      parent.insertBefore(wrapper, input);
+      wrapper.appendChild(button);
+      wrapper.appendChild(fileName);
+      wrapper.appendChild(input);
+
+      input.classList.add("qt-file-picker-input");
+      input.dataset.qtFilePicker = "true";
+      input.addEventListener("change", function () {
+        var files = Array.prototype.slice.call(input.files || []);
+        if (!files.length) {
+          fileName.textContent = QT.t(input.multiple ? "No files selected" : "No file chosen");
+        } else {
+          fileName.textContent = files.map(function (file) { return file.name; }).join(", ");
+        }
+      });
+    }
+
+    function scan(node) {
+      if (!node || node.nodeType !== 1) return;
+      if (node.matches && node.matches('input[type="file"]')) decorate(node);
+      if (node.querySelectorAll) {
+        Array.prototype.forEach.call(node.querySelectorAll('input[type="file"]'), decorate);
+      }
+    }
+
+    scan(rootNode);
+    if (typeof MutationObserver !== "undefined") {
+      var observer = new MutationObserver(function (records) {
+        records.forEach(function (record) {
+          Array.prototype.forEach.call(record.addedNodes, scan);
+        });
+      });
+      observer.observe(rootNode, { childList: true, subtree: true });
+    }
+  };
 
   function row() {
     var el = E("div", { class: "row" });
@@ -292,7 +431,7 @@
 
   function M(out, text, kind) {
     out.className = "out" + (kind ? " msg " + kind : "");
-    out.textContent = text;
+    out.textContent = QT.t(text);
     return out;
   }
 
@@ -340,7 +479,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Clipboard, downloads, toasts
+   * الحافظة والتنزيلات والإشعارات
    * ------------------------------------------------------------------ */
   var toastEl = null;
   var toastTimer = 0;
@@ -350,7 +489,7 @@
       toastEl = E("div", { class: "toast", role: "status", "aria-live": "polite" });
       document.body.appendChild(toastEl);
     }
-    toastEl.textContent = message;
+    toastEl.textContent = QT.t(message);
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () {
@@ -361,12 +500,12 @@
   function copy(text, message) {
     var value = String(text == null ? "" : text);
     var done = function () {
-      toast(message || "Copied to clipboard");
+      toast(message || "تم النسخ إلى الحافظة");
       return true;
     };
     if (navigator.clipboard && window.isSecureContext !== false) {
       return navigator.clipboard.writeText(value).then(done).catch(function () {
-        return legacyCopy(value) ? done() : (toast("Copy failed — select the text manually"), false);
+        return legacyCopy(value) ? done() : (toast("تعذر النسخ — حدد النص وانسخه يدويًا"), false);
       });
     }
     return Promise.resolve(legacyCopy(value) ? done() : false);
@@ -395,12 +534,12 @@
       onclick: function () {
         var value = typeof getText === "function" ? getText() : getText;
         if (!value) {
-          toast("Nothing to copy yet");
+          toast("لا يوجد شيء لنسخه حتى الآن");
           return;
         }
         copy(value);
       }
-    }, label || "Copy");
+    }, label || "نسخ");
   }
 
   function dl(blob, name) {
@@ -419,7 +558,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Asset loading (vendored libraries only — no third-party requests)
+   * تحميل الملفات المرفقة محليًا
    * ------------------------------------------------------------------ */
   function rootPath() {
     var root = document.documentElement && document.documentElement.dataset
@@ -438,10 +577,10 @@
       var script = E("script", { src: src, defer: "" });
       script.onload = function () {
         if (window[globalName]) resolve(window[globalName]);
-        else reject(new Error(label + " could not start."));
+        else reject(new Error(QT.t(label) + " " + QT.t("Could not initialize it.")));
       };
       script.onerror = function () {
-        reject(new Error(label + " could not be loaded."));
+        reject(new Error(QT.t(label) + " " + QT.t("Could not load it.")));
       };
       document.head.appendChild(script);
     });
@@ -451,7 +590,7 @@
   function PDFL() {
     if (window.PDFLib) return Promise.resolve(window.PDFLib);
     if (!pdfPromise) {
-      pdfPromise = loadScript(asset("vendor/pdf-lib.min.js"), "PDFLib", "The PDF engine").catch(function (err) {
+      pdfPromise = loadScript(asset("vendor/pdf-lib.min.js"), "PDFLib", "PDF engine").catch(function (err) {
         pdfPromise = null;
         throw err;
       });
@@ -459,11 +598,30 @@
     return pdfPromise;
   }
 
+  var pdfJsPromise = null;
+  function PDFJS() {
+    if (window.pdfjsLib && window.pdfjsLib.getDocument) return Promise.resolve(window.pdfjsLib);
+    if (!pdfJsPromise) {
+      pdfJsPromise = import(asset("vendor/pdf.mjs?v=6.5.438")).then(function (module) {
+        if (!module || typeof module.getDocument !== "function") {
+          throw new Error(QT.t("PDF.js failed to initialize."));
+        }
+        module.GlobalWorkerOptions.workerSrc = new URL(asset("vendor/pdf.worker.mjs?v=6.5.438"), document.baseURI).href;
+        window.pdfjsLib = module;
+        return module;
+      }).catch(function (err) {
+        pdfJsPromise = null;
+        throw err;
+      });
+    }
+    return pdfJsPromise;
+  }
+
   var qrPromise = null;
   function QRL() {
     if (window.qrcode) return Promise.resolve(window.qrcode);
     if (!qrPromise) {
-      qrPromise = loadScript(asset("vendor/qrcode.js"), "qrcode", "The QR encoder").catch(function (err) {
+      qrPromise = loadScript(asset("vendor/qrcode.js"), "qrcode", "QR code generator").catch(function (err) {
         qrPromise = null;
         throw err;
       });
@@ -471,8 +629,34 @@
     return qrPromise;
   }
 
+  var heicPromise = null;
+  function HEIC() {
+    if (!heicPromise) {
+      heicPromise = import(asset("vendor/heic-to.mjs?v=1.6.7")).then(function (module) {
+        if (!module || typeof module.heicTo !== "function") throw new Error(QT.t("HEIC converter failed to initialize."));
+        return module.heicTo;
+      }).catch(function (err) {
+        heicPromise = null;
+        throw err;
+      });
+    }
+    return heicPromise;
+  }
+
+  var ocrPromise = null;
+  function OCR() {
+    if (window.Tesseract && typeof window.Tesseract.createWorker === "function") return Promise.resolve(window.Tesseract);
+    if (!ocrPromise) {
+      ocrPromise = loadScript(asset("vendor/tesseract.min.js?v=7.0.0"), "Tesseract", "OCR engine").catch(function (err) {
+        ocrPromise = null;
+        throw err;
+      });
+    }
+    return ocrPromise;
+  }
+
   /* ------------------------------------------------------------------ *
-   * Images
+   * الصور
    * ------------------------------------------------------------------ */
   function IMG(options) {
     options = options || {};
@@ -494,7 +678,7 @@
       var file = input.files && input.files[0];
       if (!file) return;
       if (file.size > maxMB * 1e6) {
-        if (options.onerror) options.onerror("That file is larger than " + maxMB + " MB.");
+        if (options.onerror) options.onerror(QT.t("File size exceeds") + " " + maxMB + " MB.");
         return;
       }
       var url = URL.createObjectURL(file);
@@ -502,7 +686,7 @@
       img.onload = function () {
         URL.revokeObjectURL(url);
         if (img.naturalWidth * img.naturalHeight > maxMP * 1e6) {
-          if (options.onerror) options.onerror("That image is over " + maxMP + " megapixels.");
+          if (options.onerror) options.onerror(QT.t("Image exceeds") + " " + maxMP + " megapixels.");
           return;
         }
         image = img;
@@ -512,7 +696,7 @@
       };
       img.onerror = function () {
         URL.revokeObjectURL(url);
-        if (options.onerror) options.onerror("That image could not be read. Try a PNG, JPEG or WebP file.");
+        if (options.onerror) options.onerror(QT.t("Could not read the image. Try a PNG, JPG or WebP file."));
       };
       img.src = url;
     });
@@ -535,10 +719,10 @@
   function showImage(blob, out, preview, name, extra) {
     var url = URL.createObjectURL(blob);
     preview.textContent = "";
-    var img = E("img", { class: "preview", alt: "Preview of the generated image", src: url });
+    var img = E("img", { class: "preview", alt: "معاينة الصورة الناتجة", src: url });
     img.addEventListener("load", function () { URL.revokeObjectURL(url); });
     preview.appendChild(img);
-    if (out) M(out, "Ready: " + bytes(blob.size) + (extra ? " · " + extra : ""), "ok");
+    if (out) M(out, "جاهز: " + bytes(blob.size) + (extra ? " · " + extra : ""), "ok");
     if (name) dl(blob, name);
     return img;
   }
@@ -557,7 +741,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * CSV
+   * ملفات CSV
    * ------------------------------------------------------------------ */
   function detectDelimiter(text) {
     var line = String(text).split(/\r?\n/).filter(function (l) { return l.trim(); })[0] || "";
@@ -631,7 +815,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Colour
+   * الألوان
    * ------------------------------------------------------------------ */
   function normalizeHex(value) {
     var hex = String(value || "").trim().replace(/^#/, "");
@@ -709,7 +893,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Base64 / ranges / misc
+   * Base64 والنطاقات وأدوات متنوعة
    * ------------------------------------------------------------------ */
   function bytesToBase64(bytesArray) {
     var binary = "";
@@ -724,7 +908,7 @@
     var pad = value.length % 4;
     if (pad === 2) value += "==";
     else if (pad === 3) value += "=";
-    else if (pad === 1) throw new Error("Invalid Base64 length");
+    else if (pad === 1) throw new Error("طول Base64 غير صالح");
     var binary = atob(value);
     var out = new Uint8Array(binary.length);
     for (var i = 0; i < binary.length; i++) out[i] = binary.charCodeAt(i);
@@ -759,7 +943,7 @@
     return new Promise(function (resolve, reject) {
       var reader = new FileReader();
       reader.onload = function () { resolve(reader.result); };
-      reader.onerror = function () { reject(new Error("The file could not be read.")); };
+      reader.onerror = function () { reject(new Error("تعذرت قراءة الملف.")); };
       if (mode === "buffer") reader.readAsArrayBuffer(file);
       else if (mode === "dataurl") reader.readAsDataURL(file);
       else reader.readAsText(file);
@@ -780,7 +964,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Export
+   * تصدير الوظائف
    * ------------------------------------------------------------------ */
   QT.E = E;
   QT.$q = $q;
@@ -814,7 +998,10 @@
   QT.asset = asset;
   QT.rootPath = rootPath;
   QT.PDFL = PDFL;
+  QT.PDFJS = PDFJS;
   QT.QRL = QRL;
+  QT.HEIC = HEIC;
+  QT.OCR = OCR;
   QT.IMG = IMG;
   QT.canvasToBlob = canvasToBlob;
   QT.showImage = showImage;

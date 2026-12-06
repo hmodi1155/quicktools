@@ -1,14 +1,17 @@
 {
   "name": "Quicktoolls — free browser tools",
   "short_name": "Quicktoolls",
-  "description": "Free online tools for text, images, PDFs, data and everyday calculations.",
+  "description": "82 free online tools for text, images, PDFs and calculations. No sign-up or daily quota. Fast browser-based tools designed with privacy in mind.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f6f7fb",
-  "theme_color": "#0875f9",
+  "theme_color": "#4f46e5",
   "lang": "en",
-  "categories": ["utilities", "productivity"],
+  "categories": [
+    "utilities",
+    "productivity"
+  ],
   "icons": [
     {
       "src": "assets/icon.svg",

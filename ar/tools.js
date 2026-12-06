@@ -10,6 +10,203 @@
   var row = QT.row, stats = QT.stats, kv = QT.kv, ck = QT.ck, copy = QT.copy;
   var copyButton = QT.copyButton, nf = QT.nf, mny = QT.mny, bytes = QT.bytes;
 
+  /* ------------------------------------------------------------------ *
+   * Compress an image to a 50 KB target. Quality is reduced first, then
+   * dimensions are stepped down until the target is met or best effort ends.
+   * ------------------------------------------------------------------ */
+  function renderImageTarget50KB(el) {
+    var out = OUT();
+    var preview = E("div", { class: "preview-wrap" });
+    var download = E("div", { class: "tool-actions" });
+    var image = null;
+    var fileName = "";
+    var originalSize = 0;
+    var loader = QT.IMG({
+      onload: function (img, file) {
+        image = img;
+        fileName = file.name;
+        originalSize = file.size;
+        M(out, QT.t("Loaded") + " " + img.naturalWidth + " × " + img.naturalHeight + " px · " + bytes(file.size), "ok");
+      },
+      onerror: function (message) { image = null; M(out, message, "er"); }
+    });
+
+    async function compress() {
+      if (!image) { M(out, QT.t("Choose an image first."), "er"); return; }
+      var targetBytes = 50000;
+      var originalFile = loader.input.files && loader.input.files[0];
+      if (originalFile && originalFile.size <= targetBytes) {
+        M(out, QT.t("This image is already 50 KB or smaller. The original file is kept unchanged.") + " " + bytes(originalFile.size), "ok");
+        download.textContent = "";
+        preview.textContent = "";
+        download.appendChild(E("button", { type: "button", class: "btn primary", onclick: function () { dl(originalFile, originalFile.name); } }, QT.t("Download original image")));
+        return;
+      }
+      M(out, QT.t("Finding the best image quality under 50 KB…"));
+      download.textContent = "";
+      preview.textContent = "";
+      var best = null;
+      var scale = Math.min(1, 2400 / Math.max(image.naturalWidth, image.naturalHeight));
+      var canvas = document.createElement("canvas");
+      var ctx = canvas.getContext("2d");
+      if (!ctx) { M(out, QT.t("JPEG export is not supported by this browser."), "er"); return; }
+
+      async function encode(currentScale, quality) {
+        var w = Math.max(1, Math.round(image.naturalWidth * currentScale));
+        var h = Math.max(1, Math.round(image.naturalHeight * currentScale));
+        canvas.width = w;
+        canvas.height = h;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(image, 0, 0, w, h);
+        var blob = await QT.canvasToBlob(canvas, "image/jpeg", quality);
+        return blob ? { blob: blob, width: w, height: h, quality: quality } : null;
+      }
+
+      try {
+        for (var pass = 0; pass < 8; pass++) {
+          var low = 0.28, high = 0.92, passBest = null;
+          var lowest = await encode(scale, low);
+          if (!lowest) throw new Error(QT.t("JPEG export is not supported by this browser."));
+          if (lowest.blob.size <= targetBytes) passBest = lowest;
+
+          for (var step = 0; step < 7; step++) {
+            var mid = (low + high) / 2;
+            var candidate = await encode(scale, mid);
+            if (!candidate) break;
+            if (candidate.blob.size <= targetBytes) {
+              passBest = candidate;
+              low = mid;
+            } else {
+              high = mid;
+            }
+          }
+
+          if (passBest) { best = passBest; break; }
+          if (!best || lowest.blob.size < best.blob.size) best = lowest;
+          scale *= 0.82;
+          if (scale < 0.12) break;
+        }
+        canvas.width = 1;
+        canvas.height = 1;
+        if (!best) throw new Error(QT.t("The image could not be compressed."));
+        var reached = best.blob.size <= targetBytes;
+        var reduction = Math.round((1 - best.blob.size / originalSize) * 100);
+        var message = best.width + " × " + best.height + " px · " + bytes(best.blob.size) +
+          " · " + reduction + "% " + QT.t("smaller than the original");
+        M(out, (reached ? QT.t("50 KB target reached.") : QT.t("The image could not reach 50 KB. The smallest result is shown; try a smaller crop.")) + " " + message, reached ? "ok" : "er");
+        var name = QT.downloadName(fileName.replace(/\.[^.]+$/, "") + "-50kb", "jpg");
+        download.appendChild(E("button", { type: "button", class: "btn primary", onclick: function () { dl(best.blob, name); } }, QT.t("Download JPG")));
+        var url = URL.createObjectURL(best.blob);
+        var resultImage = E("img", { class: "preview", alt: "Compressed image preview", src: url });
+        resultImage.addEventListener("load", function () { URL.revokeObjectURL(url); });
+        preview.appendChild(resultImage);
+      } catch (err) {
+        canvas.width = 1;
+        canvas.height = 1;
+        M(out, err && err.message ? err.message : QT.t("Image compression failed."), "er");
+      }
+    }
+
+    el.appendChild(F(QT.t("Image file"), loader.input, QT.t("JPG, PNG, WebP, GIF or BMP · processed on this device.")));
+    el.appendChild(E("div", { class: "result-block" },
+      E("strong", {}, QT.t("Target size") + ": 50 KB"),
+      E("p", { class: "hint" }, QT.t("The tool reduces JPG quality first, then resizes the image while keeping its proportions. Transparent areas become white in the JPG output. The target is 50,000 bytes."))
+    ));
+    el.appendChild(E("div", { class: "tool-actions" },
+      E("button", { type: "button", class: "btn primary", onclick: compress }, QT.t("Compress image to 50 KB"))
+    ));
+    el.appendChild(out);
+    el.appendChild(download);
+    el.appendChild(preview);
+  }
+
+  function renderAvifToJpg(el) {
+    var out = OUT();
+    var preview = E("div", { class: "preview-wrap" });
+    var download = E("div", { class: "tool-actions" });
+    var image = null;
+    var fileName = "";
+    var loader = QT.IMG({
+      accept: "image/avif,.avif",
+      maxMB: 50,
+      onload: function (img, file) {
+        image = img;
+        fileName = file.name;
+        download.textContent = "";
+        preview.textContent = "";
+        M(out, QT.t("Loaded") + " " + img.naturalWidth + " × " + img.naturalHeight + " px · " + bytes(file.size), "ok");
+      },
+      onerror: function () {
+        image = null;
+        download.textContent = "";
+        preview.textContent = "";
+        M(out, QT.t("Your browser could not read this AVIF file. Try a modern browser with AVIF support."), "er");
+      }
+    });
+    var quality = E("input", { type: "range", min: "10", max: "100", value: "88", class: "range", "aria-label": QT.t("Quality") });
+    var qualityLabel = E("output", { class: "range-value" }, "88%");
+    var background = E("input", { type: "color", value: "#ffffff", "aria-label": QT.t("Background for transparency") });
+
+    function convert() {
+      if (!image) { M(out, QT.t("Choose an image first."), "er"); return; }
+      var canvas = document.createElement("canvas");
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      var ctx = canvas.getContext("2d");
+      if (!ctx) { M(out, QT.t("Your browser could not create an image canvas."), "er"); return; }
+      ctx.fillStyle = background.value;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(image, 0, 0);
+      M(out, QT.t("Processing…"));
+      QT.canvasToBlob(canvas, "image/jpeg", parseInt(quality.value, 10) / 100).then(function (blob) {
+        if (!blob) { M(out, QT.t("JPEG export is not supported by this browser."), "er"); return; }
+        var name = QT.downloadName(fileName.replace(/\.[^.]+$/, "") + "-jpg", "jpg");
+        download.textContent = "";
+        download.appendChild(E("button", { type: "button", class: "btn primary", onclick: function () { dl(blob, name); } }, QT.t("Download JPG")));
+        preview.textContent = "";
+        var url = URL.createObjectURL(blob);
+        var result = E("img", { class: "preview", alt: QT.t("Processed image preview"), src: url });
+        result.addEventListener("load", function () { URL.revokeObjectURL(url); });
+        preview.appendChild(result);
+        M(out, QT.t("Ready:") + " " + image.naturalWidth + " × " + image.naturalHeight + " px · " + bytes(blob.size), "ok");
+      }).catch(function (err) {
+        M(out, QT.t("Processing failed:") + " " + err.message, "er");
+      });
+    }
+
+    quality.addEventListener("input", function () { qualityLabel.textContent = quality.value + "%"; });
+    el.appendChild(F(QT.t("Image file"), loader.input));
+    el.appendChild(E("div", { class: "row two" },
+      F(QT.t("Quality"), quality, qualityLabel),
+      F(QT.t("Background for transparency"), background)
+    ));
+    el.appendChild(E("div", { class: "tool-actions" },
+      E("button", { type: "button", class: "btn primary", onclick: convert }, QT.t("Convert to JPG"))
+    ));
+    el.appendChild(out);
+    el.appendChild(download);
+    el.appendChild(preview);
+  }
+
+  QT.add({
+    id: "compress-image-to-50kb",
+    name: "Compress Image to 50KB",
+    cat: "image",
+    icon: "🖼️",
+    added: "2026-12-02",
+    updated: "2026-12-02",
+    kw: "compress image to 50kb, image under 50kb, reduce image size to 50kb, jpg 50kb, photo compressor 50kb",
+    desc: "Compress an image to 50 KB online for forms and websites. Resize and adjust JPG quality in your browser. Free, private and no upload or sign-up required.",
+    intro: "Choose a JPG, PNG or WebP image and compress it toward a 50 KB limit. The tool first adjusts JPEG quality, then reduces image dimensions only when needed. It works in your browser without uploading the original image. Transparent areas are converted to a white background in the JPG output, and very detailed images may need a smaller crop to fit.",
+    related: ["image-tool", "image-crop-rotate", "image-filters"],
+    render: renderImageTarget50KB
+  });
+
   /* ================================================================== *
    * 1. Word & character counter
    * ================================================================== */
@@ -70,9 +267,10 @@
       }
 
       function minutes(value) {
-        if (!value) return "0 min";
-        if (value < 1) return Math.max(1, Math.round(value * 60)) + " sec";
-        return (value < 10 ? value.toFixed(1).replace(/\.0$/, "") : Math.round(value)) + " min";
+        if (!value) return QT.quantity(0, "minute");
+        if (value < 1) return QT.quantity(Math.max(1, Math.round(value * 60)), "second");
+        var amount = value < 10 ? Math.round(value * 10) / 10 : Math.round(value);
+        return QT.quantity(amount, "minute");
       }
 
       function renderDensity(result) {
@@ -90,7 +288,7 @@
           E("thead", {}, E("tr", {}, E("th", {}, "Word"), E("th", {}, "Count"), E("th", {}, "Share"))),
           E("tbody", {}, entries.map(function (entry) {
             var share = result.words ? (entry[1] / result.words) * 100 : 0;
-            return E("tr", {}, E("td", {}, entry[0]), E("td", {}, String(entry[1])), E("td", {}, share.toFixed(1) + "%"));
+            return E("tr", {}, E("td", {}, entry[0]), E("td", {}, String(entry[1])), E("td", {}, nf(share, 1) + "%"));
           }))
         );
         density.appendChild(table);
@@ -117,7 +315,7 @@
           "Sentences: " + result.sentences,
           "Paragraphs: " + result.paragraphs,
           "Unique words: " + result.unique,
-          "Average word length: " + result.avg.toFixed(1) + " characters",
+          "Average word length: " + nf(result.avg, 1) + " characters",
           "Reading time: " + minutes(result.reading),
           "Speaking time: " + minutes(result.speaking)
         ].join("\n");
@@ -251,14 +449,14 @@
    * ================================================================== */
   QT.add({
     id: "text-diff",
-    name: "Text Comparison (Diff)",
+    name: "Text Diff Checker – Compare Text Online",
     cat: "text",
     icon: "⇄",
     added: "2026-11-30",
-    updated: "2026-11-30",
-    kw: "compare text, diff checker, find differences, text diff",
-    desc: "Compare two texts line by line and see exactly what was added, removed or unchanged.",
-    intro: "Paste an original and a changed version. Removed lines are red, added lines are green, and a summary tells you how many lines changed. The comparison runs in your browser, so confidential text stays on your device.",
+    updated: "2026-12-03",
+    kw: "text difference, text differences, text compare, compare two texts, compare text online, text diff checker, diff checker, line by line text comparison, find text changes",
+    desc: "Compare two texts online with a line-by-line diff checker. Find additions, deletions and unchanged lines privately in your browser.",
+    intro: "Paste an original version and an edited version to compare them line by line. Green rows show added text, red rows show removed text, and unchanged rows help you keep the context. Ignore letter case or extra spaces when those details do not matter, or show only changed lines. The comparison runs locally in your browser, so your text stays on your device.",
     related: ["word-counter", "find-replace", "text-cleaner"],
     render: function (el) {
       var original = E("textarea", { class: "area", placeholder: "Original text…", "aria-label": "Original text" });
@@ -324,7 +522,7 @@
         while (i < n) { line("del", "−", a[i], i + 1); removed += 1; i += 1; }
         while (j < m) { line("add", "+", b[j], j + 1); added += 1; j += 1; }
         out.appendChild(fragment);
-        summary.textContent = added + " added · " + removed + " removed · " + same + " unchanged";
+        summary.textContent = added + QT.t(" added · ") + removed + QT.t(" removed · ") + same + QT.t(" unchanged");
       }
 
       [original, changed, ignoreCase, ignoreSpace, onlyChanges].forEach(function (node) {
@@ -354,8 +552,8 @@
     icon: "{ }",
     added: "2026-11-30",
     updated: "2026-11-30",
-    kw: "json formatter, json validator, json beautifier, json minify, sort json keys",
-    desc: "Format, validate, minify and sort JSON, with the exact line and column of any error.",
+    kw: "json formatter, json formatter online, online json formatter, json validator, json beautifier, json pretty print, pretty print json, json minify, sort json keys, free json formatter",
+    desc: "Format and pretty-print JSON online, validate syntax, minify data and sort keys with clear error locations.",
     intro: "Paste JSON to check that it is valid, then beautify it, minify it or sort its keys alphabetically. Errors come from the browser's own parser and are translated into a line and column you can jump to.",
     related: ["base64", "csv-json-converter", "url-codec"],
     render: function (el) {
@@ -416,7 +614,7 @@
         var text = action === "minify" ? JSON.stringify(value) : JSON.stringify(value, null, indent.value === "\t" ? "\t" : parseInt(indent.value, 10));
         input.value = text;
         M(out, text, "ok");
-        info.textContent = "Valid JSON · " + describe(result.value) + " · " + bytes(new Blob([text]).size);
+        info.textContent = QT.t("Valid JSON · ") + describe(result.value) + QT.t(" · ") + bytes(new Blob([text]).size);
       }
 
       function validate() {
@@ -482,15 +680,15 @@
             var encoded = QT.bytesToBase64(new TextEncoder().encode(value));
             if (urlSafe.checked) encoded = encoded.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
             output.value = encoded;
-            message.textContent = "Encoded " + value.length + " characters into " + encoded.length + " Base64 characters.";
+            message.textContent = QT.t("Encoded ") + value.length + QT.t(" characters into ") + encoded.length + QT.t(" Base64 characters.");
           } else {
             var bytesArray = QT.base64ToBytes(value);
             output.value = new TextDecoder("utf-8", { fatal: true }).decode(bytesArray);
-            message.textContent = "Decoded " + bytesArray.length + " bytes.";
+            message.textContent = QT.t("Decoded ") + bytesArray.length + QT.t(" bytes.");
           }
         } catch (err) {
           output.value = "";
-          message.textContent = "That is not valid Base64 for this mode. Check for missing characters or padding.";
+          message.textContent = QT.t("That is not valid Base64 for this mode. Check for missing characters or padding.");
         }
       }
 
@@ -545,14 +743,14 @@
         try {
           if (action === "encode") {
             output.value = full.checked ? encodeURI(input.value) : encodeURIComponent(input.value);
-            message.textContent = full.checked ? "Full URL mode keeps : / ? # & = intact." : "Component mode escapes every reserved character.";
+            message.textContent = full.checked ? QT.t("Full URL mode keeps : / ? # & = intact.") : QT.t("Component mode escapes every reserved character.");
           } else {
             output.value = decodeURIComponent(input.value.replace(/\+/g, " "));
-            message.textContent = "Decoded. A plus sign is treated as a space, as in form data.";
+            message.textContent = QT.t("Decoded. A plus sign is treated as a space, as in form data.");
           }
         } catch (err) {
           output.value = "";
-          message.textContent = "That text contains malformed percent-encoding (for example a lone % or an incomplete %XX).";
+          message.textContent = QT.t("That text contains malformed percent-encoding (for example a lone % or an incomplete %XX).");
         }
       }
 
@@ -627,7 +825,7 @@
         list.textContent = "";
         meter.textContent = "";
         if (!selected.length) {
-          meterText.textContent = "Select at least one character type.";
+          meterText.textContent = QT.t("Select at least one character type.");
           return;
         }
         var pools = selected.map(function (label) {
@@ -636,7 +834,7 @@
           return pool;
         }).filter(Boolean);
         if (!pools.length) {
-          meterText.textContent = "Select at least one character type.";
+          meterText.textContent = QT.t("Select at least one character type.");
           return;
         }
         var all = pools.join("");
@@ -662,7 +860,7 @@
         var label = bits < 50 ? "Weak" : bits < 80 ? "Fair" : bits < 112 ? "Strong" : "Very strong";
         var tone = bits < 50 ? "bad" : bits < 80 ? "warn" : "good";
         meter.appendChild(E("span", { class: "meter-bar " + tone, style: "width:" + Math.min(100, (bits / 128) * 100) + "%" }));
-        meterText.textContent = "About " + bits + " bits of entropy · " + label + " · " + all.length + " possible characters per position.";
+        meterText.textContent = QT.t("About ") + bits + QT.t(" bits of entropy · ") + label + QT.t(" · ") + all.length + QT.t(" possible characters per position.");
       }
 
       length.addEventListener("input", function () {
@@ -718,7 +916,7 @@
         var result = E("p", { class: "result", "aria-live": "polite" }, "—");
         function update() {
           var x = num(a.value), y = num(b.value);
-          if (x === null || y === null) { result.textContent = "Enter both numbers"; result.className = "result muted"; return; }
+          if (x === null || y === null) { result.textContent = QT.t("Enter both numbers"); result.className = "result muted"; return; }
           var output = compute(x, y);
           result.textContent = output;
           result.className = "result";
@@ -785,7 +983,7 @@
         return new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
       }
       function format(d) {
-        return new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(d);
+        return QT.formatDate(d, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
       }
 
       function calculate() {
@@ -818,14 +1016,14 @@
         }
         var untilBirthday = Math.round((next - n.getTime()) / 86400000);
 
-        out.appendChild(E("p", { class: "big-result" }, years + " years, " + months + " months, " + days + " days"));
+        out.appendChild(E("p", { class: "big-result" }, QT.quantity(years, "year") + ", " + QT.quantity(months, "month") + ", " + QT.quantity(days, "day")));
         out.appendChild(stats([
           ["Total days", nf(totalDays)],
           ["Total weeks", nf(Math.floor(totalDays / 7))],
           ["Total months", nf(years * 12 + months)],
           ["Total hours", nf(totalDays * 24)],
-          ["Next birthday", untilBirthday === 0 ? "Today 🎉" : "in " + untilBirthday + " days"],
-          ["Born on a", new Intl.DateTimeFormat("en-GB", { weekday: "long", timeZone: "UTC" }).format(b)]
+          ["Next birthday", untilBirthday === 0 ? QT.t("Today 🎉") : QT.futureQuantity(untilBirthday, "day")],
+          ["Born on a", QT.formatDate(b, { weekday: "long", timeZone: "UTC" })]
         ]));
         out.appendChild(kv([
           ["Date of birth", format(b)],
@@ -879,7 +1077,7 @@
         return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null;
       }
       function long(d) {
-        return new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(d);
+        return QT.formatDate(d, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
       }
       function iso(d) {
         return d.toISOString().slice(0, 10);
@@ -900,7 +1098,7 @@
         if (!a || !b) { gap.appendChild(E("p", { class: "hint" }, "Choose both dates.")); return; }
         var direction = b < a ? -1 : 1;
         var total = Math.round((b - a) / 86400000);
-        var count = Math.abs(total) + (inclusive.checked && total !== 0 ? 1 : 0);
+        var count = Math.abs(total) + (inclusive.checked ? 1 : 0);
         var early = direction > 0 ? a : b;
         var late = direction > 0 ? b : a;
         var y = late.getUTCFullYear() - early.getUTCFullYear();
@@ -1041,7 +1239,7 @@
         if (n === 0) return "0";
         var abs = Math.abs(n);
         if (abs < 1e-6 || abs >= 1e12) return n.toExponential(6);
-        return Number(n.toPrecision(12)).toLocaleString("en-US", { maximumSignificantDigits: 10 });
+        return nf(Number(n.toPrecision(12)), 10);
       }
       function convert(cat, unitFrom, unitTo, v) {
         if (cat === "Temperature") return fromCelsius(unitTo, toCelsius(unitFrom, v));
@@ -1063,17 +1261,17 @@
         var cat = category.value;
         message.textContent = "";
         if (v === null) {
-          result.textContent = "Enter a number";
+          result.textContent = QT.t("Enter a number");
           table.textContent = "";
           return;
         }
         if (cat === "Fuel economy" && from.value === "L/100 km" && v === 0) {
-          result.textContent = "0 L/100 km means no fuel used";
+          result.textContent = QT.t("0 L/100 km means no fuel used");
           table.textContent = "";
           return;
         }
         var converted = convert(cat, from.value, to.value, v);
-        result.textContent = format(v) + " " + from.value + " = " + format(converted) + " " + to.value;
+        result.textContent = format(v) + QT.t(" ") + from.value + QT.t(" = ") + format(converted) + QT.t(" ") + to.value;
         table.textContent = "";
         var rows = Object.keys(UNITS[cat]).map(function (unit) {
           return E("tr", {}, E("td", {}, unit), E("td", {}, format(convert(cat, from.value, unit, v))));
@@ -1204,7 +1402,7 @@
           var ratio = QT.contrastRatio(normal, pair[1]);
           contrast.appendChild(E("div", { class: "contrast-item" },
             E("span", { class: "dot", style: "background:" + normal + ";border-color:" + pair[1] }),
-            E("span", {}, pair[0] + ": " + ratio.toFixed(2) + ":1 " + (ratio >= 4.5 ? "✓ AA" : ratio >= 3 ? "✓ AA large" : "✗ fails AA"))
+            E("span", {}, pair[0] + ": " + nf(ratio, 2) + ":1 " + (ratio >= 4.5 ? "✓ AA" : ratio >= 3 ? "✓ AA large" : "✗ fails AA"))
           ));
         });
       }
@@ -1246,9 +1444,9 @@
     added: "2026-11-30",
     updated: "2026-11-30",
     kw: "image compressor, resize image, convert image, jpg to webp, png to jpg, compress photo",
-    desc: "Compress, resize and convert images to JPG, PNG, WebP or AVIF entirely on your device.",
-    intro: "Your image is processed locally with the browser canvas and is never uploaded. Lower the quality to shrink JPG, WebP and AVIF files, set a maximum width or height to resize, or ask for a target file size and let the tool find the best quality that fits.",
-    related: ["image-crop-rotate", "image-filters", "image-watermark"],
+    desc: "Open AVIF, JPG, PNG and WebP images in your browser, then compress, resize or convert them without uploading files.",
+    intro: "Open JPG, PNG, WebP, GIF, BMP or AVIF images (AVIF requires browser support), then resize, set a target file size or convert to JPG, PNG, WebP or AVIF. Processing stays in your browser and the original image is never uploaded.",
+    related: ["compress-image-to-50kb", "avif-to-jpg", "image-crop-rotate", "image-filters", "image-watermark"],
     render: function (el) {
       var out = OUT();
       var preview = E("div", { class: "preview-wrap" });
@@ -1256,39 +1454,40 @@
       var fileName = "";
       var originalSize = 0;
       var loader = QT.IMG({
+        accept: "image/png,image/jpeg,image/webp,image/gif,image/bmp,image/avif,.avif",
         onload: function (img, file) {
           image = img;
           fileName = file.name;
           originalSize = file.size;
-          M(out, "Loaded " + img.naturalWidth + " × " + img.naturalHeight + " px · " + bytes(file.size), "ok");
+          M(out, QT.t("Loaded") + " " + img.naturalWidth + " × " + img.naturalHeight + " px · " + bytes(file.size), "ok");
           width.value = String(img.naturalWidth);
           height.value = String(img.naturalHeight);
         },
         onerror: function (message) { image = null; M(out, message, "er"); }
       });
 
-      var width = E("input", { type: "number", min: "1", max: "16000", placeholder: "auto", "aria-label": "Maximum width" });
-      var height = E("input", { type: "number", min: "1", max: "16000", placeholder: "auto", "aria-label": "Maximum height" });
-      var format = E("select", { "aria-label": "Output format" },
-        E("option", { value: "image/jpeg" }, "JPG — smallest photos"),
-        E("option", { value: "image/webp" }, "WebP — small and sharp"),
-        E("option", { value: "image/png" }, "PNG — lossless"),
-        E("option", { value: "image/avif" }, "AVIF — smallest (if supported)")
+      var width = E("input", { type: "number", min: "1", max: "16000", placeholder: QT.t("Auto"), "aria-label": QT.t("Maximum width") });
+      var height = E("input", { type: "number", min: "1", max: "16000", placeholder: QT.t("Auto"), "aria-label": QT.t("Maximum height") });
+      var format = E("select", { "aria-label": QT.t("Output format") },
+        E("option", { value: "image/jpeg" }, QT.t("JPG — smallest photos")),
+        E("option", { value: "image/webp" }, QT.t("WebP — small and sharp")),
+        E("option", { value: "image/png" }, QT.t("PNG — lossless")),
+        E("option", { value: "image/avif" }, QT.t("AVIF — smallest (if supported)"))
       );
-      var quality = E("input", { type: "range", min: "10", max: "100", value: "80", class: "range", "aria-label": "Quality" });
+      var quality = E("input", { type: "range", min: "10", max: "100", value: "80", class: "range", "aria-label": QT.t("Quality") });
       var qualityLabel = E("output", { class: "range-value" }, "80%");
-      var target = E("input", { type: "number", min: "5", max: "20000", placeholder: "e.g. 200", "aria-label": "Target size in kilobytes" });
-      var background = E("input", { type: "color", value: "#ffffff", "aria-label": "Background colour for transparent images" });
+      var target = E("input", { type: "number", min: "5", max: "20000", placeholder: QT.t("e.g. 200"), "aria-label": QT.t("Target size in kilobytes") });
+      var background = E("input", { type: "color", value: "#ffffff", "aria-label": QT.t("Background colour for transparent images") });
       var download = E("div", { class: "tool-actions" });
 
       function process() {
-        if (!image) { M(out, "Choose an image first.", "er"); return; }
+        if (!image) { M(out, QT.t("Choose an image first."), "er"); return; }
         var maxW = parseInt(width.value, 10) || image.naturalWidth;
         var maxH = parseInt(height.value, 10) || image.naturalHeight;
         var scale = Math.min(1, maxW / image.naturalWidth, maxH / image.naturalHeight);
         var w = Math.max(1, Math.round(image.naturalWidth * scale));
         var h = Math.max(1, Math.round(image.naturalHeight * scale));
-        if (w * h > 1e8) { M(out, "That output would be over 100 megapixels. Choose a smaller size.", "er"); return; }
+        if (w * h > 1e8) { M(out, QT.t("That output would be over 100 megapixels. Choose a smaller size."), "er"); return; }
 
         var canvas = document.createElement("canvas");
         canvas.width = w;
@@ -1309,10 +1508,10 @@
           return QT.canvasToBlob(canvas, format.value, q);
         }
 
-        M(out, "Processing…");
+        M(out, QT.t("Processing…"));
         encode(qualityValue).then(function (blob) {
           if (!blob) {
-            M(out, "Your browser cannot write " + format.value.split("/")[1].toUpperCase() + ". Try JPG, WebP or PNG.", "er");
+            M(out, QT.t("Your browser cannot write") + " " + format.value.split("/")[1].toUpperCase() + ". " + QT.t("Try JPG, WebP or PNG."), "er");
             return null;
           }
           if (!targetKB) return blob;
@@ -1333,48 +1532,62 @@
         }).then(function (blob) {
           if (!blob) return;
           if (targetKB && blob.size / 1024 > targetKB * 1.02) {
-            M(out, "Even at the lowest quality this image is " + bytes(blob.size) + ", above the " + targetKB + " KB target. Try resizing it first.", "er");
+            M(out, QT.t("The image is larger than the target size even at the lowest quality.") + " " + bytes(blob.size) + " > " + targetKB + " KB. " + QT.t("Try resizing it first."), "er");
           } else {
-            M(out, "Ready: " + w + " × " + h + " px · " + bytes(blob.size) +
-              (originalSize ? " · " + Math.round((1 - blob.size / originalSize) * 100) + "% smaller than the original" : ""), "ok");
+            M(out, QT.t("Ready:") + " " + w + " × " + h + " px · " + bytes(blob.size) +
+              (originalSize ? " · " + Math.round((1 - blob.size / originalSize) * 100) + QT.t("% smaller than the original") : ""), "ok");
           }
           var ext = format.value.split("/")[1].replace("jpeg", "jpg");
           var name = QT.downloadName(fileName.replace(/\.[^.]+$/, "") + "-quicktools", ext);
           download.textContent = "";
-          download.appendChild(E("button", { type: "button", class: "btn primary", onclick: function () { dl(blob, name); } }, "Download " + ext.toUpperCase()));
+          download.appendChild(E("button", { type: "button", class: "btn primary", onclick: function () { dl(blob, name); } }, QT.t("Download") + " " + ext.toUpperCase()));
           preview.textContent = "";
           var url = URL.createObjectURL(blob);
-          var img = E("img", { class: "preview", alt: "Processed image preview", src: url });
+          var img = E("img", { class: "preview", alt: QT.t("Processed image preview"), src: url });
           img.addEventListener("load", function () { URL.revokeObjectURL(url); });
           preview.appendChild(img);
         }).catch(function (err) {
-          M(out, "Processing failed: " + err.message, "er");
+          M(out, QT.t("Processing failed:") + " " + err.message, "er");
         });
       }
 
-      quality.addEventListener("input", function () { qualityLabel.textContent = quality.value + "%"; });
+      quality.addEventListener("input", function () { qualityLabel.textContent = quality.value + QT.t("%"); });
       format.addEventListener("change", function () {
         var lossy = format.value !== "image/png";
         quality.disabled = !lossy;
         target.disabled = !lossy;
       });
 
-      el.appendChild(F("Image file", loader.input, "PNG, JPG, WebP, GIF or BMP · up to 50 MB · stays on your device"));
+      el.appendChild(F(QT.t("Image file"), loader.input, QT.t("PNG, JPG, WebP, GIF, BMP or AVIF · up to 50 MB · stays on your device")));
       el.appendChild(E("div", { class: "row four" },
-        F("Max width (px)", width), F("Max height (px)", height), F("Format", format),
-        E("div", { class: "field" }, E("div", { class: "field-head" }, E("span", { class: "field-label" }, "Quality"), qualityLabel), quality)
+        F(QT.t("Max width (px)"), width), F(QT.t("Max height (px)"), height), F(QT.t("Format"), format),
+        E("div", { class: "field" }, E("div", { class: "field-head" }, E("span", { class: "field-label" }, QT.t("Quality")), qualityLabel), quality)
       ));
-      el.appendChild(row(F("Target size (KB, optional)", target, "Leave empty to use the quality slider."), F("Background for transparency", background)));
+      el.appendChild(row(F(QT.t("Target size (KB, optional)"), target, QT.t("Leave empty to use the quality slider.")), F(QT.t("Background for transparency"), background)));
       el.appendChild(E("div", { class: "tool-actions" },
-        E("button", { type: "button", class: "btn primary", onclick: process }, "Compress & convert"),
+        E("button", { type: "button", class: "btn primary", onclick: process }, QT.t("Compress & convert")),
         E("button", { type: "button", class: "btn", onclick: function () {
           loader.reset(); image = null; preview.textContent = ""; download.textContent = ""; M(out, "");
-        } }, "Reset")
+        } }, QT.t("Reset"))
       ));
       el.appendChild(out);
       el.appendChild(download);
       el.appendChild(preview);
       format.dispatchEvent(new Event("change"));
     }
+  });
+
+  QT.add({
+    id: "avif-to-jpg",
+    name: "AVIF to JPG Converter",
+    cat: "image",
+    icon: "🖼️",
+    added: "2026-12-03",
+    updated: "2026-12-03",
+    kw: "avif to jpg, convert avif to jpg, avif to jpeg, avif image converter, avif to jpg online",
+    desc: "Convert AVIF to JPG online. Adjust quality and download privately in your browser.",
+    intro: "Choose an AVIF image, preview its dimensions, adjust JPG quality and download a JPEG copy. Conversion happens locally in your browser. AVIF decoding requires a browser with AVIF support; transparent areas are filled with the selected background color (white by default).",
+    related: ["image-tool", "heic-to-jpg", "compress-image-to-50kb"],
+    render: renderAvifToJpg
   });
 })();

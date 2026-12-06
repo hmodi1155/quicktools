@@ -6,6 +6,51 @@
   var grid = document.getElementById("tool-grid");
   if (!grid) return;
 
+  var docEl = document.documentElement;
+  var langAttr = (docEl.getAttribute("data-locale") || docEl.getAttribute("lang") || "en").toLowerCase();
+  var locale = langAttr.split("-")[0];
+  var compareLocale = locale;
+  var UI = {
+    en:{save:"Save {name} to favourites",zero:"No tools",one:"tool",other:"tools"},
+    ar:{save:"إضافة {name} إلى المفضلة",zero:"لا توجد أدوات",one:"أداة",two:"أداتان",few:"أدوات",many:"أداة"},
+    fr:{save:"Ajouter {name} aux favoris",zero:"Aucun outil",one:"outil",other:"outils"},
+    es:{save:"Guardar {name} en favoritos",zero:"No hay herramientas",one:"herramienta",other:"herramientas"},
+    de:{save:"{name} zu Favoriten hinzufügen",zero:"Keine Tools",one:"Tool",other:"Tools"},
+    pt:{save:"Guardar {name} nos favoritos",zero:"Nenhuma ferramenta",one:"ferramenta",other:"ferramentas"},
+    tr:{save:"{name} öğesini favorilere ekle",zero:"Araç yok",one:"araç",other:"araç"},
+    hi:{save:"{name} को पसंदीदा में जोड़ें",zero:"कोई टूल नहीं",one:"टूल",other:"टूल"},
+    zh:{save:"收藏{name}",zero:"没有工具",one:"个工具",other:"个工具"},
+    ja:{save:"{name}をお気に入りに追加",zero:"ツールはありません",one:"件のツール",other:"件のツール"},
+    ko:{save:"{name} 즐겨찾기에 추가",zero:"도구가 없습니다",one:"개 도구",other:"개 도구"},
+    ru:{save:"Добавить «{name}» в избранное",zero:"Нет инструментов",one:"инструмент",few:"инструмента",many:"инструментов",other:"инструмента"},
+    id:{save:"Simpan {name} ke favorit",zero:"Tidak ada alat",one:"alat",other:"alat"},
+    bn:{save:"{name} পছন্দের তালিকায় যোগ করুন",zero:"কোনো টুল নেই",one:"টি টুল",other:"টি টুল"},
+    ur:{save:"{name} کو پسندیدہ میں شامل کریں",zero:"کوئی ٹول نہیں",one:"ٹول",other:"ٹولز"}
+  };
+  var words = UI[locale] || UI.en;
+  var numberLocale = locale === "ar" ? "ar-u-nu-arab" : locale === "es" ? "es-ES" : locale;
+  function formatCountNumber(value) {
+    try { return new Intl.NumberFormat(numberLocale, { maximumFractionDigits: 0 }).format(value); }
+    catch (err) { return String(value); }
+  }
+  function formatFavLabel(name) {
+    return words.save.replace("{name}", name || "");
+  }
+  function formatCount(n) {
+    if (n === 0) return words.zero;
+    if (locale === "ar") {
+      if (n === 1) return "أداة واحدة";
+      if (n === 2) return "أداتان";
+      if (n >= 3 && n <= 10) return formatCountNumber(n) + " أدوات";
+      return formatCountNumber(n) + " أداة";
+    }
+    var category = "other";
+    try { category = new Intl.PluralRules(locale).select(n); } catch (err) {}
+    var unit = words[category] || words.other || words.one;
+    if (locale === "zh" || locale === "ja" || locale === "ko") return formatCountNumber(n) + unit;
+    return formatCountNumber(n) + " " + unit;
+  }
+
   var cards = Array.prototype.slice.call(grid.querySelectorAll("[data-tool-card]"));
   var search = document.getElementById("tool-search");
   var sort = document.getElementById("tool-sort");
@@ -32,7 +77,7 @@
     button.type = "button";
     button.className = "fav";
     button.setAttribute("aria-pressed", favourites.indexOf(id) === -1 ? "false" : "true");
-    button.setAttribute("aria-label", "Save " + card.getAttribute("data-name") + " to favourites");
+    button.setAttribute("aria-label", formatFavLabel(card.getAttribute("data-name")));
     button.textContent = favourites.indexOf(id) === -1 ? "☆" : "★";
     button.addEventListener("click", function () {
       var index = favourites.indexOf(id);
@@ -46,6 +91,21 @@
     card.appendChild(button);
   }
   cards.forEach(addStar);
+
+  // Remember recently opened tools locally; keep a short, duplicate-free list.
+  grid.addEventListener("click", function (event) {
+    var link = event.target.closest("a.title");
+    if (!link) return;
+    var card = link.closest("[data-tool-card]");
+    if (!card) return;
+    try {
+      var recent = JSON.parse(localStorage.getItem("qt-recent") || "[]");
+      if (!Array.isArray(recent)) recent = [];
+      var id = card.getAttribute("data-id");
+      recent = [id].concat(recent.filter(function (item) { return item !== id; })).slice(0, 12);
+      localStorage.setItem("qt-recent", JSON.stringify(recent));
+    } catch (err) { /* storage may be unavailable */ }
+  });
 
   function matches(card, needle) {
     if (!needle) return true;
@@ -66,15 +126,15 @@
     visible.sort(function (a, b) {
       if (sortMode === "new") {
         return (b.getAttribute("data-added") || "").localeCompare(a.getAttribute("data-added") || "") ||
-          a.getAttribute("data-name").localeCompare(b.getAttribute("data-name"));
+          a.getAttribute("data-name").localeCompare(b.getAttribute("data-name"), compareLocale);
       }
-      return a.getAttribute("data-name").localeCompare(b.getAttribute("data-name"));
+      return a.getAttribute("data-name").localeCompare(b.getAttribute("data-name"), compareLocale);
     });
 
     cards.forEach(function (card) { card.hidden = true; });
     visible.forEach(function (card) { card.hidden = false; grid.appendChild(card); });
 
-    if (count) count.textContent = visible.length + (visible.length === 1 ? " tool" : " tools");
+    if (count) count.textContent = formatCount(visible.length);
     if (empty) empty.hidden = visible.length !== 0;
   }
 

@@ -10,6 +10,345 @@
   var row = QT.row, stats = QT.stats, kv = QT.kv, nf = QT.nf, mny = QT.mny, bytes = QT.bytes;
   var copyButton = QT.copyButton, ck = QT.ck;
 
+
+  /* ------------------------------------------------------------------ *
+   * PDF to JPG conversion. Each page is rendered locally and exported
+   * as an individual JPEG, with an optional ZIP containing every page.
+   * ------------------------------------------------------------------ */
+  function renderPdfToJpg(el) {
+    var fileInput = E("input", { type: "file", class: "file", accept: "application/pdf,.pdf", "aria-label": "PDF file" });
+    var resolution = E("select", { "aria-label": "Output resolution" },
+      E("option", { value: "1" }, QT.t("Standard (1×)")),
+      E("option", { value: "1.5", selected: "selected" }, QT.t("Clear (1.5×)")),
+      E("option", { value: "2" }, QT.t("High detail (2×)"))
+    );
+    var quality = E("select", { "aria-label": "JPG quality" },
+      E("option", { value: "0.78" }, QT.t("Smaller file")),
+      E("option", { value: "0.88", selected: "selected" }, QT.t("Balanced")),
+      E("option", { value: "0.94" }, QT.t("High quality"))
+    );
+    var out = OUT();
+    var downloads = E("div", { class: "tool-actions" });
+    var pagesList = E("ol", { class: "file-list" });
+    var busy = false;
+    var convertButton;
+
+    function crc32(data, table) {
+      var crc = 0xffffffff;
+      for (var i = 0; i < data.length; i++) crc = table[(crc ^ data[i]) & 255] ^ (crc >>> 8);
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    function createZip(entries) {
+      var table = new Uint32Array(256);
+      for (var n = 0; n < 256; n++) {
+        var c = n;
+        for (var bit = 0; bit < 8; bit++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        table[n] = c >>> 0;
+      }
+      var localParts = [];
+      var centralParts = [];
+      var offset = 0;
+
+      entries.forEach(function (entry) {
+        var name = new TextEncoder().encode(entry.name);
+        var data = entry.data;
+        var checksum = crc32(data, table);
+        var local = new Uint8Array(30 + name.length);
+        var lv = new DataView(local.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0x0021, true);
+        lv.setUint32(14, checksum, true);
+        lv.setUint32(18, data.length, true);
+        lv.setUint32(22, data.length, true);
+        lv.setUint16(26, name.length, true);
+        lv.setUint16(28, 0, true);
+        local.set(name, 30);
+        localParts.push(local, data);
+
+        var central = new Uint8Array(46 + name.length);
+        var cv = new DataView(central.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0x0021, true);
+        cv.setUint32(16, checksum, true);
+        cv.setUint32(20, data.length, true);
+        cv.setUint32(24, data.length, true);
+        cv.setUint16(28, name.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        central.set(name, 46);
+        centralParts.push(central);
+        offset += local.length + data.length;
+      });
+
+      var centralSize = centralParts.reduce(function (sum, part) { return sum + part.length; }, 0);
+      var end = new Uint8Array(22);
+      var ev = new DataView(end.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+      return new Blob(localParts.concat(centralParts, [end]), { type: "application/zip" });
+    }
+
+    async function convert() {
+      if (busy) return;
+      var file = fileInput.files && fileInput.files[0];
+      downloads.textContent = "";
+      pagesList.textContent = "";
+      if (!file) { M(out, QT.t("Choose a PDF file first."), "er"); return; }
+      if (file.size > 25 * 1024 * 1024) { M(out, QT.t("This browser tool supports PDF files up to 25 MB."), "er"); return; }
+
+      busy = true;
+      convertButton.disabled = true;
+      var loadingTask = null;
+      var pdf = null;
+      var pageFiles = [];
+      var totalImageBytes = 0;
+      try {
+        M(out, QT.t("Loading the PDF engine…"));
+        var pdfjs = await QT.PDFJS();
+        loadingTask = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false });
+        pdf = await loadingTask.promise;
+        if (pdf.numPages > 30) throw new Error(QT.t("This browser tool supports PDFs with up to 30 pages."));
+
+        var requestedScale = parseFloat(resolution.value) || 1.5;
+        var jpegQuality = parseFloat(quality.value) || 0.88;
+        var stem = file.name.replace(/\.pdf$/i, "").replace(/[\\/:*?"<>|]+/g, "-").trim() || "pdf-pages";
+
+        for (var pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+          M(out, QT.t("Converting page") + " " + pageNumber + " " + QT.t("of") + " " + pdf.numPages + "…");
+          var page = await pdf.getPage(pageNumber);
+          var initialViewport = page.getViewport({ scale: requestedScale });
+          var safeScale = Math.min(
+            1,
+            5200 / Math.max(initialViewport.width, initialViewport.height),
+            Math.sqrt(18000000 / Math.max(1, initialViewport.width * initialViewport.height))
+          );
+          var viewport = page.getViewport({ scale: requestedScale * safeScale });
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.ceil(viewport.width));
+          canvas.height = Math.max(1, Math.ceil(viewport.height));
+          var context = canvas.getContext("2d", { alpha: false });
+          if (!context) throw new Error(QT.t("Your browser could not create an image canvas."));
+          context.fillStyle = "#ffffff";
+          context.fillRect(0, 0, canvas.width, canvas.height);
+
+          var renderTask = page.render({ canvas: canvas, viewport: viewport, background: "#ffffff" });
+          await renderTask.promise;
+          var blob = await new Promise(function (resolve) {
+            canvas.toBlob(resolve, "image/jpeg", jpegQuality);
+          });
+          canvas.width = 1;
+          canvas.height = 1;
+          page.cleanup();
+          if (!blob) throw new Error(QT.t("The browser could not encode this page as JPG."));
+          var data = new Uint8Array(await blob.arrayBuffer());
+          totalImageBytes += data.byteLength;
+          if (totalImageBytes > 100 * 1024 * 1024) {
+            throw new Error(QT.t("The converted images exceed the 100 MB browser limit. Try fewer pages or a lower resolution."));
+          }
+          pageFiles.push({
+            name: stem + "-page-" + String(pageNumber).padStart(3, "0") + ".jpg",
+            data: data
+          });
+        }
+
+        if (!pageFiles.length) throw new Error(QT.t("No pages were converted."));
+        M(out, QT.t("Preparing the ZIP file…"));
+        var zipBlob = createZip(pageFiles);
+        M(out, QT.t("Converted") + " " + QT.quantity(pageFiles.length, "page") + " " + QT.t("to JPG images.") + " " + bytes(zipBlob.size), "ok");
+        downloads.appendChild(E("button", {
+          type: "button", class: "btn primary",
+          onclick: function () { dl(zipBlob, stem + "-jpg-images.zip"); }
+        }, QT.t("Download all JPGs (ZIP)")));
+
+        pageFiles.forEach(function (item) {
+          pagesList.appendChild(E("li", {},
+            E("span", { class: "file-name" }, item.name),
+            E("span", { class: "file-size" }, bytes(item.data.byteLength)),
+            E("button", { type: "button", class: "btn small", onclick: function () {
+              dl(new Blob([item.data], { type: "image/jpeg" }), item.name);
+            } }, QT.t("Download page"))
+          ));
+        });
+      } catch (err) {
+        var message = err && err.name === "PasswordException"
+          ? QT.t("Password-protected PDFs are not supported.")
+          : (err && err.message ? err.message : QT.t("PDF to JPG conversion failed."));
+        M(out, message, "er");
+      } finally {
+        if (pdf && pdf.destroy) {
+          try { await pdf.destroy(); } catch (_) {}
+        } else if (loadingTask && loadingTask.destroy) {
+          try { await loadingTask.destroy(); } catch (_) {}
+        }
+        busy = false;
+        convertButton.disabled = false;
+      }
+    }
+
+    convertButton = E("button", { type: "button", class: "btn primary", onclick: convert }, QT.t("Convert PDF to JPG"));
+    el.appendChild(F(QT.t("PDF file"), fileInput, QT.t("One PDF · up to 25 MB and 30 pages · processed on this device.")));
+    el.appendChild(row(
+      F(QT.t("Output resolution"), resolution),
+      F(QT.t("JPG quality"), quality)
+    ));
+    el.appendChild(E("p", { class: "hint" }, QT.t("Each PDF page becomes a separate JPG image. The tool can also package every page into one ZIP download. Text inside the images will not be selectable or searchable.")));
+    el.appendChild(E("div", { class: "tool-actions" }, convertButton));
+    el.appendChild(out);
+    el.appendChild(downloads);
+    el.appendChild(pagesList);
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Target-size PDF compression. Pages are rasterized locally so that
+   * image-heavy scans can be reduced to a strict byte budget.
+   * ------------------------------------------------------------------ */
+  function renderTargetPdfCompressor(el, targetKB) {
+    var fileInput = E("input", { type: "file", class: "file", accept: "application/pdf,.pdf", "aria-label": "PDF file" });
+    var grayscale = E("input", { type: "checkbox", class: "checkbox" });
+    var consent = E("input", { type: "checkbox", class: "checkbox" });
+    var out = OUT();
+    var actions = E("div", { class: "tool-actions" });
+    var busy = false;
+
+    async function compress() {
+      if (busy) return;
+      var file = fileInput.files && fileInput.files[0];
+      if (!file) { M(out, QT.t("Choose a PDF file first."), "er"); return; }
+      if (file.size > 25 * 1024 * 1024) { M(out, QT.t("This browser tool supports PDF files up to 25 MB."), "er"); return; }
+      var targetBytes = targetKB * 1024;
+      if (file.size <= targetBytes) {
+        M(out, QT.t("This PDF already meets the target size. The original file is kept unchanged.") + " " + bytes(file.size), "ok");
+        actions.textContent = "";
+        actions.appendChild(E("button", { type: "button", class: "btn primary", onclick: function () { dl(file, file.name); } }, QT.t("Download original PDF")));
+        return;
+      }
+      if (!consent.checked) { M(out, QT.t("Please confirm that the compressed PDF will contain page images, not selectable text."), "er"); return; }
+
+      busy = true;
+      actions.textContent = "";
+      var sourcePdf = null;
+      var loadingTask = null;
+      try {
+        M(out, QT.t("Loading the local PDF engines…"));
+        var pdfjs = await QT.PDFJS();
+        var PDFLib = await QT.PDFL();
+        loadingTask = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false });
+        sourcePdf = await loadingTask.promise;
+        if (sourcePdf.numPages > 20) {
+          throw new Error(QT.t("This browser tool supports PDFs with up to 20 pages."));
+        }
+        var best = null;
+        var scale = 1.25;
+        var quality = 0.78;
+        var attempts = 8;
+
+        for (var attempt = 0; attempt < attempts; attempt++) {
+          var outputPdf = await PDFLib.PDFDocument.create();
+          for (var pageNumber = 1; pageNumber <= sourcePdf.numPages; pageNumber++) {
+            M(out, QT.t("Compressing page") + " " + pageNumber + " " + QT.t("of") + " " + sourcePdf.numPages +
+              " · " + QT.t("quality pass") + " " + (attempt + 1) + "/" + attempts);
+            var page = await sourcePdf.getPage(pageNumber);
+            var baseViewport = page.getViewport({ scale: 1 });
+            var safeScale = Math.min(
+              scale,
+              2200 / Math.max(baseViewport.width, baseViewport.height),
+              Math.sqrt(5500000 / Math.max(1, baseViewport.width * baseViewport.height))
+            );
+            safeScale = Math.max(0.2, safeScale);
+            var viewport = page.getViewport({ scale: safeScale });
+            var canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.ceil(viewport.width));
+            canvas.height = Math.max(1, Math.ceil(viewport.height));
+            var context = canvas.getContext("2d", { alpha: false });
+            if (!context) throw new Error(QT.t("Your browser could not create an image canvas."));
+            context.fillStyle = "#ffffff";
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            if (grayscale.checked) context.filter = "grayscale(100%)";
+            var renderTask = page.render({ canvas: canvas, viewport: viewport, background: "#ffffff" });
+            await renderTask.promise;
+            context.filter = "none";
+            var imageBlob = await QT.canvasToBlob(canvas, "image/jpeg", quality);
+            canvas.width = 1;
+            canvas.height = 1;
+            if (!imageBlob) throw new Error(QT.t("The browser could not encode a compressed page image."));
+            var jpg = await outputPdf.embedJpg(await imageBlob.arrayBuffer());
+            var outputPage = outputPdf.addPage([baseViewport.width, baseViewport.height]);
+            outputPage.drawImage(jpg, { x: 0, y: 0, width: baseViewport.width, height: baseViewport.height });
+            page.cleanup();
+          }
+
+          var saved = await outputPdf.save({ useObjectStreams: true });
+          if (!best || saved.byteLength < best.bytes.byteLength) {
+            best = { bytes: saved, scale: scale, quality: quality };
+          }
+          if (saved.byteLength <= targetBytes) break;
+          scale = Math.max(0.28, scale * 0.84);
+          quality = Math.max(0.24, quality * 0.88);
+        }
+
+        if (!best) throw new Error(QT.t("The PDF could not be compressed."));
+        var blob = new Blob([best.bytes], { type: "application/pdf" });
+        var reached = blob.size <= targetBytes;
+        var savedPercent = Math.max(0, Math.round((1 - blob.size / file.size) * 100));
+        var summary = QT.t("Original") + ": " + bytes(file.size) + " · " +
+          QT.t("Result") + ": " + bytes(blob.size) + " · " +
+          QT.t("Target") + ": " + targetKB + " KB · " +
+          savedPercent + "% " + QT.t("smaller");
+        if (reached) {
+          M(out, QT.t("Target size reached.") + " " + summary, "ok");
+        } else {
+          M(out, QT.t("The target could not be reached while preserving the current image quality. Download the smallest version produced or try a larger target.") + " " + summary, "er");
+        }
+        var name = file.name.replace(/\.pdf$/i, "") + "-under-" + targetKB + "kb.pdf";
+        actions.appendChild(E("button", { type: "button", class: "btn primary", onclick: function () { dl(blob, name); } }, QT.t("Download compressed PDF")));
+      } catch (err) {
+        M(out, err && err.message ? err.message : QT.t("PDF compression failed."), "er");
+      } finally {
+        if (sourcePdf && sourcePdf.destroy) {
+          try { await sourcePdf.destroy(); } catch (_) {}
+        } else if (loadingTask && loadingTask.destroy) {
+          try { await loadingTask.destroy(); } catch (_) {}
+        }
+        busy = false;
+      }
+    }
+
+    el.appendChild(F(QT.t("PDF file"), fileInput, QT.t("One PDF · up to 25 MB and 20 pages · processed on this device.")));
+    el.appendChild(E("div", { class: "result-block" },
+      E("strong", {}, QT.t("Target size") + ": " + targetKB + " KB"),
+      E("p", { class: "hint" }, QT.t("The tool reduces page resolution and JPEG quality in steps, then stops when the file fits or reaches its best result."))
+    ));
+    el.appendChild(E("div", { class: "check-row" },
+      E("label", { class: "check" }, grayscale, E("span", {}, QT.t("Convert pages to grayscale for a smaller file"))),
+      E("label", { class: "check" }, consent, E("span", {}, QT.t("I understand that text in the output will not be selectable or searchable.")))
+    ));
+    el.appendChild(E("div", { class: "tool-actions" },
+      E("button", { type: "button", class: "btn primary", onclick: compress }, QT.t("Compress PDF to") + " " + targetKB + " KB")
+    ));
+    el.appendChild(out);
+    el.appendChild(actions);
+  }
+
   /* ================================================================== *
    * Discount calculator
    * ================================================================== */
@@ -19,7 +358,7 @@
     cat: "calc",
     icon: "🏷️",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "discount calculator, sale price, percent off, savings, original price",
     desc: "Work out the sale price and the amount saved, or find the original price from a sale price.",
     intro: "Enter a price and a percentage off to see how much you save and what you will actually pay. The reverse panel does the opposite: give it the reduced price and the discount, and it recovers the original price before the reduction.",
@@ -40,7 +379,7 @@
         if (p < 0 || d < 0 || d > 100) { first.appendChild(E("p", { class: "msg er" }, "Price must be 0 or more and the discount between 0 and 100%.")); return; }
         var saving = p * d / 100;
         first.appendChild(E("p", { class: "big-result" }, mny(p - saving)));
-        first.appendChild(kv([["You save", mny(saving)], ["Original price", mny(p)], ["Effective discount", d.toFixed(2) + "%"]], "compact"));
+        first.appendChild(kv([["You save", mny(saving)], ["Original price", mny(p)], ["Effective discount", nf(d, 2) + "%"]], "compact"));
       }
 
       function reverse() {
@@ -50,7 +389,7 @@
         if (s < 0 || d < 0 || d >= 100) { second.appendChild(E("p", { class: "msg er" }, "The discount must be below 100%.")); return; }
         var original = s / (1 - d / 100);
         second.appendChild(E("p", { class: "big-result" }, mny(original)));
-        second.appendChild(kv([["Sale price", mny(s)], ["Discount", d.toFixed(2) + "%"], ["Amount saved", mny(original - s)]], "compact"));
+        second.appendChild(kv([["Sale price", mny(s)], ["Discount", nf(d, 2) + "%"], ["Amount saved", mny(original - s)]], "compact"));
       }
 
       [price, percent].forEach(function (node) { node.addEventListener("input", calculate); });
@@ -80,7 +419,7 @@
     cat: "calc",
     icon: "🧾",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "sales tax calculator, vat calculator, gst, add tax, remove tax",
     desc: "Add a tax rate to a price, or extract the tax already included in a total.",
     intro: "Add a tax rate to a price to get the tax amount and the total, or work backwards from a total that already includes tax to find the price before tax. Works for sales tax, VAT, GST and similar percentage taxes.",
@@ -130,7 +469,7 @@
     cat: "calc",
     icon: "🍽️",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "tip calculator, bill splitter, restaurant tip, gratuity, split bill",
     desc: "Calculate a tip, split the bill between any number of people and round up if you like.",
     intro: "Enter the bill, a tip percentage and the number of diners to see the tip, the total and what each person pays. Rounding up shows the nearest whole amount per person so nobody has to hunt for coins.",
@@ -139,6 +478,7 @@
       var bill = E("input", { type: "number", min: "0", step: "0.01", value: "60", inputmode: "decimal" });
       var tip = E("input", { type: "number", min: "0", step: "1", value: "18", inputmode: "decimal" });
       var people = E("input", { type: "number", min: "1", step: "1", value: "2", inputmode: "numeric" });
+      var roundUp = E("input", { type: "checkbox", class: "checkbox" });
       var out = E("div", { class: "result-block", "aria-live": "polite" });
 
       function calculate() {
@@ -150,17 +490,19 @@
         var total = b + tipAmount;
         var each = total / n;
         var rounded = Math.ceil(each);
-        out.appendChild(E("p", { class: "big-result" }, mny(each) + " per person"));
-        out.appendChild(kv([
+        out.appendChild(E("p", { class: "big-result" }, mny(each) + " " + QT.t("per person")));
+        var rows = [
           ["Tip", mny(tipAmount)],
           ["Total", mny(total)],
-          ["Per person", mny(each)],
-          ["Rounded up per person", mny(rounded) + " (" + mny(rounded * n) + " total)"]
-        ], "compact"));
+          ["Per person", mny(each)]
+        ];
+        if (roundUp.checked) rows.push(["Rounded up per person", mny(rounded) + " (" + mny(rounded * n) + " total)"]);
+        out.appendChild(kv(rows, "compact"));
       }
 
-      [bill, tip, people].forEach(function (node) { node.addEventListener("input", calculate); });
+      [bill, tip, people, roundUp].forEach(function (node) { node.addEventListener("input", calculate); node.addEventListener("change", calculate); });
       el.appendChild(row(F("Bill amount", bill), F("Tip %", tip), F("People", people)));
+      el.appendChild(E("label", { class: "check" }, roundUp, E("span", {}, "Round up each person's share to the next whole unit")));
       el.appendChild(out);
       el.appendChild(E("div", { class: "tool-actions" }, copyButton(function () { return out.textContent; }, "Copy summary")));
       calculate();
@@ -176,7 +518,7 @@
     cat: "calc",
     icon: "🏦",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "loan calculator, mortgage payment, monthly payment, amortization, interest",
     desc: "Estimate the monthly payment, total interest and payoff time of a fixed-rate loan.",
     intro: "Enter the amount, the annual interest rate and the term to see the monthly payment and the total cost of borrowing. Add an optional extra monthly payment to see how much interest early repayment saves. This is an estimate for planning, not a loan offer.",
@@ -184,7 +526,7 @@
     render: function (el) {
       var amount = E("input", { type: "number", min: "0", step: "100", value: "10000", inputmode: "decimal" });
       var rate = E("input", { type: "number", min: "0", step: "0.01", value: "6", inputmode: "decimal" });
-      var years = E("input", { type: "number", min: "0", step: "1", value: "5", inputmode: "numeric" });
+      var years = E("input", { type: "number", min: "1", max: "100", step: "1", value: "5", inputmode: "numeric" });
       var extra = E("input", { type: "number", min: "0", step: "10", value: "0", inputmode: "decimal" });
       var out = E("div", { class: "result-block", "aria-live": "polite" });
 
@@ -192,18 +534,21 @@
         var P = num(amount.value), a = num(rate.value), y = num(years.value), x = num(extra.value) || 0;
         out.textContent = "";
         if (P === null || a === null || y === null) { out.appendChild(E("p", { class: "hint" }, "Fill in the loan amount, rate and term.")); return; }
-        if (P <= 0 || a < 0 || y <= 0) { out.appendChild(E("p", { class: "msg er" }, "The amount and term must be above zero; the rate cannot be negative.")); return; }
-        var months = Math.round(y * 12);
+        if (P <= 0 || a < 0 || y < 1 || y > 100 || !Number.isInteger(y) || x < 0) {
+          out.appendChild(E("p", { class: "msg er" }, "Please enter a positive amount, a non-negative rate and extra payment, and a whole number of years between 1 and 100."));
+          return;
+        }
+        var months = y * 12;
         var monthlyRate = a / 1200;
         var payment = monthlyRate ? P * monthlyRate / (1 - Math.pow(1 + monthlyRate, -months)) : P / months;
         var totalPaid = payment * months;
         out.appendChild(E("p", { class: "big-result" }, mny(payment) + " / month"));
         out.appendChild(kv([
           ["Loan amount", mny(P)],
-          ["Term", months + " months (" + y + " years)"],
+          ["Term", QT.quantity(months, "month") + " (" + QT.quantity(y, "year") + ")"],
           ["Total paid", mny(totalPaid)],
           ["Total interest", mny(totalPaid - P)],
-          ["Interest as % of loan", ((totalPaid - P) / P * 100).toFixed(1) + "%"]
+          ["Interest as % of loan", nf((totalPaid - P) / P * 100, 1) + "%"]
         ], "compact"));
 
         if (x > 0) {
@@ -220,8 +565,8 @@
           }
           out.appendChild(E("h3", {}, "With " + mny(x) + " extra each month"));
           out.appendChild(kv([
-            ["Paid off in", count + " months (" + (count / 12).toFixed(1) + " years)"],
-            ["Time saved", Math.max(0, months - count) + " months"],
+            ["Paid off in", QT.quantity(count, "month") + " (" + QT.quantity(count / 12, "year") + ")"],
+            ["Time saved", QT.quantity(Math.max(0, months - count), "month")],
             ["Total interest", mny(interestTotal)],
             ["Interest saved", mny((totalPaid - P) - interestTotal)]
           ], "compact"));
@@ -247,7 +592,7 @@
     cat: "calc",
     icon: "📈",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "compound interest, savings calculator, investment growth, monthly deposit",
     desc: "Project savings growth with compound interest and regular monthly deposits.",
     intro: "See how a starting balance grows when interest compounds and you add money every month. The table shows the balance at the end of each year, how much of it you contributed and how much is interest. It is a projection, not a promise of returns.",
@@ -268,7 +613,7 @@
         var s = num(start.value), c = num(monthly.value), a = num(rate.value), y = num(years.value);
         out.textContent = "";
         if (s === null || c === null || a === null || y === null) { out.appendChild(E("p", { class: "hint" }, "Fill in every field.")); return; }
-        if (s < 0 || c < 0 || a < 0 || y <= 0 || y > 80) { out.appendChild(E("p", { class: "msg er" }, "Use non-negative amounts and a term between 1 and 80 years.")); return; }
+        if (s < 0 || c < 0 || a < 0 || y < 1 || y > 80 || !Number.isInteger(y)) { out.appendChild(E("p", { class: "msg er" }, "Use non-negative amounts and a whole-number term between 1 and 80 years.")); return; }
         var periods = parseInt(freq.value, 10);
         var monthlyRate = Math.pow(1 + a / 100 / periods, periods / 12) - 1;
         var balance = s;
@@ -287,7 +632,7 @@
           ["Starting balance", mny(s)],
           ["Your contributions", mny(contributed)],
           ["Interest earned", mny(balance - contributed)],
-          ["Growth", ((balance - contributed) / contributed * 100).toFixed(1) + "%"]
+          ["Growth", contributed > 0 ? nf((balance - contributed) / contributed * 100, 1) + "%" : "—"]
         ], "compact"));
         out.appendChild(E("details", { class: "details" },
           E("summary", {}, "Year-by-year projection"),
@@ -325,7 +670,7 @@
     cat: "text",
     icon: "≡",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "remove duplicate lines, sort lines, alphabetical sort, reverse lines, shuffle lines, number lines",
     desc: "Remove duplicate lines, sort A–Z or Z–A, reverse, shuffle, trim and number a list.",
     intro: "Paste a list with one item per line, then apply any combination of clean-up operations. Duplicates can be matched exactly or ignoring case, and sorting can be alphabetical, numeric or by line length.",
@@ -340,7 +685,7 @@
       function key(line) { return ignoreCase.checked ? line.toLowerCase() : line; }
       function write(result) {
         output.value = result.join("\n");
-        info.textContent = lines().length + " lines in → " + result.length + " lines out";
+        info.textContent = lines().length + QT.t(" lines in → ") + result.length + QT.t(" lines out");
       }
       var actions = [
         ["Remove duplicates", function (list) {
@@ -411,7 +756,7 @@
     cat: "text",
     icon: "🧹",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "clean text, remove extra spaces, strip html tags, remove line breaks, smart quotes",
     desc: "Tidy pasted text: trim lines, collapse spaces, strip HTML, straighten quotes and remove line breaks.",
     intro: "Text copied from PDFs, emails and web pages often carries stray spaces, hard line breaks, HTML tags and curly quotes. Tick the clean-up steps you need and the result updates as you type.",
@@ -469,7 +814,7 @@
     cat: "dev",
     icon: "#",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "uuid generator, guid generator, uuid v4, unique id",
     desc: "Generate random version 4 UUIDs, one or many at a time, with optional formatting.",
     intro: "A UUID v4 is a 128-bit random identifier. This generator uses crypto.getRandomValues, so the values are suitable for database keys and test fixtures. Generate up to 200 at once and copy them as a list.",
@@ -533,7 +878,7 @@
     cat: "dev",
     icon: "🔒",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "hash generator, sha256, sha1, sha512, checksum, file hash, verify hash",
     desc: "Compute SHA-1, SHA-256, SHA-384 and SHA-512 hashes of text or files, and verify a checksum.",
     intro: "Hashes are fingerprints: change one character and the result changes completely. Text and files are hashed with the browser's built-in Web Crypto API and never leave your device. Use the verify box to check a downloaded file against a published checksum.",
@@ -570,7 +915,7 @@
         var expected = verify.value.trim().toLowerCase().replace(/^sha-?256[:=]\s*/i, "");
         if (!expected) { verdict.textContent = ""; verdict.className = "hint"; return; }
         var match = current && expected === current.toLowerCase();
-        verdict.textContent = match ? "✓ The SHA-256 hash matches." : "✗ The SHA-256 hash does not match.";
+        verdict.textContent = match ? QT.t("✓ The SHA-256 hash matches.") : QT.t("✗ The SHA-256 hash does not match.");
         verdict.className = "msg " + (match ? "ok" : "er");
       }
 
@@ -629,7 +974,7 @@
     cat: "data",
     icon: "▦",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "csv viewer, open csv, csv table, preview csv, search csv",
     desc: "Open a CSV file or paste CSV text and read it as a searchable table.",
     intro: "Drop in a CSV file or paste its text to see the rows as a table. Delimiters are detected automatically, quoted fields with commas or line breaks are handled correctly, and the search box filters rows without modifying the file.",
@@ -656,7 +1001,7 @@
         wrap.textContent = "";
         var needle = search.value.trim().toLowerCase();
         if (!rows.length) {
-          info.textContent = "No rows yet.";
+          info.textContent = QT.t("No rows yet.");
           return;
         }
         var headerRow = header.checked ? rows[0] : null;
@@ -687,7 +1032,7 @@
       file.addEventListener("change", function () {
         var selected = file.files && file.files[0];
         if (!selected) return;
-        if (selected.size > 20 * 1024 * 1024) { info.textContent = "Files over 20 MB are not supported here."; return; }
+        if (selected.size > 20 * 1024 * 1024) { info.textContent = QT.t("Files over 20 MB are not supported here."); return; }
         QT.readFile(selected).then(function (content) { text.value = content; load(content); });
       });
       delimiter.addEventListener("change", function () { if (text.value) load(text.value); });
@@ -713,7 +1058,7 @@
     cat: "data",
     icon: "⇆",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "csv to json, json to csv, converter, data export",
     desc: "Convert CSV to a JSON array of objects and back, with download and formula protection.",
     intro: "CSV → JSON treats the first row as column names and turns every following row into an object. JSON → CSV takes an array of flat objects and writes a header from the union of their keys. Exported CSV cells that start with =, +, - or @ are prefixed with an apostrophe to stop spreadsheet formula injection.",
@@ -764,7 +1109,7 @@
           if (!text.value.trim()) throw new Error("Paste some data first.");
           output.value = direction === "json" ? toJson(text.value) : toCsv(text.value);
           format = direction === "json" ? "json" : "csv";
-          message.textContent = "Converted " + (direction === "json" ? "CSV to JSON" : "JSON to CSV") + " · " + output.value.split("\n").length + " lines.";
+          message.textContent = QT.t("Converted ") + (direction === QT.t("json") ? QT.t("CSV to JSON") : QT.t("JSON to CSV")) + QT.t(" · ") + output.value.split(QT.t("\n")).length + QT.t(" lines.");
           message.className = "hint";
         } catch (err) {
           output.value = "";
@@ -779,7 +1124,7 @@
         E("button", { type: "button", class: "btn", onclick: function () { run("csv"); } }, "JSON → CSV"),
         copyButton(function () { return output.value; }),
         E("button", { type: "button", class: "btn", onclick: function () {
-          if (!output.value) { message.textContent = "Nothing to download yet."; message.className = "msg er"; return; }
+          if (!output.value) { message.textContent = QT.t("Nothing to download yet."); message.className = "msg er"; return; }
           dl(new Blob([output.value], { type: format === "json" ? "application/json" : "text/csv" }), "converted." + format);
         } }, "Download")
       ));
@@ -797,7 +1142,7 @@
     cat: "design",
     icon: "◑",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "contrast checker, wcag, accessibility, color contrast ratio, aa aaa",
     desc: "Check text and background contrast against WCAG AA and AAA, and fix colours that fail.",
     intro: "WCAG asks for a contrast ratio of at least 4.5:1 for normal text and 3:1 for large text. This checker shows the ratio, which levels pass, and can nudge the text colour lighter or darker until it passes AA.",
@@ -814,7 +1159,7 @@
         sample.style.color = fg.value;
         sample.style.background = bg.value;
         out.textContent = "";
-        out.appendChild(E("p", { class: "big-result" }, ratio.toFixed(2) + " : 1"));
+        out.appendChild(E("p", { class: "big-result" }, nf(ratio, 2) + " : 1"));
         var checks = [
           ["Normal text — AA", 4.5],
           ["Normal text — AAA", 7],
@@ -867,7 +1212,7 @@
     cat: "design",
     icon: "🌈",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "color palette, color scheme generator, complementary, analogous, triadic, css variables",
     desc: "Build complementary, analogous, triadic and split-complementary palettes from one colour.",
     intro: "Pick a base colour and get four classic harmonies, plus a tint-and-shade scale. Click any swatch to copy its HEX code, or copy the whole palette as CSS custom properties ready to paste into a stylesheet.",
@@ -931,7 +1276,7 @@
     cat: "productivity",
     icon: "⏱️",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "stopwatch, countdown timer, online timer, lap timer, alarm",
     desc: "A precise stopwatch with laps and a countdown timer with presets and a beep.",
     intro: "Time a task with the stopwatch, record laps, or set a countdown in minutes and seconds. The timer keeps running while the tab is in the background and plays a short beep when it reaches zero.",
@@ -1017,7 +1362,7 @@
         if (remaining <= 0) {
           clearInterval(countTicker);
           countTicker = 0;
-          countdown.textContent = "Time is up";
+          countdown.textContent = QT.t("Time is up");
           countdown.classList.add("done");
           beep();
           return;
@@ -1027,7 +1372,7 @@
       function startCountdown() {
         clearInterval(countTicker);
         var total = (parseInt(minutes.value, 10) || 0) * 60 + (parseInt(seconds.value, 10) || 0);
-        if (total <= 0) { countdown.textContent = "Set a time above 0"; return; }
+        if (total <= 0) { countdown.textContent = QT.t("Set a time above 0"); return; }
         countdown.classList.remove("done");
         endsAt = Date.now() + total * 1000;
         countTicker = setInterval(countTick, 100);
@@ -1038,7 +1383,7 @@
         countTicker = 0;
         endsAt = 0;
         countdown.classList.remove("done");
-        countdown.textContent = "00:00.0";
+        countdown.textContent = QT.t("00:00.0");
       }
 
       el.appendChild(E("section", { class: "subtool" },
@@ -1079,7 +1424,7 @@
     cat: "productivity",
     icon: "✅",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "checklist, to do list, task list, shopping list, organizer",
     desc: "A private to-do and shopping checklist saved only in your own browser.",
     intro: "Add tasks, tick them off and clear the completed ones. The list is stored in this browser's local storage under a single key, so it survives a reload but is never uploaded. Use the export button to keep a copy before clearing browser data.",
@@ -1114,7 +1459,7 @@
         var done = items.filter(function (item) { return item.d; }).length;
         var percent = items.length ? Math.round(done / items.length * 100) : 0;
         progress.firstChild.style.width = percent + "%";
-        summary.textContent = items.length ? done + " of " + items.length + " done (" + percent + "%)" : "No tasks yet — add the first one above.";
+        summary.textContent = items.length ? done + QT.t(" of ") + items.length + QT.t(" done (") + percent + QT.t("%)") : QT.t("No tasks yet — add the first one above.");
       }
       function add() {
         var value = input.value.trim();
@@ -1163,7 +1508,7 @@
     cat: "time",
     icon: "🌍",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "time zone converter, world clock, utc converter, meeting planner, daylight saving",
     desc: "Convert a date and time between any two time zones, with daylight saving handled.",
     intro: "Choose a date, a time and two time zones. The converter applies the daylight-saving rules that are in force on that date, so a summer meeting and a winter meeting give different offsets. It uses the IANA time-zone database built into your browser.",
@@ -1206,19 +1551,29 @@
       }
 
       function zonedToUtc(parts, zone) {
-        var guess = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute);
-        for (var i = 0; i < 3; i++) {
+        var wallClock = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute);
+        var guess = wallClock;
+        for (var i = 0; i < 4; i++) {
           var offset = offsetAt(guess, zone);
-          guess = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute) - offset;
+          guess = wallClock - offset;
         }
+        var check = new Intl.DateTimeFormat("en-US", {
+          timeZone: zone, hourCycle: "h23",
+          year: "numeric", month: "2-digit", day: "2-digit",
+          hour: "2-digit", minute: "2-digit"
+        }).formatToParts(guess);
+        var values = {};
+        check.forEach(function (part) { if (part.type !== "literal") values[part.type] = parseInt(part.value, 10); });
+        if (values.year !== parts.year || values.month !== parts.month || values.day !== parts.day ||
+            values.hour !== parts.hour || values.minute !== parts.minute) return null;
         return guess;
       }
 
       function format(utcMs, zone) {
-        return new Intl.DateTimeFormat("en-GB", {
+        return QT.formatDateTime(utcMs, {
           timeZone: zone, weekday: "short", day: "2-digit", month: "short", year: "numeric",
           hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZoneName: "short"
-        }).format(utcMs);
+        });
       }
 
       function convert() {
@@ -1228,6 +1583,10 @@
         var utc = zonedToUtc({
           year: +match[1], month: +match[2], day: +match[3], hour: +match[4], minute: +match[5]
         }, from.value);
+        if (utc === null) {
+          out.appendChild(E("p", { class: "msg er" }, "This local time does not exist in the selected zone because clocks move forward. Choose another time."));
+          return;
+        }
         out.appendChild(E("div", { class: "zone-row" },
           E("span", { class: "zone-name" }, from.value.replace(/_/g, " ")),
           E("span", { class: "zone-time" }, format(utc, from.value))
@@ -1237,7 +1596,7 @@
           E("span", { class: "zone-time" }, format(utc, to.value))
         ));
         var diff = (offsetAt(utc, to.value) - offsetAt(utc, from.value)) / 3600000;
-        out.appendChild(E("p", { class: "hint" }, "Difference: " + (diff >= 0 ? "+" : "") + diff + " hour" + (Math.abs(diff) === 1 ? "" : "s") + " · UTC " + new Date(utc).toISOString().slice(0, 16).replace("T", " ")));
+        out.appendChild(E("p", { class: "hint" }, QT.t("Difference:") + " " + (diff >= 0 ? "+" : "") + nf(Math.abs(diff), 2) + " " + QT.quantity(Math.abs(diff), "hour") + " · UTC " + new Date(utc).toISOString().slice(0, 16).replace("T", " ")));
       }
 
       [from, to, date].forEach(function (node) {
@@ -1272,7 +1631,7 @@
     cat: "image",
     icon: "✂️",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "crop image, rotate image, flip image, mirror photo, crop photo online",
     desc: "Crop to exact pixels, rotate in 90° steps and flip an image on your device.",
     intro: "Set the crop rectangle in pixels, rotate by 90°, 180° or 270°, and flip horizontally or vertically. The preview updates as you change the numbers, and the processed file is created locally without uploading the original.",
@@ -1384,7 +1743,7 @@
     cat: "image",
     icon: "💧",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "watermark image, add text to photo, copyright watermark, photo overlay",
     desc: "Stamp a semi-transparent text watermark on a photo, locally in your browser.",
     intro: "Add a name, a copyright line or a website address to a photo. Choose one of nine positions, adjust the size, opacity, colour and angle, or tile the text across the whole image. The photo never leaves your device.",
@@ -1470,7 +1829,7 @@
 
       [size, opacity, angle].forEach(function (node, index) {
         node.addEventListener("input", function () {
-          [sizeLabel, opacityLabel, angleLabel][index].textContent = node.value + (index === 2 ? "°" : "%");
+          [sizeLabel, opacityLabel, angleLabel][index].textContent = node.value + (index === 2 ? QT.t("°") : QT.t("%"));
         });
       });
 
@@ -1501,7 +1860,7 @@
     cat: "pdf",
     icon: "📎",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "merge pdf, combine pdf, join pdf files, pdf merger",
     desc: "Combine several PDF files into one, in the order you choose.",
     intro: "Select two or more PDF files, arrange them with the arrow buttons, and merge them into a single document. The PDF engine is bundled with the site, so the files are processed on your device and are not uploaded.",
@@ -1585,7 +1944,7 @@
     cat: "pdf",
     icon: "🗂️",
     added: "2026-12-01",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     kw: "split pdf, extract pdf pages, pdf page range, separate pdf",
     desc: "Pull selected pages out of a PDF, or split it into equal parts, without uploading it.",
     intro: "Enter page numbers or ranges such as 1-3,7 to keep just those pages, or split the document every N pages and download the parts. Everything happens in your browser with the bundled PDF engine.",
@@ -1666,6 +2025,55 @@
     }
   });
 
+
+  /* ================================================================== *
+   * PDF to JPG
+   * ================================================================== */
+  QT.add({
+    id: "pdf-to-jpg",
+    name: "PDF to JPG Converter",
+    cat: "pdf",
+    icon: "🖼️",
+    added: "2026-12-02",
+    updated: "2026-12-02",
+    kw: "pdf to jpg, pdf to jpg converter, convert pdf to jpg, pdf pages to jpg, pdf to image, save pdf as jpg, pdf jpg online, free pdf to jpg converter",
+    desc: "Convert PDF pages to JPG images online. Download each page separately or save all pages in one ZIP. Free, private and processed in your browser with no file uploads.",
+    intro: "Turn a PDF into separate JPG images without installing software. Choose the output resolution and image quality, convert every page, and download the images individually or together in one ZIP file. The PDF is processed locally in your browser and is never uploaded to Quicktoolls.",
+    related: ["images-to-pdf", "pdf-extract-pages", "pdf-merge"],
+    render: renderPdfToJpg
+  });
+
+  /* ================================================================== *
+   * PDF target-size pages
+   * ================================================================== */
+  QT.add({
+    id: "compress-pdf-to-100kb",
+    name: "Compress PDF to 100KB",
+    cat: "pdf",
+    icon: "🗜️",
+    added: "2026-12-02",
+    updated: "2026-12-02",
+    kw: "compress pdf to 100kb, pdf under 100kb, reduce pdf to 100 kb, pdf compressor 100kb, shrink pdf file size",
+    desc: "Compress a PDF to 100 KB online for strict upload limits. Free, private and browser-based. No sign-up or file uploads; download a smaller PDF in seconds.",
+    intro: "Choose a PDF and aim for a maximum size of 100 KB. This target is useful for forms and portals with small file limits. The tool renders and rebuilds pages as optimized images in your browser, without uploading the original file. Text in the result is not selectable or searchable, and some long documents may not fit below 100 KB at readable quality.",
+    related: ["compress-pdf-to-200kb", "pdf-merge", "pdf-extract-pages"],
+    render: function (el) { renderTargetPdfCompressor(el, 100); }
+  });
+
+  QT.add({
+    id: "compress-pdf-to-200kb",
+    name: "Compress PDF to 200KB",
+    cat: "pdf",
+    icon: "🗜️",
+    added: "2026-12-02",
+    updated: "2026-12-02",
+    kw: "compress pdf to 200kb, pdf under 200kb, reduce pdf to 200 kb, pdf compressor 200kb, shrink pdf for upload",
+    desc: "Compress a PDF to 200 KB online for application forms and uploads. Free, private and browser-based. No sign-up or file uploads; download your PDF quickly.",
+    intro: "Choose a PDF and aim for a maximum size of 200 KB. This target gives documents more room than a 100 KB limit while helping meet common application upload rules. The tool rebuilds pages as optimized images locally in your browser. Text in the result is not selectable or searchable, and image-heavy or long PDFs may still remain above the target.",
+    related: ["compress-pdf-to-100kb", "pdf-merge", "pdf-extract-pages"],
+    render: function (el) { renderTargetPdfCompressor(el, 200); }
+  });
+
   /* ================================================================== *
    * Images to PDF
    * ================================================================== */
@@ -1675,10 +2083,10 @@
     cat: "pdf",
     icon: "🖼️",
     added: "2026-12-01",
-    updated: "2026-11-30",
-    kw: "images to pdf, jpg to pdf, png to pdf, photo to pdf, combine images",
-    desc: "Turn JPG, PNG and WebP images into a single PDF, one image per page.",
-    intro: "Combine photos, scans or screenshots into one PDF. Choose a page size, orientation and margin, and the images are scaled to fit without being stretched. The conversion happens locally with the bundled PDF engine.",
+    updated: "2026-12-01",
+    kw: "jpg to pdf, jpg to pdf converter, convert jpg to pdf, image to pdf, image to pdf converter, images to pdf, png to pdf, convert png to pdf, photo to pdf, combine images",
+    desc: "Convert JPG, PNG and WebP images to PDF online. Combine photos into one document, with one image per page.",
+    intro: "Use this JPG to PDF converter to turn JPG, PNG and WebP photos, scans or screenshots into one PDF. Add multiple images, choose a page size, orientation and margin, and create a document with one image per page. Images are scaled without stretching, and conversion happens locally with the bundled PDF engine.",
     related: ["pdf-merge", "pdf-extract-pages", "image-tool"],
     render: function (el) {
       var input = E("input", { type: "file", class: "file", accept: "image/png,image/jpeg,image/webp,image/gif,image/bmp", multiple: true, "aria-label": "Images" });
@@ -1703,7 +2111,7 @@
 
       input.addEventListener("change", function () {
         var files = Array.prototype.slice.call(input.files || []);
-        list.textContent = files.length ? files.length + " image" + (files.length === 1 ? "" : "s") + " selected: " + files.map(function (f) { return f.name; }).join(", ") : "";
+        list.textContent = files.length ? files.length + QT.t(" image(s) selected: ") + files.map(function (f) { return f.name; }).join(", ") : "";
       });
 
       function loadImage(file) {
@@ -1783,7 +2191,7 @@
           }
           var result = await doc.save();
           dl(new Blob([result], { type: "application/pdf" }), "images.pdf");
-          M(out, "Created a PDF with " + files.length + " page" + (files.length === 1 ? "" : "s") + " (" + bytes(result.byteLength) + ").", "ok");
+          M(out, QT.t("Created a PDF with") + " " + QT.quantity(files.length, "page") + " (" + bytes(result.byteLength) + ").", "ok");
         } catch (err) {
           M(out, err.message || "The PDF could not be created.", "er");
         }

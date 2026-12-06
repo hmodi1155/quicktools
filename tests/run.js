@@ -1144,6 +1144,29 @@ check("Arabic and Spanish category pages have unique localized editorial content
   return "22 localized category pages with distinct metadata";
 });
 
+check("Arabic structured data follows visible names and category counts", () => {
+  const files = ["ar/index.html", "ar/categories/index.html"]
+    .concat(catKeys.map(key => "ar/categories/" + key + "/index.html"))
+    .concat(tools.map(tool => "ar/tools/" + tool.id + "/index.html"));
+  const forbidden = ["PDF Tools", "Home", "Categories", "Merge PDF Files", "Use "];
+  const problems = [];
+  for (const file of files) {
+    const html = read(file);
+    if (/categories\/[^/]+\/index\.html$/.test(file) && !/class="badge">[1-9][0-9]* /.test(html)) {
+      problems.push(file + ": category badge is missing or zero");
+    }
+    for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      const raw = match[1];
+      let data;
+      try { data = JSON.parse(raw); } catch (error) { problems.push(file + ": invalid JSON-LD"); continue; }
+      const serialized = JSON.stringify(data);
+      for (const phrase of forbidden) if (serialized.includes(phrase)) problems.push(file + ": English schema phrase " + phrase);
+    }
+  }
+  assert(problems.length === 0, problems.slice(0, 12).join("; "));
+  return files.length + " Arabic pages with visible-name-aligned JSON-LD";
+});
+
 
 check("PDF to JPG has localized metadata, interface labels and SEO pages", () => {
   const tool = tools.find((item) => item.id === "pdf-to-jpg");

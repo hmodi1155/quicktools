@@ -160,6 +160,13 @@ function visibleText(html) {
 function alignVisibleSchema(html, locale, rel) {
   const description = visibleText((html.match(/<meta name="description" content="([^"]*)">/) || [, ""])[1]);
   const heading = visibleText((html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/) || [, ""])[1]);
+  const pageBadge = visibleText((html.match(/<header class="page-head">\s*<span class="badge">([\s\S]*?)<\/span>/) || [, ""])[1]);
+  const breadcrumbBlock = (html.match(/<nav class="crumbs"[^>]*>([\s\S]*?)<\/nav>/) || [, ""])[1];
+  const breadcrumbNames = Array.from(breadcrumbBlock.matchAll(/<(?:a|span)\b[^>]*>([\s\S]*?)<\/(?:a|span)>/g))
+    .filter(match => !/class="sep"/.test(match[0]))
+    .map(match => visibleText(match[1]));
+  const cardLinks = Array.from(html.matchAll(/<a class="title" href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g));
+  const cardNames = cardLinks.map(match => visibleText(match[2]));
   const steps = (html.match(/<ol class="steps">([\s\S]*?)<\/ol>/) || [, ""])[1];
   const howHeading = visibleText((html.match(/<h2>([^<]*)<\/h2>\s*<ol class="steps">/) || [, ""])[1]);
   const faq = Array.from(html.matchAll(/<div class="faq">([\s\S]*?)<\/div>/g))
@@ -177,6 +184,26 @@ function alignVisibleSchema(html, locale, rel) {
           if (base && rel !== "404.html") node.url = urlFor(locale, rel);
         }
         if (type === "WebApplication" && heading) node.name = heading;
+        if (type === "WebApplication" && pageBadge) node.applicationSubCategory = pageBadge;
+        if (type === "CollectionPage" && heading) node.name = heading;
+        if (type === "CollectionPage" && node.mainEntity && node.mainEntity.itemListElement && cardNames.length) {
+          node.mainEntity.itemListElement.forEach((item, index) => {
+            if (cardNames[index]) item.name = cardNames[index];
+            if (base && cardLinks[index]) item.url = new URL(cardLinks[index][1], urlFor(locale, rel)).href;
+          });
+        }
+        if (type === "BreadcrumbList" && Array.isArray(node.itemListElement) && breadcrumbNames.length) {
+          node.itemListElement.forEach((item, index) => {
+            if (breadcrumbNames[index]) item.name = breadcrumbNames[index];
+            if (base && breadcrumbBlock) {
+              const links = Array.from(breadcrumbBlock.matchAll(/<a href="([^"]+)"[^>]*>/g));
+              if (links[index]) item.item = new URL(links[index][1], urlFor(locale, rel)).href;
+            }
+          });
+        }
+        if (type === "WebSite" && node.potentialAction && node.potentialAction.target && base) {
+          node.potentialAction.target.urlTemplate = urlFor(locale, rel) + "?q={search_term_string}";
+        }
         if (type === "HowTo" && steps) {
           node.name = howHeading || node.name;
           node.step = Array.from(steps.matchAll(/<li>([\s\S]*?)<\/li>/g)).map((step, index) => ({ "@type": "HowToStep", position: index + 1, text: visibleText(step[1]) }));
@@ -1417,7 +1444,7 @@ function localize(html, locale, rel) {
     const guide = (categoryGuideTranslations[locale] || {})[key];
     if (category) {
       if (locale === "ar") {
-        const countMatch = /<span class="badge">([0-9]+) tools?<\/span>/.exec(out);
+        const countMatch = /<span class="badge">([0-9]+)(?: tools?| أداة| أدوات)<\/span>/.exec(out);
         const count = countMatch ? Number(countMatch[1]) : 0;
         const countText = new Intl.NumberFormat("ar").format(count) + (count === 1 ? " أداة" : " أدوات");
         const header = '<header class="page-head"><span class="badge">' + countText + '</span><h1>' + esc(category.name) + '</h1><p class="lede">' + esc(category.blurb || "") + '</p></header>';
@@ -1425,7 +1452,7 @@ function localize(html, locale, rel) {
         out = out.replace(/<h2>Other categories<\/h2>/, "<h2>تصنيفات أخرى</h2>")
           .replace(/<p>Jump to another group of tools\.<\/p>/, "<p>انتقل إلى مجموعة أخرى من الأدوات.</p>");
       } else if (locale === "hi") {
-        const countMatch = /<span class="badge">([0-9]+) tools?<\/span>/.exec(out);
+        const countMatch = /<span class="badge">([0-9]+)(?: tools?| टूल)<\/span>/.exec(out);
         const count = countMatch ? Number(countMatch[1]) : 0;
         const countText = new Intl.NumberFormat("hi-IN").format(count) + " टूल";
         const header = '<header class="page-head"><span class="badge">' + countText + '</span><h1>' + esc(category.name) + '</h1><p class="lede">' + esc(category.blurb || "") + '</p></header>';

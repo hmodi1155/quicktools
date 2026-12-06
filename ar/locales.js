@@ -2,10 +2,10 @@
 (function (root) {
   "use strict";
   root.QT_LOCALES = {
-    en: { label: "English", native: "English", dir: "ltr", homeTitle: "Everyday tools. Zero uploads.", homeDesc: "Free browser-based tools for text, images, PDFs, data and everyday calculations. Your files stay on your device.", nav: { all: "All tools", categories: "Categories", about: "About", contact: "Contact", privacy: "Privacy", language: "Language" }, ui: { search: "Search tools", favourites: "Favourites only", sort: "Sort by", newest: "Newest first", noMatch: "No tools match that search.", clear: "Try a shorter word, or clear the filters." } },
-    ar: { label: "Arabic", native: "العربية", dir: "rtl", homeTitle: "أدوات يومية بلا رفع للملفات", homeDesc: "أدوات مجانية تعمل في المتصفح للنصوص والصور وملفات PDF والبيانات والحسابات اليومية. تبقى ملفاتك على جهازك.", nav: { all: "كل الأدوات", categories: "التصنيفات", about: "عن QuickTools", contact: "اتصل بنا", privacy: "الخصوصية", language: "اللغة" }, ui: { search: "ابحث في الأدوات", favourites: "المفضلة فقط", sort: "ترتيب حسب", newest: "الأحدث أولًا", noMatch: "لا توجد أدوات تطابق البحث.", clear: "جرّب كلمة أقصر أو أزل عوامل التصفية." } },
+    en: { label: "English", native: "English", dir: "ltr", homeTitle: "Free Online Tools for Text, PDF & Images", homeDesc: "Use 82 free online tools for text, images, PDFs and calculations. No sign-up or daily quota. Fast browser-based tools designed with privacy in mind.", nav: { all: "All tools", categories: "Categories", about: "About", contact: "Contact", privacy: "Privacy", language: "Language" }, ui: { search: "Search tools", favourites: "Favourites only", sort: "Sort by", newest: "Newest first", noMatch: "No tools match that search.", clear: "Try a shorter word, or clear the filters." } },
+    ar: { label: "Arabic", native: "العربية", dir: "rtl", homeTitle: "أدوات مجانية للنصوص وPDF والصور والحسابات", homeDesc: "استخدم 82 أداة مجانية للنصوص والصور وملفات PDF والحسابات. دون تسجيل أو حصة يومية، مع معالجة مباشرة في المتصفح واهتمام بخصوصيتك.", nav: { all: "كل الأدوات", categories: "التصنيفات", about: "عن Quicktoolls", contact: "اتصل بنا", privacy: "الخصوصية", language: "اللغة" }, ui: { search: "ابحث في الأدوات", favourites: "المفضلة فقط", sort: "ترتيب حسب", newest: "الأحدث أولًا", noMatch: "لا توجد أدوات تطابق البحث.", clear: "جرّب كلمة أقصر أو أزل عوامل التصفية." } },
     fr: { label: "French", native: "Français", dir: "ltr", homeTitle: "Des outils quotidiens. Aucun envoi.", homeDesc: "Des outils gratuits dans le navigateur pour le texte, les images, les PDF, les données et les calculs. Vos fichiers restent sur votre appareil.", nav: { all: "Tous les outils", categories: "Catégories", about: "À propos", contact: "Contact", privacy: "Confidentialité", language: "Langue" }, ui: { search: "Rechercher des outils", favourites: "Favoris uniquement", sort: "Trier par", newest: "Les plus récents", noMatch: "Aucun outil ne correspond.", clear: "Essayez un mot plus court ou effacez les filtres." } },
-    es: { label: "Spanish", native: "Español", dir: "ltr", homeTitle: "Herramientas diarias. Cero cargas.", homeDesc: "Herramientas gratuitas en el navegador para texto, imágenes, PDF, datos y cálculos. Tus archivos permanecen en tu dispositivo.", nav: { all: "Todas las herramientas", categories: "Categorías", about: "Acerca de", contact: "Contacto", privacy: "Privacidad", language: "Idioma" }, ui: { search: "Buscar herramientas", favourites: "Solo favoritos", sort: "Ordenar por", newest: "Más recientes", noMatch: "Ninguna herramienta coincide.", clear: "Prueba una palabra más corta o borra los filtros." } },
+    es: { label: "Spanish", native: "Español", dir: "ltr", homeTitle: "Herramientas Online Gratis: Texto y PDF", homeDesc: "82 herramientas online gratis para texto, imágenes, PDF y cálculos. Sin registro ni cuota diaria. Privacidad y procesamiento en tu navegador.", nav: { all: "Todas las herramientas", categories: "Categorías", about: "Acerca de", contact: "Contacto", privacy: "Privacidad", language: "Idioma" }, ui: { search: "Buscar herramientas", favourites: "Solo favoritos", sort: "Ordenar por", newest: "Más recientes", noMatch: "Ninguna herramienta coincide.", clear: "Prueba una palabra más corta o borra los filtros." } },
     de: { label: "German", native: "Deutsch", dir: "ltr", homeTitle: "Alltagswerkzeuge. Keine Uploads.", homeDesc: "Kostenlose Browser-Tools für Text, Bilder, PDFs, Daten und Berechnungen. Deine Dateien bleiben auf deinem Gerät.", nav: { all: "Alle Tools", categories: "Kategorien", about: "Über uns", contact: "Kontakt", privacy: "Datenschutz", language: "Sprache" }, ui: { search: "Tools suchen", favourites: "Nur Favoriten", sort: "Sortieren nach", newest: "Neueste zuerst", noMatch: "Keine passenden Tools gefunden.", clear: "Versuche ein kürzeres Wort oder lösche die Filter." } },
     pt: { label: "Portuguese", native: "Português", dir: "ltr", homeTitle: "Ferramentas diárias. Sem uploads.", homeDesc: "Ferramentas gratuitas no navegador para texto, imagens, PDFs, dados e cálculos. Seus arquivos ficam no seu dispositivo.", nav: { all: "Todas as ferramentas", categories: "Categorias", about: "Sobre", contact: "Contato", privacy: "Privacidade", language: "Idioma" }, ui: { search: "Pesquisar ferramentas", favourites: "Somente favoritos", sort: "Ordenar por", newest: "Mais recentes", noMatch: "Nenhuma ferramenta corresponde.", clear: "Tente uma palavra menor ou limpe os filtros." } },
     tr: { label: "Turkish", native: "Türkçe", dir: "ltr", homeTitle: "Günlük araçlar. Sıfır yükleme.", homeDesc: "Metin, görsel, PDF, veri ve hesaplamalar için ücretsiz tarayıcı araçları. Dosyalarınız cihazınızda kalır.", nav: { all: "Tüm araçlar", categories: "Kategoriler", about: "Hakkında", contact: "İletişim", privacy: "Gizlilik", language: "Dil" }, ui: { search: "Araçlarda ara", favourites: "Yalnızca favoriler", sort: "Sıralama", newest: "En yeni", noMatch: "Aramanızla eşleşen araç yok.", clear: "Daha kısa bir kelime deneyin veya filtreleri temizleyin." } },
@@ -18,6 +18,131 @@
     bn: { label: "Bengali", native: "বাংলা", dir: "ltr", homeTitle: "দৈনন্দিন টুল। কোনো আপলোড নয়।", homeDesc: "টেক্সট, ছবি, PDF, ডেটা এবং হিসাবের জন্য বিনামূল্যের ব্রাউজার টুল। আপনার ফাইল ডিভাইসেই থাকে।", nav: { all: "সব টুল", categories: "বিভাগ", about: "সম্পর্কে", contact: "যোগাযোগ", privacy: "গোপনীয়তা", language: "ভাষা" }, ui: { search: "টুল খুঁজুন", favourites: "শুধু পছন্দের", sort: "সাজান", newest: "নতুন আগে", noMatch: "মিল পাওয়া যায়নি।", clear: "ছোট শব্দ চেষ্টা করুন বা ফিল্টার মুছে দিন।" } },
     ur: { label: "Urdu", native: "اردو", dir: "rtl", homeTitle: "روزمرہ کے ٹولز، کوئی اپ لوڈ نہیں۔", homeDesc: "متن، تصاویر، PDF، ڈیٹا اور حساب کے لیے مفت براؤزر ٹولز۔ آپ کی فائلیں آپ کے آلے پر رہتی ہیں۔", nav: { all: "تمام ٹولز", categories: "زمرے", about: "تعارف", contact: "رابطہ", privacy: "رازداری", language: "زبان" }, ui: { search: "ٹولز تلاش کریں", favourites: "صرف پسندیدہ", sort: "ترتیب", newest: "نئے پہلے", noMatch: "کوئی مطابقت رکھنے والا ٹول نہیں۔", clear: "مختصر لفظ آزمائیں یا فلٹر صاف کریں۔" } }
   };
-  root.QT_LOCALE_ORDER = ["en","ar","fr","es","de","pt","tr","hi","zh","ja","ko","ru","id","bn","ur"];
+
+
+/* Category labels are localized independently from the tool implementation. */
+const QT_CATEGORY_LABELS = {
+  en: {
+    text: ["Text Tools", "Text", "Count, clean, convert, compare and analyse text with focused browser tools."], dev: ["Developer Tools", "Developer", "Format and validate JSON, encode Base64, calculate hashes, test regular expressions and inspect URLs and timestamps."], calc: ["Calculators", "Calculations", "Calculate percentages, prices, loan payments and common statistics with clear inputs and results."],
+    conv: ["Unit Converters", "Converters", "Convert length, mass, temperature, data, energy and other common units."], time: ["Date & Time Tools", "Date & Time", "Calculate ages, date differences, time zones, working days and countdowns."], design: ["Color & Design Tools", "Design", "Convert colours and create palettes, gradients and CSS box shadows."],
+    image: ["Image Tools", "Images", "Compress, resize, crop and convert image formats including HEIC to JPG on your device."], pdf: ["PDF Tools", "PDF", "Organize, sign, merge, compress, convert pages to JPG, extract text with OCR, rotate and create PDFs in your browser."], data: ["Data & CSV Tools", "Data", "View CSV files and convert structured data between CSV and JSON."],
+    life: ["Everyday Tools", "Everyday", "Generate passwords and QR codes, make random picks and use browser speech."], productivity: ["Productivity Tools", "Productivity", "Use timers and checklists to stay focused and organise everyday tasks."]
+  },
+  ar: {
+    text: ["أدوات النصوص", "النصوص", "عدّ النصوص ونظّفها وحوّلها وقارن بينها وحلّلها بسهولة."], dev: ["أدوات المطورين", "المطورون", "أدوات JSON وBase64 والتجزئة والتعبيرات النمطية والروابط والطوابع الزمنية."], calc: ["الحاسبات", "الحسابات", "حاسبات النسب المئوية والمال والصحة والإحصائيات مع توضيح خطوات الحساب."],
+    conv: ["محولات الوحدات", "التحويل", "حوّل وحدات الطول والكتلة والحرارة والبيانات والطاقة وغيرها بدقة."], time: ["أدوات التاريخ والوقت", "التاريخ والوقت", "احسب الأعمار وفروق التواريخ والمناطق الزمنية وأيام العمل والعد التنازلي."], design: ["أدوات الألوان والتصميم", "التصميم", "حوّل الألوان وأنشئ لوحات لونية وتدرجات وظلال CSS."],
+    image: ["أدوات الصور", "الصور", "اضغط الصور وغيّر أحجامها واقصصها وحوّل صور HEIC إلى JPG وعدّل صيغها على جهازك."], pdf: ["أدوات PDF", "PDF", "نظّم صفحات PDF ووقّعها وادمجها واضغطها واستخرج النص منها باستخدام OCR وحوّل صفحاتها إلى JPG من المتصفح."], data: ["أدوات البيانات وCSV", "البيانات", "استعرض ملفات CSV وحوّل البيانات بين CSV وJSON."],
+    life: ["أدوات يومية", "يوميّات", "أنشئ كلمات مرور ورموز QR واختيارات عشوائية واستخدم النطق في المتصفح."], productivity: ["أدوات الإنتاجية", "الإنتاجية", "مؤقتات وقوائم مهام تساعدك على التركيز وإنجاز أعمالك."]
+  },
+  fr: {
+    text: ["Outils de texte", "Texte"], dev: ["Outils pour développeurs", "Développeur"], calc: ["Calculatrices", "Calculs"],
+    conv: ["Convertisseurs d’unités", "Conversion"], time: ["Outils de date et d’heure", "Date et heure"], design: ["Outils couleur et design", "Design"],
+    image: ["Outils d’image", "Images"], pdf: ["Outils PDF", "PDF"], data: ["Outils de données et CSV", "Données"],
+    life: ["Outils du quotidien", "Quotidien"], productivity: ["Outils de productivité", "Productivité"]
+  },
+  es: {
+    text: ["Herramientas de texto", "Texto", "Cuenta, limpia, convierte, compara y analiza texto directamente en el navegador."],
+    dev: ["Herramientas para desarrolladores", "Desarrollo", "Formatea JSON, codifica Base64, calcula hashes y analiza URL y marcas de tiempo."],
+    calc: ["Calculadoras", "Cálculos", "Calcula porcentajes, descuentos, impuestos, préstamos, estadísticas y otros valores."],
+    conv: ["Convertidores de unidades", "Conversión", "Convierte unidades habituales de longitud, masa, temperatura, volumen y velocidad."],
+    time: ["Herramientas de fecha y hora", "Fecha y hora", "Calcula edades, diferencias entre fechas, zonas horarias y días laborables."],
+    design: ["Herramientas de color y diseño", "Diseño", "Convierte colores y crea paletas, degradados y sombras CSS."],
+    image: ["Herramientas de imagen", "Imágenes", "Comprime, redimensiona, recorta y convierte formatos de imagen, incluido HEIC a JPG, en tu dispositivo."],
+    pdf: ["Herramientas PDF", "PDF", "Organiza, firma, combina, comprime y convierte páginas PDF a JPG, extrae texto con OCR y gira o crea documentos PDF en el navegador."],
+    data: ["Herramientas de datos y CSV", "Datos", "Visualiza archivos CSV y convierte datos entre CSV y JSON."],
+    life: ["Herramientas cotidianas", "Diario", "Genera contraseñas y códigos QR, elige elementos al azar y utiliza la voz del navegador."],
+    productivity: ["Herramientas de productividad", "Productividad", "Utiliza temporizadores y listas de tareas para organizar tu trabajo."]
+  },
+  de: {
+    text: ["Textwerkzeuge", "Text"], dev: ["Entwicklerwerkzeuge", "Entwicklung"], calc: ["Rechner", "Berechnungen"],
+    conv: ["Einheitenumrechner", "Umrechnung"], time: ["Datums- und Zeitwerkzeuge", "Datum & Zeit"], design: ["Farb- und Designwerkzeuge", "Design"],
+    image: ["Bildwerkzeuge", "Bilder"], pdf: ["PDF-Werkzeuge", "PDF"], data: ["Daten- und CSV-Werkzeuge", "Daten"],
+    life: ["Alltagswerkzeuge", "Alltag"], productivity: ["Produktivitätswerkzeuge", "Produktivität"]
+  },
+  pt: {
+    text: ["Ferramentas de texto", "Texto"], dev: ["Ferramentas para desenvolvedores", "Desenvolvimento"], calc: ["Calculadoras", "Cálculos"],
+    conv: ["Conversores de unidades", "Conversão"], time: ["Ferramentas de data e hora", "Data e hora"], design: ["Ferramentas de cor e design", "Design"],
+    image: ["Ferramentas de imagem", "Imagens"], pdf: ["Ferramentas de PDF", "PDF"], data: ["Ferramentas de dados e CSV", "Dados"],
+    life: ["Ferramentas do dia a dia", "Cotidiano"], productivity: ["Ferramentas de produtividade", "Produtividade"]
+  },
+  tr: {
+    text: ["Metin Araçları", "Metin"], dev: ["Geliştirici Araçları", "Geliştirici"], calc: ["Hesap Makineleri", "Hesaplama"],
+    conv: ["Birim Dönüştürücüler", "Dönüştürme"], time: ["Tarih ve Saat Araçları", "Tarih ve Saat"], design: ["Renk ve Tasarım Araçları", "Tasarım"],
+    image: ["Görsel Araçları", "Görseller"], pdf: ["PDF Araçları", "PDF"], data: ["Veri ve CSV Araçları", "Veri"],
+    life: ["Günlük Araçlar", "Günlük"], productivity: ["Verimlilik Araçları", "Verimlilik"]
+  },
+  hi: {
+    text: ["टेक्स्ट टूल", "टेक्स्ट", "शब्द गिनने, टेक्स्ट साफ़ करने, बदलने और तुलना करने के टूल।"],
+    dev: ["डेवलपर टूल", "डेवलपर", "कोड, JSON, URL, Encoding और डेटा जाँचने के उपयोगी टूल।"],
+    calc: ["कैलकुलेटर", "गणना", "प्रतिशत, कीमत, ब्याज और रोज़मर्रा की संख्यात्मक गणनाओं के कैलकुलेटर।"],
+    conv: ["इकाई कन्वर्टर", "रूपांतरण", "लंबाई, वजन, तापमान और अन्य माप इकाइयाँ बदलने के टूल।"],
+    time: ["तिथि और समय टूल", "तिथि और समय", "उम्र, तारीखों, टाइम ज़ोन और कार्यदिवस की गणना करने के टूल।"],
+    design: ["रंग और डिज़ाइन टूल", "डिज़ाइन", "रंग बदलने, पैलेट बनाने और CSS प्रभाव तैयार करने के टूल।"],
+    image: ["इमेज टूल", "इमेज", "तस्वीरें क्रॉप, रिसाइज़, कंप्रेस और कन्वर्ट करने के टूल।"],
+    pdf: ["PDF टूल", "PDF", "PDF पेज व्यवस्थित, मर्ज, स्प्लिट, कंप्रेस और कन्वर्ट करने के टूल।"],
+    data: ["डेटा और CSV टूल", "डेटा", "CSV और JSON डेटा देखने तथा फ़ॉर्मैट बदलने के टूल।"],
+    life: ["रोज़मर्रा के टूल", "दैनिक", "पासवर्ड, QR कोड, टाइमर और अन्य दैनिक कामों के टूल।"],
+    productivity: ["उत्पादकता टूल", "उत्पादकता", "चेकलिस्ट और टाइमर से काम व्यवस्थित करने के टूल।"]
+  },
+  zh: {
+    text: ["文本工具", "文本"], dev: ["开发者工具", "开发"], calc: ["计算器", "计算"],
+    conv: ["单位转换器", "转换"], time: ["日期和时间工具", "日期与时间"], design: ["颜色与设计工具", "设计"],
+    image: ["图像工具", "图像"], pdf: ["PDF 工具", "PDF"], data: ["数据与 CSV 工具", "数据"],
+    life: ["日常工具", "日常"], productivity: ["效率工具", "效率"]
+  },
+  ja: {
+    text: ["テキストツール", "テキスト"], dev: ["開発者ツール", "開発"], calc: ["計算ツール", "計算"],
+    conv: ["単位変換ツール", "変換"], time: ["日付と時刻のツール", "日付と時刻"], design: ["色とデザインのツール", "デザイン"],
+    image: ["画像ツール", "画像"], pdf: ["PDFツール", "PDF"], data: ["データ・CSVツール", "データ"],
+    life: ["日常ツール", "日常"], productivity: ["生産性ツール", "生産性"]
+  },
+  ko: {
+    text: ["텍스트 도구", "텍스트"], dev: ["개발자 도구", "개발"], calc: ["계산기", "계산"],
+    conv: ["단위 변환기", "변환"], time: ["날짜 및 시간 도구", "날짜 및 시간"], design: ["색상 및 디자인 도구", "디자인"],
+    image: ["이미지 도구", "이미지"], pdf: ["PDF 도구", "PDF"], data: ["데이터 및 CSV 도구", "데이터"],
+    life: ["일상 도구", "일상"], productivity: ["생산성 도구", "생산성"]
+  },
+  ru: {
+    text: ["Инструменты для текста", "Текст"], dev: ["Инструменты разработчика", "Разработка"], calc: ["Калькуляторы", "Расчёты"],
+    conv: ["Конвертеры единиц", "Конвертация"], time: ["Инструменты даты и времени", "Дата и время"], design: ["Инструменты цвета и дизайна", "Дизайн"],
+    image: ["Инструменты для изображений", "Изображения"], pdf: ["Инструменты PDF", "PDF"], data: ["Инструменты данных и CSV", "Данные"],
+    life: ["Повседневные инструменты", "На каждый день"], productivity: ["Инструменты продуктивности", "Продуктивность"]
+  },
+  id: {
+    text: ["Alat Teks", "Teks"], dev: ["Alat Pengembang", "Pengembang"], calc: ["Kalkulator", "Perhitungan"],
+    conv: ["Konverter Satuan", "Konversi"], time: ["Alat Tanggal dan Waktu", "Tanggal dan Waktu"], design: ["Alat Warna dan Desain", "Desain"],
+    image: ["Alat Gambar", "Gambar"], pdf: ["Alat PDF", "PDF"], data: ["Alat Data dan CSV", "Data"],
+    life: ["Alat Sehari-hari", "Sehari-hari"], productivity: ["Alat Produktivitas", "Produktivitas"]
+  },
+  bn: {
+    text: ["টেক্সট টুল", "টেক্সট"], dev: ["ডেভেলপার টুল", "ডেভেলপার"], calc: ["ক্যালকুলেটর", "হিসাব"],
+    conv: ["একক রূপান্তরক", "রূপান্তর"], time: ["তারিখ ও সময়ের টুল", "তারিখ ও সময়"], design: ["রং ও ডিজাইন টুল", "ডিজাইন"],
+    image: ["ছবির টুল", "ছবি"], pdf: ["PDF টুল", "PDF"], data: ["ডেটা ও CSV টুল", "ডেটা"],
+    life: ["দৈনন্দিন টুল", "দৈনন্দিন"], productivity: ["উৎপাদনশীলতার টুল", "উৎপাদনশীলতা"]
+  },
+  ur: {
+    text: ["متن کے ٹولز", "متن"], dev: ["ڈیولپر ٹولز", "ڈیولپر"], calc: ["کیلکولیٹرز", "حساب"],
+    conv: ["اکائیوں کے کنورٹرز", "تبدیلی"], time: ["تاریخ اور وقت کے ٹولز", "تاریخ اور وقت"], design: ["رنگ اور ڈیزائن کے ٹولز", "ڈیزائن"],
+    image: ["تصاویر کے ٹولز", "تصاویر"], pdf: ["PDF ٹولز", "PDF"], data: ["ڈیٹا اور CSV ٹولز", "ڈیٹا"],
+    life: ["روزمرہ کے ٹولز", "روزمرہ"], productivity: ["پیداواری صلاحیت کے ٹولز", "پیداواری صلاحیت"]
+  }
+};
+
+Object.keys(root.QT_LOCALES).forEach(function (locale) {
+  const labels = QT_CATEGORY_LABELS[locale];
+  if (!labels) return;
+  root.QT_LOCALES[locale].categories = {};
+  Object.keys(labels).forEach(function (key) {
+    root.QT_LOCALES[locale].categories[key] = {
+      name: labels[key][0],
+      short: labels[key][1],
+      blurb: labels[key][2] || ""
+    };
+  });
+});
+
+  root.QT_LOCALE_ORDER = ["en", "ar", "es", "hi"];
+  /* Only languages with complete, reviewed page content are currently indexable. */
+  root.QT_SEO_LOCALE_ORDER = ["en", "ar", "es"];
 })(typeof window !== "undefined" ? window : globalThis);
-if (typeof module !== "undefined" && module.exports) module.exports = { QT_LOCALES: globalThis.QT_LOCALES, QT_LOCALE_ORDER: globalThis.QT_LOCALE_ORDER };
+if (typeof module !== "undefined" && module.exports) module.exports = { QT_LOCALES: globalThis.QT_LOCALES, QT_LOCALE_ORDER: globalThis.QT_LOCALE_ORDER, QT_SEO_LOCALE_ORDER: globalThis.QT_SEO_LOCALE_ORDER };
