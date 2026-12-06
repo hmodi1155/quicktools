@@ -39,8 +39,7 @@ const CSP = [
   "worker-src 'self'",
   "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
   "media-src 'self' blob:",
-  "form-action 'none'",
-  "frame-ancestors 'self'"
+  "form-action 'none'"
 ].join("; ");
 
 const LOGO_SVG = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a6 6 0 0 1-7.9 7.9l-7 7a2.1 2.1 0 0 1-3-3l7-7a6 6 0 0 1 7.9-7.9z"/></svg>';
@@ -180,12 +179,27 @@ function build(options) {
   const canonical = (p) => (base ? abs(p) : "./");
   const version = hashes();
   const v = (file) => (version[file] ? "?v=" + version[file] : "");
+  const articleRoutes = (() => {
+    try {
+      const value = JSON.parse(fs.readFileSync(path.join(ROOT, "seo", "published-article-routes.json"), "utf8"));
+      return new Set(Array.isArray(value) ? value : (value.routes || []));
+    } catch (_) {
+      return new Set();
+    }
+  })();
 
   const registry = load(ROOT);
   if (registry.missing.length) fail("missing source files: " + registry.missing.join(", "));
   const allTools = registry.tools;
   const tools = allTools.filter((tool) => tool.status !== "draft" && tool.status !== "hidden");
   const content = registry.content;
+  const contentSeo = registry.contentSeo || {};
+  for (const [id, extra] of Object.entries(contentSeo.en || {})) {
+    const item = content[id];
+    if (!item) continue;
+    if (Array.isArray(extra.tips)) item.tips = extra.tips;
+    if (Array.isArray(extra.faqAdd)) item.faq = item.faq.concat(extra.faqAdd);
+  }
   const pages = registry.pagesEn && Object.keys(registry.pagesEn).length ? registry.pagesEn : registry.pages;
   const cats = Object.fromEntries(Object.entries(registry.catInfo).map(([key, category]) =>
     [key, { ...category, ...((LOCALES.en.categories || {})[key] || {}) }]
@@ -434,7 +448,7 @@ function build(options) {
   }
 
   /* ------------------------------ home ------------------------------ */
-  const homeTitle = "Free Online Tools for Text, PDF, Images & More | " + SITE_NAME;
+  const homeTitle = "Free Online Tools for Text, PDF & Images | " + SITE_NAME;
   const homeDesc = clamp(tools.length + " free online tools for text, images, PDFs and calculations. No sign-up or daily quota. Fast browser-based tools designed with privacy in mind.", 158);
   const homeLd = [{
     "@context": "https://schema.org",
@@ -482,7 +496,7 @@ function build(options) {
   const homeBody =
     '<section class="hero"><div class="w">' +
     '<span class="badge"><span class="dot"></span>Free · no sign-up · nothing uploaded</span>' +
-    "<h1>Everyday tools.<br><span class=\"grad\">Zero uploads.</span></h1>" +
+    "<h1>Free online tools.<br><span class=\"grad\">Zero uploads.</span></h1>" +
     '<p class="lede">' + tools.length + " free tools for text, images, PDFs, data and calculations. Everything runs on your device, so nothing you paste or open is sent to a server.</p>" +
     '<div class="search js-only">' + SEARCH_SVG +
     '<input id="tool-search" type="search" placeholder="Search ' + tools.length + ' tools — try “PDF”, “JSON” or “BMI”" aria-label="Search tools" autocomplete="off" spellcheck="false">' +
@@ -494,7 +508,7 @@ function build(options) {
     "<span>" + DEVICE_SVG + "<b>11</b> categories</span>" +
     "</div></div></section>" +
     '<section class="w section popular-home" aria-labelledby="popular-home-title"><div class="section-head"><div><h2 id="popular-home-title">Popular tools</h2><p>Quick links to useful free online tools.</p></div></div><nav class="grid popular-tool-grid" aria-label="Popular tools">' + popularHomeLinks + '</nav></section>' +
-    '<section class="w section articles-promo" aria-labelledby="articles-promo-title"><a class="articles-promo-card" href="articles/" aria-label="Read articles"><span class="articles-promo-icon" aria-hidden="true">✦</span><span class="articles-promo-copy"><strong id="articles-promo-title">Articles and guides</strong><span>Practical tips, step-by-step guides, and answers to everyday digital tasks.</span></span><span class="articles-promo-arrow" aria-hidden="true">↗</span></a></section>' +
+    '<section class="w section articles-promo" aria-labelledby="articles-promo-title"><a class="articles-promo-card" href="articles/"><span class="articles-promo-icon" aria-hidden="true">✦</span><span class="articles-promo-copy"><strong id="articles-promo-title">Articles and guides</strong><span>Practical tips, step-by-step guides, and answers to everyday digital tasks.</span></span><span class="articles-promo-arrow" aria-hidden="true">↗</span></a></section>' +
     '<section class="w section" id="directory">' +
     '<div class="section-head"><div><h2>Browse every tool</h2><p>Filter by category or search by name, task or keyword.</p></div></div>' +
     '<div class="chips">' + chips + "</div>" +
@@ -531,7 +545,7 @@ function build(options) {
   /* ------------------------------ categories index ------------------------------ */
   const catIndexBody =
     '<div class="w">' + crumbs([{ label: "Home", href: "" }, { label: "Categories" }]) +
-    '<header class="page-head"><h1>All categories</h1><p class="lede">' + tools.length + " tools grouped by the job they do. Every tool is free and runs in your browser.</p></header>" +
+    '<header class="page-head"><h1>Free online tools by category</h1><p class="lede">' + tools.length + " tools grouped by the job they do. Every tool is free and runs in your browser.</p></header>" +
     '<div class="cat-grid">' + catKeys.filter((key) => catTools[key].length).map((key) => catCard(key, "../")).join("") + "</div>" +
     '<section class="section"><div class="section-head"><h2>Not sure where to start?</h2><p>These are the tools people open most often.</p></div>' +
     '<div class="grid">' + POPULAR.filter((id) => byId[id]).map((id) => card(byId[id], "../")).join("") + "</div></section></div>";
@@ -539,13 +553,13 @@ function build(options) {
   const catIndex = pageHtml({
     root: "../",
     current: "categories",
-    title: "All Categories — " + tools.length + " Free Online Tools | " + SITE_NAME,
+    title: "Free Online Tools by Category — " + tools.length + " Tools | " + SITE_NAME,
     desc: clamp("Browse " + tools.length + " free browser-based tools by category: text, developer, calculators, converters, date and time, design, images, PDF, data and everyday utilities.", 158),
     path: "categories/",
     ld: [{
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      name: "All categories",
+      name: "Free online tools by category",
       description: "Every Quicktoolls category.",
       inLanguage: "en",
       ...(base ? { url: abs("categories/") } : {})
@@ -569,6 +583,19 @@ function build(options) {
     productivity: ["Lightweight focus and organisation tools for structuring short tasks and daily routines.", "Use timers and checklists to break work into manageable steps, track sessions and remember simple actions.", "Choose realistic time blocks, take breaks when needed and keep important task details backed up elsewhere."]
   };
   const categoryPages = {};
+  const categorySeoTitles = {
+    text: (count) => "Free Online Text Tools — " + count + " Tools | Quicktoolls",
+    dev: (count) => "Free Online Developer Tools — " + count + " Tools | Quicktoolls",
+    calc: (count) => "Free Online Calculators — " + count + " Tools | Quicktoolls",
+    conv: (count) => "Free Unit Converter — " + count + (count === 1 ? " Tool" : " Tools") + " | Quicktoolls",
+    time: (count) => "Date and Time Tools — " + count + " Free Tools | Quicktoolls",
+    design: (count) => "Color and Design Tools — " + count + " Free Tools | Quicktoolls",
+    image: (count) => "Free Image Tools Online — " + count + " Tools | Quicktoolls",
+    pdf: (count) => "PDF Tools Online — " + count + " Free Tools | Quicktoolls",
+    data: (count) => "CSV and JSON Tools — " + count + " Free Tools | Quicktoolls",
+    life: (count) => "Everyday Online Tools — " + count + " Free Tools | Quicktoolls",
+    productivity: (count) => "Free Productivity Tools — " + count + " Tools | Quicktoolls"
+  };
   for (const key of catKeys) {
     if (!catTools[key].length) continue;
     const cat = cats[key];
@@ -587,7 +614,7 @@ function build(options) {
     categoryPages[key] = pageHtml({
       root: "../../",
       current: "categories",
-      title: cat.name + " — " + plural(list.length, "Free Online Tool", "Free Online Tools") + " | " + SITE_NAME,
+      title: categorySeoTitles[key] ? categorySeoTitles[key](list.length) : cat.name + " — " + plural(list.length, "Free Online Tool", "Free Online Tools") + " | " + SITE_NAME,
       desc: clamp(cat.blurb + " " + categoryGuide[key][0], 158),
       path: "categories/" + key + "/",
       ld: [{
@@ -614,7 +641,38 @@ function build(options) {
   }
 
   function wordCount(value) { return String(value || "").trim().split(/\s+/).filter(Boolean).length; }
+  const TOOL_META = {
+    "word-counter": {
+      title: "Word Counter Online — Free Character Counter | Quicktoolls",
+      desc: "Count words, characters, sentences and reading time as you type. Free online word counter with no sign-up, no uploads and no daily limit."
+    },
+    "text-diff": {
+      title: "Text Diff Checker — Compare Text Online Free | Quicktoolls",
+      desc: "Compare two texts and highlight every addition, deletion and change. Free online diff checker for code, essays and revisions. No uploads required."
+    },
+    "base64": {
+      title: "Base64 Encoder and Decoder — Free Online Tool | Quicktoolls",
+      desc: "Encode text to Base64 or decode Base64 back to readable text in your browser. Free, private and instant, with no sign-up or file uploads."
+    },
+    "json-formatter": {
+      title: "JSON Formatter & Validator Online Free | Quicktoolls",
+      desc: "Format, validate and minify JSON instantly. Find syntax errors by line, then copy or download clean JSON. Free and processed in your browser."
+    },
+    "pdf-merge": {
+      title: "Merge PDF Online Free — Combine PDF Files | Quicktoolls",
+      desc: "Combine several PDF files into one document, set the page order and download the result. Free, private and processed in your browser."
+    },
+    "percentage-calculator": {
+      title: "Percentage Calculator Online — Free & Quick | Quicktoolls",
+      desc: "Work out percentages, percentage change, discounts and tips with clear steps. Free online percentage calculator with no sign-up and no uploads."
+    },
+    "image-tool": {
+      title: "Image Compressor & Converter Online Free | Quicktoolls",
+      desc: "Compress, resize and convert images in your browser. Set a maximum width or target file size and download the result. Free, private and no sign-up."
+    }
+  };
   function seoTitle(name, toolId) {
+    if (TOOL_META[toolId]) return TOOL_META[toolId].title;
     if (toolId === "pdf-to-jpg") return "PDF to JPG Converter Online Free & Private | Quicktoolls";
 
     if (toolId === "pdf-organize-pages") return "Organize PDF Pages Online Free & Private Tool | Quicktoolls";
@@ -635,6 +693,7 @@ function build(options) {
     return clamp(name, 60 - brand.length) + brand;
   }
   function seoDescription(tool) {
+    if (TOOL_META[tool.id]) return TOOL_META[tool.id].desc;
     if (tool.id === "pdf-to-jpg") return "Convert PDF pages to JPG images online. Preview each page and download every image in one ZIP. Free, private and processed in your browser—no uploads.";
 
     if (tool.id === "pdf-organize-pages") return "Reorder, rotate, duplicate or delete PDF pages online. Preview changes and download your organized PDF in your browser, free and without an account.";
@@ -711,7 +770,7 @@ function build(options) {
       '<p class="lede">' + esc(tool.desc) + "</p>" +
       '<p class="meta-line">Updated <time datetime="' + esc(updated) + '">' + esc(prettyDate(updated)) + "</time> · Free · No sign-up · Runs on your device</p></header>" +
       '<div class="tool-layout">' +
-      '<div class="tool-panel"><div id="tool-mount"><p class="loading">Loading the tool…</p>' +
+      '<div class="tool-panel"><h2 class="sr">Use ' + esc(tool.name) + '</h2><div id="tool-mount"><p class="loading">Loading the tool…</p>' +
       '<noscript><p class="msg warn">This tool needs JavaScript. Everything still runs on your device.</p></noscript></div></div>' +
       '<aside class="ad-slot ad-slot-tool" aria-label="Advertisement"><span class="ad-slot-label">Advertisement</span><div class="ad-slot-inner" data-ad-slot="tool-square" aria-hidden="true"></div></aside><p class="ad-support-note">Ads help keep this tool free.</p>' +
       '<article class="prose">' +
@@ -719,6 +778,7 @@ function build(options) {
       "<h2>How to use it</h2><ol class=\"steps\">" + steps.map((step) => "<li>" + esc(step) + "</li>").join("") + "</ol>" +
       "<h2>Who it helps</h2><p>" + esc(item.who) + "</p>" +
       "<h2>Worked example</h2><p>" + esc(item.ex) + "</p>" +
+      (Array.isArray(item.tips) && item.tips.length ? "<h2>Good to know</h2><ul class=\"tips\">" + item.tips.map((tip) => "<li>" + esc(tip) + "</li>").join("") + "</ul>" : "") +
       "<h2>Limitations</h2><p>" + esc(item.lim) + "</p>" +
       "<h2>Privacy</h2><p>" + esc(privacy) + "</p>" +
       "<h2>FAQ</h2>" + faqHtml(toolFaq) +
@@ -731,6 +791,7 @@ function build(options) {
         ["Updated", '<time datetime="' + esc(updated) + '">' + esc(prettyDate(updated)) + "</time>"]
       ]) +
       "</article>" +
+      (articleRoutes.has("/articles/" + tool.id + "/") ? '<p class="tool-guide-link"><a href="' + root + "articles/" + tool.id + '/">Read the step-by-step guide</a></p>' : "") +
       (related.length ? '<section class="related"><div class="section-head"><h2>Related tools</h2><p>More tools for the same kind of job.</p></div><div class="grid">' +
         related.map((other) => card(other, root)).join("") + "</div></section>" : "") +
       "</div></div>";
@@ -757,6 +818,15 @@ function build(options) {
     contact: "Contact Quicktoolls to report a tool error, suggest a useful feature or ask a privacy question. Include your browser and steps, not confidential files.",
     privacy: "Read how Quicktoolls handles tool inputs, browser storage and consent-based analytics, plus your privacy choices and how to contact the site operator.",
     terms: "Review the terms for using Quicktoolls: permitted use, ownership of your files, tool limitations, availability and responsibility for checking results."
+  };
+  const staticTitles = {
+    about: "About Quicktoolls — Free Online Tools, Built Privately",
+    contact: "Contact Quicktoolls — Report a Bug or Suggest a Tool",
+    privacy: "Privacy Policy — How Quicktoolls Handles Your Data",
+    terms: "Terms of Use — Quicktoolls Free Online Tools",
+    cookies: "Cookie Policy — How Quicktoolls Uses Cookies",
+    accessibility: "Accessibility — Using Quicktoolls on Any Device",
+    disclaimer: "Disclaimer — Quicktoolls Free Online Tools"
   };
   function renderPageHtml(html) {
     const email = String(cfg.contactEmail || "").trim();
@@ -793,7 +863,7 @@ function build(options) {
     staticPages[key] = pageHtml({
       root: "../../",
       current: key === "about" ? "about" : key === "contact" ? "contact" : "",
-      title: title + " | " + SITE_NAME,
+      title: staticTitles[key] || title + " | " + SITE_NAME,
       desc: description,
       path: "pages/" + key + "/",
       ld: [{
@@ -826,8 +896,8 @@ function build(options) {
   const studioPage = pageHtml({
     root: "../../",
     current: "",
-    title: "Quicktoolls Studio — Private Workspace, Batch Image & PDF Tools",
-    desc: "Use Quicktoolls Studio to convert images in batches, organize favourite tools, analyze writing, format JSON and find practical PDF workflows. Runs in your browser.",
+    title: "Quicktoolls Studio — Private Workspace & PDF Tools",
+    desc: "Convert images in batches, analyze writing, format JSON and open practical PDF workflows in one private workspace that runs in your browser.",
     path: "pages/studio/",
     ld: [{
       "@context": "https://schema.org",

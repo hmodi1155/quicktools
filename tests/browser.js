@@ -113,7 +113,7 @@ function run(options) {
 
     // One category page and one static page.
     const extra = [
-      { id: "categories-index", file: path.join(ROOT, "categories", "index.html"), needle: "All categories" },
+      { id: "categories-index", file: path.join(ROOT, "categories", "index.html"), needle: "Free online tools by category" },
       { id: "about", file: path.join(ROOT, "pages", "about", "index.html"), needle: "About Quicktoolls" }
     ];
     for (const page of extra) {

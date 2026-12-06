@@ -351,7 +351,7 @@ header.site[data-open="true"] .mobile-menu { display: block; }
 }
 .chip:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
 .chip.is-active { background: var(--primary); border-color: var(--primary); color: #fff; }
-.chip .count { opacity: .65; font-size: .78em; }
+.chip .count { opacity: 1; font-size: .78em; color: var(--text); font-weight: 600; }
 
 /* -------------------------------------------------------------- toolbar */
 .toolbar {
@@ -550,6 +550,9 @@ header.site[data-open="true"] .mobile-menu { display: block; }
 .faq details p { margin: 0 0 14px; color: var(--text-soft); }
 
 .related { padding-block: 10px 20px; }
+.tool-guide-link { margin: 18px 0 4px; padding: 14px 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); font-weight: 650; }
+.tool-guide-link a { color: var(--primary); text-decoration: none; }
+.tool-guide-link a:hover { text-decoration: underline; }
 
 /* -------------------------------------------------------------- buttons */
 .btn {
@@ -1139,7 +1142,7 @@ html { scroll-padding-top: calc(var(--header, 64px) + 14px); }
 .footer-brand .badge { margin: 14px 0 0; }
 .cat-card .cat-icon { display: inline-flex; align-items: center; }
 .cat-icon svg { width: 24px; height: 24px; color: var(--primary); }
-.tool-panel #tool-mount { min-height: 90px; }
+.tool-panel #tool-mount { min-height: 420px; }
 .related .grid { padding-bottom: 0; }
 .related .section-head { margin-bottom: 12px; }
 .crumbs span[aria-current="page"] { color: var(--text); }

@@ -215,7 +215,12 @@ function buildArticle(tool, locale) {
   if (!intro || !how.length || !who || !example || !limit) throw new Error("Incomplete localized published article: " + route);
   const headline = locale === "ar" ? "كيفية استخدام " + name : locale === "es" ? "Cómo usar " + name : locale === "hi" ? name + " का उपयोग कैसे करें" : "How to Use " + name;
   const metaBase = (locale === "ar" ? "خطوات استخدام " : locale === "es" ? "Cómo utilizar " : locale === "hi" ? "उपयोग गाइड: " : "A guide to ") + name + ". " + desc;
-  const meta = metaBase.length > 158 ? metaBase.slice(0,155).replace(/\s+\S*$/, "") + "…" : metaBase;
+  let meta = metaBase.length > 158 ? metaBase.slice(0,155).replace(/\s+\S*$/, "") + "…" : metaBase;
+  if (meta.length < 70) {
+    const suffix = locale === "ar" ? " أداة مجانية تعمل في المتصفح دون رفع ملفات." : locale === "es" ? " Herramienta online gratis que funciona en tu navegador." : locale === "hi" ? " मुफ़्त ऑनलाइन टूल, आपके ब्राउज़र में चलता है।" : " Free online tool that runs in your browser.";
+    meta = (meta + suffix).slice(0, 158);
+  }
+  const metaTitle = (headline + " | Quicktoolls").length <= 60 ? headline + " | Quicktoolls" : headline;
   const section = (heading, html) => '<section><h2>' + esc(heading) + '</h2>' + html + '</section>';
   const p = value => '<p>' + esc(value) + '</p>';
   const faq = articleFAQ(e);
@@ -226,7 +231,7 @@ function buildArticle(tool, locale) {
   if (faq.length) schema.push({ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: locale, mainEntity: faq.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) });
   const related = (tool.related || []).map(id => tools.find(item => item.id === id)).filter(Boolean).slice(0,4).map(item => '<li><a href="' + prefix(locale) + '/tools/' + esc(item.id) + '/">' + esc(toolMetadata(item, locale).name) + '</a>' + (routes.has(articleRoute(item.id, locale)) ? ' · <a href="' + articleRoute(item.id, locale) + '">' + esc(t.crumb) + '</a>' : "") + '</li>').join("");
   const body = '<main class="guide"><p class="crumb"><a href="' + hubRoute(locale) + '">' + esc(t.crumb) + '</a></p><p class="article-label">Quicktoolls · ' + esc(t.label) + '</p>' + illustration(tool,locale) + '<h1>' + esc(headline) + '</h1><p class="intro">' + esc(desc) + '</p>' + section(t.what,p(intro)) + section(t.steps,'<ol>' + how.map(step => '<li>' + esc(step) + '</li>').join("") + '</ol>') + section(t.audience,p(who)) + section(t.example,p(example)) + section(t.limits,p(limit)) + specificExtras + (faq.length ? section(t.faq,faq.map(([question, answer]) => '<details><summary>' + esc(question) + '</summary>' + p(answer) + '</details>').join("")) : "") + '<section class="article-tool-launch"><h2>' + esc(t.open) + '</h2><a class="article-tool-icon" href="' + prefix(locale) + '/tools/' + esc(tool.id) + '/">' + esc(name) + '</a></section>' + (related ? section(t.related,'<ul>' + related + '</ul>') : "") + '<section class="support" aria-label="' + esc(t.ad) + '"><strong>' + esc(t.ad) + '</strong>' + p(t.support) + '</section></main>';
-  return { html: page(locale,route,headline + " | Quicktoolls",meta,body,tool.id,schema), title: headline, meta, canonical: BASE + route };
+  return { html: page(locale,route,metaTitle,meta,body,tool.id,schema), title: headline, meta, canonical: BASE + route };
 }
 function buildHub(locale, entries) {
   const t = copy[locale], route = prefix(locale) + "/articles/";

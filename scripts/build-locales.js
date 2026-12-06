@@ -254,6 +254,7 @@ function phraseMap(locale) {
     if (locale === "hi") Object.assign(map, {
     "Free · no sign-up · nothing uploaded":"मुफ़्त · साइन-अप नहीं · कोई अपलोड नहीं",
     "Everyday tools.":"रोज़मर्रा के कामों के टूल।",
+    "Free online tools.":"मुफ़्त ऑनलाइन टूल।",
     "Zero uploads.":"कोई फ़ाइल अपलोड नहीं होती।",
     "61 free tools for text, images, PDFs, data and calculations. Everything runs on your device, so nothing you paste or open is sent to a server.":"टेक्स्ट, इमेज, PDF, डेटा और गणना के लिए 61 मुफ़्त टूल। सब कुछ आपके डिवाइस पर चलता है; आपकी फ़ाइलें किसी सर्वर पर नहीं भेजी जातीं।",
     "Search 61 tools — try “PDF”, “JSON” or “BMI”":"61 टूल खोजें — “PDF”, “JSON” या “BMI” आज़माएँ",
@@ -369,6 +370,30 @@ function phraseMap(locale) {
     addEditorialPhrase("When should I use a data URI?", dataUriFaq[0][0]);
     addEditorialPhrase("For small, rarely changed assets such as icons or a logo in an email. Use a normal file for anything large.", dataUriFaq[0][1]);
   }
+
+  /* Additional original guidance (tips and extra FAQs) lives in content-seo.js. */
+  const seoLocale = (sourceRegistry.contentSeo || {})[locale] || {};
+  const seoEnglish = (sourceRegistry.contentSeo || {}).en || {};
+  for (const id of Object.keys(seoEnglish)) {
+    const source = seoEnglish[id] || {};
+    const target = seoLocale[id] || {};
+    if (Array.isArray(source.tips) && Array.isArray(target.tips)) {
+      source.tips.forEach((tip, index) => {
+        if (target.tips[index]) addEditorialPhrase(tip, target.tips[index]);
+      });
+    }
+    if (Array.isArray(source.faqAdd) && Array.isArray(target.faqAdd)) {
+      source.faqAdd.forEach((pair, index) => {
+        const localized = target.faqAdd[index];
+        if (Array.isArray(pair) && Array.isArray(localized)) {
+          addEditorialPhrase(pair[0], localized[0]);
+          addEditorialPhrase(pair[1], localized[1]);
+        }
+      });
+    }
+  }
+  const goodToKnow = { ar: "معلومات مفيدة", es: "Conviene saber", hi: "जानने योग्य बातें" };
+  if (goodToKnow[locale]) map["Good to know"] = goodToKnow[locale];
 
   /* Common editorial labels on every tool detail page. */
   if (locale === "ar") {
@@ -526,6 +551,7 @@ function phraseMap(locale) {
       "Lightweight, static pages load quickly without a large app framework. Use Quicktoolls on your phone, tablet or desktop.": "تُحمّل صفحات الموقع الثابتة والخفيفة بسرعة دون الحاجة إلى إطار عمل ضخم. استخدم Quicktoolls على الهاتف أو الجهاز اللوحي أو الكمبيوتر.",
       "Everyday tools.": "أدوات يومية لإنجاز مهامك.",
       "Zero uploads.": "دون رفع ملفات.",
+      "Free online tools.": "أدوات مجانية عبر الإنترنت.",
       "Free · no sign-up · nothing uploaded": "مجانية · دون تسجيل · دون رفع ملفات",
       [sourceTools.length + " free tools for text, images, PDFs, data and calculations. Everything runs on your device, so nothing you paste or open is sent to a server."]: sourceTools.length + " أداة مجانية للنصوص والصور وملفات PDF والبيانات والحسابات. تتم المعالجة على جهازك، ولا يُرسل ما تلصقه أو تفتحه إلى خادم.",
       ["Search " + sourceTools.length + " tools — try “PDF”, “JSON” or “BMI”"]: "ابحث بين " + sourceTools.length + " أداة — جرّب PDF أو JSON أو BMI",
@@ -554,6 +580,7 @@ function phraseMap(locale) {
       "Lightweight, static pages load quickly without a large app framework. Use Quicktoolls on your phone, tablet or desktop.": "Las páginas estáticas y ligeras cargan rápidamente sin un gran framework. Utiliza Quicktoolls en tu móvil, tableta u ordenador.",
       "Everyday tools.": "Herramientas para cada día.",
       "Zero uploads.": "Sin subir archivos.",
+      "Free online tools.": "Herramientas online gratis.",
       "Free · no sign-up · nothing uploaded": "Gratis · sin registro · sin subir archivos",
       [sourceTools.length + " free tools for text, images, PDFs, data and calculations. Everything runs on your device, so nothing you paste or open is sent to a server."]: sourceTools.length + " herramientas gratuitas para texto, imágenes, PDF, datos y cálculos. Todo se procesa en tu dispositivo, sin enviar a un servidor el contenido que pegas o abres.",
       ["Search " + sourceTools.length + " tools — try “PDF”, “JSON” or “BMI”"]: "Buscar entre " + sourceTools.length + " herramientas — prueba PDF, JSON o BMI",
@@ -1232,17 +1259,24 @@ function localize(html, locale, rel) {
   /* Translate the all-categories directory introduction. */
   if (rel === "categories/index.html" && locale === "ar") {
     out = out.replace(
-      /<header class="page-head"><h1>All categories<\/h1><p class="lede">[\s\S]*?<\/p><\/header>/,
-      '<header class="page-head"><h1>جميع التصنيفات</h1><p class="lede">' +
+      /<header class="page-head"><h1>(?:All categories|Free online tools by category)<\/h1><p class="lede">[\s\S]*?<\/p><\/header>/,
+      '<header class="page-head"><h1>أدوات مجانية عبر الإنترنت حسب التصنيف</h1><p class="lede">' +
         esc(new Intl.NumberFormat("ar").format(sourceTools.length)) +
         ' أداة، منظّمة حسب المهمة التي تؤديها. جميع الأدوات مجانية وتعمل مباشرة في متصفحك.</p></header>'
     );
   } else if (rel === "categories/index.html" && locale === "hi") {
     out = out.replace(
-      /<header class="page-head"><h1>All categories<\/h1><p class="lede">[\s\S]*?<\/p><\/header>/,
-      '<header class="page-head"><h1>सभी श्रेणियाँ</h1><p class="lede">' +
+      /<header class="page-head"><h1>(?:All categories|Free online tools by category)<\/h1><p class="lede">[\s\S]*?<\/p><\/header>/,
+      '<header class="page-head"><h1>श्रेणी के अनुसार मुफ़्त ऑनलाइन टूल</h1><p class="lede">' +
         esc(new Intl.NumberFormat("hi-IN").format(sourceTools.length)) +
         ' टूल, उनके काम के अनुसार व्यवस्थित। सभी टूल मुफ़्त हैं और सीधे आपके ब्राउज़र में काम करते हैं।</p></header>'
+    );
+  } else if (rel === "categories/index.html" && locale === "es") {
+    out = out.replace(
+      /<header class="page-head"><h1>(?:All categories|Free online tools by category)<\/h1><p class="lede">[\s\S]*?<\/p><\/header>/,
+      '<header class="page-head"><h1>Herramientas online gratis por categoría</h1><p class="lede">' +
+        esc(new Intl.NumberFormat("es").format(sourceTools.length)) +
+        ' herramientas agrupadas por el trabajo que realizan. Todas son gratuitas y funcionan en tu navegador.</p></header>'
     );
   }
 
@@ -1296,6 +1330,34 @@ function localize(html, locale, rel) {
   const sortedEntries = Object.entries(replacements).sort((a, b) => b[0].length - a[0].length);
 
   out = replaceCopy(out, sortedEntries);
+
+  /* Categories index metadata must be authored, not phrase-replaced. */
+  if (rel === "categories/index.html" && (locale === "ar" || locale === "es" || locale === "hi")) {
+    const indexMeta = {
+      ar: {
+        title: "أدوات مجانية عبر الإنترنت حسب التصنيف | Quicktoolls",
+        description: "تصفّح 82 أداة مجانية عبر الإنترنت مصنّفة حسب المهمة: النصوص والتطوير والحاسبات وتحويل الوحدات وPDF والصور والبيانات. تعمل في متصفحك دون رفع ملفات."
+      },
+      es: {
+        title: "Herramientas online gratis por categoría | Quicktoolls",
+        description: "Explora 82 herramientas online gratis por tarea: texto, desarrollo, calculadoras, conversores, PDF, imágenes y datos. Funcionan en tu navegador."
+      },
+      hi: {
+        title: "श्रेणी के अनुसार मुफ़्त ऑनलाइन टूल | Quicktoolls",
+        description: "टेक्स्ट, डेवलपर, कैलकुलेटर, यूनिट कन्वर्टर, PDF, इमेज और डेटा के लिए 82 मुफ़्त ऑनलाइन टूल, काम के अनुसार श्रेणियों में। सब ब्राउज़र में चलते हैं।"
+      }
+    }[locale];
+    const description = clampText(indexMeta.description.replace("82", String(sourceTools.length)), 158);
+    out = out
+      .replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(indexMeta.title) + "</title>")
+      .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(description) + '">')
+      .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(indexMeta.title) + '">')
+      .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(description) + '">')
+      .replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="' + esc(indexMeta.title) + '">')
+      .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(description) + '">');
+    const indexSchemaName = locale === "ar" ? "أدوات مجانية عبر الإنترنت حسب التصنيف" : locale === "es" ? "Herramientas online gratis por categoría" : "श्रेणी के अनुसार मुफ़्त ऑनलाइन टूल";
+    out = out.replace(/"name":"Free online tools by category"/g, '"name":' + JSON.stringify(indexSchemaName));
+  }
 
   /* Keep the Hindi homepage copy in sync with the live tool count. */
   if (locale === "hi" && rel === "index.html") {
@@ -1375,8 +1437,25 @@ function localize(html, locale, rel) {
           (locale === "ar" ? "كيف تختار الأداة المناسبة؟" : locale === "hi" ? "सही टूल कैसे चुनें" : "Cómo elegir la herramienta adecuada") + '</h2><p class="guide-tip">' + esc(guide[1]) + '</p><p class="guide-note">' + esc(guide[2]) + '</p></section>';
         out = out.replace(/<section class="category-guide" data-category-guide="[^"]+">[\s\S]*?<\/section>/, guideHtml);
       }
-      const title = category.name + (locale === "en" ? " — Free Online Tools | Quicktoolls" : locale === "ar" ? " — أدوات مجانية عبر الإنترنت | Quicktoolls" : locale === "hi" ? " — मुफ़्त ऑनलाइन टूल | Quicktoolls" : " — Herramientas online gratis | Quicktoolls");
-      const description = clampText(category.blurb || "", 158);
+      const categoryCount = sourceTools.filter(tool => tool.cat === key && tool.status !== "draft" && tool.status !== "hidden").length;
+      const countLabel = categoryCount === 1 ? "Tool" : "Tools";
+      const englishCategoryTitles = {
+        text: "Free Online Text Tools — " + categoryCount + " " + countLabel + " | Quicktoolls",
+        dev: "Free Online Developer Tools — " + categoryCount + " " + countLabel + " | Quicktoolls",
+        calc: "Free Online Calculators — " + categoryCount + " " + countLabel + " | Quicktoolls",
+        conv: "Free Unit Converter — " + categoryCount + " " + countLabel + " | Quicktoolls",
+        time: "Date and Time Tools — " + categoryCount + " Free " + countLabel + " | Quicktoolls",
+        design: "Color and Design Tools — " + categoryCount + " Free " + countLabel + " | Quicktoolls",
+        image: "Free Image Tools Online — " + categoryCount + " " + countLabel + " | Quicktoolls",
+        pdf: "PDF Tools Online — " + categoryCount + " Free " + countLabel + " | Quicktoolls",
+        data: "CSV and JSON Tools — " + categoryCount + " Free " + countLabel + " | Quicktoolls",
+        life: "Everyday Online Tools — " + categoryCount + " Free " + countLabel + " | Quicktoolls",
+        productivity: "Free Productivity Tools — " + categoryCount + " " + countLabel + " | Quicktoolls"
+      };
+      const title = locale === "en"
+        ? (englishCategoryTitles[key] || category.name + " — Free Online Tools | Quicktoolls")
+        : category.name + (locale === "ar" ? " — مجانية عبر الإنترنت | Quicktoolls" : locale === "hi" ? " — मुफ़्त टूल | Quicktoolls" : " — Gratis | Quicktoolls");
+      const description = clampText((category.blurb || "") + " " + (guide ? guide[0] : ""), 158);
       out = out
         .replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(title) + "</title>")
         .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(description) + '">')
@@ -1395,8 +1474,11 @@ function localize(html, locale, rel) {
     localizedTool = sourceTool && (catalog[sourceTool.id] || [sourceTool.name, sourceTool.desc]);
     const sourceEditorial = (sourceRegistry.content || {})[toolRoute[1]];
     if (sourceEditorial) {
+      const seoAdd = ((sourceRegistry.contentSeo || {})[locale] || {})[toolRoute[1]] || {};
+      const addedFaq = Array.isArray(seoAdd.faqAdd) ? seoAdd.faqAdd : [];
       const faq = retainedFaqPairs(sourceEditorial, locale === "en" ? sourceEditorial : visibleEditorial)
-        .map(entry => Array.isArray(entry.target) ? entry.target : entry.source);
+        .map(entry => Array.isArray(entry.target) ? entry.target : entry.source)
+        .concat(addedFaq);
       out = out.replace(/<div class="faq">[\s\S]*?<\/div>/, '<div class="faq">' + faq.map(pair => '<details><summary>' + esc(pair[0]) + '</summary><p>' + esc(pair[1]) + '</p></details>').join('') + '</div>');
     }
     if (localizedTool) {
@@ -1446,6 +1528,23 @@ function localize(html, locale, rel) {
           return '<script type="application/ld+json">' + JSON.stringify(data) + '</script>';
         } catch (_) { return whole; }
       });
+
+      /* Reciprocal link from each tool page to its practical guide. */
+      const guideSlugForTool = locale === "hi" ? hindiArticleSlug(toolRoute[1]) : toolRoute[1];
+      const guideRoutePath = "articles/" + guideSlugForTool + "/index.html";
+      const guidePublished = "/" + (locale === "en" ? "" : locale + "/") + "articles/" + guideSlugForTool + "/";
+      if (publishedArticleRoutes.has(guidePublished)) {
+        const guideHref = urlFor(locale, guideRoutePath);
+        const guideLabel = locale === "ar" ? "اقرأ الدليل العملي خطوة بخطوة" : locale === "es" ? "Lee la guía práctica paso a paso" : locale === "hi" ? "व्यावहारिक गाइड पढ़ें" : "Read the step-by-step guide";
+        const localizedGuideLink = '<p class="tool-guide-link"><a href="' + esc(guideHref) + '">' + guideLabel + '</a></p>';
+        if (/<p class="tool-guide-link">[\s\S]*?<\/p>/.test(out)) {
+          out = out.replace(/<p class="tool-guide-link">[\s\S]*?<\/p>/, localizedGuideLink);
+        } else {
+          out = out.replace(/(<section class="related">)/, localizedGuideLink + "$1");
+        }
+      } else {
+        out = out.replace(/<p class="tool-guide-link">[\s\S]*?<\/p>/, "");
+      }
     }
   }
   /* English is served from the root URL, not from a duplicate /en/ tree. */
@@ -1470,7 +1569,16 @@ function localize(html, locale, rel) {
         ? (sourceRegistry.pagesEs && sourceRegistry.pagesEs[staticRoute[1]])
         : (sourceRegistry.pagesHi && sourceRegistry.pagesHi[staticRoute[1]]);
     if (Array.isArray(entry) && entry.length >= 2) {
-      const title = String(entry[0]) + " | Quicktoolls";
+      const staticSeoTitles = {
+        about: { ar: "حول Quicktoolls — أدوات مجانية عبر الإنترنت", es: "Acerca de Quicktoolls — Herramientas online gratis" },
+        contact: { ar: "اتصل بـ Quicktoolls — أبلغ عن مشكلة أو اقترح أداة", es: "Contacto Quicktoolls — Informar de un error" },
+        privacy: { ar: "سياسة الخصوصية — كيف يتعامل Quicktoolls مع بياناتك", es: "Política de privacidad — Datos en Quicktoolls" },
+        terms: { ar: "شروط الاستخدام — أدوات Quicktoolls المجانية", es: "Términos de uso — Herramientas de Quicktoolls" },
+        accessibility: { ar: "إمكانية الوصول — استخدام Quicktoolls", es: "Accesibilidad — Herramientas Quicktoolls" },
+        cookies: { ar: "سياسة ملفات تعريف الارتباط | Quicktoolls", es: "Política de cookies — Quicktoolls" },
+        disclaimer: { ar: "إخلاء المسؤولية — استخدام الأدوات | Quicktoolls", es: "Aviso legal — Herramientas Quicktoolls" }
+      };
+      const title = (staticSeoTitles[staticRoute[1]] || {})[locale] || String(entry[0]) + " | Quicktoolls";
       const body = locale === "ar" ? renderArabicPage(entry[1]) : locale === "es" ? renderSpanishPage(entry[1]) : renderHindiPage(entry[1]);
       const description = clampText(body, 158);
       out = out
@@ -1483,6 +1591,31 @@ function localize(html, locale, rel) {
         .replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="' + esc(title) + '">')
         .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(description) + '">');
     }
+  }
+
+  /* Studio page metadata needs authored translations instead of mixed-language phrases. */
+  if (rel === "pages/studio/index.html" && (locale === "ar" || locale === "es" || locale === "hi")) {
+    const studioMeta = {
+      ar: {
+        title: "استوديو Quicktoolls — مساحة عمل خاصة للأدوات",
+        description: "حوّل الصور دفعة واحدة، وحلّل النصوص، ونسّق JSON، ونظّم مهام PDF داخل مساحة عمل تعمل في متصفحك دون رفع ملفاتك."
+      },
+      es: {
+        title: "Estudio Quicktoolls — Espacio de trabajo privado",
+        description: "Convierte imágenes por lotes, analiza textos, formatea JSON y organiza tareas PDF en un espacio de trabajo que funciona en tu navegador."
+      },
+      hi: {
+        title: "Quicktoolls वर्कस्पेस — निजी कार्यक्षेत्र",
+        description: "इमेज को बैच में बदलें, टेक्स्ट का विश्लेषण करें, JSON फ़ॉर्मैट करें और PDF काम संभालें — सब आपके ब्राउज़र में, बिना फ़ाइल अपलोड किए।"
+      }
+    }[locale];
+    out = out
+      .replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(studioMeta.title) + "</title>")
+      .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(studioMeta.description) + '">')
+      .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(studioMeta.title) + '">')
+      .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(studioMeta.description) + '">')
+      .replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="' + esc(studioMeta.title) + '">')
+      .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(studioMeta.description) + '">');
   }
 
   /* Match structured-data language, URL and localized tool content to the HTML. */

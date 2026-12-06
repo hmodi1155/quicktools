@@ -1406,7 +1406,7 @@ check("Hindi homepage, category pages and 22 tool pages keep shared interface co
   const problems = [];
   const home = read("hi/index.html");
   const visibleHome = home.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "");
-  for (const phrase of ["रोज़मर्रा के कामों के टूल", "कोई फ़ाइल अपलोड नहीं होती", "सभी टूल देखें", "आपके सवालों के जवाब"]) {
+  for (const phrase of ["मुफ़्त ऑनलाइन टूल", "कोई फ़ाइल अपलोड नहीं होती", "सभी टूल देखें", "आपके सवालों के जवाब"]) {
     if (!visibleHome.includes(phrase)) problems.push("Hindi homepage missing: " + phrase);
   }
   const hindiToolCount = new Intl.NumberFormat("hi-IN").format(tools.length);
