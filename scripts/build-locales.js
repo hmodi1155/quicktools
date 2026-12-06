@@ -1057,23 +1057,21 @@ const hindiSeoMetadata = {
 
 function seoMetaTitle(name, locale, toolId) {
   if (locale === "hi" && hindiSeoMetadata[toolId]) return hindiSeoMetadata[toolId].title;
-  if (locale === "ar") return String(name) + " | مجاني | Quicktoolls";
-  if (locale === "es") return String(name) + " | Gratis | Quicktoolls";
   if (toolId === "pdf-organize-pages") {
     if (locale === "ar") return "تنظيم صفحات PDF أونلاين مجانًا مع المعاينة | Quicktoolls";
     if (locale === "es") return "Organizar páginas PDF online gratis y privado | Quicktoolls";
   }
   if (toolId === "sign-pdf") {
-    if (locale === "ar") return "التوقيع على PDF أونلاين مجانًا وإضافة توقيع | Quicktoolls";
-    if (locale === "es") return "Firmar PDF online gratis con firma manuscrita | Quicktoolls";
+    if (locale === "ar") return "التوقيع على ملفات PDF أونلاين مجانًا | Quicktoolls";
+    if (locale === "es") return "Firmar archivos PDF online gratis | Quicktoolls";
   }
   if (toolId === "heic-to-jpg") {
-    if (locale === "ar") return "تحويل HEIC إلى JPG أونلاين مجانًا للآيفون | Quicktoolls";
+    if (locale === "ar") return "تحويل صور HEIC إلى JPG أونلاين مجانًا | Quicktoolls";
     if (locale === "es") return "Convertir HEIC a JPG online gratis y privado | Quicktoolls";
   }
   if (toolId === "ocr-pdf") {
-    if (locale === "ar") return "استخراج النص من PDF المصور OCR أونلاين مجانًا | Quicktoolls";
-    if (locale === "es") return "OCR PDF online gratis: extraer texto del PDF | Quicktoolls";
+    if (locale === "ar") return "استخراج النص من PDF باستخدام OCR أونلاين | Quicktoolls";
+    if (locale === "es") return "Extraer texto de PDF con OCR online gratis | Quicktoolls";
   }
   if (toolId === "pdf-to-jpg") {
     if (locale === "ar") return "تحويل PDF إلى JPG أونلاين مجانًا أداة خاصة | Quicktoolls";
@@ -1095,6 +1093,40 @@ function seoMetaTitle(name, locale, toolId) {
     if (locale === "ar") return "مولّد رموز QR وباركود مجاني للروابط وWi-Fi | Quicktoolls";
     if (locale === "es") return "Generador de códigos QR gratis: Wi-Fi y URL | Quicktoolls";
   }
+  if (toolId === "pdf-merge") {
+    if (locale === "ar") return "دمج ملفات PDF أونلاين مجانًا | Quicktoolls";
+    if (locale === "es") return "Unir archivos PDF online gratis | Quicktoolls";
+  }
+  if (toolId === "pdf-extract-pages") {
+    if (locale === "ar") return "تقسيم PDF واستخراج الصفحات أونلاين مجانًا | Quicktoolls";
+    if (locale === "es") return "Extraer páginas de PDF online gratis | Quicktoolls";
+  }
+  if (toolId === "pdf-rotate") {
+    if (locale === "ar") return "تدوير صفحات PDF أونلاين مجانًا | Quicktoolls";
+    if (locale === "es") return "Girar páginas de PDF online gratis | Quicktoolls";
+  }
+  if (toolId === "images-to-pdf") {
+    if (locale === "ar") return "تحويل الصور إلى PDF أونلاين مجانًا | Quicktoolls";
+    if (locale === "es") return "Convertir JPG y PNG a PDF online gratis | Quicktoolls";
+  }
+  if (toolId === "image-resizer") {
+    if (locale === "ar") return "تغيير حجم الصورة بالبكسل أونلاين مجانًا | Quicktoolls";
+    if (locale === "es") return "Cambiar tamaño de imágenes por píxeles | Quicktoolls";
+  }
+  if (toolId === "png-to-webp") {
+    if (locale === "ar") return "تحويل PNG إلى WebP أونلاين مجانًا | Quicktoolls";
+    if (locale === "es") return "Convertir PNG a WebP online gratis | Quicktoolls";
+  }
+  if (toolId === "age-calculator") {
+    if (locale === "ar") return "حاسبة العمر بالسنوات والأشهر والأيام | Quicktoolls";
+    if (locale === "es") return "Calculadora de edad exacta | Quicktoolls";
+  }
+  if (toolId === "discount-calculator") {
+    if (locale === "ar") return "حاسبة الخصم وسعر البيع والتوفير | Quicktoolls";
+    if (locale === "es") return "Calculadora de descuentos y precio final | Quicktoolls";
+  }
+  if (locale === "ar") return String(name) + " | مجاني | Quicktoolls";
+  if (locale === "es") return String(name) + " | Gratis | Quicktoolls";
   const suffix = locale === "ar" ? " | مجاني | Quicktoolls" : locale === "es" ? " | Gratis | Quicktoolls" : locale === "hi" ? " | मुफ़्त | Quicktoolls" : " | Free | Quicktoolls";
   const title = String(name) + suffix;
   if (title.length <= 60) return title;

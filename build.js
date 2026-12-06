@@ -669,6 +669,42 @@ function build(options) {
     "image-tool": {
       title: "Image Compressor & Converter Online Free | Quicktoolls",
       desc: "Compress, resize and convert images in your browser. Set a maximum width or target file size and download the result. Free, private and no sign-up."
+    },
+    "pdf-extract-pages": {
+      title: "Extract Pages from PDF Online — Free | Quicktoolls",
+      desc: "Extract selected pages from a PDF and download a new document in your browser. Preview page numbers first; free, private and no upload required."
+    },
+    "pdf-rotate": {
+      title: "Rotate PDF Pages Online — Free Tool | Quicktoolls",
+      desc: "Rotate all or selected PDF pages by 90, 180 or 270 degrees, then download the corrected file. Free, private and processed in your browser."
+    },
+    "images-to-pdf": {
+      title: "JPG, PNG to PDF Converter — Free Online | Quicktoolls",
+      desc: "Combine JPG, PNG or WebP images into one PDF, choose the page order and download it in your browser. Free, private and no sign-up."
+    },
+    "image-resizer": {
+      title: "Resize Images by Pixels Online — Free | Quicktoolls",
+      desc: "Resize an image to exact pixel dimensions while keeping its proportions. Download the result privately in your browser with no account."
+    },
+    "png-to-webp": {
+      title: "PNG to WebP Converter Online — Free | Quicktoolls",
+      desc: "Convert PNG images to smaller WebP files while checking quality and transparency. Free browser-based converter with no upload or sign-up."
+    },
+    "age-calculator": {
+      title: "Age Calculator — Years, Months & Days | Quicktoolls",
+      desc: "Calculate exact age in years, months and days, including total days and the next birthday. Free online calculator with no account required."
+    },
+    "discount-calculator": {
+      title: "Discount Calculator — Sale Price & Savings | Quicktoolls",
+      desc: "Calculate the sale price and money saved from a discount, or find the original price. Free online calculator with clear results and no sign-up."
+    },
+    "loan-calculator": {
+      title: "Loan Calculator — Payment & Interest | Quicktoolls",
+      desc: "Estimate monthly payments, total interest and repayment time for a fixed-rate loan. Free calculator for planning; verify important decisions independently."
+    },
+    "random-number-generator": {
+      title: "Random Number Generator — Free Online Tool | Quicktoolls",
+      desc: "Generate random integers within a range, with optional unique values and sorting. Free online tool that runs in your browser with no account."
     }
   };
   function seoTitle(name, toolId) {
