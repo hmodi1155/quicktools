@@ -1355,8 +1355,6 @@ function localize(html, locale, rel) {
       .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(description) + '">')
       .replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="' + esc(indexMeta.title) + '">')
       .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(description) + '">');
-    const indexSchemaName = locale === "ar" ? "أدوات مجانية عبر الإنترنت حسب التصنيف" : locale === "es" ? "Herramientas online gratis por categoría" : "श्रेणी के अनुसार मुफ़्त ऑनलाइन टूल";
-    out = out.replace(/"name":"Free online tools by category"/g, '"name":' + JSON.stringify(indexSchemaName));
   }
 
   /* Keep the Hindi homepage copy in sync with the live tool count. */
@@ -1391,6 +1389,10 @@ function localize(html, locale, rel) {
     }
   }
   out = out.replace(/__QT_LD_BLOCK_(\d+)__/g, (_, index) => ldBlocks[Number(index)] || "");
+  if (rel === "categories/index.html" && locale !== "en") {
+    const indexSchemaName = locale === "ar" ? "أدوات مجانية عبر الإنترنت حسب التصنيف" : locale === "es" ? "Herramientas online gratis por categoría" : "श्रेणी के अनुसार मुफ़्त ऑनलाइन टूल";
+    out = out.replace(/"name":"Free online tools by category"/g, '"name":' + JSON.stringify(indexSchemaName));
+  }
 
   /* Localize the human-readable update date in tool-page metadata. */
   if (locale === "ar" || locale === "es" || locale === "hi") {
