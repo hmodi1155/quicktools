@@ -3444,6 +3444,89 @@
     "Stopped.": "Detenido."
   });
 
+  /* Shared runtime error keys stay in the central catalog so dynamic failures
+   * never fall back to Arabic or English source text in another locale. */
+  Object.assign(DATA.ar.ui, {
+    "Could not initialize it.": "تعذّر تشغيله.",
+    "Could not load it.": "تعذّر تحميله.",
+    "PDF engine": "محرك PDF",
+    "QR code generator": "مولّد رمز QR",
+    "OCR engine": "محرك OCR",
+    "PDF.js failed to initialize.": "تعذّر تشغيل PDF.js.",
+    "HEIC converter failed to initialize.": "تعذّر تشغيل محوّل HEIC.",
+    "File size exceeds": "حجم الملف أكبر من",
+    "Image exceeds": "أبعاد الصورة تتجاوز",
+    "Could not read the image. Try a PNG, JPG or WebP file.": "تعذّرت قراءة الصورة. جرّب ملف PNG أو JPG أو WebP."
+  });
+  Object.assign(DATA.es.ui, {
+    "Could not initialize it.": "No se pudo inicializar.",
+    "Could not load it.": "No se pudo cargar.",
+    "PDF engine": "motor PDF",
+    "QR code generator": "generador de códigos QR",
+    "OCR engine": "motor OCR",
+    "PDF.js failed to initialize.": "No se pudo iniciar PDF.js.",
+    "HEIC converter failed to initialize.": "No se pudo iniciar el conversor HEIC.",
+    "File size exceeds": "El tamaño del archivo supera",
+    "Image exceeds": "La imagen supera",
+    "Could not read the image. Try a PNG, JPG or WebP file.": "No se pudo leer la imagen. Prueba un archivo PNG o JPG o WebP."
+  });
+  Object.assign(DATA.hi.ui, {
+    "Could not initialize it.": "इसे शुरू नहीं किया जा सका।",
+    "Could not load it.": "इसे लोड नहीं किया जा सका।",
+    "PDF engine": "PDF इंजन",
+    "QR code generator": "QR कोड जनरेटर",
+    "OCR engine": "OCR इंजन",
+    "PDF.js failed to initialize.": "PDF.js शुरू नहीं हो सका।",
+    "HEIC converter failed to initialize.": "HEIC कन्वर्टर शुरू नहीं हो सका।",
+    "File size exceeds": "फ़ाइल का आकार इससे अधिक है:",
+    "Image exceeds": "छवि का आकार इससे अधिक है:",
+    "Could not read the image. Try a PNG, JPG or WebP file.": "छवि पढ़ी नहीं जा सकी। PNG, JPG या WebP फ़ाइल आज़माएँ।"
+  });
+
+  /* Runtime labels for the newer PDF, image and OCR tools. */
+  Object.assign(DATA.ar.ui, {
+    "Page": "صفحة", "Rotation": "الدوران", "Original orientation": "الاتجاه الأصلي", "Rotate": "تدوير", "Duplicate": "تكرار", "Delete": "حذف", "of": "من",
+    "No pages selected. Choose a PDF to preview its pages.": "لم تُحدَّد صفحات. اختر ملف PDF لمعاينة صفحاته.", "PDF page": "صفحة PDF", "This browser tool supports PDF files up to 40 MB.": "تدعم هذه الأداة في المتصفح ملفات PDF حتى 40 ميجابايت.", "Loading PDF pages for preview…": "جارٍ تحميل صفحات PDF للمعاينة…", "This browser tool supports PDFs with up to 50 pages.": "تدعم هذه الأداة في المتصفح ملفات PDF حتى 50 صفحة.", "Preparing page": "جارٍ تجهيز الصفحة", "Your browser could not create an image canvas.": "تعذر على المتصفح إنشاء مساحة رسم للصورة.", "Preview ready.": "المعاينة جاهزة.", "Save organized PDF": "حفظ ملف PDF المنظم", "The PDF pages could not be previewed.": "تعذرت معاينة صفحات PDF.", "Keep at least one page in the document.": "أبقِ صفحة واحدة على الأقل في المستند.", "Saving the organized PDF…": "جارٍ حفظ ملف PDF المنظم…", "Organized PDF saved.": "تم حفظ ملف PDF المنظم.", "Move pages with the arrows, rotate them, duplicate a page or delete pages you do not need. The original file is not changed.": "حرّك الصفحات بالأسهم أو دوّرها أو انسخها أو احذف ما لا تحتاج إليه. لا يتغير الملف الأصلي.",
+    "Page number": "رقم الصفحة", "Signature size": "حجم التوقيع", "Position": "الموضع", "Small": "صغير", "Medium": "متوسط", "Large": "كبير", "Bottom right": "أسفل اليمين", "Bottom left": "أسفل اليسار", "Bottom center": "أسفل الوسط", "Draw your signature in the box first.": "ارسم توقيعك في المربع أولًا.", "Adding the signature…": "جارٍ إضافة التوقيع…", "Enter a page number between 1 and": "أدخل رقم صفحة بين 1 و", "The signature image could not be created.": "تعذر إنشاء صورة التوقيع.", "Signed PDF downloaded.": "تم تنزيل ملف PDF الموقع.", "The PDF could not be signed.": "تعذر توقيع ملف PDF.", "The signature is added to one page. Your original PDF remains unchanged.": "يُضاف التوقيع إلى صفحة واحدة، ويبقى ملف PDF الأصلي دون تغيير.", "Draw your signature with a mouse, finger or stylus. The signature is embedded in the downloaded PDF as an image.": "ارسم توقيعك بالماوس أو الإصبع أو القلم. سيُضمَّن التوقيع في ملف PDF المنزّل كصورة.", "Clear signature": "مسح التوقيع", "Sign PDF & download": "توقيع PDF وتنزيله",
+    "HEIC images": "صور HEIC", "JPG quality": "جودة JPG", "Smaller file": "ملف أصغر", "Balanced": "متوازن", "High quality": "جودة عالية", "Choose at least one HEIC image.": "اختر صورة HEIC واحدة على الأقل.", "Choose 20 images or fewer at a time.": "اختر 20 صورة أو أقل في كل مرة.", "Each HEIC image must be 30 MB or smaller.": "يجب ألا يتجاوز حجم صورة HEIC الواحدة 30 ميجابايت.", "Loading the local HEIC converter…": "جارٍ تحميل محول HEIC المحلي…", "Converting image": "جارٍ تحويل الصورة", "The HEIC image could not be converted.": "تعذر تحويل صورة HEIC.", "Download JPG": "تنزيل JPG", "HEIC conversion complete.": "اكتمل تحويل HEIC.", "image(s) converted.": "صورة تم تحويلها.", "The HEIC images could not be converted.": "تعذر تحويل صور HEIC.", "Convert HEIC to JPG": "تحويل HEIC إلى JPG", "Convert iPhone HEIC or HEIF photos into standard JPG files for websites, forms and sharing. Each image can be downloaded separately.": "حوّل صور iPhone بصيغة HEIC أو HEIF إلى ملفات JPG قياسية للمواقع والنماذج والمشاركة. يمكن تنزيل كل صورة منفردة.",
+    "OCR language": "لغة OCR", "Recognized text": "النص المتعرّف عليه", "English": "الإنجليزية", "Arabic": "العربية", "Spanish": "الإسبانية", "Hindi": "الهندية", "This OCR tool supports PDF files up to 20 MB.": "تدعم أداة OCR هذه ملفات PDF حتى 20 ميجابايت.", "Loading the PDF and OCR engines…": "جارٍ تحميل محركي PDF وOCR…", "This OCR tool supports PDFs with up to 10 pages.": "تدعم أداة OCR هذه ملفات PDF حتى 10 صفحات.", "Preparing the OCR language data…": "جارٍ تجهيز بيانات لغة OCR…", "OCR engine": "محرك OCR", "Recognizing page": "جارٍ التعرف على الصفحة", "Text extraction complete.": "اكتمل استخراج النص.", "OCR could not read this PDF.": "تعذر على OCR قراءة ملف PDF.", "Extract text from PDF": "استخراج النص من PDF", "Download TXT": "تنزيل TXT"
+  });
+  Object.assign(DATA.es.ui, {
+    "Page": "Página", "Rotation": "Rotación", "Original orientation": "Orientación original", "Rotate": "Girar", "Duplicate": "Duplicar", "Delete": "Eliminar", "of": "de", "No pages selected. Choose a PDF to preview its pages.": "No hay páginas seleccionadas. Elige un PDF para previsualizarlas.", "PDF page": "Página PDF", "Loading PDF pages for preview…": "Cargando páginas PDF para la vista previa…", "Preview ready.": "Vista previa lista.", "Save organized PDF": "Guardar PDF organizado", "Page number": "Número de página", "Signature size": "Tamaño de la firma", "Position": "Posición", "Small": "Pequeña", "Medium": "Mediana", "Large": "Grande", "Bottom right": "Abajo a la derecha", "Bottom left": "Abajo a la izquierda", "Bottom center": "Abajo en el centro", "Clear signature": "Borrar firma", "Sign PDF & download": "Firmar PDF y descargar", "HEIC images": "Imágenes HEIC", "JPG quality": "Calidad JPG", "Smaller file": "Archivo más pequeño", "Balanced": "Equilibrada", "High quality": "Alta calidad", "Download JPG": "Descargar JPG", "Convert HEIC to JPG": "Convertir HEIC a JPG", "OCR language": "Idioma de OCR", "Recognized text": "Texto reconocido", "English": "Inglés", "Arabic": "Árabe", "Spanish": "Español", "Hindi": "Hindi", "OCR engine": "Motor de OCR", "Recognizing page": "Reconociendo la página", "Text extraction complete.": "Extracción de texto completada.", "Extract text from PDF": "Extraer texto del PDF", "Download TXT": "Descargar TXT"
+  });
+  Object.assign(DATA.hi.ui, {
+    "Page": "पेज", "Rotation": "घुमाव", "Original orientation": "मूल दिशा", "Rotate": "घुमाएँ", "Duplicate": "डुप्लिकेट", "Delete": "हटाएँ", "of": "में से", "PDF page": "PDF पेज", "Preview ready.": "प्रीव्यू तैयार है।", "Save organized PDF": "व्यवस्थित PDF सहेजें", "Page number": "पेज नंबर", "Signature size": "हस्ताक्षर का आकार", "Position": "स्थिति", "Small": "छोटा", "Medium": "मध्यम", "Large": "बड़ा", "Bottom right": "नीचे दाएँ", "Bottom left": "नीचे बाएँ", "Bottom center": "नीचे बीच में", "Clear signature": "हस्ताक्षर साफ़ करें", "Sign PDF & download": "PDF पर हस्ताक्षर करें और डाउनलोड करें", "HEIC images": "HEIC इमेज", "JPG quality": "JPG गुणवत्ता", "Smaller file": "छोटी फ़ाइल", "Balanced": "संतुलित", "High quality": "उच्च गुणवत्ता", "Download JPG": "JPG डाउनलोड करें", "Convert HEIC to JPG": "HEIC को JPG में बदलें", "OCR language": "OCR भाषा", "Recognized text": "पहचाना गया टेक्स्ट", "English": "अंग्रेज़ी", "Arabic": "अरबी", "Spanish": "स्पेनिश", "Hindi": "हिन्दी", "OCR engine": "OCR इंजन", "Recognizing page": "पेज पहचाना जा रहा है", "Text extraction complete.": "टेक्स्ट निकालना पूरा हुआ।", "Extract text from PDF": "PDF से टेक्स्ट निकालें", "Download TXT": "TXT डाउनलोड करें"
+  });
+
+  /* Word Counter labels and keyword-density table headings. */
+  Object.assign(DATA.ar.ui, {
+    "Words": "الكلمات", "Characters": "المحارف", "Without spaces": "من دون مسافات",
+    "Sentences": "الجمل", "Paragraphs": "الفقرات", "Unique words": "الكلمات الفريدة",
+    "Reading time": "وقت القراءة", "Speaking time": "وقت التحدث", "Word": "الكلمة",
+    "Count": "العدد", "Share": "النسبة", "Keyword density": "كثافة الكلمات المفتاحية",
+    "Keyword density appears here once you type something.": "ستظهر كثافة الكلمات المفتاحية هنا بعد كتابة نص.",
+    "Hide common English words in the keyword list": "إخفاء الكلمات الإنجليزية الشائعة من قائمة الكلمات المفتاحية",
+    "Type or paste your text here…": "اكتب النص هنا أو الصقه…", "Text to analyse": "النص المراد تحليله"
+  });
+  Object.assign(DATA.es.ui, {
+    "Words": "Palabras", "Characters": "Caracteres", "Without spaces": "Sin espacios",
+    "Sentences": "Oraciones", "Paragraphs": "Párrafos", "Unique words": "Palabras únicas",
+    "Reading time": "Tiempo de lectura", "Speaking time": "Tiempo de habla", "Word": "Palabra",
+    "Count": "Cantidad", "Share": "Proporción", "Keyword density": "Densidad de palabras clave",
+    "Keyword density appears here once you type something.": "La densidad de palabras clave aparecerá aquí cuando escribas algo.",
+    "Hide common English words in the keyword list": "Ocultar palabras comunes en inglés de la lista de palabras clave",
+    "Type or paste your text here…": "Escribe o pega tu texto aquí…", "Text to analyse": "Texto para analizar"
+  });
+  Object.assign(DATA.hi.ui, {
+    "Words": "शब्द", "Characters": "अक्षर", "Without spaces": "रिक्त स्थान के बिना",
+    "Sentences": "वाक्य", "Paragraphs": "अनुच्छेद", "Unique words": "अद्वितीय शब्द",
+    "Reading time": "पढ़ने का समय", "Speaking time": "बोलने का समय", "Word": "शब्द",
+    "Count": "गिनती", "Share": "प्रतिशत", "Keyword density": "कीवर्ड घनत्व",
+    "Keyword density appears here once you type something.": "कुछ लिखने के बाद कीवर्ड घनत्व यहाँ दिखाई देगा।",
+    "Hide common English words in the keyword list": "कीवर्ड सूची में सामान्य अंग्रेज़ी शब्द छिपाएँ",
+    "Type or paste your text here…": "अपना टेक्स्ट यहाँ लिखें या पेस्ट करें…", "Text to analyse": "विश्लेषण के लिए टेक्स्ट"
+  });
+
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
   root.QT_TOOL_TRANSLATIONS = DATA;
 })(typeof window !== "undefined" ? window : this);

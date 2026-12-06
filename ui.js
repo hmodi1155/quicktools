@@ -148,8 +148,9 @@
         dialog = document.createElement("dialog");
         dialog.id = "bookmark-help-dialog";
         dialog.className = "bookmark-dialog";
-        dialog.innerHTML = '<div class="bookmark-dialog-inner"><button type="button" class="bookmark-dialog-close" data-bookmark-close aria-label="Close">×</button><div class="bookmark-dialog-icon" aria-hidden="true">★</div><h2 data-bookmark-heading></h2><p data-bookmark-intro></p><div class="bookmark-instructions"><p data-bookmark-desktop></p><p data-bookmark-mobile></p></div><div class="bookmark-dialog-actions"><button type="button" class="btn btn-primary" data-bookmark-copy></button><button type="button" class="btn btn-secondary" data-bookmark-done></button></div></div>';
+        dialog.innerHTML = '<div class="bookmark-dialog-inner"><button type="button" class="bookmark-dialog-close" data-bookmark-close></button><div class="bookmark-dialog-icon" aria-hidden="true">★</div><h2 data-bookmark-heading></h2><p data-bookmark-intro></p><div class="bookmark-instructions"><p data-bookmark-desktop></p><p data-bookmark-mobile></p></div><div class="bookmark-dialog-actions"><button type="button" class="btn btn-primary" data-bookmark-copy></button><button type="button" class="btn btn-secondary" data-bookmark-done></button></div></div>';
         document.body.appendChild(dialog);
+        dialog.querySelector("[data-bookmark-close]").setAttribute("aria-label", bookmarkText.close);
         dialog.querySelector("[data-bookmark-close]").addEventListener("click", function () { dialog.close(); });
         dialog.querySelector("[data-bookmark-done]").addEventListener("click", function () { dialog.close(); });
         dialog.addEventListener("click", function (event) { if (event.target === dialog) dialog.close(); });

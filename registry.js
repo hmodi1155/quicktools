@@ -577,10 +577,10 @@
       var script = E("script", { src: src, defer: "" });
       script.onload = function () {
         if (window[globalName]) resolve(window[globalName]);
-        else reject(new Error(QT.t(label) + " " + QT.t("تعذر تشغيله.")));
+        else reject(new Error(QT.t(label) + " " + QT.t("Could not initialize it.")));
       };
       script.onerror = function () {
-        reject(new Error(QT.t(label) + " " + QT.t("تعذر تحميله.")));
+        reject(new Error(QT.t(label) + " " + QT.t("Could not load it.")));
       };
       document.head.appendChild(script);
     });
@@ -590,7 +590,7 @@
   function PDFL() {
     if (window.PDFLib) return Promise.resolve(window.PDFLib);
     if (!pdfPromise) {
-      pdfPromise = loadScript(asset("vendor/pdf-lib.min.js"), "PDFLib", "محرك PDF").catch(function (err) {
+      pdfPromise = loadScript(asset("vendor/pdf-lib.min.js"), "PDFLib", "PDF engine").catch(function (err) {
         pdfPromise = null;
         throw err;
       });
@@ -604,7 +604,7 @@
     if (!pdfJsPromise) {
       pdfJsPromise = import(asset("vendor/pdf.mjs?v=6.5.438")).then(function (module) {
         if (!module || typeof module.getDocument !== "function") {
-          throw new Error("PDF.js failed to initialize.");
+          throw new Error(QT.t("PDF.js failed to initialize."));
         }
         module.GlobalWorkerOptions.workerSrc = new URL(asset("vendor/pdf.worker.mjs?v=6.5.438"), document.baseURI).href;
         window.pdfjsLib = module;
@@ -621,7 +621,7 @@
   function QRL() {
     if (window.qrcode) return Promise.resolve(window.qrcode);
     if (!qrPromise) {
-      qrPromise = loadScript(asset("vendor/qrcode.js"), "qrcode", "مولّد رمز QR").catch(function (err) {
+      qrPromise = loadScript(asset("vendor/qrcode.js"), "qrcode", "QR code generator").catch(function (err) {
         qrPromise = null;
         throw err;
       });
@@ -633,7 +633,7 @@
   function HEIC() {
     if (!heicPromise) {
       heicPromise = import(asset("vendor/heic-to.mjs?v=1.6.7")).then(function (module) {
-        if (!module || typeof module.heicTo !== "function") throw new Error("HEIC converter failed to initialize.");
+        if (!module || typeof module.heicTo !== "function") throw new Error(QT.t("HEIC converter failed to initialize."));
         return module.heicTo;
       }).catch(function (err) {
         heicPromise = null;
@@ -647,7 +647,7 @@
   function OCR() {
     if (window.Tesseract && typeof window.Tesseract.createWorker === "function") return Promise.resolve(window.Tesseract);
     if (!ocrPromise) {
-      ocrPromise = loadScript(asset("vendor/tesseract.min.js?v=7.0.0"), "Tesseract", "محرك OCR").catch(function (err) {
+      ocrPromise = loadScript(asset("vendor/tesseract.min.js?v=7.0.0"), "Tesseract", "OCR engine").catch(function (err) {
         ocrPromise = null;
         throw err;
       });

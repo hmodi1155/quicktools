@@ -196,6 +196,31 @@ check("Arabic and Spanish runtime translations cover all five tool modules", () 
   return total.size + " unique runtime phrases covered in Arabic and Spanish";
 });
 
+check("shared runtime errors and bookmark controls are localized", () => {
+  const required = [
+    "Could not initialize it.",
+    "Could not load it.",
+    "PDF engine",
+    "QR code generator",
+    "OCR engine",
+    "PDF.js failed to initialize.",
+    "HEIC converter failed to initialize.",
+    "File size exceeds",
+    "Image exceeds",
+    "Could not read the image. Try a PNG, JPG or WebP file."
+  ];
+  const missing = [];
+  for (const locale of ["ar", "es", "hi"]) {
+    const ui = (translations[locale] && translations[locale].ui) || {};
+    for (const key of required) if (!Object.prototype.hasOwnProperty.call(ui, key)) missing.push(locale + ": " + key);
+  }
+  const registrySource = read("registry.js");
+  assert(!registrySource.includes('QT.t("تعذر تشغيله.")') && !registrySource.includes('QT.t("تعذر تحميله.")'), "registry still uses Arabic source keys");
+  assert(!read("ui.js").includes('aria-label="Close"'), "bookmark dialog still contains a hard-coded Close label");
+  assert(missing.length === 0, "shared runtime translations missing: " + missing.join(", "));
+  return "10 shared runtime keys covered in Arabic, Spanish and Hindi";
+});
+
 check("Spanish translations cover runtime messages in the original tool modules", () => {
   const ui = (translations.es && translations.es.ui) || {};
   const required = [
@@ -320,6 +345,27 @@ check("Arabic interface catalog contains common controls and messages", () => {
     assert(ui[phrase], "missing Arabic UI phrase: " + phrase);
   }
   return Object.keys(ui).length + " interface phrases";
+});
+
+check("Word Counter labels and language picker stay localized", () => {
+  const phrases = [
+    "Words", "Characters", "Without spaces", "Sentences", "Paragraphs", "Unique words",
+    "Reading time", "Speaking time", "Word", "Count", "Share", "Keyword density",
+    "Keyword density appears here once you type something."
+  ];
+  const missing = [];
+  for (const locale of ["ar", "es", "hi"]) {
+    const ui = (translations[locale] && translations[locale].ui) || {};
+    for (const phrase of phrases) {
+      if (!ui[phrase] || ui[phrase] === phrase) missing.push(locale + ": " + phrase);
+    }
+  }
+  assert(missing.length === 0, "Word Counter translations missing: " + missing.join(", "));
+  const page = read("ar/tools/word-counter/index.html");
+  const options = Array.from(page.matchAll(/<option value="([a-z]+)">/g), match => match[1]);
+  assert(options.join(",") === "en,ar,es,hi", "Arabic page picker has unexpected languages: " + options.join(","));
+  assert(!/[?&]locale=(?:fr|de|pt|tr|zh|ja|ko|ru|id|bn|ur)/.test(page), "retired locale route leaked into Word Counter page");
+  return "13 Word Counter phrases and the four-language picker covered";
 });
 
 check("tool ids are unique and URL safe", () => {

@@ -2066,6 +2066,12 @@ function localize(html, locale, rel) {
   const languageLinks = QT_LOCALE_ORDER.filter(code => sourceHtml.has(rel)).map(code =>
     '<a href="' + esc(urlFor(code, rel)) + '" lang="' + esc(code) + '"' + (code === locale ? ' aria-current="page"' : '') + '>' + esc(QT_LOCALES[code].native) + '</a>'
   ).join(' · ');
+  /* Keep the visible picker aligned with the reviewed locale catalog. Older
+   * generated pages may still contain the retired 15-language picker. */
+  const pickerOptions = QT_LOCALE_ORDER.filter(code => sourceHtml.has(rel)).map(code =>
+    '<option value="' + esc(code) + '">' + esc(QT_LOCALES[code].native) + '</option>'
+  ).join('');
+  out = out.replace(/(<select\b[^>]*(?:id=["']locale-select["']|data-locale-select)[^>]*>)[\s\S]*?(<\/select>)/i, '$1' + pickerOptions + '$2');
   out = out.replace(/(<label class="language-picker">[\s\S]*?<\/label>)/, '$1<noscript><span class="language-picker">' + languageLinks + '</span></noscript>');
   if (locale === "en") {
     /* build.js owns English metadata, including curated static and tool descriptions. */
