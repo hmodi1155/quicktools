@@ -347,6 +347,18 @@ check("Arabic interface catalog contains common controls and messages", () => {
   return Object.keys(ui).length + " interface phrases";
 });
 
+check("Arabic tool forms translate direct labels and actions", () => {
+  const ui = (translations.ar && translations.ar.ui) || {};
+  const phrases = [
+    "Input", "Result", "Calculate", "Choose file", "Process PDF", "Create PDF", "Merge & download",
+    "Search", "Text", "Unit", "Value", "From", "To", "Quality", "Position", "Start", "Stop",
+    "Add", "Show password", "Generate new passwords", "Paste text to analyse…", "Speak", "History"
+  ];
+  const missing = phrases.filter((phrase) => !ui[phrase] || ui[phrase] === phrase);
+  assert(missing.length === 0, "missing direct Arabic tool labels: " + missing.join(", "));
+  return phrases.length + " direct labels and actions localized";
+});
+
 check("Word Counter labels and language picker stay localized", () => {
   const phrases = [
     "Words", "Characters", "Without spaces", "Sentences", "Paragraphs", "Unique words",
