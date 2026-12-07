@@ -511,11 +511,24 @@ console.log("\n[2/6] Generated files");
 
 const catKeys = Object.keys(cats).filter((key) => tools.some((tool) => tool.cat === key));
 
-check("localized output excludes development dependencies", () => {
+check("localized output shares vendor engines without duplicating them", () => {
   const generatedLocales = QT_LOCALE_ORDER.filter(locale => locale !== "en");
-  const leaked = generatedLocales.filter(locale => exists(locale + "/node_modules"));
-  assert(leaked.length === 0, "node_modules leaked into localized output: " + leaked.join(", "));
-  return generatedLocales.length + " locale trees contain no node_modules directory";
+  const leakedModules = generatedLocales.filter(locale => exists(locale + "/node_modules"));
+  assert(leakedModules.length === 0, "node_modules leaked into localized output: " + leakedModules.join(", "));
+
+  const duplicatedVendor = generatedLocales.filter(locale => exists(locale + "/assets/vendor"));
+  assert(duplicatedVendor.length === 0, "shared vendor engines were duplicated into locale assets: " + duplicatedVendor.join(", "));
+
+  const expectedAssetRoot = 'var assetRoot = locale === "en" ? "assets/" : "../assets/";';
+  const rootRuntime = read("registry.js");
+  assert(rootRuntime.includes(expectedAssetRoot), "runtime does not point localized pages to the canonical shared assets directory");
+
+  for (const locale of generatedLocales) {
+    const localizedRuntime = read(locale + "/registry.js");
+    assert(localizedRuntime.includes(expectedAssetRoot), locale + " runtime is not configured to use shared vendor assets");
+  }
+
+  return generatedLocales.length + " locale trees omit duplicated vendor engines and use shared root assets";
 });
 
 check("home page exists with every tool card", () => {
