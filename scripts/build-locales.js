@@ -2159,6 +2159,19 @@ function copyFile(src, dest) {
   fs.copyFileSync(src, dest);
 }
 
+/* Remove only the obsolete locale-local vendor subtree. Older checked-in locale
+ * trees contain copies from before vendor assets became shared at the root.
+ * Avoid recursive tree deletion: remove files and directories bottom-up. */
+function removeObsoleteVendorTree(dir) {
+  if (!fs.existsSync(dir)) return;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const child = path.join(dir, entry.name);
+    if (entry.isDirectory()) removeObsoleteVendorTree(child);
+    else fs.unlinkSync(child);
+  }
+  fs.rmdirSync(dir);
+}
+
 for (const locale of QT_LOCALE_ORDER) {
   const dir = path.join(ROOT, locale);
 
@@ -2183,7 +2196,8 @@ for (const locale of QT_LOCALE_ORDER) {
 
     if (folder === "assets") {
       /* Heavy engines are shared from the canonical root assets directory.
-         Remove copies left by earlier builds, then copy only locale-safe assets. */
+         Prune only the obsolete locale-local vendor subtree before copying. */
+      removeObsoleteVendorTree(path.join(destination, "vendor"));
       fs.cpSync(source, destination, {
         recursive: true,
         filter: (entry) => {
