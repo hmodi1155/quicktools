@@ -990,6 +990,42 @@ function phraseMap(locale) {
     "Free tools that run in your browser.": "मुफ़्त टूल जो आपके ब्राउज़र में चलते हैं।"
   });
 
+  const commonPrivacy = {
+    ar: "تتم معالجة ما تكتبه أو تلصقه في ذاكرة علامة التبويب الحالية. لا يُرسل إلى أي خادم، ولا يُحفظ بعد إغلاق الصفحة إلا إذا أوضحت الأداة خلاف ذلك.",
+    fr: "Ce que vous saisissez ou collez est traité en mémoire dans cet onglet. Rien n’est envoyé à un serveur et rien n’est conservé après la fermeture de la page, sauf indication contraire de l’outil.",
+    es: "Lo que escribes o pegas se procesa en la memoria de esta pestaña. No se envía a un servidor ni se guarda al cerrar la página, salvo que la herramienta indique lo contrario.",
+    de: "Was Sie eingeben oder einfügen, wird im Speicher dieses Tabs verarbeitet. Es wird nicht an einen Server gesendet und nach dem Schließen der Seite nicht gespeichert, sofern das Tool nichts anderes angibt.",
+    pt: "O que escreve ou cola é processado na memória deste separador. Não é enviado para um servidor e nada é guardado depois de fechar a página, salvo indicação em contrário da ferramenta.",
+    tr: "Yazdığınız veya yapıştırdığınız içerik bu sekmenin belleğinde işlenir. Bir sunucuya gönderilmez ve araç aksini belirtmedikçe sayfayı kapattığınızda kaydedilmez.",
+    hi: "आप जो लिखते या पेस्ट करते हैं, उसे इसी टैब की मेमोरी में प्रोसेस किया जाता है। इसे किसी सर्वर पर नहीं भेजा जाता और पेज बंद करने के बाद कुछ भी सेव नहीं होता, जब तक टूल कुछ और न बताए।",
+    zh: "您输入或粘贴的内容会在此标签页的内存中处理。内容不会发送到服务器，关闭页面后也不会保存，除非工具另有说明。",
+    ja: "入力または貼り付けた内容は、このタブのメモリ上で処理されます。サーバーには送信されず、ツールに別の記載がない限りページを閉じると保存されません。",
+    ko: "입력하거나 붙여 넣은 내용은 이 탭의 메모리에서 처리됩니다. 서버로 전송되지 않으며 도구에 별도 안내가 없는 한 페이지를 닫으면 저장되지 않습니다.",
+    ru: "Введённый или вставленный текст обрабатывается в памяти этой вкладки. Он не отправляется на сервер и не сохраняется после закрытия страницы, если инструмент не сообщает иное.",
+    id: "Teks yang Anda ketik atau tempel diproses di memori tab ini. Teks tidak dikirim ke server dan tidak disimpan setelah halaman ditutup, kecuali alat menyatakan sebaliknya.",
+    bn: "আপনি যে লেখা টাইপ বা পেস্ট করেন তা এই ট্যাবের মেমরিতে প্রক্রিয়া করা হয়। এটি কোনো সার্ভারে পাঠানো হয় না এবং টুল অন্যথা না বললে পৃষ্ঠা বন্ধ করার পর সংরক্ষিত থাকে না।",
+    ur: "آپ جو لکھتے یا پیسٹ کرتے ہیں اسے اسی ٹیب کی میموری میں پروسیس کیا جاتا ہے۔ یہ کسی سرور کو نہیں بھیجا جاتا اور صفحہ بند کرنے کے بعد محفوظ نہیں رہتا، جب تک ٹول کچھ اور نہ بتائے۔"
+  };
+  if (commonPrivacy[locale]) map["What you type or paste is processed in memory in this tab. It is not sent to a server, and nothing is saved after you close the page unless the tool says otherwise."] = commonPrivacy[locale];
+  const filePrivacy = {
+    fr: "Les fichiers ouverts sont lus par votre navigateur et traités sur cet appareil. Ils ne sont envoyés ni à Quicktoolls ni à un tiers. La fermeture de l’onglet les supprime.",
+    es: "Tu navegador lee los archivos que abres y los procesa en este dispositivo. No se suben a Quicktoolls ni a terceros. Al cerrar la pestaña, se descartan.",
+    de: "Geöffnete Dateien werden von Ihrem Browser gelesen und auf diesem Gerät verarbeitet. Sie werden weder an Quicktoolls noch an Dritte hochgeladen. Beim Schließen des Tabs werden sie verworfen.",
+    pt: "Os ficheiros abertos são lidos pelo navegador e processados neste dispositivo. Não são enviados para a Quicktoolls nem para terceiros. Ao fechar o separador, são descartados.",
+    tr: "Açtığınız dosyalar tarayıcınız tarafından okunur ve bu cihazda işlenir. Quicktoolls'a veya üçüncü taraflara yüklenmez. Sekmeyi kapattığınızda silinir.",
+    hi: "आपके खोले हुए फ़ाइलों को ब्राउज़र पढ़कर इसी डिवाइस पर प्रोसेस करता है। उन्हें Quicktoolls या किसी तीसरे पक्ष को अपलोड नहीं किया जाता। टैब बंद करने पर वे हटा दी जाती हैं।",
+    zh: "您打开的文件由浏览器读取并在此设备上处理。文件不会上传到 Quicktoolls 或任何第三方。关闭标签页后文件会被丢弃。",
+    ja: "開いたファイルはブラウザで読み込まれ、この端末上で処理されます。Quicktoollsや第三者にはアップロードされません。タブを閉じると破棄されます。",
+    ko: "연 파일은 브라우저가 읽어 이 기기에서 처리합니다. Quicktoolls나 제3자에게 업로드되지 않으며 탭을 닫으면 삭제됩니다.",
+    ru: "Открытые файлы читаются браузером и обрабатываются на этом устройстве. Они не загружаются в Quicktoolls или третьим лицам. При закрытии вкладки файлы удаляются.",
+    id: "File yang Anda buka dibaca oleh browser dan diproses di perangkat ini. File tidak diunggah ke Quicktoolls atau pihak ketiga mana pun. Menutup tab akan membuangnya.",
+    bn: "আপনি যে ফাইল খুলবেন সেগুলো ব্রাউজার পড়ে এই ডিভাইসেই প্রক্রিয়া করে। এগুলো Quicktoolls বা কোনো তৃতীয় পক্ষের কাছে আপলোড হয় না। ট্যাব বন্ধ করলে এগুলো মুছে যায়।",
+    ur: "آپ کی کھولی ہوئی فائلیں براؤزر پڑھ کر اسی ڈیوائس پر پروسیس کرتا ہے۔ انہیں Quicktoolls یا کسی تیسرے فریق کو اپ لوڈ نہیں کیا جاتا۔ ٹیب بند کرنے پر یہ ختم ہو جاتی ہیں۔"
+  };
+  if (filePrivacy[locale]) map["Files you open are read by your browser and processed on this device. They are not uploaded to Quicktoolls or to any third party. Closing the tab discards them."] = filePrivacy[locale];
+  const copyStatistics = { hi: "आँकड़ों की कॉपी", bn: "পরিসংখ্যান কপি", ur: "اعداد و شمار کاپی" };
+  if (copyStatistics[locale]) map["Copy statistics"] = copyStatistics[locale];
+
   return map;
 }
 
@@ -1454,6 +1490,13 @@ function localize(html, locale, rel) {
   const sortedEntries = Object.entries(replacements).sort((a, b) => b[0].length - a[0].length);
 
   out = replaceCopy(out, sortedEntries);
+
+  /* Never expose the English SEO tips as a fallback in a translated page.
+   * Arabic and Spanish have reviewed localized tips; other locales omit the
+   * optional block until a reviewed translation exists. */
+  if (locale !== "en" && locale !== "ar" && locale !== "es") {
+    out = out.replace(/<h2>[^<]*<\/h2><ul class="tips">[\s\S]*?<\/ul>/g, "");
+  }
 
   /* Categories index metadata must be authored, not phrase-replaced. */
   if (rel === "categories/index.html" && (locale === "ar" || locale === "es" || locale === "hi")) {
