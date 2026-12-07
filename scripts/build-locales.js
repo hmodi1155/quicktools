@@ -142,8 +142,7 @@ function replaceCopy(html, pairs) {
     return token;
   };
   let out = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, protect)
-    .replace(/\b(?:href|src|action|data-root)="[^"]*"/gi, protect)
-    .replace(/https?:\/\/[^\s"'<>]+/gi, protect);
+    .replace(/\b(?:href|src|action|data-root)="[^"]*"/gi, protect);
   for (const [from, to] of pairs) {
     if (from && to != null) out = out.split(String(from)).join(String(to));
   }
@@ -224,7 +223,7 @@ function phraseMap(locale) {
   const l = QT_LOCALES[locale];
 
   const map = {
-    "Ads help keep this tool free.": locale === "ar" ? "تساعد الإعلانات في إبقاء هذه الأداة مجانية." : locale === "es" ? "Los anuncios ayudan a mantener esta herramienta gratuita." : "Ads help keep this tool free.",
+    "Ads help keep this tool free.": locale === "ar" ? "تساعد الإعلانات في إبقاء هذه الأداة مجانية." : locale === "es" ? "Los anuncios ayudan a mantener esta herramienta gratuita." : locale === "pt" ? "Os anúncios ajudam a manter esta ferramenta gratuita." : "Ads help keep this tool free.",
     "Articles and guides": locale === "ar" ? "المقالات والأدلة" : locale === "es" ? "Artículos y guías" : "Articles and guides",
     "Practical tips, step-by-step guides, and answers to everyday digital tasks.": locale === "ar" ? "نصائح عملية وأدلة خطوة بخطوة وحلول للمهام الرقمية اليومية." : locale === "es" ? "Consejos prácticos, guías paso a paso y respuestas a tareas digitales cotidianas." : "Practical tips, step-by-step guides, and answers to everyday digital tasks.",
     "Studio": locale === "ar" ? "مساحة العمل" : locale === "es" ? "Espacio de trabajo" : "Studio",
@@ -244,8 +243,43 @@ function phraseMap(locale) {
     "Newest first": l.ui.newest,
     "No tools match that search.": l.ui.noMatch,
     "Try a shorter word, or clear the filters.": l.ui.clear,
-    "Language": l.nav.language
+    "Language": l.nav.language,
+    "Free, browser-based tools for text, files, data and everyday calculations. No accounts and no uploads.": locale === "pt" ? "Ferramentas gratuitas no navegador para texto, ficheiros, dados e cálculos do dia a dia. Sem contas e sem carregamentos." : "Free, browser-based tools for text, files, data and everyday calculations. No accounts and no uploads.",
+    "Gratuito, browser-based tools for text, files, data and everyday calculations. No accounts and no uploads.": locale === "pt" ? "Ferramentas gratuitas no navegador para texto, ficheiros, dados e cálculos do dia a dia. Sem contas e sem carregamentos." : "Gratuito, browser-based tools for text, files, data and everyday calculations. No accounts and no uploads.",
+    "Gratuito to use.": locale === "pt" ? "Gratuito." : "Gratuito to use.",
+    "Built with plain HTML, CSS and JavaScript.": locale === "pt" ? "Criado com HTML, CSS e JavaScript simples." : "Built with plain HTML, CSS and JavaScript.",
+    "What you type or paste is processed in memory in this tab. It is not sent to a server, and nothing is saved after you close the page unless the tool says otherwise.": locale === "pt" ? "O que escreve ou cola é processado na memória deste separador. Não é enviado para um servidor e nada é guardado depois de fechar a página, salvo indicação em contrário da ferramenta." : "What you type or paste is processed in memory in this tab. It is not sent to a server, and nothing is saved after you close the page unless the tool says otherwise.",
+    "Terms of use": locale === "pt" ? "Termos de utilização" : "Terms of use",
+    "Cookie policy": locale === "pt" ? "Política de cookies" : "Cookie policy",
+    "Accessibility": locale === "pt" ? "Acessibilidade" : "Accessibility",
+    "Disclaimer": locale === "pt" ? "Aviso legal" : "Disclaimer",
+    "Editorial policy": locale === "pt" ? "Política editorial" : "Editorial policy"
   };
+
+  /* Apply only complete static labels from the reviewed UI catalog. Short
+   * keys such as "id", "src" and "ar" must never be global replacements. */
+  const ui = (TOOL_TRANSLATIONS[locale] || {}).ui || {};
+  ["Use", "Save", "Language", "Loading…", "Download", "Copy", "Clear"].forEach(key => {
+    if (ui[key]) map[key] = ui[key];
+  });
+  const commonChrome = {
+    en: { Advertisement: "Advertisement", "Loading the tool…": "Loading the tool…", "This tool needs JavaScript. Everything still runs on your device.": "This tool needs JavaScript. Everything still runs on your device." },
+    ar: { Advertisement: "إعلان", "Loading the tool…": "جارٍ تحميل الأداة…", "This tool needs JavaScript. Everything still runs on your device.": "تحتاج هذه الأداة إلى JavaScript. لكنها تعمل بالكامل على جهازك." },
+    fr: { Advertisement: "Publicité", "Loading the tool…": "Chargement de l’outil…", "This tool needs JavaScript. Everything still runs on your device.": "Cet outil nécessite JavaScript. Tout fonctionne sur votre appareil." },
+    es: { Advertisement: "Publicidad", "Loading the tool…": "Cargando la herramienta…", "This tool needs JavaScript. Everything still runs on your device.": "Esta herramienta necesita JavaScript. Todo funciona en tu dispositivo." },
+    de: { Advertisement: "Werbung", "Loading the tool…": "Werkzeug wird geladen…", "This tool needs JavaScript. Everything still runs on your device.": "Dieses Werkzeug benötigt JavaScript. Alles läuft auf deinem Gerät." },
+    pt: { Advertisement: "Publicidade", "Loading the tool…": "A carregar a ferramenta…", "This tool needs JavaScript. Everything still runs on your device.": "Esta ferramenta precisa de JavaScript. Tudo funciona no seu dispositivo." },
+    tr: { Advertisement: "Reklam", "Loading the tool…": "Araç yükleniyor…", "This tool needs JavaScript. Everything still runs on your device.": "Bu araç JavaScript gerektirir. Her şey cihazınızda çalışır." },
+    hi: { Advertisement: "विज्ञापन", "Loading the tool…": "टूल लोड हो रहा है…", "This tool needs JavaScript. Everything still runs on your device.": "इस टूल के लिए JavaScript ज़रूरी है। सब कुछ आपके डिवाइस पर चलता है।" },
+    zh: { Advertisement: "广告", "Loading the tool…": "正在加载工具…", "This tool needs JavaScript. Everything still runs on your device.": "此工具需要 JavaScript。所有处理都在你的设备上进行。" },
+    ja: { Advertisement: "広告", "Loading the tool…": "ツールを読み込んでいます…", "This tool needs JavaScript. Everything still runs on your device.": "このツールには JavaScript が必要です。すべて端末上で動作します。" },
+    ko: { Advertisement: "광고", "Loading the tool…": "도구를 불러오는 중…", "This tool needs JavaScript. Everything still runs on your device.": "이 도구에는 JavaScript가 필요합니다. 모든 처리는 기기에서 실행됩니다." },
+    ru: { Advertisement: "Реклама", "Loading the tool…": "Загрузка инструмента…", "This tool needs JavaScript. Everything still runs on your device.": "Для этого инструмента нужен JavaScript. Всё выполняется на вашем устройстве." },
+    id: { Advertisement: "Iklan", "Loading the tool…": "Memuat alat…", "This tool needs JavaScript. Everything still runs on your device.": "Alat ini memerlukan JavaScript. Semua proses berjalan di perangkat Anda." },
+    bn: { Advertisement: "বিজ্ঞাপন", "Loading the tool…": "টুল লোড হচ্ছে…", "This tool needs JavaScript. Everything still runs on your device.": "এই টুলের জন্য JavaScript প্রয়োজন। সবকিছু আপনার ডিভাইসেই চলে।" },
+    ur: { Advertisement: "اشتہار", "Loading the tool…": "ٹول لوڈ ہو رہا ہے…", "This tool needs JavaScript. Everything still runs on your device.": "اس ٹول کے لیے JavaScript ضروری ہے۔ سب کچھ آپ کے آلے پر چلتا ہے۔" }
+  };
+  Object.assign(map, commonChrome[locale] || commonChrome.en);
 
   if (locale === "hi") Object.assign(map, {
     "Home":"होम","All tools":"सभी टूल","All categories":"सभी श्रेणियाँ","Popular tasks":"लोकप्रिय काम",
@@ -321,7 +355,7 @@ function phraseMap(locale) {
     "Disclaimer":"अस्वीकरण",
     "Editorial policy":"संपादकीय नीति"
   });
-  map["About this tool"] = locale === "ar" ? "نبذة عن الأداة" : locale === "es" ? "Acerca de esta herramienta" : locale === "hi" ? "इस टूल के बारे में" : "About this tool";
+  map["About this tool"] = locale === "ar" ? "نبذة عن الأداة" : locale === "es" ? "Acerca de esta herramienta" : locale === "hi" ? "इस टूल के बारे में" : locale === "pt" ? "Sobre esta ferramenta" : "About this tool";
 
   /* Translate category names, descriptions and category-page interface copy. */
   const sourceCategories = sourceRegistry.catInfo || {};
@@ -379,7 +413,9 @@ function phraseMap(locale) {
     const target = localizedEditorial[tool.id];
     if (!source || !target) continue;
     const sourceSteps = String(source.how || "").split("|");
-    const targetSteps = Array.isArray(target.how) ? target.how : [];
+    const targetSteps = Array.isArray(target.how)
+      ? target.how
+      : (typeof target.how === "string" ? target.how.split("|") : []);
     if (sourceSteps.length === targetSteps.length) {
       sourceSteps.forEach((phrase, index) => addEditorialPhrase(phrase, targetSteps[index]));
     }
@@ -1392,7 +1428,9 @@ function localize(html, locale, rel) {
     if (source && target) {
       const exactPairs = [];
       const sourceSteps = String(source.how || "").split("|");
-      const targetSteps = Array.isArray(target.how) ? target.how : [];
+      const targetSteps = Array.isArray(target.how)
+        ? target.how
+        : (typeof target.how === "string" ? target.how.split("|") : []);
       if (sourceSteps.length === targetSteps.length) {
         sourceSteps.forEach((from, index) => exactPairs.push([from, targetSteps[index]]));
       }
@@ -1571,7 +1609,7 @@ function localize(html, locale, rel) {
     }
     if (localizedTool) {
       const aboutTitle = (locale === "ar" ? "نبذة عن " : locale === "es" ? "Acerca de " : locale === "hi" ? "" : "About ") + localizedTool[0] + (locale === "hi" ? " के बारे में" : "");
-      const howTitle = (locale === "ar" ? "طريقة استخدام " : locale === "es" ? "Cómo utilizar " : locale === "hi" ? "" : "How to use ") + localizedTool[0] + (locale === "hi" ? " का उपयोग कैसे करें" : "");
+      const howTitle = (locale === "ar" ? "طريقة استخدام " : locale === "es" ? "Cómo utilizar " : locale === "pt" ? "Como utilizar " : locale === "hi" ? "" : "How to use ") + localizedTool[0] + (locale === "hi" ? " का उपयोग कैसे करें" : "");
       out = out.replace('<h2>' + esc(replacements["About this tool"] || "About this tool") + '</h2>', '<h2>' + esc(aboutTitle) + '</h2>')
         .replace('<h2>' + esc(replacements["How to use it"] || "How to use it") + '</h2>', '<h2>' + esc(howTitle) + '</h2>');
     }
@@ -1739,7 +1777,7 @@ function localize(html, locale, rel) {
           node.url = urlFor(locale, rel);
         }
         if (toolRoute && node["@type"] === "HowTo" && editorialForSchema) {
-          node.name = (locale === "ar" ? "طريقة استخدام " : locale === "es" ? "Cómo utilizar " : "How to use ") + (localizedTool ? localizedTool[0] : toolRoute[1]);
+          node.name = (locale === "ar" ? "طريقة استخدام " : locale === "es" ? "Cómo utilizar " : locale === "pt" ? "Como utilizar " : "How to use ") + (localizedTool ? localizedTool[0] : toolRoute[1]);
           if (Array.isArray(editorialForSchema.how)) {
             node.step = editorialForSchema.how.map(function (step, index) {
               return { "@type": "HowToStep", position: index + 1, text: step };
@@ -2154,13 +2192,19 @@ function localize(html, locale, rel) {
   }
 
   /* Keep the existing picker design and expose real route links without JavaScript. */
+  const arabicLanguageNames = {
+    en: "الإنجليزية", ar: "العربية", fr: "الفرنسية", es: "الإسبانية", de: "الألمانية",
+    pt: "البرتغالية", tr: "التركية", hi: "الهندية", zh: "الصينية المبسطة", ja: "اليابانية",
+    ko: "الكورية", ru: "الروسية", id: "الإندونيسية", bn: "البنغالية", ur: "الأردية"
+  };
+  const pickerLabel = code => locale === "ar" ? (arabicLanguageNames[code] || QT_LOCALES[code].native) : QT_LOCALES[code].native;
   const languageLinks = QT_LOCALE_ORDER.filter(code => sourceHtml.has(rel)).map(code =>
-    '<a href="' + esc(urlFor(code, rel)) + '" lang="' + esc(code) + '"' + (code === locale ? ' aria-current="page"' : '') + '>' + esc(QT_LOCALES[code].native) + '</a>'
+    '<a href="' + esc(urlFor(code, rel)) + '" lang="' + esc(code) + '"' + (code === locale ? ' aria-current="page"' : '') + '>' + esc(pickerLabel(code)) + '</a>'
   ).join(' · ');
   /* Keep the visible picker aligned with the reviewed locale catalog. Older
    * generated pages may still contain the retired 15-language picker. */
   const pickerOptions = QT_LOCALE_ORDER.filter(code => sourceHtml.has(rel)).map(code =>
-    '<option value="' + esc(code) + '">' + esc(QT_LOCALES[code].native) + '</option>'
+    '<option value="' + esc(code) + '">' + esc(pickerLabel(code)) + '</option>'
   ).join('');
   out = out.replace(/(<select\b[^>]*(?:id=["']locale-select["']|data-locale-select)[^>]*>)[\s\S]*?(<\/select>)/i, '$1' + pickerOptions + '$2');
   out = out.replace(/(<label class="language-picker">[\s\S]*?<\/label>)/, '$1<noscript><span class="language-picker">' + languageLinks + '</span></noscript>');
