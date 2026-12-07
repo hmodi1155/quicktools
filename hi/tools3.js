@@ -808,10 +808,10 @@
     cat: "dev",
     icon: "🧩",
     added: "2026-11-30",
-    updated: "2026-11-30",
-    kw: "url parser, query string parser, url components, decode url parameters",
-    desc: "Break a URL into protocol, host, path, query parameters and fragment.",
-    intro: "Paste a link to see every part of it separated out, including a table of query parameters with their decoded values. Useful for checking tracking parameters, debugging redirects or reading an API request by eye.",
+    updated: "2026-12-07",
+    kw: "url parser, parse url online, query string parser, URL components, decode URL parameters",
+    desc: "Parse a URL into its protocol, host, port, path, query parameters and fragment.",
+    intro: "Paste a URL to inspect its protocol, host, port, origin, path, fragment and decoded query parameters. Copy the query parameters as JSON. If no protocol is present, the parser assumes https://; it does not open the destination or follow redirects.",
     related: ["url-codec", "regex-tester", "json-formatter"],
     render: function (el) {
       var input = E("input", { class: "input code", placeholder: "https://example.com/search?q=hello&page=2#results", "aria-label": "URL" });
@@ -1774,10 +1774,10 @@
     cat: "time",
     icon: "💼",
     added: "2026-11-30",
-    updated: "2026-11-30",
-    kw: "business days, working days, weekdays between dates, holiday calculator",
-    desc: "Count working days between two dates, excluding weekends and your own holiday list.",
-    intro: "Enter a start and end date to count Monday-to-Friday working days, then add holidays (one YYYY-MM-DD per line) to leave them out too. Useful for delivery windows, notice periods and project deadlines.",
+    updated: "2026-12-07",
+    kw: "business days calculator, business days between dates, working days, weekdays between dates, holiday dates",
+    desc: "Count business days between two dates, excluding weekends and holiday dates you enter.",
+    intro: "Count Monday-through-Friday business days between two dates. Saturdays and Sundays are excluded automatically; enter holiday dates in YYYY-MM-DD format to exclude them, and choose whether the end date counts.",
     related: ["date-calculator", "days-until", "age-calculator"],
     render: function (el) {
       var start = E("input", { type: "date" });

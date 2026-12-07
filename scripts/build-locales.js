@@ -1653,6 +1653,7 @@ function localize(html, locale, rel) {
       out = out
         .replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(title) + "</title>")
         .replace(/<h1>[\s\S]*?<\/h1>/, "<h1>" + esc(entry[0]) + "</h1>")
+        .replace(/<nav class="crumbs"[^>]*>[\s\S]*?<\/nav>/, '<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">' + esc(locale === "ar" ? "الرئيسية" : locale === "es" ? "Inicio" : "होम") + '</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">' + esc(entry[0]) + '</span></nav>')
         .replace(/<article class="prose">[\s\S]*?<\/article>/, '<article class="prose">' + body + "</article>")
         .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(description) + '">')
         .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(title) + '">')
@@ -1735,17 +1736,26 @@ function localize(html, locale, rel) {
             return { "@type": "Question", name: pair[0], acceptedAnswer: { "@type": "Answer", text: pair[1] } };
           });
         }
-        if (staticRoute && (locale === "ar" || locale === "es") && node["@type"] === "WebPage") {
+        if (staticRoute && (locale === "ar" || locale === "es" || locale === "hi") && ["WebPage", "AboutPage", "ContactPage"].includes(node["@type"])) {
           const pageEntry = locale === "ar"
             ? sourceRegistry.pages[staticRoute[1]]
-            : sourceRegistry.pagesEs[staticRoute[1]];
+            : locale === "es"
+              ? sourceRegistry.pagesEs[staticRoute[1]]
+              : sourceRegistry.pagesHi[staticRoute[1]];
           if (pageEntry) {
             node.name = pageEntry[0];
-            node.description = clampText(locale === "ar" ? renderArabicPage(pageEntry[1]) : renderSpanishPage(pageEntry[1]), 158);
+            node.description = clampText(locale === "ar" ? renderArabicPage(pageEntry[1]) : locale === "es" ? renderSpanishPage(pageEntry[1]) : renderHindiPage(pageEntry[1]), 158);
             node.url = urlFor(locale, rel);
           }
         }
         if (node["@type"] === "BreadcrumbList" && base && locale !== "en" && Array.isArray(node.itemListElement)) {
+          const pageEntry = staticRoute && (locale === "ar" || locale === "es" || locale === "hi")
+            ? (locale === "ar" ? sourceRegistry.pages[staticRoute[1]] : locale === "es" ? sourceRegistry.pagesEs[staticRoute[1]] : sourceRegistry.pagesHi[staticRoute[1]])
+            : null;
+          if (pageEntry && node.itemListElement.length >= 2) {
+            node.itemListElement[0].name = locale === "ar" ? "الرئيسية" : locale === "es" ? "Inicio" : "होम";
+            node.itemListElement[1].name = pageEntry[0];
+          }
           node.itemListElement.forEach(function (crumb) {
             if (crumb && typeof crumb.item === "string" && crumb.item.indexOf(base + "/") === 0) {
               let route = crumb.item.slice(base.length + 1);

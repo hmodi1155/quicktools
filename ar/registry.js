@@ -568,7 +568,10 @@
   }
 
   function asset(path) {
-    return rootPath() + "assets/" + path;
+    /* Locale trees share the canonical vendor engines to avoid shipping
+       identical multi-megabyte OCR/PDF runtimes in every language folder. */
+    var assetRoot = locale === "en" ? "assets/" : "../assets/";
+    return rootPath() + assetRoot + path;
   }
 
   function loadScript(src, globalName, label) {

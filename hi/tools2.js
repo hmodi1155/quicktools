@@ -974,10 +974,10 @@
     cat: "data",
     icon: "▦",
     added: "2026-12-01",
-    updated: "2026-12-01",
-    kw: "csv viewer, open csv, csv table, preview csv, search csv",
+    updated: "2026-12-07",
+    kw: "CSV viewer, view CSV online, open CSV file, CSV table, search CSV",
     desc: "Open a CSV file or paste CSV text and read it as a searchable table.",
-    intro: "Drop in a CSV file or paste its text to see the rows as a table. Delimiters are detected automatically, quoted fields with commas or line breaks are handled correctly, and the search box filters rows without modifying the file.",
+    intro: "Open a CSV file or paste its text to preview rows in a table. The viewer detects common delimiters or lets you choose one, handles quoted fields, and filters rows as you type. Your data is processed in this browser tab.",
     related: ["csv-json-converter", "line-tools", "json-formatter"],
     render: function (el) {
       var file = E("input", { type: "file", class: "file", accept: ".csv,.tsv,.txt,text/csv,text/plain", "aria-label": "CSV file" });
@@ -1424,10 +1424,10 @@
     cat: "productivity",
     icon: "✅",
     added: "2026-12-01",
-    updated: "2026-12-01",
-    kw: "checklist, to do list, task list, shopping list, organizer",
-    desc: "A private to-do and shopping checklist saved only in your own browser.",
-    intro: "Add tasks, tick them off and clear the completed ones. The list is stored in this browser's local storage under a single key, so it survives a reload but is never uploaded. Use the export button to keep a copy before clearing browser data.",
+    updated: "2026-12-07",
+    kw: "free checklist maker, checklist creator, online checklist, to do list, shopping checklist",
+    desc: "Create a checklist online, mark tasks complete, track progress and export a text copy. The list stays in this browser.",
+    intro: "Use this free checklist maker for errands, shopping, travel packing or daily tasks. Add items, mark them complete, track progress and export a .txt copy. Your list stays in this browser and does not sync across devices.",
     related: ["stopwatch-timer", "line-tools", "word-counter"],
     render: function (el) {
       var KEY = "qt-checklist";

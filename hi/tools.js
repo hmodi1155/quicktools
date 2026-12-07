@@ -343,10 +343,10 @@
     cat: "text",
     icon: "Aa",
     added: "2026-11-30",
-    updated: "2026-11-30",
-    kw: "uppercase, lowercase, title case, sentence case, camelCase, snake_case, kebab-case",
-    desc: "Convert text to UPPER, lower, Title, Sentence, camelCase, snake_case or kebab-case.",
-    intro: "Choose a style and the converted text appears instantly, ready to copy or download. Programming cases split words on spaces, punctuation and capital letters.",
+    updated: "2026-12-07",
+    kw: "text case converter, case converter online, make text capitals, uppercase text, lowercase text, camelCase, snake_case, kebab-case",
+    desc: "Convert text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase and other built-in styles.",
+    intro: "Paste text to convert it to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case and other built-in styles. Copy the result or download it as a .txt file; conversion runs in your browser.",
     related: ["word-counter", "text-cleaner", "slug-generator"],
     render: function (el) {
       var input = E("textarea", { class: "area", placeholder: "Type or paste your text…", "aria-label": "Text to convert" });
@@ -902,10 +902,10 @@
     cat: "calc",
     icon: "%",
     added: "2026-11-30",
-    updated: "2026-11-30",
-    kw: "percentage calculator, percent of a number, percent change, increase decrease",
+    updated: "2026-12-07",
+    kw: "percentage calculator, online percentage calculator, percent of a number, percent change, increase decrease",
     desc: "Find a percentage of a number, what percent one number is of another, and percent change.",
-    intro: "Four common percentage questions in one place. Every result updates as you type and the formula is shown underneath, so you can check the arithmetic yourself.",
+    intro: "Solve four common percentage problems: find a percent of a number, compare two values, calculate percent change, or increase or decrease a value by a percentage. Results update as you type, with the formula shown for each calculation.",
     related: ["discount-calculator", "sales-tax-calculator", "statistics-calculator"],
     render: function (el) {
       var grid = E("div", { class: "calc-grid" });
@@ -1054,10 +1054,10 @@
     cat: "time",
     icon: "📅",
     added: "2026-11-30",
-    updated: "2026-11-30",
-    kw: "date difference, days between dates, add days to date, date calculator",
+    updated: "2026-12-07",
+    kw: "date calculator, online date calculator, days between dates, add days to a date",
     desc: "Find the days between two dates, or add and subtract years, months, weeks and days.",
-    intro: "Use the first panel to measure the gap between two dates and the second to move a date forwards or backwards. Calendar arithmetic is done in UTC, so the answer is the same in every time zone.",
+    intro: "Compare two dates in calendar days, with an option to include both endpoints, or add and subtract years, months, weeks, and days. Results include the weekday and ISO date. For weekday counts that exclude weekends, use the Business Days Calculator.",
     related: ["age-calculator", "business-days", "days-until"],
     render: function (el) {
       var from = E("input", { type: "date" });

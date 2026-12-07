@@ -1003,7 +1003,7 @@
       }
       function updateFields() {
         var type = mode.value;
-  
+
         if (type === "url") {
           field(primaryWrap, primary, QT.t("Website URL"), "https://example.com", true);
           primary.value = "https://example.com";

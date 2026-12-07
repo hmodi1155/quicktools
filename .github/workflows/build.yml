@@ -29,16 +29,19 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install and vendor local PDF.js
+      - name: Install local PDF.js, HEIC and OCR packages
         run: |
           npm install --no-save --package-lock=false pdfjs-dist@6.5.438 tesseract.js@7.0.0 tesseract.js-core@7.0.0 heic-to@1.6.7
-          node scripts/vendor-pdfjs.js
-          node scripts/vendor-extra-engines.js
 
       - name: Build the static site
         run: npm run build
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
+
+      - name: Vendor local PDF.js, HEIC and OCR engines
+        run: |
+          node scripts/vendor-pdfjs.js
+          node scripts/vendor-extra-engines.js
 
       - name: Run the test suite
         run: node tests/run.js
