@@ -2184,7 +2184,6 @@ for (const locale of QT_LOCALE_ORDER) {
     if (folder === "assets") {
       /* Heavy engines are shared from the canonical root assets directory.
          Remove copies left by earlier builds, then copy only locale-safe assets. */
-      fs.rmSync(path.join(destination, "vendor"), { recursive: true, force: true });
       fs.cpSync(source, destination, {
         recursive: true,
         filter: (entry) => {
