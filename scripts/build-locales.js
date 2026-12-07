@@ -81,7 +81,7 @@ function walk(dir) {
 
     if (
       ent.isDirectory() &&
-      [".qt-node", "tests", ".git", ".github", "scripts"].includes(ent.name)
+      [".qt-node", "node_modules", "tests", ".git", ".github", "scripts"].includes(ent.name)
     ) continue;
 
     if (ent.isDirectory()) {
