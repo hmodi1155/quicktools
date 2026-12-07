@@ -23,7 +23,20 @@ const EXPECTED_H1 = {
   "business-days": "Calculate Business Days Between Dates",
   "checklist": "Free Online Checklist Maker",
   "case-converter": "Text Case Converter Online",
-  "pdf-metadata-remover": "Remove Metadata From a PDF Online"
+  "pdf-metadata-remover": "Remove Metadata From a PDF Online",
+  "compress-image-to-50kb": "Compress Image to 50KB Online",
+  "compress-image-to-100kb": "Compress Image to 100KB Online",
+  "image-tool": "Compress Image Online Free",
+  "avif-to-jpg": "AVIF to JPG Converter Online",
+  "pdf-merge": "Merge PDF Files Online Free",
+  "pdf-extract-pages": "Split PDF Online Free",
+  "pdf-to-jpg": "PDF to JPG Converter Online",
+  "compress-pdf-to-100kb": "Compress PDF to 100KB Online",
+  "compress-pdf-to-200kb": "Compress PDF to 200KB Online",
+  "images-to-pdf": "JPG to PDF Converter Online",
+  "heic-to-jpg": "HEIC to JPG Converter Online",
+  "image-resizer": "Free Image Resizer Online",
+  "png-to-webp": "PNG to WebP Converter Online"
 };
 
 function findBrowser() {
