@@ -1111,7 +1111,7 @@ function phraseMap(locale) {
    * short English fragments such as “Free” or “No”. Replace the remaining
    * shared fragments in one reviewed pass for every locale. */
   const homeCopy = {
-    ar: { signup: "لا يتطلب التسجيل", uploaded: "لم تُرفع أي ملفات", zero: "لا توجد عمليات رفع.", online: "أدوات مجانية عبر الإنترنت", links: "روابط سريعة إلى أدوات مجانية مفيدة عبر الإنترنت.", browser: "أدوات تعمل في المتصفح للنصوص والملفات والبيانات والحسابات اليومية. لا حسابات ولا رفع للملفات.", built: "مبني باستخدام HTML وCSS وJavaScript البسيطة.", google: "غير تابع لـ Google.", use: "مجاني للاستخدام." },
+    ar: { signup: "لا يتطلب التسجيل", uploaded: "هل تُرفع أي ملفات", zero: "لا توجد عمليات رفع.", online: "أدوات مجانية عبر الإنترنت", links: "روابط سريعة إلى أدوات مجانية مفيدة عبر الإنترنت.", browser: "أدوات تعمل في المتصفح للنصوص والملفات والبيانات والحسابات اليومية. لا حسابات ولا رفع للملفات.", built: "مبني باستخدام HTML وCSS وJavaScript البسيطة.", google: "غير تابع لـ Google.", use: "مجاني للاستخدام." },
     fr: { signup: "sans inscription", uploaded: "rien n’est téléversé", zero: "Aucun téléversement.", online: "outils en ligne", links: "Accès rapide à des outils en ligne gratuits et utiles.", browser: "Outils dans le navigateur pour le texte, les fichiers, les données et les calculs courants. Sans compte ni téléversement.", built: "Créé avec HTML, CSS et JavaScript simples.", google: "Non affilié à Google.", use: "Gratuit à utiliser." },
     es: { signup: "sin registro", uploaded: "no se sube nada", zero: "Cero cargas.", online: "herramientas online", links: "Enlaces rápidos a herramientas online gratuitas y útiles.", browser: "Herramientas en el navegador para texto, archivos, datos y cálculos cotidianos. Sin cuentas ni cargas.", built: "Creado con HTML, CSS y JavaScript sencillos.", google: "No afiliado a Google.", use: "Gratis para usar." },
     de: { signup: "keine Anmeldung", uploaded: "nichts wird hochgeladen", zero: "Keine Uploads.", online: "Online-Tools", links: "Schnellzugriff auf nützliche kostenlose Online-Tools.", browser: "Browserbasierte Tools für Texte, Dateien, Daten und alltägliche Berechnungen. Keine Konten und keine Uploads.", built: "Erstellt mit einfachem HTML, CSS und JavaScript.", google: "Nicht mit Google verbunden.", use: "Kostenlos nutzbar." },
@@ -1143,7 +1143,7 @@ function phraseMap(locale) {
     map["Questions, answered"] = locale === "bn" ? "প্রশ্নের উত্তর" : locale === "hi" ? "सवालों के जवाब" : homeCopy.online;
     map["The short version before you trust a tool with a file."] = homeCopy.browser;
     map["Yes. Every tool is free to use, with no account, no trial and no paywall. There is nothing to install."] = homeCopy.use;
-    map["Are my files uploaded to a server?"] = locale === "bn" ? "আমার ফাইল কি সার্ভারে আপলোড হয়?" : locale === "hi" ? "क्या मेरी फ़ाइलें सर्वर पर अपलोड होती हैं?" : homeCopy.uploaded + "?";
+    map["Are my files uploaded to a server?"] = locale === "bn" ? "আমার ফাইল কি সার্ভারে আপলোড হয়?" : locale === "hi" ? "क्या मेरी फ़ाइलें सर्वर पर अपलोड होती हैं?" : homeCopy.uploaded + (locale === "ar" ? "؟" : "?");
     map["Yes. Every page is responsive and the controls are touch friendly. Very large images may take longer on older phones because all processing happens on the device."] = locale === "bn" ? "হ্যাঁ। প্রতিটি পৃষ্ঠা সব পর্দায় মানিয়ে যায় এবং নিয়ন্ত্রণগুলো স্পর্শবান্ধব।" : homeCopy.browser;
     map["No account. No daily quota."] = homeCopy.signup + ".";
     map["Open a tool and get started."] = homeCopy.online + ".";
