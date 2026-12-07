@@ -2108,10 +2108,27 @@
       );
       var out = OUT();
       var list = E("p", { class: "hint" });
+      var selectedFiles = [];
+      var fileList = E("div", { class: "file-list", "aria-live": "polite" });
 
+      function renderFileList() {
+        fileList.textContent = "";
+        list.textContent = selectedFiles.length ? selectedFiles.length + QT.t(" image(s) selected: ") : "";
+        selectedFiles.forEach(function (file, index) {
+          var label = E("span", { class: "file-name" }, (index + 1) + ". " + file.name);
+          var up = E("button", { type: "button", class: "btn small", disabled: index === 0, title: QT.t("Move up"), onclick: function () {
+            var previous = selectedFiles[index - 1]; selectedFiles[index - 1] = selectedFiles[index]; selectedFiles[index] = previous; renderFileList();
+          } }, "↑");
+          var down = E("button", { type: "button", class: "btn small", disabled: index === selectedFiles.length - 1, title: QT.t("Move down"), onclick: function () {
+            var next = selectedFiles[index + 1]; selectedFiles[index + 1] = selectedFiles[index]; selectedFiles[index] = next; renderFileList();
+          } }, "↓");
+          var remove = E("button", { type: "button", class: "btn small", title: QT.t("Remove"), onclick: function () { selectedFiles.splice(index, 1); renderFileList(); } }, "×");
+          fileList.appendChild(E("div", { class: "file-row" }, label, E("span", { class: "tool-actions" }, up, down, remove)));
+        });
+      }
       input.addEventListener("change", function () {
-        var files = Array.prototype.slice.call(input.files || []);
-        list.textContent = files.length ? files.length + QT.t(" image(s) selected: ") + files.map(function (f) { return f.name; }).join(", ") : "";
+        selectedFiles = Array.prototype.slice.call(input.files || []);
+        renderFileList();
       });
 
       function loadImage(file) {
@@ -2139,7 +2156,7 @@
       }
 
       async function build() {
-        var files = Array.prototype.slice.call(input.files || []);
+        var files = selectedFiles.slice();
         if (!files.length) { M(out, "Choose at least one image.", "er"); return; }
         if (files.length > 100) { M(out, "Please use 100 images or fewer per PDF.", "er"); return; }
         try {
@@ -2199,6 +2216,7 @@
 
       el.appendChild(F("Images", input, "Up to 100 images, 50 MB each. They are not uploaded."));
       el.appendChild(list);
+      el.appendChild(fileList);
       el.appendChild(E("div", { class: "row four" }, F("Page size", pageSize), F("Orientation", orientation), F("Margin (points)", margin), F("Image quality", quality)));
       el.appendChild(E("div", { class: "tool-actions" }, E("button", { type: "button", class: "btn primary", onclick: build }, "Create PDF")));
       el.appendChild(out);

@@ -326,7 +326,14 @@
 
       el.appendChild(F("Your text", input));
       el.appendChild(grid);
-      el.appendChild(E("div", { class: "tool-actions" }, copyButton(function () { return summary; }, "Copy statistics")));
+      el.appendChild(E("div", { class: "tool-actions" },
+        copyButton(function () { return summary; }, "Copy statistics"),
+        E("button", { type: "button", class: "btn", onclick: function () {
+          var text = input.value;
+          if (!text) { M(density, QT.t("Enter some text first."), "er"); return; }
+          dl(new Blob([text], { type: "text/plain;charset=utf-8" }), "word-counter-text.txt");
+        } }, QT.t("Download .txt"))
+      ));
       el.appendChild(E("h3", {}, "Keyword density"));
       el.appendChild(excludeLabel);
       el.appendChild(density);
