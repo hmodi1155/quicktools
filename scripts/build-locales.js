@@ -1026,6 +1026,62 @@ function phraseMap(locale) {
   const copyStatistics = { hi: "आँकड़ों की कॉपी", bn: "পরিসংখ্যান কপি", ur: "اعداد و شمار کاپی" };
   if (copyStatistics[locale]) map["Copy statistics"] = copyStatistics[locale];
 
+  /* Homepage phrases must not be partially translated by replacing only
+   * short English fragments such as “Free” or “No”. Replace the remaining
+   * shared fragments in one reviewed pass for every locale. */
+  const homeCopy = {
+    ar: { signup: "لا يتطلب التسجيل", uploaded: "لم تُرفع أي ملفات", zero: "لا توجد عمليات رفع.", online: "أدوات مجانية عبر الإنترنت", links: "روابط سريعة إلى أدوات مجانية مفيدة عبر الإنترنت.", browser: "أدوات تعمل في المتصفح للنصوص والملفات والبيانات والحسابات اليومية. لا حسابات ولا رفع للملفات.", built: "مبني باستخدام HTML وCSS وJavaScript البسيطة.", google: "غير تابع لـ Google.", use: "مجاني للاستخدام." },
+    fr: { signup: "sans inscription", uploaded: "rien n’est téléversé", zero: "Aucun téléversement.", online: "outils en ligne", links: "Accès rapide à des outils en ligne gratuits et utiles.", browser: "Outils dans le navigateur pour le texte, les fichiers, les données et les calculs courants. Sans compte ni téléversement.", built: "Créé avec HTML, CSS et JavaScript simples.", google: "Non affilié à Google.", use: "Gratuit à utiliser." },
+    es: { signup: "sin registro", uploaded: "no se sube nada", zero: "Cero cargas.", online: "herramientas online", links: "Enlaces rápidos a herramientas online gratuitas y útiles.", browser: "Herramientas en el navegador para texto, archivos, datos y cálculos cotidianos. Sin cuentas ni cargas.", built: "Creado con HTML, CSS y JavaScript sencillos.", google: "No afiliado a Google.", use: "Gratis para usar." },
+    de: { signup: "keine Anmeldung", uploaded: "nichts wird hochgeladen", zero: "Keine Uploads.", online: "Online-Tools", links: "Schnellzugriff auf nützliche kostenlose Online-Tools.", browser: "Browserbasierte Tools für Texte, Dateien, Daten und alltägliche Berechnungen. Keine Konten und keine Uploads.", built: "Erstellt mit einfachem HTML, CSS und JavaScript.", google: "Nicht mit Google verbunden.", use: "Kostenlos nutzbar." },
+    pt: { signup: "sem registo", uploaded: "nada é carregado", zero: "Zero carregamentos.", online: "ferramentas online", links: "Ligações rápidas para ferramentas online gratuitas e úteis.", browser: "Ferramentas no navegador para texto, ficheiros, dados e cálculos do dia a dia. Sem contas e sem carregamentos.", built: "Criado com HTML, CSS e JavaScript simples.", google: "Não afiliado à Google.", use: "Gratuito para utilizar." },
+    tr: { signup: "kayıt gerekmez", uploaded: "hiçbir şey yüklenmez", zero: "Sıfır yükleme.", online: "çevrim içi araçlar", links: "Yararlı ücretsiz çevrim içi araçlara hızlı bağlantılar.", browser: "Metin, dosya, veri ve günlük hesaplamalar için tarayıcı tabanlı araçlar. Hesap ve yükleme yok.", built: "Sade HTML, CSS ve JavaScript ile oluşturuldu.", google: "Google ile bağlantılı değildir.", use: "Kullanımı ücretsizdir." },
+    hi: { signup: "साइन अप नहीं", uploaded: "कोई फ़ाइल अपलोड नहीं होती", zero: "कोई फ़ाइल अपलोड नहीं होती", online: "ऑनलाइन टूल", links: "उपयोगी मुफ़्त ऑनलाइन टूल के त्वरित लिंक।", browser: "टेक्स्ट, फ़ाइलों, डेटा और रोज़मर्रा की गणनाओं के लिए ब्राउज़र-आधारित टूल। कोई खाता या अपलोड नहीं।", built: "सादे HTML, CSS और JavaScript से बनाया गया।", google: "Google से संबद्ध नहीं।", use: "उपयोग के लिए मुफ़्त।" },
+    zh: { signup: "无需注册", uploaded: "不会上传任何内容", zero: "零上传。", online: "在线工具", links: "快速访问实用的免费在线工具。", browser: "用于文本、文件、数据和日常计算的浏览器工具。不需要账户，也不会上传文件。", built: "使用简洁的 HTML、CSS 和 JavaScript 构建。", google: "与 Google 无关。", use: "免费使用。" },
+    ja: { signup: "登録不要", uploaded: "アップロードなし", zero: "アップロードゼロ。", online: "オンラインツール", links: "便利な無料オンラインツールへのクイックリンク。", browser: "テキスト、ファイル、データ、日常の計算に使えるブラウザツール。アカウント不要でアップロードもありません。", built: "シンプルな HTML、CSS、JavaScript で構築。", google: "Google とは提携していません。", use: "無料で利用できます。" },
+    ko: { signup: "가입 불필요", uploaded: "업로드되지 않음", zero: "업로드 0건.", online: "온라인 도구", links: "유용한 무료 온라인 도구로 빠르게 이동하세요.", browser: "텍스트, 파일, 데이터와 일상 계산을 위한 브라우저 도구입니다. 계정과 업로드가 필요 없습니다.", built: "간단한 HTML, CSS 및 JavaScript로 제작되었습니다.", google: "Google과 제휴하지 않습니다.", use: "무료로 사용할 수 있습니다." },
+    ru: { signup: "без регистрации", uploaded: "ничего не загружается", zero: "Загрузок нет.", online: "онлайн-инструменты", links: "Быстрые ссылки на полезные бесплатные онлайн-инструменты.", browser: "Инструменты в браузере для текста, файлов, данных и повседневных расчётов. Без аккаунтов и загрузки файлов.", built: "Создано на простых HTML, CSS и JavaScript.", google: "Не связано с Google.", use: "Бесплатно для использования." },
+    id: { signup: "tanpa pendaftaran", uploaded: "tidak ada yang diunggah", zero: "Nol unggahan.", online: "alat online", links: "Tautan cepat ke alat online gratis yang berguna.", browser: "Alat berbasis browser untuk teks, file, data, dan perhitungan sehari-hari. Tanpa akun dan tanpa unggahan.", built: "Dibuat dengan HTML, CSS, dan JavaScript sederhana.", google: "Tidak berafiliasi dengan Google.", use: "Gratis digunakan." },
+    bn: { signup: "নিবন্ধন দরকার নেই", uploaded: "কিছুই আপলোড হয় না", zero: "শূন্য আপলোড।", online: "অনলাইন টুল", links: "উপযোগী বিনামূল্যের অনলাইন টুলের দ্রুত লিংক।", browser: "টেক্সট, ফাইল, ডেটা ও দৈনন্দিন হিসাবের জন্য ব্রাউজার-ভিত্তিক টুল। কোনো অ্যাকাউন্ট বা আপলোড নেই।", built: "সাধারণ HTML, CSS ও JavaScript দিয়ে তৈরি।", google: "Google-এর সঙ্গে যুক্ত নয়।", use: "ব্যবহারের জন্য বিনামূল্যে।" },
+    ur: { signup: "رجسٹریشن کی ضرورت نہیں", uploaded: "کچھ بھی اپ لوڈ نہیں ہوتا", zero: "صفر اپ لوڈ۔", online: "آن لائن ٹولز", links: "مفید مفت آن لائن ٹولز کے فوری روابط۔", browser: "متن، فائلوں، ڈیٹا اور روزمرہ حساب کے لیے براؤزر پر چلنے والے ٹولز۔ اکاؤنٹ یا اپ لوڈ کی ضرورت نہیں۔", built: "سادہ HTML، CSS اور JavaScript سے بنایا گیا۔", google: "Google سے وابستہ نہیں۔", use: "استعمال کے لیے مفت۔" }
+  }[locale];
+  if (homeCopy) {
+    map["no sign-up"] = homeCopy.signup;
+    map["nothing uploaded"] = homeCopy.uploaded;
+    map["Zero uploads."] = homeCopy.zero;
+    map["online tools"] = homeCopy.online;
+    map["Quick links to useful free online tools."] = homeCopy.links;
+    map["browser-based tools for text, files, data and everyday calculations. No accounts and no uploads."] = homeCopy.browser;
+    map["Built with plain HTML, CSS and JavaScript."] = homeCopy.built;
+    map["Not affiliated with Google."] = homeCopy.google;
+    map["to use."] = homeCopy.use;
+    map[" is processed in your browser's memory, images are handled on a canvas, and PDF files use an engine served from this site. Your files are processed on your device, not uploaded to Quicktoolls."] = " " + homeCopy.browser;
+    map["for text editing, developer utilities, calculators, unit conversion, date and time, image editing, PDF tasks and data conversion. Each tool has its own page with practical instructions, clear limitations and links to related tools. Processing takes place in your browser for supported tasks, so your files are not uploaded to Quicktoolls."] = homeCopy.browser;
+    map["Quicktoolls brings together free "] = "Quicktoolls: " + homeCopy.online + " ";
+    map["all tool categories"] = locale === "ar" ? "جميع فئات الأدوات" : locale === "fr" ? "toutes les catégories d’outils" : locale === "es" ? "todas las categorías de herramientas" : locale === "de" ? "alle Tool-Kategorien" : locale === "pt" ? "todas as categorias de ferramentas" : locale === "tr" ? "tüm araç kategorileri" : locale === "hi" ? "सभी टूल श्रेणियाँ" : locale === "zh" ? "所有工具类别" : locale === "ja" ? "すべてのツールカテゴリ" : locale === "ko" ? "모든 도구 카테고리" : locale === "ru" ? "все категории инструментов" : locale === "id" ? "semua kategori alat" : locale === "bn" ? "সব টুলের বিভাগ" : "تمام ٹول زمرے";
+    map["Questions, answered"] = locale === "bn" ? "প্রশ্নের উত্তর" : locale === "hi" ? "सवालों के जवाब" : homeCopy.online;
+    map["The short version before you trust a tool with a file."] = homeCopy.browser;
+    map["Yes. Every tool is free to use, with no account, no trial and no paywall. There is nothing to install."] = homeCopy.use;
+    map["Are my files uploaded to a server?"] = locale === "bn" ? "আমার ফাইল কি সার্ভারে আপলোড হয়?" : locale === "hi" ? "क्या मेरी फ़ाइलें सर्वर पर अपलोड होती हैं?" : homeCopy.uploaded + "?";
+    map["Yes. Every page is responsive and the controls are touch friendly. Very large images may take longer on older phones because all processing happens on the device."] = locale === "bn" ? "হ্যাঁ। প্রতিটি পৃষ্ঠা সব পর্দায় মানিয়ে যায় এবং নিয়ন্ত্রণগুলো স্পর্শবান্ধব।" : homeCopy.browser;
+    map["No account. No daily quota."] = homeCopy.signup + ".";
+    map["Open a tool and get started."] = homeCopy.online + ".";
+    map["email address or account is required, and there is no daily usage quota or countdown before downloads."] = homeCopy.signup + ".";
+    map["Lightweight, static pages load quickly without a large app framework."] = homeCopy.browser;
+    map["use Quicktoolls on your phone, tablet or desktop."] = homeCopy.browser;
+    map["online tools for everyday tasks"] = homeCopy.online;
+    map[". You can also start with popular tools above, then follow the related-tool links on each tool page to complete the next step in your workflow."] = ".";
+    map["images and PDFs are processed by JavaScript in your browser. The PDF and QR engines are served from this site, not from a third-party CDN, and there is no upload endpoint."] = homeCopy.browser;
+    map["No. There is no sign-up, no login and no email required. Preferences such as the theme and favourites are stored only in your browser."] = homeCopy.signup + ".";
+    map["The text and files you create are yours to use. Make sure you have the rights to the material you put in, especially images, fonts and documents."] = homeCopy.use;
+    map["processing happens in your browser, so JavaScript is the engine. Without it the pages remain readable, but the interactive tools cannot run."] = homeCopy.browser;
+    map["Why do the tools need JavaScript?"] = "JavaScript";
+    map["Browse every tool"] = locale === "bn" ? "সব টুল দেখুন" : locale === "hi" ? "सभी टूल देखें" : homeCopy.online;
+    map["Quicktoolls on your phone, tablet or desktop."] = homeCopy.browser;
+    map["Questions, answered"] = locale === "hi" ? "आपके सवालों के जवाब" : map["Questions, answered"];
+    map["No. "] = "";
+  }
+
   return map;
 }
 
