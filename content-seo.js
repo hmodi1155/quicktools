@@ -60,6 +60,19 @@ window.QT_CONTENT_SEO = {
         ["Can I reorder pages after merging?", "Yes. Use the Organize PDF Pages tool to reorder, rotate or remove pages in the merged file."]
       ]
     },
+    "date-calculator": {
+      faqAdd: [
+        ["How does the Date Calculator count days between two dates?", "It shows elapsed calendar days by default. Select Include both the start and end day for an inclusive count, which adds one day."],
+        ["How do I calculate a date 30 days from today?", "Choose today's date as the start date and enter 30 in the Days field in the add-or-subtract panel. The result updates to show the date and weekday."]
+      ]
+    },
+    "csv-viewer": {
+      faqAdd: [
+        ["How do I view a CSV file online?", "Choose a CSV file from your device or paste its text. The viewer displays the rows in a table; you can set the delimiter, choose whether the first row is a header, and search the rows."],
+        ["Can I search for a value in a CSV file?", "Yes. Enter a word or value in the filter box to show matching rows. The viewer displays up to 500 matching rows."],
+        ["Does the CSV Viewer edit or upload my file?", "No. It previews and filters the data in your browser; it does not edit the original file or upload it to Quicktoolls."]
+      ]
+    },
     "percentage-calculator": {
       tips: [
         "Percent change compares the difference with the original value, not the new value.",
@@ -69,7 +82,8 @@ window.QT_CONTENT_SEO = {
       faqAdd: [
         ["What is the difference between percent change and percentage points?", "Percent change compares two values relative to the starting value. Percentage points describe the arithmetic difference between two percentages, such as 10% to 12% being a 2-point rise."],
         ["How do I calculate a percentage of a number?", "Multiply the number by the percentage and divide by 100. For example, 15% of 80 is 80 × 15 ÷ 100 = 12."],
-        ["How do I find the original price before a discount?", "Divide the sale price by (1 − discount rate). If a $60 item is 25% off, the original price is 60 ÷ 0.75 = $80."]
+        ["How do I calculate a percentage increase or decrease?", "For a positive starting value, subtract the original value from the new value, divide by the original value, and multiply by 100. A change from 80 to 100 is a 25% increase."],
+        ["How can I calculate a discounted price?", "Use the Increase or decrease card, enter the original price as the number, and enter the discount as a negative percentage. For example, reducing $50 by 20% gives $40."]
       ]
     }
   },

@@ -902,10 +902,10 @@
     cat: "calc",
     icon: "%",
     added: "2026-11-30",
-    updated: "2026-11-30",
-    kw: "percentage calculator, percent of a number, percent change, increase decrease",
+    updated: "2026-12-07",
+    kw: "percentage calculator, online percentage calculator, percent of a number, percent change, increase decrease",
     desc: "Find a percentage of a number, what percent one number is of another, and percent change.",
-    intro: "Four common percentage questions in one place. Every result updates as you type and the formula is shown underneath, so you can check the arithmetic yourself.",
+    intro: "Solve four common percentage problems: find a percent of a number, compare two values, calculate percent change, or increase or decrease a value by a percentage. Results update as you type, with the formula shown for each calculation.",
     related: ["discount-calculator", "sales-tax-calculator", "statistics-calculator"],
     render: function (el) {
       var grid = E("div", { class: "calc-grid" });
@@ -1054,10 +1054,10 @@
     cat: "time",
     icon: "📅",
     added: "2026-11-30",
-    updated: "2026-11-30",
-    kw: "date difference, days between dates, add days to date, date calculator",
+    updated: "2026-12-07",
+    kw: "date calculator, online date calculator, days between dates, add days to a date",
     desc: "Find the days between two dates, or add and subtract years, months, weeks and days.",
-    intro: "Use the first panel to measure the gap between two dates and the second to move a date forwards or backwards. Calendar arithmetic is done in UTC, so the answer is the same in every time zone.",
+    intro: "Compare two dates in calendar days, with an option to include both endpoints, or add and subtract years, months, weeks, and days. Results include the weekday and ISO date. For weekday counts that exclude weekends, use the Business Days Calculator.",
     related: ["age-calculator", "business-days", "days-until"],
     render: function (el) {
       var from = E("input", { type: "date" });

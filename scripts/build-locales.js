@@ -1567,6 +1567,7 @@ function localize(html, locale, rel) {
         .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(description) + '">')
         .replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="' + esc(title) + '">')
         .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(description) + '">')
+        .replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/, '<h1>' + esc(localizedTool[0]) + '</h1>')
         .replace(/(<p class="lede">)[\s\S]*?(<\/p>)/, "$1" + esc(localizedTool[1]) + "$2")
         .replace(/<p data-seo-intro>[\s\S]*?<\/p>/, '<p data-seo-intro>' + esc(seoIntro) + '</p>');
       if (locale === "hi" && isHindiEditorialReady(toolRoute[1])) {

@@ -663,8 +663,19 @@ function build(options) {
       desc: "Combine several PDF files into one document, set the page order and download the result. Free, private and processed in your browser."
     },
     "percentage-calculator": {
-      title: "Percentage Calculator Online — Free & Quick | Quicktoolls",
-      desc: "Work out percentages, percentage change, discounts and tips with clear steps. Free online percentage calculator with no sign-up and no uploads."
+      title: "Free Online Percentage Calculator | Quicktoolls",
+      desc: "Use this free percentage calculator to find a percent of a number, compare two values, or calculate an increase or decrease. Each result shows its formula.",
+      h1: "Free Online Percentage Calculator"
+    },
+    "date-calculator": {
+      title: "Date Calculator Online — Days Between Dates | Quicktoolls",
+      desc: "Find the days between two dates, or add and subtract days, weeks, months, and years. Free online date calculator; use Business Days for weekday counts.",
+      h1: "Date Calculator for Days Between Dates"
+    },
+    "csv-viewer": {
+      title: "CSV Viewer Online — Open & Search CSV | Quicktoolls",
+      desc: "Open a CSV file or paste text to preview, search, and filter rows in a table. This free online CSV viewer processes your data in your browser.",
+      h1: "CSV Viewer Online"
     },
     "image-tool": {
       title: "Image Compressor & Converter Online Free | Quicktoolls",
@@ -814,7 +825,7 @@ function build(options) {
     const body =
       '<div class="w">' +
       crumbs([{ label: "Home", href: root }, { label: cat.name, href: root + "categories/" + tool.cat + "/" }, { label: tool.name }]) +
-      '<header class="page-head"><span class="badge">' + esc(cat.name) + "</span><h1>" + esc(tool.name) + "</h1>" +
+      '<header class="page-head"><span class="badge">' + esc(cat.name) + "</span><h1>" + esc((TOOL_META[tool.id] && TOOL_META[tool.id].h1) || tool.name) + "</h1>" +
       '<p class="lede">' + esc(tool.desc) + "</p>" +
       '<p class="meta-line">Updated <time datetime="' + esc(updated) + '">' + esc(prettyDate(updated)) + "</time> · Free · No sign-up · Runs on your device</p></header>" +
       '<div class="tool-layout">' +

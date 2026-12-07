@@ -974,10 +974,10 @@
     cat: "data",
     icon: "▦",
     added: "2026-12-01",
-    updated: "2026-12-01",
-    kw: "csv viewer, open csv, csv table, preview csv, search csv",
+    updated: "2026-12-07",
+    kw: "CSV viewer, view CSV online, open CSV file, CSV table, search CSV",
     desc: "Open a CSV file or paste CSV text and read it as a searchable table.",
-    intro: "Drop in a CSV file or paste its text to see the rows as a table. Delimiters are detected automatically, quoted fields with commas or line breaks are handled correctly, and the search box filters rows without modifying the file.",
+    intro: "Open a CSV file or paste its text to preview rows in a table. The viewer detects common delimiters or lets you choose one, handles quoted fields, and filters rows as you type. Your data is processed in this browser tab.",
     related: ["csv-json-converter", "line-tools", "json-formatter"],
     render: function (el) {
       var file = E("input", { type: "file", class: "file", accept: ".csv,.tsv,.txt,text/csv,text/plain", "aria-label": "CSV file" });

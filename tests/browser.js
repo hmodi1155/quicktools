@@ -15,6 +15,11 @@ const path = require("path");
 const { pathToFileURL } = require("url");
 
 const ROOT = path.resolve(__dirname, "..");
+const EXPECTED_H1 = {
+  "percentage-calculator": "Free Online Percentage Calculator",
+  "date-calculator": "Date Calculator for Days Between Dates",
+  "csv-viewer": "CSV Viewer Online"
+};
 
 function findBrowser() {
   const candidates = [
@@ -80,7 +85,8 @@ function checkTool(dump, tool) {
   if (!/data-ready="true"/.test(dom)) return { id: tool.id, ok: false, reason: "tool did not reach data-ready" };
   const h1 = /<h1>([\s\S]*?)<\/h1>/.exec(dom);
   if (!h1) return { id: tool.id, ok: false, reason: "page has no h1" };
-  if (text(h1[1]) !== tool.name) return { id: tool.id, ok: false, reason: "h1 is \"" + text(h1[1]) + "\" instead of \"" + tool.name + "\"" };
+  const expectedH1 = EXPECTED_H1[tool.id] || tool.name;
+  if (text(h1[1]) !== expectedH1) return { id: tool.id, ok: false, reason: "h1 is \"" + text(h1[1]) + "\" instead of \"" + expectedH1 + "\"" };
   const controls = (dom.match(/<(input|textarea|select|button|canvas)\b/g) || []).length;
   if (controls < 1) return { id: tool.id, ok: false, reason: "rendered tool has no controls" };
   return { id: tool.id, ok: true, reason: controls + " controls" };

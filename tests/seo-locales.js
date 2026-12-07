@@ -45,20 +45,25 @@ function fixture(route = rel) {
 }
 
 api.sourceHtml.set(rel, fixture());
+const customH1Fixture = fixture().replace("<h1>" + api.esc(tool.name) + "</h1>", "<h1>Custom optimized English headline</h1>");
 function schema(html) {
   return JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
 }
-const english = api.localize(fixture(), "en", rel);
+const english = api.localize(customH1Fixture, "en", rel);
 assert(english.includes(`<title>${expectedTitle}</title>`));
 assert(english.includes(`content="${api.esc(expectedDescription)}"`));
 assert.equal(schema(english)[0].description, expectedDescription);
+assert(english.includes("<h1>Custom optimized English headline</h1>"), "English SEO H1 must be preserved");
 assert(english.includes(`<p data-seo-intro>${api.esc(tool.intro)}</p>`));
 assert(!english.includes("Is this tool free to use?"));
 assert(!english.includes('hreflang="hi"'), "Unreviewed Hindi must not be an alternate");
 
 for (const locale of ["ar", "es", "hi"]) {
-  const output = api.localize(fixture(), locale, rel);
+  const output = api.localize(customH1Fixture, locale, rel);
   const nodes = schema(output);
+  const translatedName = (api.TOOL_TRANSLATIONS[locale].tools[id] || [tool.name])[0];
+  assert(output.includes("<h1>" + api.esc(translatedName) + "</h1>"), locale + " H1 must use the translated tool name");
+  assert.equal(nodes[0].name, translatedName, locale + " WebApplication schema name must match its translated H1");
   for (const node of nodes) assert.equal(node.inLanguage, locale);
   const visibleQuestions = Array.from(output.matchAll(/<summary>([\s\S]*?)<\/summary>/g)).map(match => match[1]);
   assert.deepEqual(nodes[2].mainEntity.map(pair => api.esc(pair.name)), visibleQuestions);
