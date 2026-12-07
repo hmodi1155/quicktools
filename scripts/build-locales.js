@@ -2177,8 +2177,23 @@ for (const locale of QT_LOCALE_ORDER) {
   }
 
   for (const folder of roots) {
-    if (fs.existsSync(path.join(ROOT, folder))) {
-      fs.cpSync(path.join(ROOT, folder), path.join(dir, folder), { recursive: true });
+    const source = path.join(ROOT, folder);
+    const destination = path.join(dir, folder);
+    if (!fs.existsSync(source)) continue;
+
+    if (folder === "assets") {
+      /* Heavy engines are shared from the canonical root assets directory.
+         Remove copies left by earlier builds, then copy only locale-safe assets. */
+      fs.rmSync(path.join(destination, "vendor"), { recursive: true, force: true });
+      fs.cpSync(source, destination, {
+        recursive: true,
+        filter: (entry) => {
+          const relative = path.relative(source, entry).split(path.sep).join("/");
+          return relative !== "vendor" && !relative.startsWith("vendor/");
+        }
+      });
+    } else {
+      fs.cpSync(source, destination, { recursive: true });
     }
   }
 
