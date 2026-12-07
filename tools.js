@@ -203,7 +203,7 @@
     kw: "compress image to 50kb, image under 50kb, reduce image size to 50kb, jpg 50kb, photo compressor 50kb",
     desc: "Compress an image to 50 KB online for forms and websites. Resize and adjust JPG quality in your browser. Free, private and no upload or sign-up required.",
     intro: "Choose a JPG, PNG or WebP image and compress it toward a 50 KB limit. The tool first adjusts JPEG quality, then reduces image dimensions only when needed. It works in your browser without uploading the original image. Transparent areas are converted to a white background in the JPG output, and very detailed images may need a smaller crop to fit.",
-    related: ["image-tool", "image-crop-rotate", "image-filters"],
+    related: ["image-tool", "image-resizer", "heic-to-jpg"],
     render: renderImageTarget50KB
   });
 
@@ -1453,7 +1453,7 @@
     kw: "image compressor, resize image, convert image, jpg to webp, png to jpg, compress photo",
     desc: "Open AVIF, JPG, PNG and WebP images in your browser, then compress, resize or convert them without uploading files.",
     intro: "Open JPG, PNG, WebP, GIF, BMP or AVIF images (AVIF requires browser support), then resize, set a target file size or convert to JPG, PNG, WebP or AVIF. Processing stays in your browser and the original image is never uploaded.",
-    related: ["compress-image-to-50kb", "avif-to-jpg", "image-crop-rotate", "image-filters", "image-watermark"],
+    related: ["compress-image-to-50kb", "image-resizer", "heic-to-jpg", "png-to-webp", "avif-to-jpg"],
     render: function (el) {
       var out = OUT();
       var preview = E("div", { class: "preview-wrap" });

@@ -113,6 +113,31 @@ function urlFor(locale, rel) {
   return base + "/" + prefix + route;
 }
 
+const OG_LOCALE = {
+  en: "en_US", ar: "ar_AR", fr: "fr_FR", es: "es_ES", de: "de_DE", pt: "pt_BR", tr: "tr_TR",
+  hi: "hi_IN", zh: "zh_CN", ja: "ja_JP", ko: "ko_KR", ru: "ru_RU", id: "id_ID", bn: "bn_BD", ur: "ur_PK"
+};
+const HREFLANG = {
+  en: "en", ar: "ar", fr: "fr", es: "es", de: "de", pt: "pt-BR", tr: "tr",
+  hi: "hi", zh: "zh-CN", ja: "ja", ko: "ko", ru: "ru", id: "id", bn: "bn", ur: "ur"
+};
+const DATE_LOCALE = {
+  en: "en-GB", ar: "ar-u-nu-latn", fr: "fr-FR", es: "es-ES", de: "de-DE", pt: "pt-BR", tr: "tr-TR",
+  hi: "hi-IN", zh: "zh-CN", ja: "ja-JP", ko: "ko-KR", ru: "ru-RU", id: "id-ID", bn: "bn-BD", ur: "ur-PK"
+};
+function localizedDate(iso, locale) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+  if (!match) return "";
+  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+  try {
+    return new Intl.DateTimeFormat(DATE_LOCALE[locale] || "en-GB", {
+      day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
+    }).format(date);
+  } catch (_) {
+    return "";
+  }
+}
+
 function relativeHome(rel) {
   const depth = rel.split("/").length - 1;
   return "../".repeat(depth);
@@ -150,7 +175,11 @@ function replaceCopy(html, pairs) {
 }
 
 function visibleText(html) {
-  return String(html).replace(/<[^>]*>/g, "").replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+  return String(html)
+    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/<\/(?:p|div|li|h[1-6]|td|th|dd|dt|tr|section|article|header|footer|nav|summary|details)>/gi, " ")
+    .replace(/<[^>]*>/g, "")
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
     .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
     .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
     .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").trim();
@@ -184,7 +213,7 @@ function alignVisibleSchema(html, locale, rel) {
         }
         if (type === "WebApplication" && heading) node.name = heading;
         if (type === "WebApplication" && pageBadge) node.applicationSubCategory = pageBadge;
-        if (type === "CollectionPage" && heading) node.name = heading;
+        if (type === "CollectionPage" && heading && rel !== "index.html") node.name = heading;
         if (type === "CollectionPage" && node.mainEntity && node.mainEntity.itemListElement && cardNames.length) {
           node.mainEntity.itemListElement.forEach((item, index) => {
             if (cardNames[index]) item.name = cardNames[index];
@@ -219,6 +248,58 @@ function alignVisibleSchema(html, locale, rel) {
   });
 }
 
+const ABOUT_LABEL = {
+  en: "About this tool",
+  ar: "نبذة عن هذه الأداة",
+  fr: "À propos de cet outil",
+  es: "Acerca de esta herramienta",
+  de: "Über dieses Tool",
+  pt: "Sobre esta ferramenta",
+  tr: "Bu araç hakkında",
+  hi: "इस टूल के बारे में",
+  zh: "关于此工具",
+  ja: "このツールについて",
+  ko: "이 도구 소개",
+  ru: "Об этом инструменте",
+  id: "Tentang alat ini",
+  bn: "এই টুল সম্পর্কে",
+  ur: "اس ٹول کا تعارف"
+};
+const ABOUT_TITLE = {
+  en: "About {name}",
+  ar: "نبذة عن {name}",
+  fr: "À propos de {name}",
+  es: "Acerca de {name}",
+  de: "Über {name}",
+  pt: "Sobre {name}",
+  tr: "{name} Hakkında",
+  hi: "{name} के बारे में",
+  zh: "关于 {name}",
+  ja: "{name} について",
+  ko: "{name} 소개",
+  ru: "О {name}",
+  id: "Tentang {name}",
+  bn: "{name} সম্পর্কে",
+  ur: "{name} کا تعارف"
+};
+const HOW_TITLE = {
+  en: "How to use {name}",
+  ar: "طريقة استخدام {name}",
+  fr: "Comment utiliser {name}",
+  es: "Cómo utilizar {name}",
+  de: "So verwenden Sie {name}",
+  pt: "Como usar {name}",
+  tr: "{name} nasıl kullanılır",
+  hi: "{name} का उपयोग कैसे करें",
+  zh: "如何使用 {name}",
+  ja: "{name} の使い方",
+  ko: "{name} 사용 방법",
+  ru: "Как использовать {name}",
+  id: "Cara menggunakan {name}",
+  bn: "{name} কীভাবে ব্যবহার করবেন",
+  ur: "{name} استعمال کا طریقہ"
+};
+
 function phraseMap(locale) {
   const l = QT_LOCALES[locale];
 
@@ -230,7 +311,7 @@ function phraseMap(locale) {
     "Quicktoolls Studio": locale === "ar" ? "استوديو Quicktoolls" : locale === "es" ? "Estudio Quicktoolls" : "Quicktoolls Studio",
     "PRIVATE WORKSPACE · BROWSER-BASED": locale === "ar" ? "مساحة خاصة · تعمل في المتصفح" : locale === "es" ? "ESPACIO PRIVADO · EN EL NAVEGADOR" : "PRIVATE WORKSPACE · BROWSER-BASED",
     "All tools": l.nav.all,
-    "All": l.nav.all,
+    "About this tool": ABOUT_LABEL[locale] || "About this tool",
     "Categories": l.nav.categories,
     "About": l.nav.about,
     "Contact": l.nav.contact,
@@ -355,7 +436,7 @@ function phraseMap(locale) {
     "Disclaimer":"अस्वीकरण",
     "Editorial policy":"संपादकीय नीति"
   });
-  map["About this tool"] = locale === "ar" ? "نبذة عن الأداة" : locale === "es" ? "Acerca de esta herramienta" : locale === "hi" ? "इस टूल के बारे में" : locale === "pt" ? "Sobre esta ferramenta" : "About this tool";
+  map["About this tool"] = ABOUT_LABEL[locale] || "About this tool";
 
   /* Translate category names, descriptions and category-page interface copy. */
   const sourceCategories = sourceRegistry.catInfo || {};
@@ -1434,7 +1515,7 @@ function localize(html, locale, rel) {
   const indexableLocales = QT_LOCALE_ORDER.filter(code => isIndexableRoute(code, rel));
   const alternates = base && indexable ?
     indexableLocales.map(code =>
-      '<link rel="alternate" hreflang="' + code + '" href="' +
+      '<link rel="alternate" hreflang="' + (HREFLANG[code] || code) + '" href="' +
       esc(urlFor(code, rel)) + '">'
     ).join("\n") +
     (indexableLocales.includes("en") ? '<link rel="alternate" hreflang="x-default" href="' +
@@ -1617,20 +1698,14 @@ function localize(html, locale, rel) {
     out = out.replace(/"name":"Free online tools by category"/g, '"name":' + JSON.stringify(indexSchemaName));
   }
 
-  /* Localize the human-readable update date in tool-page metadata. */
-  if (locale === "ar" || locale === "es" || locale === "hi") {
-    const months = locale === "ar"
-      ? ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]
-      : locale === "es"
-        ? ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"]
-        : ["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
-    const monthNames = "January|February|March|April|May|June|July|August|September|October|November|December";
-    const monthIndex = Object.fromEntries(monthNames.split("|").map((name, index) => [name, index]));
-    out = out.replace(/\b(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})\b/g,
-      function (_match, day, month, year) {
-        return locale === "ar" ? day + " " + months[monthIndex[month]] + " " + year : locale === "es" ? day + " de " + months[monthIndex[month]] + " de " + year : day + " " + months[monthIndex[month]] + " " + year;
-      });
-  }
+  /* Localize human-readable dates for every published locale. */
+  const monthNames = "January|February|March|April|May|June|July|August|September|October|November|December";
+  const monthIndex = Object.fromEntries(monthNames.split("|").map((name, index) => [name, index]));
+  out = out.replace(/\b(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})\b/g,
+    function (_match, day, month, year) {
+      const iso = year + "-" + String(monthIndex[month] + 1).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+      return localizedDate(iso, locale) || _match;
+    });
 
   /* Localize category guide copy and keep metadata concise after translation. */
   const categoryRoute = /^categories\/([^/]+)\/index\.html$/.exec(rel);
@@ -1707,8 +1782,8 @@ function localize(html, locale, rel) {
       out = out.replace(/<div class="faq">[\s\S]*?<\/div>/, '<div class="faq">' + faq.map(pair => '<details><summary>' + esc(pair[0]) + '</summary><p>' + esc(pair[1]) + '</p></details>').join('') + '</div>');
     }
     if (localizedTool) {
-      const aboutTitle = (locale === "ar" ? "نبذة عن " : locale === "es" ? "Acerca de " : locale === "hi" ? "" : "About ") + localizedTool[0] + (locale === "hi" ? " के बारे में" : "");
-      const howTitle = (locale === "ar" ? "طريقة استخدام " : locale === "es" ? "Cómo utilizar " : locale === "pt" ? "Como utilizar " : locale === "hi" ? "" : "How to use ") + localizedTool[0] + (locale === "hi" ? " का उपयोग कैसे करें" : "");
+      const aboutTitle = (ABOUT_TITLE[locale] || ABOUT_TITLE.en).replace("{name}", localizedTool[0]);
+      const howTitle = (HOW_TITLE[locale] || HOW_TITLE.en).replace("{name}", localizedTool[0]);
       out = out.replace('<h2>' + esc(replacements["About this tool"] || "About this tool") + '</h2>', '<h2>' + esc(aboutTitle) + '</h2>')
         .replace('<h2>' + esc(replacements["How to use it"] || "How to use it") + '</h2>', '<h2>' + esc(howTitle) + '</h2>');
     }
@@ -2314,7 +2389,15 @@ function localize(html, locale, rel) {
       if (original) out = out.replace(pattern, () => original[0]);
     }
   }
-  return alignVisibleSchema(out, locale, rel);
+  out = alignVisibleSchema(out, locale, rel);
+  const ogLocale = OG_LOCALE[locale] || locale;
+  const ogAlternates = QT_SEO_LOCALE_ORDER.filter(code => code !== locale)
+    .map(code => '<meta property="og:locale:alternate" content="' + (OG_LOCALE[code] || code) + '">').join("\n");
+  out = out.replace(
+    /<meta property="og:locale" content="[^"]*">\n(?:<meta property="og:locale:alternate" content="[^"]*">\n)*/,
+    '<meta property="og:locale" content="' + ogLocale + '">\n' + ogAlternates + "\n"
+  );
+  return out;
 }
 
 function copyFile(src, dest) {

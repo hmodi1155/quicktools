@@ -1864,7 +1864,7 @@
     kw: "merge pdf, combine pdf, join pdf files, pdf merger",
     desc: "Combine several PDF files into one, in the order you choose.",
     intro: "Select two or more PDF files, arrange them with the arrow buttons, and merge them into a single document. The PDF engine is bundled with the site, so the files are processed on your device and are not uploaded.",
-    related: ["pdf-extract-pages", "pdf-rotate", "images-to-pdf"],
+    related: ["pdf-extract-pages", "pdf-to-jpg", "compress-pdf-to-100kb", "images-to-pdf"],
     render: function (el) {
       var input = QT.pdfFile(true);
       var list = E("ol", { class: "file-list" });
@@ -1948,7 +1948,7 @@
     kw: "split pdf, extract pdf pages, pdf page range, separate pdf",
     desc: "Pull selected pages out of a PDF, or split it into equal parts, without uploading it.",
     intro: "Enter page numbers or ranges such as 1-3,7 to keep just those pages, or split the document every N pages and download the parts. Everything happens in your browser with the bundled PDF engine.",
-    related: ["pdf-merge", "pdf-rotate", "images-to-pdf"],
+    related: ["pdf-merge", "pdf-to-jpg", "pdf-rotate", "images-to-pdf"],
     render: function (el) {
       var input = QT.pdfFile(false);
       var mode = E("select", { "aria-label": "Mode" },
@@ -2039,7 +2039,7 @@
     kw: "pdf to jpg, pdf to jpg converter, convert pdf to jpg, pdf pages to jpg, pdf to image, save pdf as jpg, pdf jpg online, free pdf to jpg converter",
     desc: "Convert PDF pages to JPG images online. Download each page separately or save all pages in one ZIP. Free, private and processed in your browser with no file uploads.",
     intro: "Turn a PDF into separate JPG images without installing software. Choose the output resolution and image quality, convert every page, and download the images individually or together in one ZIP file. The PDF is processed locally in your browser and is never uploaded to Quicktoolls.",
-    related: ["images-to-pdf", "pdf-extract-pages", "pdf-merge"],
+    related: ["images-to-pdf", "pdf-extract-pages", "pdf-merge", "compress-pdf-to-100kb"],
     render: renderPdfToJpg
   });
 
@@ -2056,7 +2056,7 @@
     kw: "compress pdf to 100kb, pdf under 100kb, reduce pdf to 100 kb, pdf compressor 100kb, shrink pdf file size",
     desc: "Compress a PDF to 100 KB online for strict upload limits. Free, private and browser-based. No sign-up or file uploads; download a smaller PDF in seconds.",
     intro: "Choose a PDF and aim for a maximum size of 100 KB. This target is useful for forms and portals with small file limits. The tool renders and rebuilds pages as optimized images in your browser, without uploading the original file. Text in the result is not selectable or searchable, and some long documents may not fit below 100 KB at readable quality.",
-    related: ["compress-pdf-to-200kb", "pdf-merge", "pdf-extract-pages"],
+    related: ["compress-pdf-to-200kb", "pdf-merge", "pdf-to-jpg"],
     render: function (el) { renderTargetPdfCompressor(el, 100); }
   });
 
@@ -2070,7 +2070,7 @@
     kw: "compress pdf to 200kb, pdf under 200kb, reduce pdf to 200 kb, pdf compressor 200kb, shrink pdf for upload",
     desc: "Compress a PDF to 200 KB online for application forms and uploads. Free, private and browser-based. No sign-up or file uploads; download your PDF quickly.",
     intro: "Choose a PDF and aim for a maximum size of 200 KB. This target gives documents more room than a 100 KB limit while helping meet common application upload rules. The tool rebuilds pages as optimized images locally in your browser. Text in the result is not selectable or searchable, and image-heavy or long PDFs may still remain above the target.",
-    related: ["compress-pdf-to-100kb", "pdf-merge", "pdf-extract-pages"],
+    related: ["compress-pdf-to-100kb", "pdf-merge", "pdf-to-jpg"],
     render: function (el) { renderTargetPdfCompressor(el, 200); }
   });
 

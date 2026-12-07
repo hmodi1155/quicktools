@@ -24,6 +24,14 @@ const localeCatalog = require("./locales.js");
 const LOCALES = localeCatalog.QT_LOCALES;
 const LOCALE_ORDER = localeCatalog.QT_LOCALE_ORDER;
 const SEO_LOCALE_ORDER = localeCatalog.QT_SEO_LOCALE_ORDER || ["en", "ar"];
+const HREFLANG = {
+  en: "en", ar: "ar", fr: "fr", es: "es", de: "de", pt: "pt-BR", tr: "tr",
+  hi: "hi", zh: "zh-CN", ja: "ja", ko: "ko", ru: "ru", id: "id", bn: "bn", ur: "ur"
+};
+const OG_LOCALE = {
+  en: "en_US", ar: "ar_AR", fr: "fr_FR", es: "es_ES", de: "de_DE", pt: "pt_BR", tr: "tr_TR",
+  hi: "hi_IN", zh: "zh_CN", ja: "ja_JP", ko: "ko_KR", ru: "ru_RU", id: "id_ID", bn: "bn_BD", ur: "ur_PK"
+};
 
 const ROOT = __dirname;
 const SITE_NAME = "Quicktoolls";
@@ -252,8 +260,10 @@ function build(options) {
   function head(o) {
     const image = base && fs.existsSync(path.join(ROOT, "assets/og.png")) ? base + "/assets/og.png" : "";
     const ld = (o.ld || []).map((item) => '<script type="application/ld+json">' + jsonld(item) + "</script>").join("\n");
-    const alternateLinks = SEO_LOCALE_ORDER.map((code) => '<link rel="alternate" hreflang="' + code + '" href="' + esc(base ? abs((code === "en" ? "" : code + "/") + String(o.path || "")) : "./") + '">').join("\n") +
+    const alternateLinks = SEO_LOCALE_ORDER.map((code) => '<link rel="alternate" hreflang="' + (HREFLANG[code] || code) + '" href="' + esc(base ? abs((code === "en" ? "" : code + "/") + String(o.path || "")) : "./") + '">').join("\n") +
       '<link rel="alternate" hreflang="x-default" href="' + esc(base ? abs(String(o.path || "")) : "./") + '">';
+    const ogLocales = SEO_LOCALE_ORDER.filter((code) => code !== "en")
+      .map((code) => '<meta property="og:locale:alternate" content="' + (OG_LOCALE[code] || code) + '">').join("\n");
     return "<!doctype html>\n" +
       '<html lang="en" dir="ltr" class="no-js" data-locale="en" data-root="' + esc(o.root) + '">\n' +
       "<head>\n" +
@@ -270,6 +280,8 @@ function build(options) {
       (o.canonical === null ? "" : '<link rel="canonical" href="' + esc(o.canonical || canonical(o.path)) + '">\n' + alternateLinks + "\n") +
       '<meta property="og:type" content="' + esc(o.ogType || "website") + '">\n' +
       '<meta property="og:site_name" content="' + SITE_NAME + '">\n' +
+      '<meta property="og:locale" content="' + OG_LOCALE.en + '">\n' +
+      ogLocales + "\n" +
       '<meta property="og:title" content="' + esc(o.title) + '">\n' +
       '<meta property="og:description" content="' + esc(o.desc) + '">\n' +
       (base && o.canonical !== null ? '<meta property="og:url" content="' + esc(o.canonical || canonical(o.path)) + '">\n' : "") +
@@ -277,7 +289,7 @@ function build(options) {
       '<meta name="twitter:card" content="' + (image ? "summary_large_image" : "summary") + '">\n' +
       '<meta name="twitter:title" content="' + esc(o.title) + '">\n' +
       '<meta name="twitter:description" content="' + esc(o.desc) + '">\n' +
-      (image ? '<meta name="twitter:image" content="' + esc(image) + '">\n' : "") +
+      (image ? '<meta name="twitter:image" content="' + esc(image) + '">\n<meta name="twitter:image:alt" content="Quicktoolls — free browser-based tools">\n' : "") +
       (cfg.googleSiteVerification ? '<meta name="google-site-verification" content="' + esc(cfg.googleSiteVerification) + '">\n' : "") +
        (cfg.googleAdSenseAccount ? '<meta name="google-adsense-account" content="' + esc(cfg.googleAdSenseAccount) + '">\n' : "") +
       '<link rel="icon" href="' + o.root + 'assets/favicon.svg" type="image/svg+xml">\n' +
@@ -464,7 +476,15 @@ function build(options) {
         "query-input": "required name=search_term_string"
       }
     } : {})
-  }, {
+  }, ...(base ? [{
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE_NAME,
+    url: base + "/",
+    logo: { "@type": "ImageObject", url: base + "/assets/icon.svg" },
+    description: homeDesc
+  }] : []),
+  {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: homeTitle,
@@ -479,7 +499,15 @@ function build(options) {
         url: base ? abs("tools/" + id + "/") : undefined
       }))
     }
-  }, faqLd(HOME_FAQ)];
+  }, {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: HOME_FAQ.map((pair) => ({
+      "@type": "Question",
+      name: pair[0],
+      acceptedAnswer: { "@type": "Answer", text: pair[1] }
+    }))
+  }];
 
   const chips = '<a class="chip is-active" href="#directory" data-filter-cat="" aria-current="true">All <span class="count">' + tools.length + "</span></a>" +
     catKeys.filter((key) => catTools[key].length).map((key) =>
@@ -641,6 +669,48 @@ function build(options) {
   }
 
   function wordCount(value) { return String(value || "").trim().split(/\s+/).filter(Boolean).length; }
+  const SEO_TAILS = {
+    "bmi-calculator": "See the healthy weight range for your height.",
+    "box-shadow-generator": "Adjust offset, blur, spread and colour, preview live, then copy the CSS rule.",
+    "color-converter": "Copy any value, explore tints and shades, or check contrast.",
+    "compound-interest-calculator": "Enter a starting balance, monthly deposit, rate and years to see the final value.",
+    "contrast-checker": "See the ratio and adjust colours until both pass.",
+    "css-minifier": "Paste a stylesheet, then copy the compressed CSS.",
+    "csv-json-converter": "Paste or upload a file and download the converted result.",
+    "days-until": "Pick a future date to see the remaining days, hours and minutes.",
+    "find-replace": "Paste text, set options, preview matches and copy the result.",
+    "gradient-generator": "Tweak colour stops and angle, preview live and copy the CSS.",
+    "hash-generator": "Paste text or choose a file, then compare the checksum.",
+    "html-entities": "Paste markup or text, choose encode or decode, and copy the result.",
+    "image-crop-rotate": "Upload a photo, set the crop box, rotate or flip it, then download the PNG.",
+    "image-filters": "Upload a photo, adjust the controls, compare and download it.",
+    "image-to-base64": "Paste a data URI or choose an image, then copy the code or save the file.",
+    "image-watermark": "Upload a photo, type your text, set opacity and position, then download it.",
+    "jwt-decoder": "Paste a token to inspect its header, payload and expiry without sending it.",
+    "line-tools": "Paste a list, choose the operation and copy or download the cleaned result.",
+    "lorem-ipsum-generator": "Choose paragraphs, sentences or words, set the count and copy the text.",
+    "markdown-preview": "Type or paste Markdown, check the sanitised preview, then copy the HTML.",
+    "number-base-converter": "Enter a value, pick the source and target bases, and copy the result.",
+    "palette-generator": "Copy the hex codes or export a palette for your next design.",
+    "password-generator": "Choose length and character sets, then copy the password.",
+    "password-strength": "See entropy, character variety and estimated crack time as you type.",
+    "random-picker": "Paste names, set the number of picks and let the tool choose fairly.",
+    "regex-tester": "See matches, positions and captured groups as you type.",
+    "sales-tax-calculator": "Enter a price and rate to see the tax amount and final total.",
+    "scientific-calculator": "Use degrees or radians and keep a history of recent calculations.",
+    "slug-generator": "Paste a title, choose a separator and remove stop words if needed.",
+    "sql-formatter": "Paste a query, choose the dialect and copy the formatted SQL.",
+    "statistics-calculator": "Paste numbers to see the five-number summary and a quick distribution check.",
+    "stopwatch-timer": "Start, pause and record laps, or set a countdown with a gentle beep.",
+    "text-to-speech": "Choose a voice, adjust speed and pitch, then play or pause the reading.",
+    "time-zone-converter": "Pick two zones, choose a date and time, and compare the result.",
+    "timestamp-converter": "Paste a timestamp or pick a date to convert it both ways.",
+    "tip-calculator": "Enter the bill, tip percentage and party size to see each share.",
+    "url-codec": "Paste a URL or parameter, choose encode or decode, and copy it.",
+    "uuid-generator": "Choose how many you need, then copy the list or download it.",
+    "word-frequency": "Paste text to see common words, phrases and their share of the total.",
+    "xml-formatter": "Paste XML to validate it, choose indentation and copy the result.",
+  };
   const TOOL_META = {
     "word-counter": {
       title: "Word Counter Online — Free Character Counter | Quicktoolls",
@@ -660,7 +730,8 @@ function build(options) {
     },
     "pdf-merge": {
       title: "Merge PDF Online Free — Combine PDF Files | Quicktoolls",
-      desc: "Combine several PDF files into one document, set the page order and download the result. Free, private and processed in your browser."
+      desc: "Combine several PDF files into one document, set the page order and download the merged PDF. Free, private and processed in your browser — no uploads.",
+      h1: "Merge PDF Files Online Free"
     },
     "percentage-calculator": {
       title: "Free Online Percentage Calculator | Quicktoolls",
@@ -678,8 +749,9 @@ function build(options) {
       h1: "CSV Viewer Online"
     },
     "image-tool": {
-      title: "Image Compressor & Converter Online Free | Quicktoolls",
-      desc: "Compress, resize and convert images in your browser. Set a maximum width or target file size and download the result. Free, private and no sign-up."
+      title: "Compress Image Online Free — Resize & Convert | Quicktoolls",
+      desc: "Compress, resize and convert JPG, PNG, WebP and AVIF images in your browser. Set a target size or quality and download the result. Free and private.",
+      h1: "Compress Image Online Free"
     },
     "unit-converter": {
       title: "Unit Converter — Length, Weight & More | Quicktoolls",
@@ -706,8 +778,9 @@ function build(options) {
       h1: "Remove Metadata From a PDF Online"
     },
     "pdf-extract-pages": {
-      title: "Extract Pages from PDF Online — Free | Quicktoolls",
-      desc: "Extract selected pages from a PDF and download a new document in your browser. Preview page numbers first; free, private and no upload required."
+      title: "Split PDF Online Free — Extract Pages & Save | Quicktoolls",
+      desc: "Split a PDF online or extract selected pages and page ranges. Download each part or one extracted PDF — free, private and processed in your browser.",
+      h1: "Split PDF Online Free"
     },
     "pdf-rotate": {
       title: "Rotate PDF Pages Online — Free Tool | Quicktoolls",
@@ -718,12 +791,54 @@ function build(options) {
       desc: "Combine JPG, PNG or WebP images into one PDF, choose the page order and download it in your browser. Free, private and no sign-up."
     },
     "image-resizer": {
-      title: "Resize Images by Pixels Online — Free | Quicktoolls",
-      desc: "Resize an image to exact pixel dimensions while keeping its proportions. Download the result privately in your browser with no account."
+      title: "Image Resizer Online Free — Resize by Pixels | Quicktoolls",
+      desc: "Resize an image online free. Set a maximum width and height in pixels, keep the aspect ratio and download a PNG. No upload, no account.",
+      h1: "Free Image Resizer Online"
     },
     "png-to-webp": {
-      title: "PNG to WebP Converter Online — Free | Quicktoolls",
-      desc: "Convert PNG images to smaller WebP files while checking quality and transparency. Free browser-based converter with no upload or sign-up."
+      title: "PNG to WebP Converter Online Free & Private | Quicktoolls",
+      desc: "Convert PNG images to smaller WebP files online. Adjust quality, keep transparency where supported and download the result — free and private.",
+      h1: "PNG to WebP Converter Online"
+    },
+    "compress-image-to-50kb": {
+      title: "Compress Image to 50KB Online Free — JPG & PNG | Quicktoolls",
+      desc: "Compress an image to 50 KB online for forms and websites. Reduce JPG or PNG size in your browser and download the result — free and private.",
+      h1: "Compress Image to 50KB Online"
+    },
+    "compress-image-to-100kb": {
+      title: "Compress Image to 100KB Free — JPG & PNG | Quicktoolls",
+      desc: "Compress an image to 100 KB online. The tool tests smaller dimensions and JPEG quality in your browser, then downloads the smallest result it can reach.",
+      h1: "Compress Image to 100KB Online"
+    },
+    "heic-to-jpg": {
+      title: "HEIC to JPG Converter Online Free & Private | Quicktoolls",
+      desc: "Convert HEIC and HEIF iPhone photos to JPG online. Choose quality, convert up to 20 photos and download the JPEGs privately in your browser.",
+      h1: "HEIC to JPG Converter Online"
+    },
+    "pdf-to-jpg": {
+      title: "PDF to JPG Converter Online Free & Private | Quicktoolls",
+      desc: "Convert PDF pages to JPG images online. Choose resolution and quality, preview pages and download every image in one ZIP. Free, private, no uploads.",
+      h1: "PDF to JPG Converter Online"
+    },
+    "compress-pdf-to-100kb": {
+      title: "Compress PDF to 100KB Online Free & Private | Quicktoolls",
+      desc: "Compress a PDF toward 100 KB for strict upload limits. Adjust quality and check readability before downloading. Free, private and processed locally.",
+      h1: "Compress PDF to 100KB Online"
+    },
+    "compress-pdf-to-200kb": {
+      title: "Compress PDF to 200KB Online Free & Private | Quicktoolls",
+      desc: "Compress a PDF toward 200 KB for forms and attachments. Adjust quality, check the file size and download it — free, private and processed locally.",
+      h1: "Compress PDF to 200KB Online"
+    },
+    "avif-to-jpg": {
+      title: "AVIF to JPG Converter Online Free & Private | Quicktoolls",
+      desc: "Convert AVIF images to JPG online. Choose JPG quality, handle transparency and download the converted image privately in your browser.",
+      h1: "AVIF to JPG Converter Online"
+    },
+    "images-to-pdf": {
+      title: "JPG to PDF Converter Online Free | Quicktoolls",
+      desc: "Convert JPG, PNG and WebP images to one PDF online. Choose page size, orientation and margins, then download the PDF — free, private and no uploads.",
+      h1: "JPG to PDF Converter Online"
     },
     "age-calculator": {
       title: "Age Calculator — Years, Months & Days | Quicktoolls",
@@ -790,8 +905,9 @@ function build(options) {
       return "Create free QR codes for websites, Wi-Fi, text, phone numbers and contacts. Customize colors, then download PNG or SVG in seconds. No sign-up or uploads.";
     }
     const description = tool.desc.replace(/[.。]+$/, "") + ".";
-    const value = description + " No account required.";
-    return value.length <= 158 ? value : clamp(description, 158);
+    const tail = SEO_TAILS[tool.id] ? " " + SEO_TAILS[tool.id] : " No account required.";
+    const value = description + tail;
+    return value.length <= 158 ? value : clamp(description + tail, 158);
   }
   function seoParagraph(tool, item, privacy) {
     // Existing authored introductions describe real capabilities; never pad or cut sentences.
@@ -827,8 +943,17 @@ function build(options) {
       browserRequirements: "Requires JavaScript",
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      dateModified: updated,
       inLanguage: "en",
-      ...(base ? { url: abs(urlPath) } : {})
+      ...(base ? {
+        url: abs(urlPath),
+        publisher: {
+          "@type": "Organization",
+          name: SITE_NAME,
+          url: base + "/",
+          logo: { "@type": "ImageObject", url: base + "/assets/icon.svg" }
+        }
+      } : {})
     },
     breadcrumbLd([{ name: "Home", path: "" }, { name: cat.name, path: "categories/" + tool.cat + "/" }, { name: tool.name, path: urlPath }]),
     {

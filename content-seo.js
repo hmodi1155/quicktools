@@ -125,6 +125,94 @@ window.QT_CONTENT_SEO = {
         ["Does removing PDF metadata redact text or remove attachments?", "No. It does not remove visible page text, annotations or attachments, and it does not guarantee removal of every possible hidden-data field. Use a dedicated redaction process for sensitive page content."],
         ["Is this PDF metadata remover an anonymity tool?", "No. It changes supported document-property fields only; it does not guarantee anonymity or remove all identifying information from a PDF."]
       ]
+    },
+    "image-resizer": {
+      faqAdd: [
+        ["How do I resize an image to exact pixel dimensions?", "Enter the maximum width and height you need, choose an image and press Resize. The image is scaled to fit inside that box without stretching. If the original proportions differ from the box, one side will be smaller than the maximum."],
+        ["Can I resize an image to 50 KB with this tool?", "No. This page resizes by pixels, not by file size. Use the Compress Image to 50KB tool when a form or website specifies a kilobyte limit; that tool adjusts JPEG quality and dimensions to approach the target."],
+        ["Which image formats can I resize?", "You can open formats your browser can decode, including JPG, PNG and WebP. HEIC photos from an iPhone must be converted to JPG first. The resized file is downloaded as a PNG."],
+        ["Does resizing reduce image quality?", "Reducing the dimensions removes pixels, so fine detail cannot be recovered by enlarging the result again. PNG output avoids additional JPEG compression, but it cannot restore detail that was never kept. Keep the original file."]
+      ]
+    },
+    "compress-image-to-50kb": {
+      faqAdd: [
+        ["How do I compress an image to 50 KB?", "Choose a JPG, PNG, WebP, GIF or BMP image and press Compress image to 50 KB. The tool tries lower JPEG quality first and reduces the dimensions only when needed, then downloads a JPG for you to check."],
+        ["Can I compress a PNG to 50 KB and keep transparency?", "The output is JPEG, which has no transparency channel. Transparent areas are filled with a white background. If you need transparency, use the Image Compressor and choose WebP or PNG instead, accepting a larger file."],
+        ["Will the result always be exactly 50 KB?", "The tool aims for 50,000 bytes or less, but it cannot guarantee that every image will fit. Very detailed photos may need smaller dimensions or a tighter crop. The download reports the size it achieved."],
+        ["Will compression make my photo blurry?", "JPEG compression is lossy, so some detail is discarded, especially at low quality. Check faces, small text and fine patterns after downloading. If the result is too soft, start again from the original and use a less aggressive target."]
+      ]
+    },
+    "compress-image-to-100kb": {
+      faqAdd: [
+        ["How do I reduce a photo to 100 KB?", "Open the image and press Compress image to 100 KB. The tool tests several JPEG quality levels and dimensions, then downloads the smallest result it finds. Check the downloaded file size before uploading it."],
+        ["Does the tool keep PNG transparency?", "No. The output is JPEG, so transparent areas become a solid background. For logos or cut-out images that need transparency, use a WebP or PNG workflow instead of this 100 KB compressor."],
+        ["Is a 100 KB result guaranteed?", "No. A simple portrait may fit easily, while a detailed scan or a photo with fine texture may remain larger even at low quality. The tool reports when it could not reach the target and downloads the smallest attempt."],
+        ["Can I use the result for a passport or visa form?", "You can prepare an image near the requested size, but each authority has its own rules for dimensions, background, head position and file format. Check the official requirements; this tool does not certify that a photo meets them."]
+      ]
+    },
+    "image-tool": {
+      faqAdd: [
+        ["How do I compress an image without losing quality?", "Some quality loss is unavoidable when a file becomes smaller. Start with a moderate quality setting and a sensible maximum width, compare the result with the original, and raise the quality only if the difference is visible. PNG is lossless but often larger; WebP can be a good compromise for the web."],
+        ["Which image formats does the compressor support?", "It opens JPG, PNG, WebP, AVIF, GIF and BMP images that your browser can decode, and can export JPG, PNG or WebP. AVIF support depends on the browser, and an animated GIF is reduced to its first frame."],
+        ["Can I set a target file size in kilobytes?", "Yes. Enter the target size and the tool adjusts quality and, when necessary, dimensions to approach it. A target is a goal rather than a promise: a very detailed image may not fit without a noticeable loss of quality."],
+        ["Does the image leave my device?", "No. The image is decoded and redrawn on a canvas in your browser. Quicktoolls does not receive the file, and closing the tab discards the working copy."]
+      ]
+    },
+    "pdf-merge": {
+      faqAdd: [
+        ["How do I merge PDF files on an iPhone or Android phone?", "Open this page in a modern mobile browser, choose the PDFs from Files or your downloads, arrange them with the arrows and press Merge. No app or account is needed, but very large files may be limited by the phone's memory."],
+        ["Can I merge password-protected PDFs?", "No. The merged file cannot be created while a source PDF is encrypted. Remove the password in a trusted PDF application first, then merge the unlocked copies and protect the final file if needed."],
+        ["Will bookmarks, forms or signatures survive the merge?", "Page content is copied, but interactive form fields, bookmarks and some annotations may not survive. A digital signature can also become invalid when the document is changed. Check the merged file before sending it."],
+        ["Is there a limit on the number or size of PDFs?", "There is no fixed file-count limit in the interface. The practical limit is your device's available memory: many large PDFs can make the tab slow or cause processing to fail. Merge in smaller batches if that happens."]
+      ]
+    },
+    "pdf-extract-pages": {
+      faqAdd: [
+        ["How do I split a PDF into single pages?", "Choose the PDF, select Split mode and set one page per part. The tool creates a separate PDF for each page, up to 50 parts at a time. Download the parts you need and keep the original document."],
+        ["How do I extract pages 2 to 4 and page 9?", "Use Extract mode and enter 2-4,9 in the page range field. The new PDF keeps those pages in the order you list them. Check the page count before downloading."],
+        ["Does splitting keep the text selectable?", "Yes. The tool copies pages into new PDFs instead of converting them to images, so text, links and vector content remain as they were, subject to the limits of the source file."],
+        ["Can I split an encrypted or damaged PDF?", "Encrypted files are rejected because the pages cannot be read without the password. A damaged PDF may also fail. Open the file in a PDF reader first to confirm that every page is readable."]
+      ]
+    },
+    "heic-to-jpg": {
+      faqAdd: [
+        ["How do I convert HEIC photos to JPG on Windows?", "Open this page in a modern browser, select the HEIC or HEIF files from your phone or computer, choose a JPG quality and press Convert. The JPEG files download individually; you do not need to install a HEIC codec."],
+        ["Does the converter work with iPhone HEIF photos?", "Yes. It accepts HEIC and HEIF images that the browser can decode, including photos copied from an iPhone. Very new or unusual HEIC variants may fail if the browser's decoder does not support them."],
+        ["Are Live Photos and motion preserved?", "No. The output is a still JPG image. Motion, depth information and other HEIC-specific data are not kept. Convert the still photo and keep the original HEIC file if you need the motion part."],
+        ["Is photo metadata such as location kept?", "Not all metadata survives the conversion. Dates, camera details and location may be missing from the JPG. That can be useful for privacy, but keep the original if you need the full metadata record."]
+      ]
+    },
+    "png-to-webp": {
+      faqAdd: [
+        ["How do I convert a PNG to WebP?", "Choose a PNG image, adjust the quality slider and press Convert PNG to WebP. The browser encodes the new file locally and downloads it with a .webp extension. No upload or account is required."],
+        ["Does WebP keep PNG transparency?", "WebP supports transparency, and this converter keeps it when the browser's encoder does. Check the downloaded image on a dark and a light background before publishing, especially around logos and cut-out edges."],
+        ["Is WebP always smaller than PNG?", "Often, especially for photographs and detailed illustrations, but not always. Simple graphics with large flat areas can be very efficient as PNG. Compare the downloaded size and visual quality before replacing the original."],
+        ["Can I convert WebP back to PNG here?", "This page only converts PNG to WebP. Use a dedicated WebP to PNG converter when you need the opposite direction; the two formats and conversion settings are not interchangeable."]
+      ]
+    },
+    "pdf-to-jpg": {
+      faqAdd: [
+        ["How do I convert a PDF to JPG on Windows or Mac?", "Open this page in a browser, choose the PDF, select a resolution and JPG quality, then press Convert PDF to JPG. Every page is rendered locally and offered as a separate image or in one ZIP download."],
+        ["Can I convert every page of a long PDF?", "The tool processes up to 30 pages and 25 MB per file. For a longer document, split it first with the Split PDF tool, then convert each part. Very large pages may be rendered at a lower effective resolution."],
+        ["Will the JPG text be selectable or searchable?", "No. Each page becomes a picture, so text cannot be selected, searched or edited. Links and form fields are not preserved. Keep the original PDF when you need accessible or searchable text."],
+        ["Which resolution should I choose?", "Use Standard for quick previews and sharing, Clear for documents that will be read on screen, and High detail for printing or zooming into small text. Higher settings create larger images and take longer to process."]
+      ]
+    },
+    "compress-pdf-to-100kb": {
+      faqAdd: [
+        ["How do I compress a PDF to 100 KB?", "Choose the PDF, confirm that the pages will be rebuilt as images, optionally enable grayscale, then press Compress PDF to 100 KB. Download the result and check both its file size and its readability before submitting it."],
+        ["Will the text remain selectable after compression?", "No. This strong method renders each page as a JPEG image, so text cannot be selected or searched and links or form fields are lost. Keep the original PDF if you need editable or accessible text."],
+        ["Is a 100 KB PDF guaranteed?", "No. The compressor tries several image sizes and quality levels, but a long or detailed document may not fit while remaining readable. It reports the smallest result it could create."],
+        ["Can I compress a scanned certificate or application form?", "You can try, up to 20 pages and 25 MB per source file. Scans with small print, stamps or signatures need careful checking after compression. If the result is unreadable, use a larger limit or a clearer scan."]
+      ]
+    },
+    "compress-pdf-to-200kb": {
+      faqAdd: [
+        ["How do I reduce a PDF to 200 KB?", "Open the tool, choose the PDF, optionally enable grayscale and press Compress PDF to 200 KB. The file is processed in your browser; download it and verify the final size and page quality."],
+        ["Does the 200 KB limit apply to each page or the whole file?", "The target applies to the complete PDF, not to each page. A multi-page document must share the 200 KB across all pages, so long or image-heavy files are harder to fit."],
+        ["Can I still copy text from the compressed PDF?", "No. Each page is converted to a JPEG image to reduce size, which removes selectable text, links and form fields. Use a different workflow if the recipient requires searchable text."],
+        ["What should I do if the result is still over 200 KB?", "Try grayscale, remove pages you do not need, or check whether the portal accepts a larger file. Starting from a clearer scan or a digital original usually gives better results than compressing an already compressed file."]
+      ]
     }
   },
   ar: {
@@ -193,6 +281,94 @@ window.QT_CONTENT_SEO = {
         ["ما الفرق بين تغير النسبة والنقاط المئوية؟", "تغير النسبة يقارن قيمتين نسبةً إلى قيمة البداية. النقاط المئوية تصف الفرق الحسابي بين نسبتين، مثل ارتفاع من 10% إلى 12% أي زيادة نقطتين."],
         ["كيف أحسب نسبة من رقم؟", "اضرب الرقم في النسبة ثم اقسم على 100. مثلًا 15% من 80 = 80 × 15 ÷ 100 = 12."],
         ["كيف أعرف السعر الأصلي قبل الخصم؟", "اقسم سعر البيع على (1 − نسبة الخصم). إذا كان سعر منتج 60 دولارًا بعد خصم 25%، فالسعر الأصلي 60 ÷ 0.75 = 80 دولارًا."]
+      ]
+    },
+    "image-resizer": {
+      faqAdd: [
+        ["كيف أغير حجم الصورة إلى أبعاد بكسل محددة؟", "أدخل أقصى عرض وأقصى ارتفاع، اختر الصورة ثم اضغط تغيير الحجم. تُقاس الصورة لتدخل داخل هذه المساحة دون تمدد؛ وإذا اختلفت نسبتها عن المساحة سيصبح أحد البعدين أصغر من الحد."],
+        ["هل يمكن تصغير الصورة إلى 50 كيلوبايت؟", "لا. هذه الأداة تغيّر الأبعاد بالبكسل وليس حجم الملف. استخدم أداة ضغط الصورة إلى 50 كيلوبايت عندما يحدد النموذج حدًا بالكيلوبايت."],
+        ["ما صيغ الصور التي تدعمها الأداة؟", "تفتح الأداة صيغ JPG وPNG وWebP التي يستطيع المتصفح فكها. صور HEIC من الآيفون تحتاج تحويلًا إلى JPG أولًا، والملف الناتج يُنزّل بصيغة PNG."],
+        ["هل تصغير الصورة يقلل جودتها؟", "تقليل الأبعاد يحذف بكسلات، ولا يمكن استعادة التفاصيل بتكبير الناتج. صيغة PNG تتجنب ضغط JPEG الإضافي لكنها لا تعيد ما فُقد. احتفظ دائمًا بالملف الأصلي."]
+      ]
+    },
+    "compress-image-to-50kb": {
+      faqAdd: [
+        ["كيف أضغط صورة إلى 50 كيلوبايت؟", "اختر صورة JPG أو PNG أو WebP أو GIF أو BMP واضغط ضغط الصورة إلى 50 كيلوبايت. تجرب الأداة خفض جودة JPEG أولًا ثم تقلّل الأبعاد عند الحاجة، وتنزّل ملف JPG لتراجعه."],
+        ["هل تحافظ الأداة على شفافية PNG؟", "لا. الناتج JPEG ولا يحتوي قناة شفافية، لذلك تُملأ المناطق الشفافة بخلفية بيضاء. إن احتجت الشفافية فاستخدم أداة ضغط الصور مع WebP أو PNG."],
+        ["هل يضمن الوصول إلى 50 كيلوبايت بالضبط؟", "تستهدف الأداة 50,000 بايت أو أقل، لكنها لا تضمن ذلك لكل صورة. الصور شديدة التفاصيل قد تحتاج أبعادًا أصغر أو قصًا أقرب، ويظهر الحجم الناتج بعد التنزيل."],
+        ["هل تصبح الصورة ضبابية بعد الضغط؟", "ضغط JPEG يفقد بعض التفاصيل خصوصًا عند الجودة المنخفضة. افحص الوجوه والنصوص الصغيرة بعد التنزيل، وابدأ من الأصل إذا كان الناتج غير واضح."]
+      ]
+    },
+    "compress-image-to-100kb": {
+      faqAdd: [
+        ["كيف أقلل حجم الصورة إلى 100 كيلوبايت؟", "افتح الصورة واضغط ضغط الصورة إلى 100 كيلوبايت. تختبر الأداة مستويات جودة وأبعادًا متعددة ثم تنزّل أصغر نتيجة تجدها. تحقق من حجم الملف قبل رفعه."],
+        ["هل تحافظ على شفافية PNG؟", "لا. الناتج JPEG، لذلك تتحول المناطق الشفافة إلى خلفية صلبة. للشعارات والصور المقطوعة استخدم مسار WebP أو PNG."],
+        ["هل الوصول إلى 100 كيلوبايت مضمون؟", "لا. قد تنجح صورة بورتريه بسيطة، بينما يبقى مسح مفصل أو صورة ذات نسيج دقيق أكبر من الحد. تبلغك الأداة عندما لا تصل إلى الهدف وتنزّل أصغر محاولة."],
+        ["هل أستخدم الناتج في نموذج جواز سفر أو تأشيرة؟", "يمكنك تجهيز صورة قريبة من الحجم المطلوب، لكن لكل جهة قواعد للأبعاد والخلفية وموضع الرأس والصيغة. راجع المتطلبات الرسمية؛ الأداة لا تشهد بأن الصورة مطابقة."]
+      ]
+    },
+    "image-tool": {
+      faqAdd: [
+        ["كيف أضغط صورة دون فقدان الجودة؟", "لا يمكن تجنب بعض الفقد عند تقليل الحجم. ابدأ بجودة معتدلة وعرض أقصى مناسب، قارن الناتج بالأصل، وارفع الجودة فقط إذا ظهر فرق واضح. PNG بلا فقد لكنه أكبر عادة، وWebP قد يكون حلًا وسطًا للويب."],
+        ["ما صيغ الصور التي يدعمها الضاغط؟", "تفتح الأداة JPG وPNG وWebP وAVIF وGIF وBMP التي يفكها المتصفح، وتصدّر JPG أو PNG أو WebP. دعم AVIF يعتمد على المتصفح، وصورة GIF المتحركة تتحول إلى أول إطار فقط."],
+        ["هل يمكن تحديد حجم مستهدف بالكيلوبايت؟", "نعم. أدخل الحجم المستهدف وتعدّل الأداة الجودة والأبعاد عند الحاجة للاقتراب منه. الهدف ليس وعدًا: صورة شديدة التفاصيل قد لا تدخل الحجم دون فقد واضح."],
+        ["هل تغادر الصورة جهازي؟", "لا. تُفك الصورة وتُرسم على canvas داخل متصفحك، ولا تستلم Quicktoolls الملف. إغلاق التبويب يتخلص من النسخة المؤقتة."]
+      ]
+    },
+    "pdf-merge": {
+      faqAdd: [
+        ["كيف أدمج ملفات PDF على الآيفون أو أندرويد؟", "افتح الصفحة في متصفح حديث، اختر ملفات PDF من الملفات أو التنزيلات، رتبها بالأسهم واضغط دمج. لا تحتاج تطبيقًا أو حسابًا، لكن ذاكرة الجهاز قد تحد الملفات الكبيرة."],
+        ["هل أدمج ملفات PDF محمية بكلمة مرور؟", "لا. لا يمكن إنشاء الملف المدمج ما دام أحد المصادر مشفرًا. أزل كلمة المرور في تطبيق PDF موثوق، ثم ادمج النسخ المفتوحة واحمِ الناتج إن لزم."],
+        ["هل تبقى الإشارات المرجعية والنماذج والتوقيعات؟", "يُنسخ محتوى الصفحات، لكن الحقول التفاعلية والإشارات المرجعية وبعض التعليقات قد لا تبقى. التوقيع الرقمي قد يبطل بعد التعديل. راجع الملف قبل إرساله."],
+        ["هل هناك حد لعدد أو حجم الملفات؟", "لا يوجد حد ثابت لعدد الملفات في الواجهة. الحد العملي هو ذاكرة جهازك؛ كثرة الملفات الكبيرة قد تبطئ التبويب أو تفشل المعالجة. ادمج على دفعات أصغر."]
+      ]
+    },
+    "pdf-extract-pages": {
+      faqAdd: [
+        ["كيف أقسم PDF إلى صفحات منفصلة؟", "اختر الملف، ثم وضع التقسيم، واجعل صفحة واحدة لكل جزء. تنشئ الأداة ملف PDF منفصلًا لكل صفحة حتى 50 جزءًا في المرة. نزّل ما تحتاجه واحتفظ بالأصل."],
+        ["كيف أستخرج الصفحات 2 إلى 4 والصفحة 9؟", "استخدم وضع الاستخراج وأدخل 2-4,9 في حقل النطاق. يحتفظ الملف الجديد بالصفحات بالترتيب الذي تكتبه. تحقق من عدد الصفحات قبل التنزيل."],
+        ["هل يبقى النص قابلًا للتحديد بعد التقسيم؟", "نعم. تنسخ الأداة الصفحات إلى ملفات جديدة بدل تحويلها إلى صور، لذلك يبقى النص والروابط والمحتوى المتجه كما هو ضمن حدود الملف المصدر."],
+        ["هل أقسم ملفًا مشفرًا أو تالفًا؟", "الملفات المشفرة مرفوضة لأن الصفحات لا تُقرأ دون كلمة المرور. الملف التالف قد يفشل أيضًا. افتح الملف في قارئ PDF أولًا للتأكد من قراءة كل صفحة."]
+      ]
+    },
+    "heic-to-jpg": {
+      faqAdd: [
+        ["كيف أحوّل صور HEIC إلى JPG على ويندوز؟", "افتح الصفحة في متصفح حديث، اختر ملفات HEIC أو HEIF من هاتفك أو حاسوبك، اختر جودة JPG واضغط تحويل. تُنزّل صور JPEG كلًا على حدة؛ لا تحتاج تثبيت برنامج ترميز HEIC."],
+        ["هل تعمل الأداة مع صور HEIF من الآيفون؟", "نعم. تقبل الصور التي يفكها المتصفح، ومنها صور منسوخة من الآيفون. بعض إصدارات HEIC الجديدة أو غير الشائعة قد تفشل إذا لم يدعمها مفكك المتصفح."],
+        ["هل تُحفظ الصور الحية والحركة؟", "لا. الناتج صورة JPG ثابتة. الحركة ومعلومات العمق وبيانات HEIC الأخرى لا تبقى. حوّل الصورة الثابتة واحتفظ بملف HEIC الأصلي إن احتجت الجزء المتحرك."],
+        ["هل تبقى بيانات مثل الموقع في الصورة المحولة؟", "لا تبقى كل البيانات بعد التحويل. قد تغيب التواريخ وتفاصيل الكاميرا والموقع من JPG. هذا مفيد للخصوصية، لكن احتفظ بالأصل إذا احتجت السجل الكامل."]
+      ]
+    },
+    "png-to-webp": {
+      faqAdd: [
+        ["كيف أحوّل PNG إلى WebP؟", "اختر صورة PNG، اضبط شريط الجودة واضغط تحويل PNG إلى WebP. يرمّز المتصفح الملف محليًا وينزّل بامتداد .webp. لا رفع ولا حساب."],
+        ["هل يحافظ WebP على شفافية PNG؟", "يدعم WebP الشفافية، وتحافظ عليها الأداة عندما يدعمها مرمّز المتصفح. افحص الصورة على خلفية داكنة وفاتحة قبل النشر، خصوصًا الشعارات والحواف المقطوعة."],
+        ["هل WebP أصغر دائمًا من PNG؟", "غالبًا، خصوصًا الصور الفوتوغرافية والرسوم المفصلة، لكن ليس دائمًا. الرسوم البسيطة بمساحات مسطحة قد تكون فعالة جدًا بصيغة PNG. قارن الحجم والجودة قبل استبدال الأصل."],
+        ["هل أحوّل WebP إلى PNG هنا؟", "هذه الصفحة تحوّل PNG إلى WebP فقط. استخدم أداة مخصصة لتحويل WebP إلى PNG عند الحاجة إلى الاتجاه المعاكس؛ الاتجاهان والإعدادات غير متبادلين."]
+      ]
+    },
+    "pdf-to-jpg": {
+      faqAdd: [
+        ["كيف أحوّل PDF إلى JPG على ويندوز أو ماك؟", "افتح الصفحة في المتصفح، اختر ملف PDF، حدد الدقة وجودة JPG ثم اضغط تحويل PDF إلى JPG. تُرسم كل صفحة محليًا وتُعرض صورة منفصلة أو في ملف ZIP واحد."],
+        ["هل أحوّل كل صفحات ملف طويل؟", "تعالج الأداة حتى 30 صفحة و25 ميجابايت لكل ملف. للملفات الأطول قسّمها أولًا بأداة تقسيم PDF ثم حوّل كل جزء. الصفحات الكبيرة جدًا قد تُرسم بدقة أقل."],
+        ["هل يبقى النص قابلًا للتحديد أو البحث؟", "لا. كل صفحة تصبح صورة، فلا يمكن تحديد النص أو البحث فيه أو تعديله. الروابط وحقول النماذج لا تبقى. احتفظ بملف PDF الأصلي عندما تحتاج نصًا قابلًا للوصول."],
+        ["ما دقة الصورة التي أختارها؟", "استخدم قياسيًا للمعاينات السريعة والمشاركة، وواضحًا للمستندات التي تُقرأ على الشاشة، وتفصيلًا عاليًا للطباعة أو تكبير النص الصغير. الإعدادات الأعلى تنتج صورًا أكبر وتستغرق وقتًا أطول."]
+      ]
+    },
+    "compress-pdf-to-100kb": {
+      faqAdd: [
+        ["كيف أضغط PDF إلى 100 كيلوبايت؟", "اختر الملف، أكد أن الصفحات ستُعاد كصور، فعّل التدرج الرمادي إن أردت ثم اضغط ضغط PDF إلى 100 كيلوبايت. نزّل الناتج وافحص حجمه وقابليته للقراءة قبل الإرسال."],
+        ["هل يبقى النص قابلًا للتحديد بعد الضغط؟", "لا. هذه الطريقة القوية ترسم كل صفحة كصورة JPEG، فلا يمكن تحديد النص أو البحث فيه وتُفقد الروابط وحقول النماذج. احتفظ بالأصل إذا احتجت نصًا قابلًا للتحرير."],
+        ["هل الوصول إلى 100 كيلوبايت مضمون؟", "لا. تجرب الأداة أحجام صور وجودات متعددة، لكن مستندًا طويلًا أو مفصلًا قد لا يدخل الحد ويبقى مقروءًا. تبلغك بأصغر نتيجة تمكنت من إنشائها."],
+        ["هل أضغط شهادة ممسوحة أو نموذج تقديم؟", "يمكنك المحاولة حتى 20 صفحة و25 ميجابايت لكل ملف. المسوحات ذات النص الصغير أو الأختام أو التوقيعات تحتاج فحصًا دقيقًا بعد الضغط. إذا صار الناتج غير مقروء فاستخدم حدًا أكبر أو مسحًا أوضح."]
+      ]
+    },
+    "compress-pdf-to-200kb": {
+      faqAdd: [
+        ["كيف أقلل PDF إلى 200 كيلوبايت؟", "افتح الأداة، اختر الملف، فعّل التدرج الرمادي إن أردت ثم اضغط ضغط PDF إلى 200 كيلوبايت. تُعالج الملفات في متصفحك؛ نزّل الناتج وتحقق من الحجم النهائي وجودة الصفحات."],
+        ["هل حد 200 كيلوبايت لكل صفحة أم للملف كله؟", "الهدف للملف الكامل وليس لكل صفحة. مستند متعدد الصفحات يتقاسم 200 كيلوبايت، لذلك الملفات الطويلة أو كثيفة الصور أصعب في الوصول إلى الحد."],
+        ["هل أنسخ النص من PDF المضغوط؟", "لا. كل صفحة تتحول إلى صورة JPEG لتقليل الحجم، فتختفي قابلية تحديد النص والروابط وحقول النماذج. استخدم مسارًا آخر إذا طلب المستلم نصًا قابلًا للبحث."],
+        ["ماذا أفعل إذا بقي الناتج أكبر من 200 كيلوبايت؟", "جرّب التدرج الرمادي، احذف الصفحات غير الضرورية، أو تحقق من قبول البوابة حجمًا أكبر. البدء بمسح أوضح أو نسخة رقمية أصلية يعطي نتيجة أفضل من ضغط ملف مضغوط مسبقًا."]
       ]
     }
   },
