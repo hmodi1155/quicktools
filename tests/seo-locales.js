@@ -21,7 +21,7 @@ function harness(withoutBase = false) {
     process: { env: withoutBase ? { GITHUB_REPOSITORY: "unrelated/host" } : {} },
     console, module: { exports: {} }
   });
-  vm.runInContext(definitions + "\nmodule.exports = { localize, retainedFaqPairs, localizedSeoParagraph, sourceHtml, sourceRegistry, CONTENT_TRANSLATIONS, TOOL_TRANSLATIONS, esc, urlFor };", context, { filename: script });
+  vm.runInContext(definitions + "\nmodule.exports = { localize, retainedFaqPairs, localizedSeoParagraph, sourceHtml, sourceRegistry, CONTENT_TRANSLATIONS, TOOL_TRANSLATIONS, QT_LOCALE_ORDER, QT_SEO_LOCALE_ORDER, esc, urlFor };", context, { filename: script });
   return context.module.exports;
 }
 
@@ -45,6 +45,18 @@ function fixture(route = rel) {
 }
 
 api.sourceHtml.set(rel, fixture());
+const expectedLocales = ["en", "ar", "fr", "es", "de", "pt", "tr", "hi", "zh", "ja", "ko", "ru", "id", "bn", "ur"];
+assert.deepEqual(Array.from(api.QT_LOCALE_ORDER), expectedLocales, "All 15 supported locales must be generated");
+assert.deepEqual(Array.from(api.QT_SEO_LOCALE_ORDER), ["en", "ar", "es"], "Only fully reviewed locales may be indexable by default");
+const pickerHtml = api.localize(fixture(), "en", rel);
+for (const code of expectedLocales) {
+  assert(pickerHtml.includes('<option value="' + code + '">'), "Language picker must include " + code);
+}
+const germanFallback = api.localize(fixture(), "de", rel);
+assert(germanFallback.includes('content="noindex,follow"'), "Unreviewed translated fallback pages must remain noindex");
+assert(!germanFallback.includes('rel="alternate"'), "Noindex fallback pages must not emit hreflang alternates");
+const urduFallback = api.localize(fixture(), "ur", rel);
+assert(urduFallback.includes('<html lang="ur" dir="rtl"'), "Urdu pages must use RTL document direction");
 const customH1Fixture = fixture().replace("<h1>" + api.esc(tool.name) + "</h1>", "<h1>Custom optimized English headline</h1>");
 function schema(html) {
   return JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
