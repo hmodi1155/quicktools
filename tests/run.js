@@ -775,7 +775,10 @@ check("only complete English, Arabic, Spanish and reviewed Hindi pages are index
   }
   const expectedLocales = ["en","ar","fr","es","de","pt","tr","hi","zh","ja","ko","ru","id","bn","ur"];
   assert(QT_LOCALE_ORDER.join(",") === expectedLocales.join(","), "all 15 supported locales must have generated route trees");
-  const nonIndexableLocales = expectedLocales.filter(locale => !["en","ar","es"].includes(locale));
+  const hindiHomepage = read("hi/index.html");
+  assert(/name="robots" content="noindex,follow"/.test(hindiHomepage), "Hindi homepage must stay noindex until its homepage translation is reviewed");
+  assert(!/rel="alternate"/.test(hindiHomepage), "Hindi fallback homepage must not emit hreflang alternates");
+  const nonIndexableLocales = expectedLocales.filter(locale => !["en","ar","es","hi"].includes(locale));
   for (const locale of nonIndexableLocales) {
     const page = read(locale + "/index.html");
     assert(/name="robots" content="noindex,follow"/.test(page), locale + " homepage must stay noindex until its translation is reviewed");
