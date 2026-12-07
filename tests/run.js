@@ -375,9 +375,10 @@ check("Word Counter labels and language picker stay localized", () => {
   assert(missing.length === 0, "Word Counter translations missing: " + missing.join(", "));
   const page = read("ar/tools/word-counter/index.html");
   const options = Array.from(page.matchAll(/<option value="([a-z]+)">/g), match => match[1]);
-  assert(options.join(",") === "en,ar,es,hi", "Arabic page picker has unexpected languages: " + options.join(","));
-  assert(!/[?&]locale=(?:fr|de|pt|tr|zh|ja|ko|ru|id|bn|ur)/.test(page), "retired locale route leaked into Word Counter page");
-  return "13 Word Counter phrases and the four-language picker covered";
+  const expectedLocales = ["en","ar","fr","es","de","pt","tr","hi","zh","ja","ko","ru","id","bn","ur"];
+  assert(options.join(",") === expectedLocales.join(","), "Arabic page picker must expose all supported languages: " + options.join(","));
+  assert(page.includes('lang="ar" dir="rtl"'), "Arabic Word Counter page must use RTL direction");
+  return "13 Word Counter phrases and the 15-language picker covered";
 });
 
 check("tool ids are unique and URL safe", () => {
@@ -772,14 +773,15 @@ check("only complete English, Arabic, Spanish and reviewed Hindi pages are index
     assert(/name="robots" content="noindex,follow"/.test(englishRedirect), "/en/ must be a non-indexable redirect");
     assert(/http-equiv="refresh"/.test(englishRedirect) && englishRedirect.includes(base + "/"), "/en/ must redirect to the canonical English homepage");
   }
-  assert(QT_LOCALE_ORDER.join(",") === "en,ar,es,hi", "English, Arabic, Spanish and Hindi should be available; only reviewed locales are indexable");
-  const retiredLocales = ["fr", "de", "pt", "tr", "zh", "ja", "ko", "ru", "id", "bn", "ur"];
-  for (const locale of retiredLocales) {
-    const redirect = read(locale + "/index.html");
-    assert(/name="robots" content="noindex,follow"/.test(redirect), locale + " legacy homepage redirect must be noindex");
-    assert(/http-equiv="refresh"/.test(redirect), locale + " legacy homepage must redirect to its canonical page");
+  const expectedLocales = ["en","ar","fr","es","de","pt","tr","hi","zh","ja","ko","ru","id","bn","ur"];
+  assert.deepEqual(QT_LOCALE_ORDER, expectedLocales, "all 15 supported locales must have generated route trees");
+  const nonIndexableLocales = expectedLocales.filter(locale => !["en","ar","es"].includes(locale));
+  for (const locale of nonIndexableLocales) {
+    const page = read(locale + "/index.html");
+    assert(/name="robots" content="noindex,follow"/.test(page), locale + " homepage must stay noindex until its translation is reviewed");
+    assert(!/rel="alternate"/.test(page), locale + " fallback homepage must not emit hreflang alternates");
   }
-  assert(locs.every(loc => retiredLocales.every(locale => loc.indexOf(base + "/" + locale + "/") !== 0)), "retired locales or redirect pages are in the sitemap");
+  assert(locs.every(loc => nonIndexableLocales.every(locale => loc.indexOf(base + "/" + locale + "/") !== 0)), "unreviewed locales must not be included in the sitemap");
   assert(locs.some(loc => loc === base + "/es/"), "Spanish homepage is missing from sitemap");
   const hindiReadyIds = new Set(tools.filter(tool => {
     const entry = (contentTranslations.hi || {})[tool.id];
