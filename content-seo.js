@@ -85,6 +85,46 @@ window.QT_CONTENT_SEO = {
         ["How do I calculate a percentage increase or decrease?", "For a positive starting value, subtract the original value from the new value, divide by the original value, and multiply by 100. A change from 80 to 100 is a 25% increase."],
         ["How can I calculate a discounted price?", "Use the Increase or decrease card, enter the original price as the number, and enter the discount as a negative percentage. For example, reducing $50 by 20% gives $40."]
       ]
+    },
+    "url-parser": {
+      faqAdd: [
+        ["How do I parse a URL online?", "Paste the URL into the field. If it has no protocol, the parser assumes https://. Review the URL components and decoded query-parameter table below."],
+        ["What parts of a URL does this parser show?", "It shows the protocol, hostname, port, origin, path, fragment, username and decoded query parameters."],
+        ["Can I copy URL query parameters as JSON?", "Yes. Choose Copy parameters as JSON. The table shows repeated parameter names individually, but the JSON object can keep only one value for a repeated name."],
+        ["Does this URL parser open the page or follow redirects?", "No. It parses the text of the URL you enter; it does not fetch the destination or follow redirects."]
+      ]
+    },
+    "business-days": {
+      faqAdd: [
+        ["How do I use a business days calculator?", "Choose both dates to count Monday-through-Friday workdays in the range. Weekends are excluded automatically; enter any holiday dates yourself and decide whether the end date counts."],
+        ["Does this calculator include U.S. federal holidays automatically?", "No. Add the holiday dates you want excluded, one per line in YYYY-MM-DD format. The calculator does not load a U.S. or other country holiday calendar."],
+        ["Does the end date count in a business-day calculation?", "No, the end date is excluded by default. Select Count the end date as well when you want to include it."],
+        ["Can I calculate 40 business days from today?", "Not directly. This calculator counts business days between two dates; it does not add a number of business days to a start date. Enter both endpoints to count a range."],
+        ["What does 1 or 2 business days mean?", "Here, a business day is a Monday-through-Friday date that is not one of the holidays you enter. Real delivery or processing estimates may also depend on cut-off times and the provider's calendar, which this tool does not model."]
+      ]
+    },
+    "checklist": {
+      faqAdd: [
+        ["What can I do with this online checklist maker?", "Add tasks, mark them complete, track progress, clear completed tasks, delete the list or export a .txt copy."],
+        ["Can I create a checklist for free?", "Yes. The checklist maker is free to use and does not require an account or installation."],
+        ["Can I print or share my checklist?", "There is no built-in print or sharing control. Export the .txt file, then open it in another app to print or share it yourself."]
+      ]
+    },
+    "case-converter": {
+      faqAdd: [
+        ["How do I make text all capitals?", "Paste or type the text, then choose UPPERCASE. The converted text appears in the result field, where you can copy or download it."],
+        ["Which text case styles can I use?", "The converter includes UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, alternating case and Invert case."],
+        ["Does Title Case follow a specific style guide?", "No. The built-in style capitalizes letters after spaces and selected separators, including short words such as “of” and “the”. It is not based on a publication-specific style guide."],
+        ["Can I convert text to camelCase or snake_case?", "Yes. Choose camelCase or snake_case from the style buttons. Programming styles split words at spaces, punctuation and capital letters, so review acronyms in the result."]
+      ]
+    },
+    "pdf-metadata-remover": {
+      faqAdd: [
+        ["How do I remove metadata from a PDF?", "Choose a PDF file, select Remove PDF metadata, then download the cleaned copy. Review the downloaded document properties before sharing."],
+        ["Which PDF metadata fields does this tool change?", "It clears Title, Author, Subject and Keywords, sets Creator and Producer to Quicktoolls, sets Creation Date to January 1, 1970, and sets Modification Date to the processing time."],
+        ["Does removing PDF metadata redact text or remove attachments?", "No. It does not remove visible page text, annotations or attachments, and it does not guarantee removal of every possible hidden-data field. Use a dedicated redaction process for sensitive page content."],
+        ["Is this PDF metadata remover an anonymity tool?", "No. It changes supported document-property fields only; it does not guarantee anonymity or remove all identifying information from a PDF."]
+      ]
     }
   },
   ar: {

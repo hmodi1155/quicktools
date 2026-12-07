@@ -343,10 +343,10 @@
     cat: "text",
     icon: "Aa",
     added: "2026-11-30",
-    updated: "2026-11-30",
-    kw: "uppercase, lowercase, title case, sentence case, camelCase, snake_case, kebab-case",
-    desc: "Convert text to UPPER, lower, Title, Sentence, camelCase, snake_case or kebab-case.",
-    intro: "Choose a style and the converted text appears instantly, ready to copy or download. Programming cases split words on spaces, punctuation and capital letters.",
+    updated: "2026-12-07",
+    kw: "text case converter, case converter online, make text capitals, uppercase text, lowercase text, camelCase, snake_case, kebab-case",
+    desc: "Convert text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase and other built-in styles.",
+    intro: "Paste text to convert it to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case and other built-in styles. Copy the result or download it as a .txt file; conversion runs in your browser.",
     related: ["word-counter", "text-cleaner", "slug-generator"],
     render: function (el) {
       var input = E("textarea", { class: "area", placeholder: "Type or paste your text…", "aria-label": "Text to convert" });

@@ -18,7 +18,12 @@ const ROOT = path.resolve(__dirname, "..");
 const EXPECTED_H1 = {
   "percentage-calculator": "Free Online Percentage Calculator",
   "date-calculator": "Date Calculator for Days Between Dates",
-  "csv-viewer": "CSV Viewer Online"
+  "csv-viewer": "CSV Viewer Online",
+  "url-parser": "URL Parser Online",
+  "business-days": "Calculate Business Days Between Dates",
+  "checklist": "Free Online Checklist Maker",
+  "case-converter": "Text Case Converter Online",
+  "pdf-metadata-remover": "Remove Metadata From a PDF Online"
 };
 
 function findBrowser() {

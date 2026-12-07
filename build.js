@@ -686,12 +686,24 @@ function build(options) {
       desc: "Convert length, weight, temperature, area, volume, speed, data and pressure in one clear unit converter. Free online tool with no account required."
     },
     "checklist": {
-      title: "Checklist Maker & Builder Online | Quicktoolls",
-      desc: "Create a checklist online, add tasks and mark them complete with a private checklist maker. Your list stays in this browser; no account required."
+      title: "Free Checklist Maker — Create & Export To-Dos | Quicktoolls",
+      desc: "Create a free online checklist, mark tasks done, track progress, and export a .txt copy. Your list stays in this browser and does not sync across devices.",
+      h1: "Free Online Checklist Maker"
     },
     "case-converter": {
-      title: "Text Case Converter — Free Online | Quicktoolls",
-      desc: "Convert text to UPPERCASE, lowercase, Title Case, camelCase, snake_case or kebab-case, then copy or download the result. Free and private."
+      title: "Text Case Converter Online — Uppercase & More | Quicktoolls",
+      desc: "Convert text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase and more. Copy the result or download a .txt file.",
+      h1: "Text Case Converter Online"
+    },
+    "url-parser": {
+      title: "URL Parser Online — Parse URL Components | Quicktoolls",
+      desc: "Parse a URL's protocol, host, port, path, fragment and decoded query parameters. Copy query data as JSON; the destination is never fetched.",
+      h1: "URL Parser Online"
+    },
+    "pdf-metadata-remover": {
+      title: "PDF Metadata Remover Online | Quicktoolls",
+      desc: "Remove common PDF metadata in your browser and download a cleaned copy. Page text, annotations and attachments stay unchanged.",
+      h1: "Remove Metadata From a PDF Online"
     },
     "pdf-extract-pages": {
       title: "Extract Pages from PDF Online — Free | Quicktoolls",
@@ -716,6 +728,11 @@ function build(options) {
     "age-calculator": {
       title: "Age Calculator — Years, Months & Days | Quicktoolls",
       desc: "Calculate exact age in years, months and days, including total days and the next birthday. Free online calculator with no account required."
+    },
+    "business-days": {
+      title: "Business Days Calculator — Weekdays & Holidays | Quicktoolls",
+      desc: "Count business days between dates, exclude weekends, and enter your own holidays. Choose whether to count the end date; U.S. holidays are not preloaded.",
+      h1: "Calculate Business Days Between Dates"
     },
     "discount-calculator": {
       title: "Discount Calculator — Sale Price & Savings | Quicktoolls",
