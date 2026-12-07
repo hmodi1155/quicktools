@@ -1234,6 +1234,26 @@ function renderArabicPage(html) {
     .split("{{CONTACT_BLOCK}}").join(contactBlock);
 }
 
+function localizedStaticPage(locale, key) {
+  if (locale === "ar") return sourceRegistry.pages && sourceRegistry.pages[key];
+  if (locale === "es") return sourceRegistry.pagesEs && sourceRegistry.pagesEs[key];
+  if (locale === "hi") return sourceRegistry.pagesHi && sourceRegistry.pagesHi[key];
+  return sourceRegistry.pagesI18n && sourceRegistry.pagesI18n[locale] && sourceRegistry.pagesI18n[locale][key];
+}
+
+function renderLocalizedPage(locale, html) {
+  if (locale === "ar") return renderArabicPage(html);
+  if (locale === "es") return renderSpanishPage(html);
+  if (locale === "hi") return renderHindiPage(html);
+  const email = String(cfg.contactEmail || "").trim();
+  const operator = String(cfg.operatorName || "").trim();
+  const mail = email ? '<a href="mailto:' + esc(email) + '">' + esc(email) + "</a>" : "";
+  const contact = email ? "Contact us at " + mail + " for questions, suggestions or problem reports." : "Contact details will be published here when available.";
+  return String(html).split("{{OPERATOR}}").join(operator ? esc(operator) : "the owner of this website")
+    .split("{{EMAIL_REF}}").join(email ? mail : "the contact details on this page")
+    .split("{{CONTACT_BLOCK}}").join(contact);
+}
+
 const categoryGuideTranslations = {
   ar: {
     text: ["استخدم هذه الأدوات لعدّ الكلمات والحروف، وتنظيف النصوص، وتنسيقها ومقارنة المسودات قبل النشر.", "اختر الأداة بحسب المهمة: قياس طول النص أو تعديل حالة الأحرف أو مقارنة نسختين أو إزالة التنسيق غير المرغوب.", "راجع النص الناتج بعد التحويل، واحتفظ بنسخة من المسودة الأصلية عند إجراء تعديلات كبيرة."],
@@ -1629,14 +1649,10 @@ function localize(html, locale, rel) {
       .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(homeDesc) + '">');
   }
 
-  /* Use the original Arabic static-page copy on the dedicated /ar/ routes. */
+  /* Use authored static-page copy on every localized route. */
   const staticRoute = /^pages\/([^/]+)\/index\.html$/.exec(rel);
-  if ((locale === "ar" || locale === "es" || locale === "hi") && staticRoute) {
-    const entry = locale === "ar"
-      ? (sourceRegistry.pages && sourceRegistry.pages[staticRoute[1]])
-      : locale === "es"
-        ? (sourceRegistry.pagesEs && sourceRegistry.pagesEs[staticRoute[1]])
-        : (sourceRegistry.pagesHi && sourceRegistry.pagesHi[staticRoute[1]]);
+  if (staticRoute) {
+    const entry = localizedStaticPage(locale, staticRoute[1]);
     if (Array.isArray(entry) && entry.length >= 2) {
       const staticSeoTitles = {
         about: { ar: "حول Quicktoolls — أدوات مجانية عبر الإنترنت", es: "Acerca de Quicktoolls — Herramientas online gratis" },
@@ -1648,12 +1664,12 @@ function localize(html, locale, rel) {
         disclaimer: { ar: "إخلاء المسؤولية — استخدام الأدوات | Quicktoolls", es: "Aviso legal — Herramientas Quicktoolls" }
       };
       const title = (staticSeoTitles[staticRoute[1]] || {})[locale] || String(entry[0]) + " | Quicktoolls";
-      const body = locale === "ar" ? renderArabicPage(entry[1]) : locale === "es" ? renderSpanishPage(entry[1]) : renderHindiPage(entry[1]);
+      const body = renderLocalizedPage(locale, entry[1]);
       const description = clampText(body, 158);
       out = out
         .replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(title) + "</title>")
         .replace(/<h1>[\s\S]*?<\/h1>/, "<h1>" + esc(entry[0]) + "</h1>")
-        .replace(/<nav class="crumbs"[^>]*>[\s\S]*?<\/nav>/, '<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">' + esc(locale === "ar" ? "الرئيسية" : locale === "es" ? "Inicio" : "होम") + '</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">' + esc(entry[0]) + '</span></nav>')
+        .replace(/<nav class="crumbs"[^>]*>[\s\S]*?<\/nav>/, '<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">' + esc((QT_LOCALES[locale] && QT_LOCALES[locale].nav && QT_LOCALES[locale].nav.home) || (locale === "ar" ? "الرئيسية" : locale === "es" ? "Inicio" : locale === "hi" ? "होम" : "Home")) + '</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">' + esc(entry[0]) + '</span></nav>')
         .replace(/<article class="prose">[\s\S]*?<\/article>/, '<article class="prose">' + body + "</article>")
         .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(description) + '">')
         .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(title) + '">')
@@ -1736,24 +1752,18 @@ function localize(html, locale, rel) {
             return { "@type": "Question", name: pair[0], acceptedAnswer: { "@type": "Answer", text: pair[1] } };
           });
         }
-        if (staticRoute && (locale === "ar" || locale === "es" || locale === "hi") && ["WebPage", "AboutPage", "ContactPage"].includes(node["@type"])) {
-          const pageEntry = locale === "ar"
-            ? sourceRegistry.pages[staticRoute[1]]
-            : locale === "es"
-              ? sourceRegistry.pagesEs[staticRoute[1]]
-              : sourceRegistry.pagesHi[staticRoute[1]];
+        if (staticRoute && ["WebPage", "AboutPage", "ContactPage"].includes(node["@type"])) {
+          const pageEntry = localizedStaticPage(locale, staticRoute[1]);
           if (pageEntry) {
             node.name = pageEntry[0];
-            node.description = clampText(locale === "ar" ? renderArabicPage(pageEntry[1]) : locale === "es" ? renderSpanishPage(pageEntry[1]) : renderHindiPage(pageEntry[1]), 158);
+            node.description = clampText(renderLocalizedPage(locale, pageEntry[1]), 158);
             node.url = urlFor(locale, rel);
           }
         }
         if (node["@type"] === "BreadcrumbList" && base && locale !== "en" && Array.isArray(node.itemListElement)) {
-          const pageEntry = staticRoute && (locale === "ar" || locale === "es" || locale === "hi")
-            ? (locale === "ar" ? sourceRegistry.pages[staticRoute[1]] : locale === "es" ? sourceRegistry.pagesEs[staticRoute[1]] : sourceRegistry.pagesHi[staticRoute[1]])
-            : null;
+          const pageEntry = staticRoute ? localizedStaticPage(locale, staticRoute[1]) : null;
           if (pageEntry && node.itemListElement.length >= 2) {
-            node.itemListElement[0].name = locale === "ar" ? "الرئيسية" : locale === "es" ? "Inicio" : "होम";
+            node.itemListElement[0].name = (QT_LOCALES[locale] && QT_LOCALES[locale].nav && QT_LOCALES[locale].nav.home) || (locale === "ar" ? "الرئيسية" : locale === "es" ? "Inicio" : locale === "hi" ? "होम" : "Home");
             node.itemListElement[1].name = pageEntry[0];
           }
           node.itemListElement.forEach(function (crumb) {
@@ -2270,7 +2280,8 @@ for (const locale of Object.keys(QT_LOCALES)) {
 
 /* Keep explicit historical slug mappings, but never point to a missing page. */
 for (const [legacyPath, targetPath] of legacyRedirects) {
-  if (availableRoutes.has(targetPath)) {
+  const legacyLocale = legacyPath.split("/")[0];
+  if (!QT_LOCALE_ORDER.includes(legacyLocale) && availableRoutes.has(targetPath)) {
     redirectsToWrite.set(legacyPath, targetPath);
   }
 }

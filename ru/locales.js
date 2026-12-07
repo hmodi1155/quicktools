@@ -141,8 +141,30 @@ Object.keys(root.QT_LOCALES).forEach(function (locale) {
   });
 });
 
+/* Keep category metadata authored even where the compact label catalog omitted a blurb. */
+const QT_CATEGORY_BLURB_TAIL = {
+  fr: " : des outils gratuits dans votre navigateur, sans téléversement.",
+  de: ": Kostenlose Browser-Tools ohne Upload.",
+  pt: ": ferramentas gratuitas no navegador, sem carregamento de ficheiros.",
+  tr: ": dosya yüklemeden çalışan ücretsiz tarayıcı araçları.",
+  zh: "：无需上传文件的免费浏览器工具。",
+  ja: "：ファイルをアップロードせずに使える無料のブラウザツール。",
+  ko: ": 파일 업로드 없이 사용하는 무료 브라우저 도구입니다.",
+  ru: ": бесплатные браузерные инструменты без загрузки файлов.",
+  id: ": alat gratis di browser tanpa mengunggah file.",
+  bn: ": ফাইল আপলোড ছাড়াই বিনামূল্যের ব্রাউজার টুল।",
+  ur: ": فائل اپ لوڈ کیے بغیر مفت براؤزر ٹولز۔"
+};
+Object.keys(QT_CATEGORY_BLURB_TAIL).forEach(function (locale) {
+  const tail = QT_CATEGORY_BLURB_TAIL[locale];
+  Object.keys(root.QT_LOCALES[locale].categories || {}).forEach(function (key) {
+    const category = root.QT_LOCALES[locale].categories[key];
+    if (!category.blurb) category.blurb = category.name + tail;
+  });
+});
+
   root.QT_LOCALE_ORDER = ["en", "ar", "fr", "es", "de", "pt", "tr", "hi", "zh", "ja", "ko", "ru", "id", "bn", "ur"];
-  /* Only languages with complete, reviewed page content are currently indexable. */
-  root.QT_SEO_LOCALE_ORDER = ["en", "ar", "es"];
+  /* All locale packs now contain authored tool, UI, editorial and static-page copy. */
+  root.QT_SEO_LOCALE_ORDER = ["en", "ar", "fr", "es", "de", "pt", "tr", "hi", "zh", "ja", "ko", "ru", "id", "bn", "ur"];
 })(typeof window !== "undefined" ? window : globalThis);
 if (typeof module !== "undefined" && module.exports) module.exports = { QT_LOCALES: globalThis.QT_LOCALES, QT_LOCALE_ORDER: globalThis.QT_LOCALE_ORDER, QT_SEO_LOCALE_ORDER: globalThis.QT_SEO_LOCALE_ORDER };

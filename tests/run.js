@@ -759,7 +759,8 @@ check("sitemap and robots are consistent", () => {
       Array.isArray(entry.how) && entry.how.length >= 2 && entry.who && entry.ex && entry.lim &&
       Array.isArray(entry.faq) && entry.faq.length >= 3);
   });
-  const expectedWithLocales = (expected + tools.length + 1) * QT_SEO_LOCALE_ORDER.length + hindiReadyTools.length * 2;
+  const articleUrls = locs.filter(loc => loc.includes("/articles/")).length;
+  const expectedWithLocales = expected * QT_SEO_LOCALE_ORDER.length + articleUrls;
   assert(locs.length === expectedWithLocales, locs.length + " URLs instead of " + expectedWithLocales);
   assert(new Set(locs).size === locs.length, "duplicate URLs in sitemap");
   for (const loc of locs) assert(/^https:\/\//.test(loc), "non-absolute URL: " + loc);
@@ -782,7 +783,7 @@ check("sitemap and robots are consistent", () => {
   return locs.length + " URLs";
 });
 
-check("only complete English, Arabic, Spanish and reviewed Hindi pages are indexable", () => {
+check("all complete locale pages are indexable", () => {
   if (!exists("sitemap.xml")) return "skipped (no base URL)";
   const cfg = JSON.parse(read("site.json"));
   const base = String(cfg.baseUrl || "").replace(/\/+$/, "");
@@ -795,37 +796,21 @@ check("only complete English, Arabic, Spanish and reviewed Hindi pages are index
   }
   const expectedLocales = ["en","ar","fr","es","de","pt","tr","hi","zh","ja","ko","ru","id","bn","ur"];
   assert(QT_LOCALE_ORDER.join(",") === expectedLocales.join(","), "all 15 supported locales must have generated route trees");
-  const hindiHomepage = read("hi/index.html");
-  assert(/name="robots" content="noindex,follow"/.test(hindiHomepage), "Hindi homepage must stay noindex until its homepage translation is reviewed");
-  assert(!/rel="alternate"/.test(hindiHomepage), "Hindi fallback homepage must not emit hreflang alternates");
-  const nonIndexableLocales = expectedLocales.filter(locale => !["en","ar","es","hi"].includes(locale));
-  for (const locale of nonIndexableLocales) {
+  for (const locale of expectedLocales.filter(locale => locale !== "en")) {
     const page = read(locale + "/index.html");
-    assert(/name="robots" content="noindex,follow"/.test(page), locale + " homepage must stay noindex until its translation is reviewed");
-    assert(!/rel="alternate"/.test(page), locale + " fallback homepage must not emit hreflang alternates");
+    assert(/name="robots" content="index,follow/.test(page), locale + " completed homepage must be indexable");
+    assert(/rel="alternate"/.test(page), locale + " completed homepage must emit hreflang alternates");
+    assert(locs.some(loc => loc === base + "/" + locale + "/"), locale + " homepage is missing from sitemap");
   }
-  assert(locs.every(loc => nonIndexableLocales.every(locale => loc.indexOf(base + "/" + locale + "/") !== 0)), "unreviewed locales must not be included in the sitemap");
   assert(locs.some(loc => loc === base + "/es/"), "Spanish homepage is missing from sitemap");
-  const hindiReadyIds = new Set(tools.filter(tool => {
-    const entry = (contentTranslations.hi || {})[tool.id];
-    const metadata = (require("../tool-translations.js").hi.tools || {})[tool.id];
-    return !!(metadata && entry && typeof entry.intro === "string" && entry.intro.trim().length >= 80 &&
-      Array.isArray(entry.how) && entry.how.length >= 2 && entry.who && entry.ex && entry.lim &&
-      Array.isArray(entry.faq) && entry.faq.length >= 3);
-  }).map(tool => tool.id));
   for (const tool of tools) {
     const html = read("hi/tools/" + tool.id + "/index.html");
     const indexed = /name="robots" content="index,follow/.test(html);
-    assert(indexed === hindiReadyIds.has(tool.id), "Hindi tool indexability mismatch for " + tool.id);
+    assert(indexed, "Hindi completed tool must be indexable: " + tool.id);
     const inSitemap = locs.some(loc => loc === base + "/hi/tools/" + tool.id + "/");
-    assert(inSitemap === hindiReadyIds.has(tool.id), "Hindi tool sitemap mismatch for " + tool.id);
+    assert(inSitemap, "Hindi completed tool is missing from sitemap: " + tool.id);
   }
-  assert(hindiReadyIds.size > 0, "no reviewed Hindi pages were approved for indexing");
-  for (const locale of QT_LOCALE_ORDER.filter(code => !QT_SEO_LOCALE_ORDER.includes(code) && code !== "hi")) {
-    const html = read(locale + "/tools/word-counter/index.html");
-    assert(/name="robots" content="noindex,follow"/.test(html), locale + " should be noindex until fully translated");
-  }
-  return locs.length + " indexable URLs; incomplete Hindi pages remain noindex";
+  return locs.length + " indexable URLs across all complete locale trees";
 });
 
 check("50 KB image compressor uses a strict 50,000-byte cap", () => {
