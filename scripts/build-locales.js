@@ -2420,6 +2420,7 @@ function removeObsoleteVendorTree(dir) {
 
 for (const locale of QT_LOCALE_ORDER) {
   const dir = path.join(ROOT, locale);
+  const preservedTranslatedArticleLocales = new Set(["fr", "de", "pt", "tr", "zh", "ja", "ko", "ru", "id", "bn", "ur", "hi"]);
 
   if (locale === "en") {
     /* Localize English in place at the canonical root URLs. */
@@ -2459,6 +2460,10 @@ for (const locale of QT_LOCALE_ORDER) {
   for (const rel of htmlFiles) {
     const dest = path.join(dir, rel);
     fs.mkdirSync(path.dirname(dest), { recursive: true });
+    // These locale article files are editorially translated and committed as the
+    // source of truth. Do not replace them with the English source during build;
+    // this keeps future builds from silently regressing article copy.
+    if (preservedTranslatedArticleLocales.has(locale) && rel.includes("articles/") && fs.existsSync(dest)) continue;
     fs.writeFileSync(dest, localize(sourceHtml.get(rel), locale, rel), "utf8");
   }
 }
