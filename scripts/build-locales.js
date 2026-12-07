@@ -81,7 +81,7 @@ function walk(dir) {
 
     if (
       ent.isDirectory() &&
-      [".qt-node", "tests", ".git", ".github", "scripts"].includes(ent.name)
+      [".qt-node", "node_modules", "tests", ".git", ".github", "scripts"].includes(ent.name)
     ) continue;
 
     if (ent.isDirectory()) {
@@ -283,12 +283,12 @@ function phraseMap(locale) {
     "Everyday tools.":"रोज़मर्रा के कामों के टूल।",
     "Free online tools.":"मुफ़्त ऑनलाइन टूल।",
     "Zero uploads.":"कोई फ़ाइल अपलोड नहीं होती।",
-    "61 free tools for text, images, PDFs, data and calculations. Everything runs on your device, so nothing you paste or open is sent to a server.":"टेक्स्ट, इमेज, PDF, डेटा और गणना के लिए 61 मुफ़्त टूल। सब कुछ आपके डिवाइस पर चलता है; आपकी फ़ाइलें किसी सर्वर पर नहीं भेजी जातीं।",
-    "Search 61 tools — try “PDF”, “JSON” or “BMI”":"61 टूल खोजें — “PDF”, “JSON” या “BMI” आज़माएँ",
+    "61 free tools for text, images, PDFs, data and calculations. Everything runs on your device, so nothing you paste or open is sent to a server.":"टेक्स्ट، इमेज, PDF، डेटा और गणना के लिए मुफ़्त टूल। सब कुछ आपके डिवाइस पर चलता है؛ आपकी फ़ाइलें किसी सर्वर पर नहीं भेजी जातीं۔",
+    "Search 61 tools — try “PDF”, “JSON” or “BMI”":"टूल खोजें — “PDF”, “JSON” या “BMI” आज़माएँ",
     "Browse every tool":"सभी टूल देखें",
     "Filter by category or search by name, task or keyword.":"श्रेणी के अनुसार फ़िल्टर करें या नाम, काम अथवा कीवर्ड से खोजें।",
     "Name A–Z":"नाम A–Z",
-    "JavaScript is off, so search and sorting are hidden. All 61 tools are listed below.":"JavaScript बंद है, इसलिए खोज और क्रमबद्ध करने की सुविधा उपलब्ध नहीं है। सभी 61 टूल नीचे दिए गए हैं।",
+    "JavaScript is off, so search and sorting are hidden. All 82 tools are listed below.":"JavaScript बंद है, इसलिए खोज और क्रमबद्ध करने की सुविधा उपलब्ध नहीं है। सभी 82 टूल नीचे दिए गए हैं।",
     "Why QuickTools":"Quicktoolls क्यों चुनें",
     "Small, focused pages instead of an app you have to trust.":"भरोसा करने के लिए किसी बड़े ऐप की जगह सरल और काम-केंद्रित पेज।",
     "Private by design":"डिज़ाइन से ही निजी",
@@ -1991,7 +1991,8 @@ function localize(html, locale, rel) {
     if (rel.includes("articles/")) {
       const toggleLabel = locale === "ar" ? "التبديل بين الوضعين الليلي والنهاري" : locale === "es" ? "Cambiar entre modo oscuro y claro" : "Toggle dark and light mode";
       const themeButton = '<button type="button" class="icon-btn article-theme-toggle" id="theme-toggle" aria-label="' + esc(toggleLabel) + '" title="' + esc(toggleLabel) + '"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>';
-      const languagePicker = '<div class="nav-tools article-nav-tools"><label class="language-picker"><span class="sr-only">Language</span><select id="locale-select" data-locale-select aria-label="Language"><option value="en">English</option><option value="ar">العربية</option><option value="es">Español</option><option value="hi">हिन्दी</option></select></label>' + themeButton + '</div>';
+      const languageOptions = QT_LOCALE_ORDER.map(code => '<option value="' + esc(code) + '">' + esc(QT_LOCALES[code].native) + '</option>').join('');
+      const languagePicker = '<div class="nav-tools article-nav-tools"><label class="language-picker"><span class="sr-only">Language</span><select id="locale-select" data-locale-select aria-label="Language">' + languageOptions + '</select></label>' + themeButton + '</div>';
       out = out.replace("</nav>", "</nav>" + languagePicker);
       const assetPrefix = relativeHome(rel);
       if (!out.includes(assetPrefix + "theme.js")) {
@@ -2158,6 +2159,19 @@ function copyFile(src, dest) {
   fs.copyFileSync(src, dest);
 }
 
+/* Remove only the obsolete locale-local vendor subtree. Older checked-in locale
+ * trees contain copies from before vendor assets became shared at the root.
+ * Avoid recursive tree deletion: remove files and directories bottom-up. */
+function removeObsoleteVendorTree(dir) {
+  if (!fs.existsSync(dir)) return;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const child = path.join(dir, entry.name);
+    if (entry.isDirectory()) removeObsoleteVendorTree(child);
+    else fs.unlinkSync(child);
+  }
+  fs.rmdirSync(dir);
+}
+
 for (const locale of QT_LOCALE_ORDER) {
   const dir = path.join(ROOT, locale);
 
@@ -2176,8 +2190,23 @@ for (const locale of QT_LOCALE_ORDER) {
   }
 
   for (const folder of roots) {
-    if (fs.existsSync(path.join(ROOT, folder))) {
-      fs.cpSync(path.join(ROOT, folder), path.join(dir, folder), { recursive: true });
+    const source = path.join(ROOT, folder);
+    const destination = path.join(dir, folder);
+    if (!fs.existsSync(source)) continue;
+
+    if (folder === "assets") {
+      /* Heavy engines are shared from the canonical root assets directory.
+         Prune only the obsolete locale-local vendor subtree before copying. */
+      removeObsoleteVendorTree(path.join(destination, "vendor"));
+      fs.cpSync(source, destination, {
+        recursive: true,
+        filter: (entry) => {
+          const relative = path.relative(source, entry).split(path.sep).join("/");
+          return relative !== "vendor" && !relative.startsWith("vendor/");
+        }
+      });
+    } else {
+      fs.cpSync(source, destination, { recursive: true });
     }
   }
 
