@@ -774,7 +774,7 @@ check("only complete English, Arabic, Spanish and reviewed Hindi pages are index
     assert(/http-equiv="refresh"/.test(englishRedirect) && englishRedirect.includes(base + "/"), "/en/ must redirect to the canonical English homepage");
   }
   const expectedLocales = ["en","ar","fr","es","de","pt","tr","hi","zh","ja","ko","ru","id","bn","ur"];
-  assert.deepEqual(QT_LOCALE_ORDER, expectedLocales, "all 15 supported locales must have generated route trees");
+  assert(QT_LOCALE_ORDER.join(",") === expectedLocales.join(","), "all 15 supported locales must have generated route trees");
   const nonIndexableLocales = expectedLocales.filter(locale => !["en","ar","es"].includes(locale));
   for (const locale of nonIndexableLocales) {
     const page = read(locale + "/index.html");
