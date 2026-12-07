@@ -511,6 +511,13 @@ console.log("\n[2/6] Generated files");
 
 const catKeys = Object.keys(cats).filter((key) => tools.some((tool) => tool.cat === key));
 
+check("localized output excludes development dependencies", () => {
+  const generatedLocales = QT_LOCALE_ORDER.filter(locale => locale !== "en");
+  const leaked = generatedLocales.filter(locale => exists(locale + "/node_modules"));
+  assert(leaked.length === 0, "node_modules leaked into localized output: " + leaked.join(", "));
+  return generatedLocales.length + " locale trees contain no node_modules directory";
+});
+
 check("home page exists with every tool card", () => {
   assert(exists("index.html"), "index.html is missing — run node build.js first");
   const html = read("index.html");
