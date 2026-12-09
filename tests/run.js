@@ -170,7 +170,7 @@ check("Hindi form and action labels are translated across all tools", () => {
 
 check("Hindi future date quantities use a localized connector", () => {
   const source = read("registry.js");
-  assert(source.includes('locale === "hi" ? amount + " بعد"'), "Hindi future date connector is missing");
+  assert(source.includes('hi: "{n} में"'), "Hindi future date connector is missing");
   return "future quantities use Hindi word order";
 });
 

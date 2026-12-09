@@ -44,7 +44,7 @@ const CSP = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://www.google-analytics.com",
   "font-src 'self'",
-  "worker-src 'self'",
+  "worker-src 'self' blob:",
   "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
   "media-src 'self' blob:",
   "form-action 'none'"
@@ -785,10 +785,6 @@ function build(options) {
     "pdf-rotate": {
       title: "Rotate PDF Pages Online — Free Tool | Quicktoolls",
       desc: "Rotate all or selected PDF pages by 90, 180 or 270 degrees, then download the corrected file. Free, private and processed in your browser."
-    },
-    "images-to-pdf": {
-      title: "JPG, PNG to PDF Converter — Free Online | Quicktoolls",
-      desc: "Combine JPG, PNG or WebP images into one PDF, choose the page order and download it in your browser. Free, private and no sign-up."
     },
     "image-resizer": {
       title: "Image Resizer Online Free — Resize by Pixels | Quicktoolls",

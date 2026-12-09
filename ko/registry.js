@@ -28,7 +28,7 @@
     return new Intl.DateTimeFormat(dateLocale, options || {}).format(value);
   };
   QT.formatDateTime = function (value, options) {
-    return new Intl.DateTimeFormat(dateLocale, options || {}).format(value);
+    return new Intl.DateTimeFormat(dateLocale, options || { dateStyle: "medium", timeStyle: "medium" }).format(value);
   };
   /* Fragments are used when a status message is assembled from several values. */
   var translationFragments = Object.keys(uiTranslations)
@@ -42,8 +42,8 @@
     if (Object.prototype.hasOwnProperty.call(uiTranslations, source)) {
       return uiTranslations[source];
     }
-    var leading = (source.match(/^\\s*/) || [""])[0];
-    var trailing = (source.match(/\\s*$/) || [""])[0];
+    var leading = (source.match(/^\s*/) || [""])[0];
+    var trailing = (source.match(/\s*$/) || [""])[0];
     var trimmed = source.slice(leading.length, source.length - trailing.length);
     if (trimmed && Object.prototype.hasOwnProperty.call(uiTranslations, trimmed)) {
       return leading + uiTranslations[trimmed] + trailing;
@@ -242,13 +242,22 @@
     });
   }
 
+  function raw(value) {
+    return document.createTextNode(String(value == null ? "" : value));
+  }
+
   function slugify(value) {
     var text = String(value);
-    if (text.normalize) text = text.normalize("NFKD");
+    if (text.normalize) text = text.normalize("NFC");
+    // Strip Arabic harakat/tashkeel diacritics and zero-width marks without shattering hamzas or Indic matras.
+    text = text.replace(/[\u064B-\u0652\u0670\u200B-\u200D\uFEFF]/g, "");
+    // Decompose Latin accented characters only so Latin diacritics strip cleanly while non-Latin combining marks stay intact.
+    text = text.replace(/[\u00C0-\u024F\u1E00-\u1EFF]/g, function (ch) {
+      return ch.normalize ? ch.normalize("NFKD").replace(/[\u0300-\u036f]/g, "") : ch;
+    });
     return text
-      .replace(/[\u0300-\u036f]/g, "")
       .replace(/['’"]/g, "")
-      .replace(/[^\p{L}\p{N}]+/gu, "-")
+      .replace(/[^\p{L}\p{M}\p{N}]+/gu, "-")
       .replace(/^-+|-+$/g, "")
       .toLowerCase();
   }
@@ -271,6 +280,12 @@
     if (value === null || value === undefined) return null;
     var text = String(value).trim();
     if (!text) return null;
+    // Normalize Arabic-Indic and Eastern Arabic-Indic digits and separators.
+    text = text
+      .replace(/[\u0660-\u0669]/g, function (ch) { return String(ch.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (ch) { return String(ch.charCodeAt(0) - 0x06F0); })
+      .replace(/\u066B/g, ".")
+      .replace(/\u066C/g, ",");
     // يقبل "1,000" و"1 000"، ولا يقبل "1,5" كفاصل عشري.
     if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(text)) text = text.replace(/,/g, "");
     text = text.replace(/\s+/g, "");
@@ -320,9 +335,27 @@
     return nf(value, Number.isInteger(value) ? 0 : 2) + " " + label;
   }
   QT.quantity = quantity;
+  var FUTURE_FORMATS = {
+    en: "in {n}",
+    ar: "بعد {n}",
+    es: "en {n}",
+    hi: "{n} में",
+    fr: "dans {n}",
+    de: "in {n}",
+    pt: "em {n}",
+    tr: "{n} içinde",
+    zh: "{n}后",
+    ja: "{n}後",
+    ko: "{n} 후",
+    ru: "через {n}",
+    id: "dalam {n}",
+    bn: "{n} পরে",
+    ur: "{n} بعد"
+  };
   QT.futureQuantity = function (value, unit) {
     var amount = quantity(value, unit);
-    return locale === "ar" ? "بعد " + amount : locale === "es" ? "en " + amount : locale === "hi" ? amount + " بعد" : "in " + amount;
+    var template = FUTURE_FORMATS[locale] || FUTURE_FORMATS.en;
+    return template.replace("{n}", amount);
   };
 
   function bytes(value) {
@@ -344,13 +377,24 @@
   function F(label, input, hint) {
     if (!input.id) input.id = nextId("field");
     var wrap = E("label", { class: "field", for: input.id });
-    wrap.appendChild(E("span", { class: "field-label" }, QT.t(label)));
-    wrap.appendChild(input);
-    if (hint) wrap.appendChild(E("small", { class: "hint" }, QT.t(hint)));
+    if (isNode(hint) && hint.tagName === "OUTPUT") {
+      if (!hint.getAttribute("for")) hint.setAttribute("for", input.id);
+      wrap.appendChild(E("span", { class: "field-head" },
+        E("span", { class: "field-label" }, label),
+        hint
+      ));
+      wrap.appendChild(input);
+    } else {
+      wrap.appendChild(E("span", { class: "field-label" }, label));
+      wrap.appendChild(input);
+      if (hint) {
+        wrap.appendChild(isNode(hint) ? hint : E("small", { class: "hint" }, hint));
+      }
+    }
     return wrap;
   }
 
-  /* Replace browser-native file chooser captions with localized site controls. */
+  /* Replace browser-native file chooser captions with localized site controls and drag-and-drop. */
   QT.decorateFileInputs = function (rootNode) {
     if (!rootNode || !rootNode.querySelectorAll) return;
 
@@ -376,13 +420,45 @@
 
       input.classList.add("qt-file-picker-input");
       input.dataset.qtFilePicker = "true";
-      input.addEventListener("change", function () {
+      function syncName() {
         var files = Array.prototype.slice.call(input.files || []);
         if (!files.length) {
           fileName.textContent = QT.t(input.multiple ? "No files selected" : "No file chosen");
+        } else if (files.length === 1) {
+          fileName.textContent = files[0].name;
         } else {
           fileName.textContent = files.map(function (file) { return file.name; }).join(", ");
         }
+      }
+      input.addEventListener("change", syncName);
+
+      var dragDepth = 0;
+      wrapper.addEventListener("dragenter", function (ev) {
+        ev.preventDefault();
+        dragDepth += 1;
+        wrapper.classList.add("is-dragover");
+      });
+      wrapper.addEventListener("dragover", function (ev) {
+        ev.preventDefault();
+        if (ev.dataTransfer) ev.dataTransfer.dropEffect = "copy";
+      });
+      wrapper.addEventListener("dragleave", function () {
+        dragDepth = Math.max(0, dragDepth - 1);
+        if (dragDepth === 0) wrapper.classList.remove("is-dragover");
+      });
+      wrapper.addEventListener("drop", function (ev) {
+        ev.preventDefault();
+        dragDepth = 0;
+        wrapper.classList.remove("is-dragover");
+        var dropped = ev.dataTransfer && ev.dataTransfer.files;
+        if (!dropped || !dropped.length || typeof DataTransfer === "undefined") return;
+        try {
+          var dt = new DataTransfer();
+          var limit = input.multiple ? dropped.length : 1;
+          for (var i = 0; i < limit; i++) dt.items.add(dropped[i]);
+          input.files = dt.files;
+          input.dispatchEvent(new Event("change", { bubbles: true }));
+        } catch (err) {}
       });
     }
 
@@ -432,6 +508,12 @@
   function M(out, text, kind) {
     out.className = "out" + (kind ? " msg " + kind : "");
     out.textContent = QT.t(text);
+    return out;
+  }
+
+  function Mraw(out, text, kind) {
+    out.className = "out" + (kind ? " msg " + kind : "");
+    out.textContent = String(text == null ? "" : text);
     return out;
   }
 
@@ -500,15 +582,19 @@
   function copy(text, message) {
     var value = String(text == null ? "" : text);
     var done = function () {
-      toast(message || "تم النسخ إلى الحافظة");
+      toast(message || "Copied to clipboard");
       return true;
+    };
+    var failCopy = function () {
+      toast("Could not copy — select the text and copy manually");
+      return false;
     };
     if (navigator.clipboard && window.isSecureContext !== false) {
       return navigator.clipboard.writeText(value).then(done).catch(function () {
-        return legacyCopy(value) ? done() : (toast("تعذر النسخ — حدد النص وانسخه يدويًا"), false);
+        return legacyCopy(value) ? done() : failCopy();
       });
     }
-    return Promise.resolve(legacyCopy(value) ? done() : false);
+    return Promise.resolve(legacyCopy(value) ? done() : failCopy());
   }
 
   function legacyCopy(value) {
@@ -534,12 +620,12 @@
       onclick: function () {
         var value = typeof getText === "function" ? getText() : getText;
         if (!value) {
-          toast("لا يوجد شيء لنسخه حتى الآن");
+          toast("Nothing to copy yet");
           return;
         }
         copy(value);
       }
-    }, label || "نسخ");
+    }, label || "Copy");
   }
 
   function dl(blob, name) {
@@ -605,7 +691,8 @@
   function PDFJS() {
     if (window.pdfjsLib && window.pdfjsLib.getDocument) return Promise.resolve(window.pdfjsLib);
     if (!pdfJsPromise) {
-      pdfJsPromise = import(asset("vendor/pdf.mjs?v=6.5.438")).then(function (module) {
+      var moduleUrl = new URL(asset("vendor/pdf.mjs?v=6.5.438"), document.baseURI).href;
+      pdfJsPromise = import(moduleUrl).then(function (module) {
         if (!module || typeof module.getDocument !== "function") {
           throw new Error(QT.t("PDF.js failed to initialize."));
         }
@@ -635,8 +722,10 @@
   var heicPromise = null;
   function HEIC() {
     if (!heicPromise) {
-      heicPromise = import(asset("vendor/heic-to.mjs?v=1.6.7")).then(function (module) {
+      var moduleUrl = new URL(asset("vendor/heic-to.mjs?v=1.6.7"), document.baseURI).href;
+      heicPromise = import(moduleUrl).then(function (module) {
         if (!module || typeof module.heicTo !== "function") throw new Error(QT.t("HEIC converter failed to initialize."));
+        if (typeof module.isHeic === "function") module.heicTo.isHeic = module.isHeic;
         return module.heicTo;
       }).catch(function (err) {
         heicPromise = null;
@@ -673,14 +762,20 @@
     var image = null;
     var fileName = "";
     var fileSize = 0;
+    var loadToken = 0;
 
     input.addEventListener("change", function () {
+      loadToken += 1;
+      var myToken = loadToken;
       image = null;
       fileName = "";
       fileSize = 0;
       var file = input.files && input.files[0];
-      if (!file) return;
-      if (file.size > maxMB * 1e6) {
+      if (!file) {
+        if (options.onclear) options.onclear();
+        return;
+      }
+      if (file.size > maxMB * 1024 * 1024) {
         if (options.onerror) options.onerror(QT.t("File size exceeds") + " " + maxMB + " MB.");
         return;
       }
@@ -688,6 +783,11 @@
       var img = new Image();
       img.onload = function () {
         URL.revokeObjectURL(url);
+        if (myToken !== loadToken) return;
+        if (!img.naturalWidth || !img.naturalHeight) {
+          if (options.onerror) options.onerror(QT.t("Could not read the image. Try a PNG, JPG or WebP file."));
+          return;
+        }
         if (img.naturalWidth * img.naturalHeight > maxMP * 1e6) {
           if (options.onerror) options.onerror(QT.t("Image exceeds") + " " + maxMP + " megapixels.");
           return;
@@ -699,6 +799,7 @@
       };
       img.onerror = function () {
         URL.revokeObjectURL(url);
+        if (myToken !== loadToken) return;
         if (options.onerror) options.onerror(QT.t("Could not read the image. Try a PNG, JPG or WebP file."));
       };
       img.src = url;
@@ -709,7 +810,14 @@
       get: function () { return image; },
       name: function () { return fileName; },
       size: function () { return fileSize; },
-      reset: function () { image = null; fileName = ""; fileSize = 0; input.value = ""; }
+      reset: function () {
+        loadToken += 1;
+        image = null;
+        fileName = "";
+        fileSize = 0;
+        input.value = "";
+        input.dispatchEvent(new Event("change"));
+      }
     };
   }
 
@@ -720,12 +828,15 @@
   }
 
   function showImage(blob, out, preview, name, extra) {
+    if (preview._qtObjectUrl) {
+      try { URL.revokeObjectURL(preview._qtObjectUrl); } catch (err) {}
+    }
     var url = URL.createObjectURL(blob);
+    preview._qtObjectUrl = url;
     preview.textContent = "";
-    var img = E("img", { class: "preview", alt: "معاينة الصورة الناتجة", src: url });
-    img.addEventListener("load", function () { URL.revokeObjectURL(url); });
+    var img = E("img", { class: "preview", alt: QT.t("Processed image preview"), src: url });
     preview.appendChild(img);
-    if (out) M(out, "جاهز: " + bytes(blob.size) + (extra ? " · " + extra : ""), "ok");
+    if (out) Mraw(out, QT.t("Ready:") + " " + bytes(blob.size) + (extra ? " · " + extra : ""), "ok");
     if (name) dl(blob, name);
     return img;
   }
@@ -747,18 +858,35 @@
    * ملفات CSV
    * ------------------------------------------------------------------ */
   function detectDelimiter(text) {
-    var line = String(text).split(/\r?\n/).filter(function (l) { return l.trim(); })[0] || "";
+    var lines = String(text).replace(/^\uFEFF/, "").split(/\r?\n/).filter(function (l) { return l.trim(); }).slice(0, 5);
+    if (!lines.length) return ",";
     var candidates = [",", ";", "\t", "|"];
     var best = ",";
-    var bestCount = 0;
+    var bestScore = 0;
     candidates.forEach(function (delim) {
-      var count = line.split(delim).length;
-      if (count > bestCount) {
-        bestCount = count;
+      var counts = lines.map(function (line) {
+        var inQuotes = false;
+        var count = 0;
+        for (var i = 0; i < line.length; i++) {
+          var ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') { i += 1; }
+            else inQuotes = !inQuotes;
+          } else if (!inQuotes && ch === delim) {
+            count += 1;
+          }
+        }
+        return count;
+      });
+      var total = counts.reduce(function (a, b) { return a + b; }, 0);
+      var consistent = counts[0] > 0 && counts.every(function (c) { return c === counts[0]; });
+      var score = total + (consistent ? 100 : 0);
+      if (counts[0] > 0 && score > bestScore) {
+        bestScore = score;
         best = delim;
       }
     });
-    return bestCount > 1 ? best : ",";
+    return best;
   }
 
   function csvParse(text, delimiter) {
@@ -781,7 +909,8 @@
         } else {
           field += ch;
         }
-      } else if (ch === '"' && field === "") {
+      } else if (ch === '"' && field.trim() === "") {
+        field = "";
         quoted = true;
       } else if (ch === delim) {
         row.push(field);
@@ -801,7 +930,7 @@
       rows.push(row);
     }
     return rows.filter(function (r) {
-      return r.length > 1 || (r[0] !== "" && r[0] !== undefined);
+      return r.some(function (cell) { return cell !== "" && cell !== undefined; });
     });
   }
 
@@ -811,8 +940,10 @@
     return rows.map(function (row) {
       return row.map(function (cell) {
         var value = cell === null || cell === undefined ? "" : typeof cell === "object" ? JSON.stringify(cell) : String(cell);
-        if (protect && /^[=+\-@\t\r]/.test(value)) value = "'" + value;
-        return /[",\n\r]/.test(value) ? '"' + value.replace(/"/g, '""') + '"' : value;
+        if (protect && (/^[\s]*[=+@\t\r]/.test(value) || (/^[\s]*-/.test(value) && !/^-\d+(?:\.\d+)?$/.test(value.trim())))) {
+          value = "'" + value;
+        }
+        return /[",\n\r]/.test(value) || (options.delimiter && value.indexOf(options.delimiter) !== -1) ? '"' + value.replace(/"/g, '""') + '"' : value;
       }).join(options.delimiter || ",");
     }).join("\n");
   }
@@ -860,7 +991,7 @@
       else h = (r - g) / d + 4;
       h = (h * 60 + 360) % 360;
     }
-    return [Math.round(h), Math.round(s * 100), Math.round(l * 100)];
+    return [Math.round(h) % 360, Math.round(s * 100), Math.round(l * 100)];
   }
 
   function hslToHex(h, s, l) {
@@ -880,7 +1011,7 @@
     if (!rgb) return 0;
     var channels = [rgb.r, rgb.g, rgb.b].map(function (v) {
       var c = v / 255;
-      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
     });
     return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
   }
@@ -911,7 +1042,7 @@
     var pad = value.length % 4;
     if (pad === 2) value += "==";
     else if (pad === 3) value += "=";
-    else if (pad === 1) throw new Error("طول Base64 غير صالح");
+    else if (pad === 1) throw new Error(QT.t("Invalid Base64 length"));
     var binary = atob(value);
     var out = new Uint8Array(binary.length);
     for (var i = 0; i < binary.length; i++) out[i] = binary.charCodeAt(i);
@@ -946,7 +1077,7 @@
     return new Promise(function (resolve, reject) {
       var reader = new FileReader();
       reader.onload = function () { resolve(reader.result); };
-      reader.onerror = function () { reject(new Error("تعذرت قراءة الملف.")); };
+      reader.onerror = function () { reject(new Error(QT.t("Could not read the file."))); };
       if (mode === "buffer") reader.readAsArrayBuffer(file);
       else if (mode === "dataurl") reader.readAsDataURL(file);
       else reader.readAsText(file);
@@ -980,6 +1111,8 @@
   QT.btn = btn;
   QT.OUT = OUT;
   QT.M = M;
+  QT.Mraw = Mraw;
+  QT.raw = raw;
   QT.kv = kv;
   QT.stats = stats;
   QT.ck = ck;

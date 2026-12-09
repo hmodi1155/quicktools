@@ -365,7 +365,7 @@
     kw: "heic to jpg, heic to jpeg, heif to jpg, iphone photo converter, convert heic online, heic converter",
     desc: "Convert HEIC and HEIF iPhone photos to JPG online. Choose image quality and download standard JPEG files privately in your browser.",
     intro: "Convert photos from an iPhone or other HEIC-capable device into JPG images that are easier to upload, share and open across apps. Select multiple HEIC or HEIF photos, choose the JPG quality and download each converted image. Processing stays on your device.",
-    related: ["image-tool", "compress-image-to-50kb", "image-crop-rotate"],
+    related: ["image-tool", "image-resizer", "compress-image-to-50kb", "png-to-webp"],
     render: renderHeicToJpg
   });
 
