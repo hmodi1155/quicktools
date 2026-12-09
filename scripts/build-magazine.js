@@ -122,6 +122,69 @@ const MAG_STYLE = [
   "@media(max-width:650px){.mag-cta .btn-go{width:100%}}"
 ].join("");
 
+const EN_EXTRA_STYLE = [
+  ".mag h3{margin:20px 0 8px;font-size:clamp(1.06rem,2vw,1.22rem);line-height:1.35;color:var(--text)}",
+  ".mag-meta-row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:.88rem;color:var(--muted);margin:0 0 18px}",
+  ".mag-meta-row span{display:inline-flex;align-items:center;gap:6px}",
+  ".mag-quick{margin:18px 0 22px;padding:18px 20px;border-inline-start:4px solid var(--primary);border-radius:12px;background:var(--surface);border-top:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border)}",
+  ".mag-quick strong{display:block;font-size:.88rem;text-transform:uppercase;letter-spacing:.04em;color:var(--primary);margin:0 0 6px}",
+  ".mag-quick p{margin:0;color:var(--text);font-size:.98rem;line-height:1.7}",
+  ".mag-toc{margin:20px 0 26px;padding:18px 20px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}",
+  ".mag-toc strong{display:block;font-size:.92rem;margin:0 0 10px;color:var(--text)}",
+  ".mag-toc ol{margin:0;padding-inline-start:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:6px 20px}",
+  ".mag-toc li{margin:0;font-size:.93rem;line-height:1.5}",
+  ".mag-toc a{color:var(--primary);text-decoration:none}",
+  ".mag-toc a:hover{text-decoration:underline}",
+  ".mag-callout{margin:16px 0 20px;padding:14px 18px;border:1px solid var(--border);border-radius:12px;background:var(--primary-soft)}",
+  ".mag-callout strong{display:block;font-size:.9rem;color:var(--primary);margin:0 0 4px}",
+  ".mag-callout p{margin:0;color:var(--text);font-size:.95rem;line-height:1.65}",
+  ".mag-ilink{color:var(--primary);text-decoration:underline;text-underline-offset:2px}",
+  ".mag-ilink:hover{text-decoration-thickness:2px}"
+].join("");
+
+const EN_CATEGORY_NAMES = {
+  pdf: "PDF Tools", image: "Image Tools", dev: "Developer Tools", text: "Text & Writing",
+  calc: "Calculators", finance: "Finance", stats: "Statistics", data: "Data Conversion",
+  design: "Web Design", time: "Date & Time", security: "Security & Privacy", unit: "Unit Conversion"
+};
+
+function renderRichText(text) {
+  return esc(text).replace(/\[([^\]]+)\]\((\/(?:tools|articles)\/[a-z0-9\-/]+)\)/g,
+    (_, label, href) => '<a class="mag-ilink" href="' + href + '">' + label + "</a>");
+}
+
+function stripLinksForCount(text) {
+  return String(text || "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+}
+
+function countWordsEn(art) {
+  const parts = [art.title, art.intro, art.quickAnswer, art.conclusion];
+  for (const sec of art.sections || []) {
+    parts.push(sec.h2);
+    if (Array.isArray(sec.p)) parts.push(...sec.p);
+    if (Array.isArray(sec.steps)) parts.push(...sec.steps);
+    if (Array.isArray(sec.bullets)) parts.push(...sec.bullets);
+    if (sec.callout) parts.push(sec.callout.label, sec.callout.text);
+    if (sec.table) {
+      if (Array.isArray(sec.table.headers)) parts.push(...sec.table.headers);
+      if (Array.isArray(sec.table.rows)) sec.table.rows.forEach(r => parts.push(...r));
+    }
+    if (Array.isArray(sec.sub)) {
+      for (const s of sec.sub) {
+        parts.push(s.h3);
+        if (Array.isArray(s.p)) parts.push(...s.p);
+        if (Array.isArray(s.bullets)) parts.push(...s.bullets);
+        if (Array.isArray(s.steps)) parts.push(...s.steps);
+      }
+    }
+  }
+  for (const pair of art.faq || []) {
+    if (Array.isArray(pair)) parts.push(pair[0], pair[1]);
+  }
+  const text = parts.map(stripLinksForCount).join(" ").trim();
+  return text ? text.split(/\s+/).length : 0;
+}
+
 function alternateTags(pathForLocale) {
   let out = LOCALES.map(l => '<link rel="alternate" hreflang="' + l + '" href="' + BASE + pathForLocale(l) + '">').join("");
   out += '<link rel="alternate" hreflang="x-default" href="' + BASE + pathForLocale("en") + '">';
@@ -132,13 +195,16 @@ function langOptions(currentLoc) {
   return LOCALES.map(l => '<option value="' + l + '"' + (l === currentLoc ? " selected" : "") + '>' + esc(LOCALE_NAMES[l]) + '</option>').join("");
 }
 
-function renderShell(loc, route, metaTitle, metaDesc, bodyHtml, alternatesHtml, schemas, ogType) {
+function renderShell(loc, route, metaTitle, metaDesc, bodyHtml, alternatesHtml, schemas, ogType, extraHead) {
   const ui = UI[loc] || UI.en;
   const dir = RTL.has(loc) ? "rtl" : "ltr";
   const depth = route.split("/").filter(Boolean).length;
   const assets = "../".repeat(depth);
   const canonical = BASE + route;
   const schemaTags = schemas.map(s => '<script type="application/ld+json">' + JSON.stringify(s).replace(/</g, "\\u003c") + '</script>').join("");
+  const isEnArticle = loc === "en" && ogType === "article";
+  const styleBlock = isEnArticle ? MAG_STYLE + EN_EXTRA_STYLE : MAG_STYLE;
+  const enHead = extraHead || "";
   return '<!doctype html><html lang="' + loc + '" dir="' + dir + '" data-locale="' + loc + '"><head>'
     + '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
     + '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">'
@@ -150,8 +216,9 @@ function renderShell(loc, route, metaTitle, metaDesc, bodyHtml, alternatesHtml, 
     + '<meta property="og:title" content="' + esc(metaTitle) + '">'
     + '<meta property="og:description" content="' + esc(metaDesc) + '">'
     + '<meta property="og:url" content="' + canonical + '">'
+    + enHead
     + '<link rel="stylesheet" href="' + assets + 'style.css">'
-    + '<style>' + MAG_STYLE + '</style>'
+    + '<style>' + styleBlock + '</style>'
     + schemaTags
     + '<script src="' + assets + 'theme.js"></script>'
     + '</head><body>'
@@ -177,6 +244,7 @@ function renderShell(loc, route, metaTitle, metaDesc, bodyHtml, alternatesHtml, 
 }
 
 function renderArticlePage(baseArticle, loc) {
+  const isEn = loc === "en";
   const art = getLocalizedArticle(baseArticle, loc);
   const ui = UI[loc] || UI.en;
   const route = articleUrl(baseArticle.slug, loc);
@@ -186,13 +254,17 @@ function renderArticlePage(baseArticle, loc) {
   const tHref = prefix(loc) + "/tools/" + baseArticle.toolId + "/";
 
   const rawTitle = String(art.title || "").trim();
-  const metaTitle = (rawTitle + " | Quicktoolls").length <= 68 ? rawTitle + " | Quicktoolls" : rawTitle;
+  const metaTitle = (isEn && art.metaTitle)
+    ? String(art.metaTitle).trim()
+    : ((rawTitle + " | Quicktoolls").length <= 68 ? rawTitle + " | Quicktoolls" : rawTitle);
   const metaDesc = String(art.meta || "").trim();
+  const renderText = isEn ? renderRichText : esc;
 
-  const sectionsHtml = (art.sections || []).map(sec => {
+  const sectionsHtml = (art.sections || []).map((sec, idx) => {
     let inner = "";
-    if (Array.isArray(sec.p)) inner += sec.p.map(para => "<p>" + esc(para) + "</p>").join("");
-    if (Array.isArray(sec.steps)) inner += "<ol>" + sec.steps.map(st => "<li>" + esc(st) + "</li>").join("") + "</ol>";
+    if (Array.isArray(sec.p)) inner += sec.p.map(para => "<p>" + renderText(para) + "</p>").join("");
+    if (Array.isArray(sec.steps)) inner += "<ol>" + sec.steps.map(st => "<li>" + renderText(st) + "</li>").join("") + "</ol>";
+    if (isEn && Array.isArray(sec.bullets)) inner += "<ul>" + sec.bullets.map(b => "<li>" + renderText(b) + "</li>").join("") + "</ul>";
     if (sec.table && Array.isArray(sec.table.headers) && Array.isArray(sec.table.rows)) {
       inner += '<div class="table-wrap"><table><thead><tr>'
         + sec.table.headers.map(h => "<th>" + esc(h) + "</th>").join("")
@@ -200,12 +272,25 @@ function renderArticlePage(baseArticle, loc) {
         + sec.table.rows.map(r => "<tr>" + r.map(c => "<td>" + esc(c) + "</td>").join("") + "</tr>").join("")
         + "</tbody></table></div>";
     }
-    return "<section><h2>" + esc(sec.h2) + "</h2>" + inner + "</section>";
+    if (isEn && Array.isArray(sec.sub)) {
+      inner += sec.sub.map(sub => {
+        let sHtml = "<h3>" + esc(sub.h3) + "</h3>";
+        if (Array.isArray(sub.p)) sHtml += sub.p.map(para => "<p>" + renderText(para) + "</p>").join("");
+        if (Array.isArray(sub.bullets)) sHtml += "<ul>" + sub.bullets.map(b => "<li>" + renderText(b) + "</li>").join("") + "</ul>";
+        if (Array.isArray(sub.steps)) sHtml += "<ol>" + sub.steps.map(st => "<li>" + renderText(st) + "</li>").join("") + "</ol>";
+        return sHtml;
+      }).join("");
+    }
+    if (isEn && sec.callout && sec.callout.text) {
+      inner += '<aside class="mag-callout"><strong>' + esc(sec.callout.label || "Practical tip") + "</strong><p>" + renderText(sec.callout.text) + "</p></aside>";
+    }
+    const h2Tag = isEn ? '<h2 id="sec-' + (idx + 1) + '">' + esc(sec.h2) + "</h2>" : "<h2>" + esc(sec.h2) + "</h2>";
+    return "<section>" + h2Tag + inner + "</section>";
   }).join("");
 
   const faqPairs = Array.isArray(art.faq) ? art.faq.filter(p => Array.isArray(p) && p[0] && p[1]) : [];
   const faqHtml = faqPairs.length
-    ? '<section><h2>' + esc(ui.faq) + '</h2><div class="faq">'
+    ? '<section><h2' + (isEn ? ' id="faq"' : "") + '>' + esc(ui.faq) + '</h2><div class="faq">'
       + faqPairs.map(([q, a]) => "<details><summary>" + esc(q) + "</summary><p>" + esc(a) + "</p></details>").join("")
       + "</div></section>"
     : "";
@@ -227,33 +312,80 @@ function renderArticlePage(baseArticle, loc) {
 
   const ctaCard = '<aside class="mag-cta"><div class="mag-cta-copy"><h2>' + esc(tName) + "</h2><p>" + esc(tDesc) + '</p></div><a class="btn-go" href="' + tHref + '">' + esc(ui.open) + "</a></aside>";
 
+  let enMetaRow = "";
+  let enQuickHtml = "";
+  let enTocHtml = "";
+  let wordCount = 0;
+  let extraHead = "";
+  if (isEn) {
+    wordCount = countWordsEn(art);
+    const readMins = Math.max(3, Math.ceil(wordCount / 210));
+    const catName = EN_CATEGORY_NAMES[baseArticle.category] || "Practical Guide";
+    enMetaRow = '<div class="mag-meta-row"><span>' + esc(catName) + "</span><span>·</span><span>" + readMins + ' min read</span><span>·</span><span>Updated <time datetime="' + PUB_DATE + '">Dec 10, 2026</time></span><span>·</span><span>100% browser-based</span></div>';
+    if (art.quickAnswer) {
+      enQuickHtml = '<div class="mag-quick"><strong>Quick answer</strong><p>' + renderRichText(art.quickAnswer) + "</p></div>";
+    }
+    const tocItems = (art.sections || []).map((sec, idx) => '<li><a href="#sec-' + (idx + 1) + '">' + esc(sec.h2) + "</a></li>");
+    if (faqPairs.length) tocItems.push('<li><a href="#faq">' + esc(ui.faq) + "</a></li>");
+    if (tocItems.length >= 3) {
+      enTocHtml = '<nav class="mag-toc" aria-label="Table of contents"><strong>In this guide</strong><ol>' + tocItems.join("") + "</ol></nav>";
+    }
+    const ogImg = BASE + "/assets/og.png";
+    const depth = route.split("/").filter(Boolean).length;
+    const assets = "../".repeat(depth);
+    extraHead = '<link rel="icon" href="' + assets + 'assets/favicon.svg" type="image/svg+xml">'
+      + '<meta property="og:site_name" content="Quicktoolls">'
+      + '<meta property="og:locale" content="en_US">'
+      + '<meta property="og:image" content="' + ogImg + '">'
+      + '<meta property="og:image:alt" content="' + esc(rawTitle) + '">'
+      + '<meta property="article:published_time" content="' + PUB_DATE + '">'
+      + '<meta property="article:modified_time" content="' + PUB_DATE + '">'
+      + '<meta name="twitter:card" content="summary_large_image">'
+      + '<meta name="twitter:title" content="' + esc(metaTitle) + '">'
+      + '<meta name="twitter:description" content="' + esc(metaDesc) + '">'
+      + '<meta name="twitter:image" content="' + ogImg + '">';
+  }
+
   const body = '<main class="mag">'
     + '<p class="mag-crumb"><a href="' + prefix(loc) + '/">Quicktoolls</a> / <a href="' + hubUrl(loc) + '">' + esc(ui.crumb) + "</a></p>"
     + '<span class="mag-label">' + esc(ui.label) + "</span>"
     + "<h1>" + esc(rawTitle) + "</h1>"
-    + '<p class="intro">' + esc(art.intro) + "</p>"
+    + enMetaRow
+    + '<p class="intro">' + renderText(art.intro) + "</p>"
+    + enQuickHtml
     + ctaCard
+    + enTocHtml
     + sectionsHtml
     + faqHtml
-    + '<section><h2>' + esc(ui.open) + "</h2><p>" + esc(art.conclusion) + "</p>" + ctaCard + "</section>"
+    + '<section><h2>' + esc(ui.open) + "</h2><p>" + renderText(art.conclusion) + "</p>" + ctaCard + "</section>"
     + (relToolsHtml ? "<section><h2>" + esc(ui.relatedTools) + "</h2><ul>" + relToolsHtml + "</ul></section>" : "")
     + (relArtHtml ? "<section><h2>" + esc(ui.relatedArticles) + "</h2><ul>" + relArtHtml + "</ul></section>" : "")
     + sourcesHtml
     + "</main>";
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: rawTitle,
+    description: metaDesc,
+    inLanguage: loc,
+    datePublished: PUB_DATE,
+    dateModified: PUB_DATE,
+    mainEntityOfPage: canonical,
+    author: { "@type": "Organization", name: "Quicktoolls" },
+    publisher: isEn
+      ? { "@type": "Organization", name: "Quicktoolls", logo: { "@type": "ImageObject", url: BASE + "/assets/icon.svg" } }
+      : { "@type": "Organization", name: "Quicktoolls" }
+  };
+  if (isEn) {
+    articleSchema.image = BASE + "/assets/og.png";
+    articleSchema.wordCount = wordCount;
+    articleSchema.articleSection = EN_CATEGORY_NAMES[baseArticle.category] || "Practical Guide";
+    if (baseArticle.keyword) articleSchema.keywords = baseArticle.keyword;
+  }
+
   const schemas = [
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      headline: rawTitle,
-      description: metaDesc,
-      inLanguage: loc,
-      datePublished: PUB_DATE,
-      dateModified: PUB_DATE,
-      mainEntityOfPage: canonical,
-      author: { "@type": "Organization", name: "Quicktoolls" },
-      publisher: { "@type": "Organization", name: "Quicktoolls" }
-    },
+    articleSchema,
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -277,7 +409,7 @@ function renderArticlePage(baseArticle, loc) {
     });
   }
 
-  return renderShell(loc, route, metaTitle, metaDesc, body, alternateTags(l => articleUrl(baseArticle.slug, l)), schemas, "article");
+  return renderShell(loc, route, metaTitle, metaDesc, body, alternateTags(l => articleUrl(baseArticle.slug, l)), schemas, "article", extraHead);
 }
 
 function renderNewHub(loc) {
@@ -349,12 +481,14 @@ function updateSitemap(newRoutes) {
 }
 
 function main() {
+  const enOnly = process.argv.includes("--en-only");
+  const targetLocales = enOnly ? ["en"] : LOCALES;
   const existingHubs = new Set(["en", "ar", "es"]);
   const generatedRoutes = [];
   let articlePages = 0;
   let newHubs = 0;
 
-  for (const loc of LOCALES) {
+  for (const loc of targetLocales) {
     for (const base of ARTICLES) {
       const route = articleUrl(base.slug, loc);
       const file = path.join(ROOT, route.slice(1), "index.html");
@@ -375,8 +509,8 @@ function main() {
     }
   }
 
-  updateSitemap(generatedRoutes);
-  console.log("Magazine build complete: " + ARTICLES.length + " articles × " + LOCALES.length + " locales = " + articlePages + " pages + " + newHubs + " new locale hubs.");
+  if (!enOnly) updateSitemap(generatedRoutes);
+  console.log("Magazine build complete (" + (enOnly ? "en-only" : "all locales") + "): " + ARTICLES.length + " articles × " + targetLocales.length + " locale(s) = " + articlePages + " pages + " + newHubs + " new locale hubs.");
 }
 
 if (require.main === module) main();
