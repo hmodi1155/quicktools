@@ -1465,7 +1465,69 @@
       "Enter a whole number of at least 1.": "कम से कम 1 का पूर्णांक दर्ज करें।",
       "Too many output files (maximum 50). Increase the pages per file.": "बहुत अधिक आउटपुट फ़ाइलें (अधिकतम 50)। प्रति फ़ाइल पेज बढ़ाएँ।",
       "The PDF could not be processed.": "PDF को प्रोसेस नहीं किया जा सका।",
-      "The PDF could not be created.": "PDF बनाया नहीं जा सका।"
+      "The PDF could not be created.": "PDF बनाया नहीं जा सका।",
+      "Weekend": "सप्ताहांत",
+      "characters": "अक्षर",
+      "(empty)": "(खाली)",
+      "Invalid timestamp": "अमान्य टाइमस्टैम्प",
+      "(expired)": "(समय-सीमा समाप्त)",
+      "(not active yet)": "(अभी सक्रिय नहीं)",
+      "(default)": "(डिफ़ॉल्ट)",
+      "(none)": "(कोई नहीं)",
+      "(present — hidden)": "(मौजूद — छिपा हुआ)",
+      "Query parameters": "क्वेरी पैरामीटर",
+      "Enter up to 5,000 digits at a time.": "एक बार में अधिकतम 5,000 अंक दर्ज करें।",
+      "Open (no password)": "खुला (बिना पासवर्ड)",
+      "Hidden network": "छिपा हुआ नेटवर्क",
+      "WHO adult classification": "WHO वयस्क वर्गीकरण",
+      "Tangent is undefined at this angle.": "इस कोण पर टैंजेंट अपरिभाषित है।",
+      "Factorial needs a whole number of 0 or more.": "फैक्टोरियल के लिए 0 या उससे बड़ा पूर्णांक चाहिए।",
+      "Factorial is too large to show (maximum 170!).": "फैक्टोरियल दिखाने के लिए बहुत बड़ा है (अधिकतम 170!)।",
+      "Malformed number:": "अमान्य संख्या:",
+      "The result is not a finite number.": "परिणाम एक सीमित संख्या नहीं है।",
+      "Unexpected character:": "अनपेक्षित अक्षर:",
+      "Expected": "अपेक्षित",
+      "The expression ends too early.": "व्यंजक बहुत जल्दी समाप्त हो गया।",
+      "Unknown name:": "अज्ञात नाम:",
+      "Unexpected token:": "अनपेक्षित टोकन:",
+      "Division by zero.": "शून्य से भाग नहीं दिया जा सकता।",
+      "Ignored invalid holiday dates:": "अमान्य अवकाश तिथियाँ छोड़ी गईं:",
+      "Saved": "सेव किया गया",
+      "Note: this browser does not support canvas filters when exporting.": "नोट: यह ब्राउज़र निर्यात करते समय कैनवास फ़िल्टर का समर्थन नहीं करता।",
+      "Could not decode image. Check that the Base64 data URI is complete.": "इमेज डिकोड नहीं हो सकी। जाँचें कि Base64 डेटा URI पूरा है।",
+      "Rotated": "घुमाया गया",
+      "The PDF could not be rotated.": "PDF को घुमाया नहीं जा सका।",
+      "Password strength": "पासवर्ड की मज़बूती",
+      "practically forever": "लगभग हमेशा के लिए",
+      "less than a second": "एक सेकंड से कम",
+      "bits": "बिट्स",
+      "possible characters": "संभावित अक्षर",
+      "names in the list.": "नाम सूची में हैं।",
+      "default": "डिफ़ॉल्ट",
+      "Move earlier": "पहले ले जाएँ",
+      "Move later": "बाद में ले जाएँ",
+      "Restore all pages": "सभी पेज पुनर्स्थापित करें",
+      "Black ink": "काली स्याही",
+      "Blue ink": "नीली स्याही",
+      "Or type your name to generate a signature": "या हस्ताक्षर बनाने के लिए अपना नाम लिखें",
+      "Signature pad": "हस्ताक्षर पैड",
+      "Ink colour": "स्याही का रंग",
+      "Typed signature (optional)": "लिखा हुआ हस्ताक्षर (वैकल्पिक)",
+      "Undo": "पूर्ववत करें",
+      "failed": "विफल",
+      "The image could not be opened.": "इमेज खोली नहीं जा सकी।",
+      "Image export failed.": "इमेज निर्यात विफल रहा।",
+      "Top center": "ऊपर केंद्र",
+      "Files over 150 MB are not supported in the browser.": "ब्राउज़र में 150 MB से बड़ी फ़ाइलें समर्थित नहीं हैं।",
+      "Skip first page (cover page)": "पहला पेज छोड़ें (कवर पेज)",
+      "Cleared fields:": "हटाए गए फ़ील्ड:",
+      "No document metadata fields were found; saved a clean copy.": "कोई मेटाडेटा फ़ील्ड नहीं मिला; साफ़ प्रति सेव की गई।",
+      "This PDF has no interactive form fields to flatten.": "इस PDF में फ़्लैटन करने के लिए कोई इंटरैक्टिव फ़ॉर्म फ़ील्ड नहीं है।",
+      "fields": "फ़ील्ड",
+      "Download all (ZIP)": "सभी डाउनलोड करें (ZIP)",
+      "Note: one or more individual pages exceeded the target size on their own.": "नोट: एक या अधिक पेज अकेले ही लक्ष्य आकार से बड़े हैं।",
+      "WebP export is not supported by this browser.": "इस ब्राउज़र में WebP निर्यात समर्थित नहीं है।",
+      "Invalid XML. Check the tags and nesting.": "अमान्य XML। टैग और नेस्टिंग जाँचें।"
     },
     "units": {
       "year": {
@@ -2886,51 +2948,50 @@
       "الصور": "الصور",
       "اضغط الصور وغيّر أحجامها واقصصها، وحوّل صور HEIC وHEIF إلى JPG مباشرة على جهازك.": "اضغط الصور وغيّر أحجامها واقصصها، وحوّل صور HEIC وHEIF إلى JPG مباشرةً على جهازك.",
       "أدوات PDF": "أدوات PDF",
-      "نظّم صفحات PDF ووقّعها وادمجها واضغطها واستخرج النص منها باستخدام OCR وحوّل صفحاتها إلى JPG من المتصفح.": "PDF पेज व्यवस्थित करें, हस्ताक्षर करें, जोड़ें, संपीड़ित करें, OCR से टेक्स्ट निकालें और उन्हें ब्राउज़र में JPG में बदलें।",
-      "أدوات البيانات وCSV": "डेटा और CSV टूल",
-      "البيانات": "डेटा",
-      "استعرض ملفات CSV وحوّل البيانات بين CSV وJSON.": "CSV फ़ाइलें देखें और डेटा को CSV तथा JSON के बीच बदलें।",
-      "أدوات يومية": "रोज़मर्रा के टूल",
-      "يوميّات": "दैनिक उपयोग",
-      "أنشئ كلمات مرور ورموز QR واختيارات عشوائية واستخدم النطق في المتصفح.": "पासवर्ड और QR कोड बनाएँ, यादृच्छिक चयन करें और ब्राउज़र में टेक्स्ट सुनें।",
-      "أدوات الإنتاجية": "उत्पादकता टूल",
-      "الإنتاجية": "उत्पादकता",
-      "مؤقتات وقوائم مهام تساعدك على التركيز وإنجاز أعمالك.": "ध्यान केंद्रित करने और काम पूरा करने में मदद करने वाले टाइमर और कार्य-सूचियाँ।",
-      "تم النسخ إلى الحافظة": "क्लिपबोर्ड पर कॉपी हो गया",
-      "تعذر النسخ — حدد النص وانسخه يدويًا": "कॉपी नहीं हो सका — टेक्स्ट चुनकर स्वयं कॉपी करें",
-      "لا يوجد شيء لنسخه حتى الآن": "अभी कॉपी करने के लिए कुछ नहीं है",
-      "نسخ": "कॉपी करें",
-      "تعذر تشغيله.": "इसे शुरू नहीं किया जा सका।",
-      "تعذر تحميله.": "इसे लोड नहीं किया जा सका।",
-      "محرك PDF": "PDF इंजन",
-      "مولّد رمز QR": "QR कोड जनरेटर",
-      "محرك OCR": "OCR इंजन",
-      "معاينة الصورة الناتجة": "बनाई गई इमेज का पूर्वावलोकन",
-      "جاهز: ": "तैयार: ",
-      "طول Base64 غير صالح": "Base64 की लंबाई अमान्य है",
-      "تعذرت قراءة الملف.": "फ़ाइल पढ़ी नहीं जा सकी।",
+      "نظّم صفحات PDF ووقّعها وادمجها واضغطها واستخرج النص منها باستخدام OCR وحوّل صفحاتها إلى JPG من المتصفح.": "نظّم صفحات PDF ووقّعها وادمجها واضغطها واستخرج النص منها باستخدام OCR وحوّل صفحاتها إلى JPG من المتصفح.",
+      "أدوات البيانات وCSV": "أدوات البيانات وCSV",
+      "البيانات": "البيانات",
+      "استعرض ملفات CSV وحوّل البيانات بين CSV وJSON.": "استعرض ملفات CSV وحوّل البيانات بين CSV وJSON.",
+      "أدوات يومية": "أدوات يومية",
+      "يوميّات": "يوميّات",
+      "أنشئ كلمات مرور ورموز QR واختيارات عشوائية واستخدم النطق في المتصفح.": "أنشئ كلمات مرور ورموز QR واختيارات عشوائية واستخدم النطق في المتصفح.",
+      "أدوات الإنتاجية": "أدوات الإنتاجية",
+      "الإنتاجية": "الإنتاجية",
+      "مؤقتات وقوائم مهام تساعدك على التركيز وإنجاز أعمالك.": "مؤقتات وقوائم مهام تساعدك على التركيز وإنجاز أعمالك.",
+      "تم النسخ إلى الحافظة": "تم النسخ إلى الحافظة",
+      "تعذر النسخ — حدد النص وانسخه يدويًا": "تعذر النسخ — حدد النص وانسخه يدويًا",
+      "لا يوجد شيء لنسخه حتى الآن": "لا يوجد شيء لنسخه حتى الآن",
+      "نسخ": "نسخ",
+      "تعذر تشغيله.": "تعذر تشغيله.",
+      "تعذر تحميله.": "تعذر تحميله.",
+      "محرك PDF": "محرك PDF",
+      "مولّد رمز QR": "مولّد رمز QR",
+      "محرك OCR": "محرك OCR",
+      "معاينة الصورة الناتجة": "معاينة الصورة الناتجة",
+      "جاهز: ": "جاهز: ",
+      "طول Base64 غير صالح": "طول Base64 غير صالح",
+      "تعذرت قراءة الملف.": "تعذرت قراءة الملف.",
       " · ": " · ",
-      "PNG, JPG, WebP, GIF या BMP · अधिकतम 50 MB": "PNG, JPG, WebP, GIF या BMP · अधिकतम 50 MB",
-      "Nothing is uploaded — validation happens in this tab.": "कुछ भी अपलोड नहीं होता — जाँच इसी टैब में होती है।",
-      "Up to 200 MB. The file is read locally and never uploaded.": "अधिकतम 200 MB। फ़ाइल इसी डिवाइस पर पढ़ी जाती है और अपलोड नहीं होती।",
-      "Interpreted in the “from” time zone.": "इसे शुरुआती समय क्षेत्र के अनुसार समझा जाता है।",
-      "PNG, JPG, WebP, GIF or BMP · up to 50 MB": "PNG, JPG, WebP, GIF या BMP · अधिकतम 50 MB",
-      "Up to 100 images, 50 MB each. They are not uploaded.": "अधिकतम 100 छवियाँ, प्रत्येक 50 MB तक। इन्हें अपलोड नहीं किया जाता।",
-      "Commas, spaces or new lines all work.": "अल्पविराम, खाली जगह या नई पंक्तियों से अलग कर सकते हैं।",
-      "Use * for multiplication, ^ for powers, ! for factorial and % for percent.": "गुणा के लिए *, घात के लिए ^, फैक्टोरियल के लिए ! और प्रतिशत के लिए % का उपयोग करें।",
-      "One date per line in YYYY-MM-DD format. Weekends are always excluded.": "हर पंक्ति में YYYY-MM-DD प्रारूप में एक तारीख लिखें। सप्ताहांत हमेशा बाहर रखे जाते हैं।",
-      "Up to 10 MB. The image is read locally with FileReader.": "अधिकतम 10 MB। छवि को FileReader से इसी डिवाइस पर पढ़ा जाता है।",
-      "Apply prefix & suffix": "शुरुआत और अंत में टेक्स्ट जोड़ें",
-      "Swap": "अदला-बदली करें",
-      "Pick from screen": "स्क्रीन से रंग चुनें",
-      "CSV → JSON": "CSV से JSON",
-      "JSON → CSV": "JSON से CSV",
-      "Clear completed": "पूरे किए गए हटाएँ",
-      "Delete all": "सभी हटाएँ",
-      "Swap zones": "समय क्षेत्र बदलें",
-      "Apply watermark & download": "वॉटरमार्क लगाएँ और डाउनलोड करें",
-      "Apply to source": "मूल टेक्स्ट पर लागू करें",
-      "Trigonometry in degrees (uncheck for radians)": "डिग्री में त्रिकोणमिति (रेडियन के लिए टिक हटाएँ)",
+      "Nothing is uploaded — validation happens in this tab.": "لا يتم رفع أي بيانات — يتم التحقق داخل هذه الصفحة فقط.",
+      "Up to 200 MB. The file is read locally and never uploaded.": "حتى 200 ميجابايت. يُقرأ الملف محليًا ولا يُرفع أبدًا.",
+      "Interpreted in the “from” time zone.": "يُفسَّر وفق المنطقة الزمنية «من».",
+      "PNG, JPG, WebP, GIF or BMP · up to 50 MB": "PNG أو JPG أو WebP أو GIF أو BMP · حتى 50 ميجابايت",
+      "Up to 100 images, 50 MB each. They are not uploaded.": "حتى 100 صورة، بحد 50 ميجابايت لكل صورة. لا يتم رفعها.",
+      "Commas, spaces or new lines all work.": "يمكن الفصل بالفواصل أو المسافات أو الأسطر الجديدة.",
+      "Use * for multiplication, ^ for powers, ! for factorial and % for percent.": "استخدم * للضرب و^ للأسس و! للمضروب و% للنسبة المئوية.",
+      "One date per line in YYYY-MM-DD format. Weekends are always excluded.": "تاريخ واحد في كل سطر بصيغة YYYY-MM-DD. تُستبعد عطلات نهاية الأسبوع تلقائيًا.",
+      "Up to 10 MB. The image is read locally with FileReader.": "حتى 10 ميجابايت. تُقرأ الصورة محليًا عبر FileReader.",
+      "Apply prefix & suffix": "تطبيق البادئة واللاحقة",
+      "Swap": "تبديل",
+      "Pick from screen": "التقاط من الشاشة",
+      "CSV → JSON": "CSV ← JSON",
+      "JSON → CSV": "JSON ← CSV",
+      "Clear completed": "مسح المكتملة",
+      "Delete all": "حذف الكل",
+      "Swap zones": "تبديل المناطق",
+      "Apply watermark & download": "تطبيق العلامة المائية والتنزيل",
+      "Apply to source": "تطبيق على النص الأصلي",
+      "Trigonometry in degrees (uncheck for radians)": "الدوال المثلثية بالدرجات (ألغِ التحديد للراديان)",
       "Clear history": "مسح السجل",
       "Add colour stop": "إضافة نقطة توقف لونية",
       "Random gradient": "تدرج لوني عشوائي",
@@ -3020,7 +3081,69 @@
       "Enter a whole number of at least 1.": "أدخل عددًا صحيحًا لا يقل عن 1.",
       "Too many output files (maximum 50). Increase the pages per file.": "عدد الملفات الناتجة كبير جدًا (الحد الأقصى 50). زد عدد الصفحات لكل ملف.",
       "The PDF could not be processed.": "تعذرت معالجة ملف PDF.",
-      "The PDF could not be created.": "تعذر إنشاء ملف PDF."
+      "The PDF could not be created.": "تعذر إنشاء ملف PDF.",
+      "Weekend": "عطلة نهاية الأسبوع",
+      "characters": "حرفًا",
+      "(empty)": "(فارغ)",
+      "Invalid timestamp": "طابع زمني غير صالح",
+      "(expired)": "(منتهي الصلاحية)",
+      "(not active yet)": "(غير نشط بعد)",
+      "(default)": "(افتراضي)",
+      "(none)": "(لا يوجد)",
+      "(present — hidden)": "(موجودة — مخفية)",
+      "Query parameters": "معاملات الاستعلام",
+      "Enter up to 5,000 digits at a time.": "أدخل ما يصل إلى 5,000 رقم في المرة الواحدة.",
+      "Open (no password)": "مفتوحة (بدون كلمة مرور)",
+      "Hidden network": "شبكة مخفية",
+      "WHO adult classification": "تصنيف منظمة الصحة العالمية للبالغين",
+      "Tangent is undefined at this angle.": "ظل الزاوية غير معرّف عند هذه الزاوية.",
+      "Factorial needs a whole number of 0 or more.": "المضروب يتطلب عددًا صحيحًا يساوي 0 أو أكبر.",
+      "Factorial is too large to show (maximum 170!).": "قيمة المضروب كبيرة جدًا للعرض (الحد الأقصى 170!).",
+      "Malformed number:": "رقم غير صالح:",
+      "The result is not a finite number.": "النتيجة ليست رقمًا منتهيًا.",
+      "Unexpected character:": "حرف غير متوقع:",
+      "Expected": "متوقع",
+      "The expression ends too early.": "تنتهي العبارة قبل اكتمالها.",
+      "Unknown name:": "اسم غير معروف:",
+      "Unexpected token:": "رمز غير متوقع:",
+      "Division by zero.": "القسمة على صفر غير ممكنة.",
+      "Ignored invalid holiday dates:": "تم تجاهل تواريخ عطلات غير صالحة:",
+      "Saved": "تم الحفظ",
+      "Note: this browser does not support canvas filters when exporting.": "ملاحظة: لا يدعم هذا المتصفح فلاتر Canvas عند التصدير.",
+      "Could not decode image. Check that the Base64 data URI is complete.": "تعذر فك ترميز الصورة. تحقق من اكتمال رابط بيانات Base64.",
+      "Rotated": "تم تدوير",
+      "The PDF could not be rotated.": "تعذر تدوير ملف PDF.",
+      "Password strength": "قوة كلمة المرور",
+      "practically forever": "شبه أبدي",
+      "less than a second": "أقل من ثانية",
+      "bits": "بت",
+      "possible characters": "حرفًا محتملًا",
+      "names in the list.": "أسماء في القائمة.",
+      "default": "افتراضي",
+      "Move earlier": "نقل للأمام",
+      "Move later": "نقل للخلف",
+      "Restore all pages": "استعادة جميع الصفحات",
+      "Black ink": "حبر أسود",
+      "Blue ink": "حبر أزرق",
+      "Or type your name to generate a signature": "أو اكتب اسمك لتوليد توقيع",
+      "Signature pad": "لوحة التوقيع",
+      "Ink colour": "لون الحبر",
+      "Typed signature (optional)": "توقيع مكتوب (اختياري)",
+      "Undo": "تراجع",
+      "failed": "فشل",
+      "The image could not be opened.": "تعذر فتح الصورة.",
+      "Image export failed.": "فشل تصدير الصورة.",
+      "Top center": "أعلى الوسط",
+      "Files over 150 MB are not supported in the browser.": "الملفات التي تتجاوز 150 ميجابايت غير مدعومة في المتصفح.",
+      "Skip first page (cover page)": "تخطي الصفحة الأولى (صفحة الغلاف)",
+      "Cleared fields:": "الحقول التي تمت إزالتها:",
+      "No document metadata fields were found; saved a clean copy.": "لم يتم العثور على بيانات وصفية؛ تم حفظ نسخة نظيفة.",
+      "This PDF has no interactive form fields to flatten.": "لا يحتوي ملف PDF هذا على حقول نموذج تفاعلية لتسطيحها.",
+      "fields": "حقول",
+      "Download all (ZIP)": "تنزيل الكل (ZIP)",
+      "Note: one or more individual pages exceeded the target size on their own.": "ملاحظة: تجاوزت صفحة واحدة أو أكثر الحجم المستهدف بمفردها.",
+      "WebP export is not supported by this browser.": "تصدير WebP غير مدعوم في هذا المتصفح.",
+      "Invalid XML. Check the tags and nesting.": "ملف XML غير صالح. تحقق من الوسوم والتداخل."
     },
     "units": {
       "year": {
@@ -4563,7 +4686,69 @@
       "Enter a whole number of at least 1.": "Introduce un número entero de al menos 1.",
       "Too many output files (maximum 50). Increase the pages per file.": "Demasiados archivos de salida (máximo 50). Aumenta las páginas por archivo.",
       "The PDF could not be processed.": "No se pudo procesar el PDF.",
-      "The PDF could not be created.": "No se pudo crear el PDF."
+      "The PDF could not be created.": "No se pudo crear el PDF.",
+      "Weekend": "Fin de semana",
+      "characters": "caracteres",
+      "(empty)": "(vacío)",
+      "Invalid timestamp": "Marca de tiempo no válida",
+      "(expired)": "(caducado)",
+      "(not active yet)": "(aún no activo)",
+      "(default)": "(predeterminado)",
+      "(none)": "(ninguno)",
+      "(present — hidden)": "(presente — oculta)",
+      "Query parameters": "Parámetros de consulta",
+      "Enter up to 5,000 digits at a time.": "Introduce hasta 5.000 dígitos a la vez.",
+      "Open (no password)": "Abierta (sin contraseña)",
+      "Hidden network": "Red oculta",
+      "WHO adult classification": "Clasificación OMS para adultos",
+      "Tangent is undefined at this angle.": "La tangente no está definida en este ángulo.",
+      "Factorial needs a whole number of 0 or more.": "El factorial requiere un número entero mayor o igual a 0.",
+      "Factorial is too large to show (maximum 170!).": "El factorial es demasiado grande para mostrarlo (máximo 170!).",
+      "Malformed number:": "Número mal formado:",
+      "The result is not a finite number.": "El resultado no es un número finito.",
+      "Unexpected character:": "Carácter inesperado:",
+      "Expected": "Se esperaba",
+      "The expression ends too early.": "La expresión termina demasiado pronto.",
+      "Unknown name:": "Nombre desconocido:",
+      "Unexpected token:": "Elemento inesperado:",
+      "Division by zero.": "División por cero.",
+      "Ignored invalid holiday dates:": "Fechas festivas no válidas ignoradas:",
+      "Saved": "Guardado",
+      "Note: this browser does not support canvas filters when exporting.": "Nota: este navegador no admite filtros de lienzo al exportar.",
+      "Could not decode image. Check that the Base64 data URI is complete.": "No se pudo decodificar la imagen. Comprueba que la URI Base64 esté completa.",
+      "Rotated": "Girado",
+      "The PDF could not be rotated.": "No se pudo girar el PDF.",
+      "Password strength": "Seguridad de la contraseña",
+      "practically forever": "prácticamente para siempre",
+      "less than a second": "menos de un segundo",
+      "bits": "bits",
+      "possible characters": "caracteres posibles",
+      "names in the list.": "nombres en la lista.",
+      "default": "predeterminado",
+      "Move earlier": "Mover antes",
+      "Move later": "Mover después",
+      "Restore all pages": "Restaurar todas las páginas",
+      "Black ink": "Tinta negra",
+      "Blue ink": "Tinta azul",
+      "Or type your name to generate a signature": "O escribe tu nombre para generar una firma",
+      "Signature pad": "Panel de firma",
+      "Ink colour": "Color de tinta",
+      "Typed signature (optional)": "Firma escrita (opcional)",
+      "Undo": "Deshacer",
+      "failed": "fallidos",
+      "The image could not be opened.": "No se pudo abrir la imagen.",
+      "Image export failed.": "Error al exportar la imagen.",
+      "Top center": "Arriba al centro",
+      "Files over 150 MB are not supported in the browser.": "Los archivos de más de 150 MB no se admiten en el navegador.",
+      "Skip first page (cover page)": "Omitir la primera página (portada)",
+      "Cleared fields:": "Campos eliminados:",
+      "No document metadata fields were found; saved a clean copy.": "No se encontraron metadatos; se guardó una copia limpia.",
+      "This PDF has no interactive form fields to flatten.": "Este PDF no tiene campos de formulario interactivos para aplanar.",
+      "fields": "campos",
+      "Download all (ZIP)": "Descargar todo (ZIP)",
+      "Note: one or more individual pages exceeded the target size on their own.": "Nota: una o más páginas individuales superaron el tamaño objetivo por sí solas.",
+      "WebP export is not supported by this browser.": "La exportación a WebP no es compatible con este navegador.",
+      "Invalid XML. Check the tags and nesting.": "XML no válido. Comprueba las etiquetas y el anidamiento."
     },
     "units": {
       "year": {
@@ -6022,6 +6207,44 @@
         "Minificateur CSS",
         "Minifiez du CSS en supprimant les commentaires et les espaces superflus. Votre feuille de style reste dans votre navigateur."
       ]
+    },
+    "units": {
+      "year": {
+        "one": "an",
+        "other": "ans"
+      },
+      "month": {
+        "one": "mois",
+        "other": "mois"
+      },
+      "week": {
+        "one": "semaine",
+        "other": "semaines"
+      },
+      "day": {
+        "one": "jour",
+        "other": "jours"
+      },
+      "businessDay": {
+        "one": "jour ouvré",
+        "other": "jours ouvrés"
+      },
+      "hour": {
+        "one": "heure",
+        "other": "heures"
+      },
+      "minute": {
+        "one": "minute",
+        "other": "minutes"
+      },
+      "second": {
+        "one": "seconde",
+        "other": "secondes"
+      },
+      "page": {
+        "one": "page",
+        "other": "pages"
+      }
     }
   },
   "de": {
@@ -7442,6 +7665,44 @@
         "CSS-Minifier",
         "Minimieren Sie CSS, indem Sie Kommentare und unnötige Leerzeichen entfernen. Ihr Stylesheet bleibt in Ihrem Browser."
       ]
+    },
+    "units": {
+      "year": {
+        "one": "Jahr",
+        "other": "Jahre"
+      },
+      "month": {
+        "one": "Monat",
+        "other": "Monate"
+      },
+      "week": {
+        "one": "Woche",
+        "other": "Wochen"
+      },
+      "day": {
+        "one": "Tag",
+        "other": "Tage"
+      },
+      "businessDay": {
+        "one": "Arbeitstag",
+        "other": "Arbeitstage"
+      },
+      "hour": {
+        "one": "Stunde",
+        "other": "Stunden"
+      },
+      "minute": {
+        "one": "Minute",
+        "other": "Minuten"
+      },
+      "second": {
+        "one": "Sekunde",
+        "other": "Sekunden"
+      },
+      "page": {
+        "one": "Seite",
+        "other": "Seiten"
+      }
     }
   },
   "pt": {
@@ -8862,6 +9123,44 @@
         "Minificador de CSS",
         "Minifique CSS removendo comentários e espaços em branco desnecessários. A folha de estilos permanece no seu navegador."
       ]
+    },
+    "units": {
+      "year": {
+        "one": "ano",
+        "other": "anos"
+      },
+      "month": {
+        "one": "mês",
+        "other": "meses"
+      },
+      "week": {
+        "one": "semana",
+        "other": "semanas"
+      },
+      "day": {
+        "one": "dia",
+        "other": "dias"
+      },
+      "businessDay": {
+        "one": "dia útil",
+        "other": "dias úteis"
+      },
+      "hour": {
+        "one": "hora",
+        "other": "horas"
+      },
+      "minute": {
+        "one": "minuto",
+        "other": "minutos"
+      },
+      "second": {
+        "one": "segundo",
+        "other": "segundos"
+      },
+      "page": {
+        "one": "página",
+        "other": "páginas"
+      }
     }
   },
   "tr": {
@@ -10282,6 +10581,44 @@
         "CSS Sıkıştırıcı",
         "Yorumları ve gereksiz boşlukları kaldırarak CSS'yi küçültün. Stil sayfanız tarayıcınızda kalır."
       ]
+    },
+    "units": {
+      "year": {
+        "one": "yıl",
+        "other": "yıl"
+      },
+      "month": {
+        "one": "ay",
+        "other": "ay"
+      },
+      "week": {
+        "one": "hafta",
+        "other": "hafta"
+      },
+      "day": {
+        "one": "gün",
+        "other": "gün"
+      },
+      "businessDay": {
+        "one": "iş günü",
+        "other": "iş günü"
+      },
+      "hour": {
+        "one": "saat",
+        "other": "saat"
+      },
+      "minute": {
+        "one": "dakika",
+        "other": "dakika"
+      },
+      "second": {
+        "one": "saniye",
+        "other": "saniye"
+      },
+      "page": {
+        "one": "sayfa",
+        "other": "sayfa"
+      }
     }
   },
   "zh": {
@@ -11704,6 +12041,35 @@
         "CSS 压缩工具",
         "通过删除注释和多余空格来压缩 CSS。样式表保留在浏览器中。"
       ]
+    },
+    "units": {
+      "year": {
+        "other": "年"
+      },
+      "month": {
+        "other": "个月"
+      },
+      "week": {
+        "other": "周"
+      },
+      "day": {
+        "other": "天"
+      },
+      "businessDay": {
+        "other": "个工作日"
+      },
+      "hour": {
+        "other": "小时"
+      },
+      "minute": {
+        "other": "分钟"
+      },
+      "second": {
+        "other": "秒"
+      },
+      "page": {
+        "other": "页"
+      }
     }
   },
   "ja": {
@@ -13126,6 +13492,35 @@
         "CSS圧縮ツール",
         "コメントや不要な空白を削除してCSSを圧縮します。スタイルシートはブラウザー内に保持されます。"
       ]
+    },
+    "units": {
+      "year": {
+        "other": "年"
+      },
+      "month": {
+        "other": "か月"
+      },
+      "week": {
+        "other": "週間"
+      },
+      "day": {
+        "other": "日"
+      },
+      "businessDay": {
+        "other": "営業日"
+      },
+      "hour": {
+        "other": "時間"
+      },
+      "minute": {
+        "other": "分"
+      },
+      "second": {
+        "other": "秒"
+      },
+      "page": {
+        "other": "ページ"
+      }
     }
   },
   "ko": {
@@ -13188,61 +13583,61 @@
       "Time": "시간",
       "Error": "오류",
       "Success": "성공",
-      "Website URL": "वेबसाइट URL",
-      "Plain text": "सादा टेक्स्ट",
-      "Wi-Fi network": "Wi-Fi नेटवर्क",
-      "Email": "ईमेल",
-      "Phone number": "फ़ोन नंबर",
-      "SMS message": "SMS संदेश",
-      "Contact card (vCard)": "संपर्क कार्ड (vCard)",
-      "Website URL or text": "वेबसाइट URL या टेक्स्ट",
-      "Additional detail": "अतिरिक्त जानकारी",
-      "Optional detail": "वैकल्पिक जानकारी",
-      "QR code type": "QR कोड का प्रकार",
-      "Text to encode": "एन्कोड करने के लिए टेक्स्ट",
-      "Wi-Fi network name (SSID)": "Wi-Fi नेटवर्क का नाम (SSID)",
-      "Wi-Fi password": "Wi-Fi पासवर्ड",
-      "Security (WPA, WEP or nopass)": "सुरक्षा (WPA, WEP या बिना पासवर्ड)",
-      "Hidden network? Enter true or false": "छिपा हुआ नेटवर्क? true या false दर्ज करें",
-      "Email address": "ईमेल पता",
-      "Email subject": "ईमेल का विषय",
-      "Email message": "ईमेल संदेश",
-      "Contact name": "संपर्क का नाम",
-      "Organisation (optional)": "संगठन का नाम (वैकल्पिक)",
-      "Enter the information for your QR code.": "अपने QR कोड के लिए जानकारी दर्ज करें।",
-      "QR code ready": "QR कोड तैयार है",
-      "Generate QR code": "QR कोड बनाएँ",
-      "This content is too long for this QR setting. Shorten it or choose a lower error-correction level.": "इस QR सेटिंग के लिए सामग्री बहुत लंबी है। इसे छोटा करें या त्रुटि-सुधार का कम स्तर चुनें।",
-      "Type or paste your text here…": "अपना टेक्स्ट यहाँ लिखें या पेस्ट करें…",
-      "Text to analyse": "विश्लेषण के लिए टेक्स्ट",
-      "Hide common English words in the keyword list": "कीवर्ड सूची में आम अंग्रेज़ी शब्द छिपाएँ",
-      "Original text…": "मूल टेक्स्ट…",
-      "Original text": "मूल टेक्स्ट",
-      "Changed text…": "बदला हुआ टेक्स्ट…",
-      "Changed text": "बदला हुआ टेक्स्ट",
-      "Compare texts": "टेक्स्ट की तुलना करें",
-      "Ignore letter case": "अक्षरों के बड़े-छोटे होने का अंतर अनदेखा करें",
-      "Ignore extra spaces": "अतिरिक्त स्पेस अनदेखा करें",
-      "Show only changed lines": "सिर्फ़ बदली हुई पंक्तियाँ दिखाएँ",
-      "Paste some JSON first.": "पहले कुछ JSON पेस्ट करें।",
-      "JSON input": "JSON इनपुट",
-      "2 spaces": "2 स्पेस",
-      "4 spaces": "4 स्पेस",
-      "Sort keys": "कुंजियों को क्रमबद्ध करें",
-      "Copy result": "नतीजा कॉपी करें",
-      "Copy all": "सब कॉपी करें",
-      "Choose an image first.": "पहले कोई इमेज चुनें।",
-      "Select an image first.": "पहले कोई इमेज चुनें।",
-      "Choose a file first.": "पहले कोई फ़ाइल चुनें।",
-      "Select a file first.": "पहले कोई फ़ाइल चुनें।",
-      "Output format": "आउटपुट फ़ॉर्मैट",
-      "Image file": "इमेज फ़ाइल",
-      "CSV file": "CSV फ़ाइल",
-      "PDF file": "PDF फ़ाइल",
-      "Date of birth": "जन्मतिथि",
-      "Calculate age on": "इस तारीख को उम्र की गणना करें",
-      "Next birthday": "अगला जन्मदिन",
-      "Use today": "आज की तारीख इस्तेमाल करें",
+      "Website URL": "웹사이트 URL",
+      "Plain text": "일반 텍스트",
+      "Wi-Fi network": "Wi-Fi 네트워크",
+      "Email": "이메일",
+      "Phone number": "전화번호",
+      "SMS message": "SMS 메시지",
+      "Contact card (vCard)": "연락처 카드 (vCard)",
+      "Website URL or text": "웹사이트 URL 또는 텍스트",
+      "Additional detail": "추가 정보",
+      "Optional detail": "선택 정보",
+      "QR code type": "QR 코드 유형",
+      "Text to encode": "인코딩할 텍스트",
+      "Wi-Fi network name (SSID)": "Wi-Fi 네트워크 이름 (SSID)",
+      "Wi-Fi password": "Wi-Fi 비밀번호",
+      "Security (WPA, WEP or nopass)": "보안 (WPA, WEP 또는 비밀번호 없음)",
+      "Hidden network? Enter true or false": "숨겨진 네트워크? true 또는 false 입력",
+      "Email address": "이메일 주소",
+      "Email subject": "이메일 제목",
+      "Email message": "이메일 내용",
+      "Contact name": "연락처 이름",
+      "Organisation (optional)": "소속 / 회사 (선택)",
+      "Enter the information for your QR code.": "QR 코드에 넣을 정보를 입력하세요.",
+      "QR code ready": "QR 코드 준비 완료",
+      "Generate QR code": "QR 코드 생성",
+      "This content is too long for this QR setting. Shorten it or choose a lower error-correction level.": "내용이 이 QR 설정에 비해 너무 깁니다. 내용을 줄이거나 낮은 오류 복원 수준을 선택하세요.",
+      "Type or paste your text here…": "여기에 텍스트를 입력하거나 붙여넣으세요…",
+      "Text to analyse": "분석할 텍스트",
+      "Hide common English words in the keyword list": "키워드 목록에서 일반적인 영어 단어 숨기기",
+      "Original text…": "원본 텍스트…",
+      "Original text": "원본 텍스트",
+      "Changed text…": "변경된 텍스트…",
+      "Changed text": "변경된 텍스트",
+      "Compare texts": "텍스트 비교",
+      "Ignore letter case": "대소문자 구분 안 함",
+      "Ignore extra spaces": "불필요한 공백 무시",
+      "Show only changed lines": "변경된 줄만 표시",
+      "Paste some JSON first.": "먼저 JSON을 붙여넣으세요.",
+      "JSON input": "JSON 입력",
+      "2 spaces": "2칸 공백",
+      "4 spaces": "4칸 공백",
+      "Sort keys": "키 정렬",
+      "Copy result": "결과 복사",
+      "Copy all": "모두 복사",
+      "Choose an image first.": "먼저 이미지를 선택하세요.",
+      "Select an image first.": "먼저 이미지를 선택하세요.",
+      "Choose a file first.": "먼저 파일을 선택하세요.",
+      "Select a file first.": "먼저 파일을 선택하세요.",
+      "Output format": "출력 형식",
+      "Image file": "이미지 파일",
+      "CSV file": "CSV 파일",
+      "PDF file": "PDF 파일",
+      "Date of birth": "생년월일",
+      "Calculate age on": "기준 날짜",
+      "Next birthday": "다음 생일",
+      "Use today": "오늘 날짜 사용",
       "Use current time": "현재 시간 사용",
       "Start date": "시작일",
       "End date": "종료일",
@@ -14546,6 +14941,35 @@
         "CSS 압축기",
         "주석과 불필요한 공백을 제거해 CSS를 압축하세요. 스타일시트는 브라우저에 그대로 유지됩니다."
       ]
+    },
+    "units": {
+      "year": {
+        "other": "년"
+      },
+      "month": {
+        "other": "개월"
+      },
+      "week": {
+        "other": "주"
+      },
+      "day": {
+        "other": "일"
+      },
+      "businessDay": {
+        "other": "영업일"
+      },
+      "hour": {
+        "other": "시간"
+      },
+      "minute": {
+        "other": "분"
+      },
+      "second": {
+        "other": "초"
+      },
+      "page": {
+        "other": "페이지"
+      }
     }
   },
   "ru": {
@@ -15966,6 +16390,62 @@
         "Минификатор CSS",
         "Уменьшите размер CSS, удалив комментарии и лишние пробелы. Таблица стилей остаётся в браузере."
       ]
+    },
+    "units": {
+      "year": {
+        "one": "год",
+        "few": "года",
+        "many": "лет",
+        "other": "лет"
+      },
+      "month": {
+        "one": "месяц",
+        "few": "месяца",
+        "many": "месяцев",
+        "other": "месяцев"
+      },
+      "week": {
+        "one": "неделя",
+        "few": "недели",
+        "many": "недель",
+        "other": "недель"
+      },
+      "day": {
+        "one": "день",
+        "few": "дня",
+        "many": "дней",
+        "other": "дней"
+      },
+      "businessDay": {
+        "one": "рабочий день",
+        "few": "рабочих дня",
+        "many": "рабочих дней",
+        "other": "рабочих дней"
+      },
+      "hour": {
+        "one": "час",
+        "few": "часа",
+        "many": "часов",
+        "other": "часов"
+      },
+      "minute": {
+        "one": "минута",
+        "few": "минуты",
+        "many": "минут",
+        "other": "минут"
+      },
+      "second": {
+        "one": "секунда",
+        "few": "секунды",
+        "many": "секунд",
+        "other": "секунд"
+      },
+      "page": {
+        "one": "страница",
+        "few": "страницы",
+        "many": "страниц",
+        "other": "страниц"
+      }
     }
   },
   "id": {
@@ -17386,6 +17866,35 @@
         "Minifier CSS",
         "Perkecil CSS dengan menghapus komentar dan spasi yang tidak diperlukan. Stylesheet Anda tetap berada di browser."
       ]
+    },
+    "units": {
+      "year": {
+        "other": "tahun"
+      },
+      "month": {
+        "other": "bulan"
+      },
+      "week": {
+        "other": "minggu"
+      },
+      "day": {
+        "other": "hari"
+      },
+      "businessDay": {
+        "other": "hari kerja"
+      },
+      "hour": {
+        "other": "jam"
+      },
+      "minute": {
+        "other": "menit"
+      },
+      "second": {
+        "other": "detik"
+      },
+      "page": {
+        "other": "halaman"
+      }
     }
   },
   "bn": {
@@ -18806,6 +19315,44 @@
         "CSS মিনিফায়ার",
         "কমেন্ট ও অপ্রয়োজনীয় ফাঁকা স্থান সরিয়ে CSS মিনিফাই করুন। আপনার স্টাইলশিট আপনার ব্রাউজারেই থাকে।"
       ]
+    },
+    "units": {
+      "year": {
+        "one": "বছর",
+        "other": "বছর"
+      },
+      "month": {
+        "one": "মাস",
+        "other": "মাস"
+      },
+      "week": {
+        "one": "সপ্তাহ",
+        "other": "সপ্তাহ"
+      },
+      "day": {
+        "one": "দিন",
+        "other": "দিন"
+      },
+      "businessDay": {
+        "one": "কর্মদিবস",
+        "other": "কর্মদিবস"
+      },
+      "hour": {
+        "one": "ঘণ্টা",
+        "other": "ঘণ্টা"
+      },
+      "minute": {
+        "one": "মিনিট",
+        "other": "মিনিট"
+      },
+      "second": {
+        "one": "সেকেন্ড",
+        "other": "সেকেন্ড"
+      },
+      "page": {
+        "one": "পৃষ্ঠা",
+        "other": "পৃষ্ঠা"
+      }
     }
   },
   "ur": {
@@ -20228,6 +20775,44 @@
         "سی ایس ایس منیفائر",
         "تبصرے اور غیر ضروری خالی جگہیں ہٹا کر CSS کو مختصر کریں۔ آپ کی اسٹائل شیٹ آپ کے براؤزر میں ہی رہتی ہے۔"
       ]
+    },
+    "units": {
+      "year": {
+        "one": "سال",
+        "other": "سال"
+      },
+      "month": {
+        "one": "مہینہ",
+        "other": "مہینے"
+      },
+      "week": {
+        "one": "ہفتہ",
+        "other": "ہفتے"
+      },
+      "day": {
+        "one": "دن",
+        "other": "دن"
+      },
+      "businessDay": {
+        "one": "کام کا دن",
+        "other": "کام کے دن"
+      },
+      "hour": {
+        "one": "گھنٹہ",
+        "other": "گھنٹے"
+      },
+      "minute": {
+        "one": "منٹ",
+        "other": "منٹ"
+      },
+      "second": {
+        "one": "سیکنڈ",
+        "other": "سیکنڈ"
+      },
+      "page": {
+        "one": "صفحہ",
+        "other": "صفحات"
+      }
     }
   }
 }; if(typeof module!=="undefined") module.exports=root.QT_TOOL_TRANSLATIONS;})(typeof window!=="undefined"?window:globalThis);
