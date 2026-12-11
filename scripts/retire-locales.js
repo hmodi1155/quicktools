@@ -7,6 +7,7 @@ const ROOT = path.resolve(__dirname, "..");
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "site.json"), "utf8"));
 const base = String(cfg.baseUrl || "").replace(/\/+$/, "");
 const RETIRED = ["bn", "de", "fr", "hi", "id", "ja", "ko", "pt", "ru", "tr", "ur", "zh"];
+const LEGACY = ["en", ...RETIRED];
 
 function htmlFiles(dir) {
   if (!fs.existsSync(dir)) return [];
@@ -42,7 +43,7 @@ function redirectPage(targetUrl) {
 let redirected = 0;
 let noindexed = 0;
 const redirectRows = [];
-for (const locale of RETIRED) {
+for (const locale of LEGACY) {
   const localeRoot = path.join(ROOT, locale);
   for (const file of htmlFiles(localeRoot)) {
     const rel = path.relative(localeRoot, file).split(path.sep).join("/");
@@ -70,7 +71,7 @@ for (const locale of RETIRED) {
 
 const sitemapPath = path.join(ROOT, "sitemap.xml");
 if (fs.existsSync(sitemapPath)) {
-  const retiredPath = new RegExp("^/(" + RETIRED.join("|") + ")/");
+  const retiredPath = new RegExp("^/(" + LEGACY.join("|") + ")/");
   const sitemap = fs.readFileSync(sitemapPath, "utf8");
   const blocks = sitemap.match(/<url>[\s\S]*?<\/url>/g) || [];
   const kept = blocks.filter(block => {
