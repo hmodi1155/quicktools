@@ -1272,7 +1272,7 @@ check("Arabic SEO metadata and structured data match every translated tool", () 
 check("all tool pages use only English Spanish and Arabic canonicals and hreflang", () => {
   const cfg = JSON.parse(read("site.json"));
   const base = String(cfg.baseUrl || "").replace(/\/+$/, "");
-  const retired = ["bn","de","fr","hi","id","ja","ko","pt","ru","tr","ur","zh"];
+  const retired = ["en","bn","de","fr","hi","id","ja","ko","pt","ru","tr","ur","zh"];
   const problems = [];
   for (const tool of tools) {
     const route = "tools/" + tool.id + "/";
@@ -1317,7 +1317,7 @@ check("all tool pages use only English Spanish and Arabic canonicals and hreflan
 check("Cloudflare bulk redirect map contains only exact legacy-to-English 301 matches", () => {
   const file = path.join(ROOT, "seo", "cloudflare-bulk-redirects.csv");
   const rows = fs.readFileSync(file, "utf8").trim().split(/\r?\n/);
-  const retired = new Set(["bn","de","fr","hi","id","ja","ko","pt","ru","tr","ur","zh"]);
+  const retired = new Set(["en","bn","de","fr","hi","id","ja","ko","pt","ru","tr","ur","zh"]);
   const seen = new Set();
   for (const row of rows) {
     const fields = row.split(",");
