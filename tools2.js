@@ -1708,8 +1708,8 @@
     added: "2026-12-01",
     updated: "2026-12-07",
     kw: "free checklist maker, checklist creator, online checklist, to do list, shopping checklist",
-    desc: "Create a checklist online, mark tasks complete, track progress and export a text copy. The list stays in this browser.",
-    intro: "Use this free checklist maker for errands, shopping, travel packing or daily tasks. Add items, mark them complete, track progress and export a .txt copy. Your list stays in this browser and does not sync across devices.",
+    desc: "Create a free online checklist, add tasks, mark completed items, track progress and export your list as a text file. Your checklist stays in this browser.",
+    intro: "Use this free online checklist maker to organize errands, shopping, travel packing, projects or daily to-dos. Add tasks, tick off completed items, track progress and export a text copy. Your list is stored in this browser and does not sync across devices.",
     related: ["stopwatch-timer", "line-tools", "word-counter"],
     render: function (el) {
       var KEY = "qt-checklist";
