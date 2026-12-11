@@ -925,8 +925,10 @@ function build(options) {
       title: "CSS Box Shadow Generator – Visual Shadow Maker | Quicktoolls",
       desc: "Create CSS box shadows with live preview. Adjust offsets, blur, spread, color and inset settings, then copy the CSS code instantly.",
       h1: "CSS Box Shadow Generator"
-    },
-    breadcrumbLd([{ name: "Home", path: "" }, { name: cat.name, path: "categories/" + tool.cat + "/" }, { name: tool.name, path: urlPath }]),
+    }
+  };
+
+  function seoTitle(name, toolId) {[{ name: "Home", path: "" }, { name: cat.name, path: "categories/" + tool.cat + "/" }, { name: tool.name, path: urlPath }]),
     {
       "@context": "https://schema.org",
       "@type": "HowTo",
