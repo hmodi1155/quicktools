@@ -1323,7 +1323,7 @@ check("Cloudflare bulk redirect map contains only exact legacy-to-English 301 ma
     const fields = row.split(",");
     assert.equal(fields.length, 7, "Cloudflare CSV must contain seven columns");
     const [source, target, status, preserveQuery, includeSubdomains, subpath, preserveSuffix] = fields;
-    const from = new URL(source), to = new URL(target);
+    const from = new URL(source.startsWith("http") ? source : "https://" + source), to = new URL(target);
     const locale = from.pathname.split("/")[1];
     assert.equal(from.hostname, "quicktoolls.com");
     assert.equal(to.hostname, "quicktoolls.com");
