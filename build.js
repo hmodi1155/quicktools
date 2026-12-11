@@ -724,7 +724,7 @@ function build(options) {
       desc: "Compare two text blocks or code files side by side and highlight every difference instantly. Free, fast, and 100% private in-browser tool."
     },
     "base64": {
-      title: "Base64 Encode & Decode Online – Free Instant Tool | Quicktoolls",
+      title: "Base64 Encode & Decode Online | Quicktoolls",
       desc: "Encode text to Base64 or decode Base64 strings to plain text in seconds. Supports UTF-8 and runs locally in your browser so your data stays private."
     },
     "json-formatter": {
@@ -746,12 +746,12 @@ function build(options) {
       h1: "Free Online Percentage Calculator"
     },
     "date-calculator": {
-      title: "Date Calculator – Days Between Dates, Add or Subtract | Quicktoolls",
+      title: "Date Calculator – Days Between Dates | Quicktoolls",
       desc: "Calculate the exact number of days, weeks, or months between two dates, or add and subtract days from any date. Free, fast, and works right in your browser.",
       h1: "Date Calculator for Days Between Dates"
     },
     "csv-viewer": {
-      title: "Free Online CSV Viewer & Table Explorer – No Upload | Quicktoolls",
+      title: "CSV Viewer Online – Free & Private | Quicktoolls",
       desc: "Open, view, search, and sort large CSV files right in your browser. 100% private client-side CSV viewer with instant table preview.",
       h1: "CSV Viewer Online"
     },
@@ -761,11 +761,11 @@ function build(options) {
       h1: "Compress Image Online Free"
     },
     "unit-converter": {
-      title: "Free Online Unit Converter – Length, Weight, Temp & More | Quicktoolls",
+      title: "Unit Converter Online – Free & Accurate | Quicktoolls",
       desc: "Convert units of length, weight, temperature, volume, speed, and area with instant precision. Clean, fast, and free online converter with no ads or signup."
     },
     "checklist": {
-      title: "Free Online Checklist Maker – Save & Print To-Do Lists | Quicktoolls",
+      title: "Online Checklist Maker – Free & Printable | Quicktoolls",
       desc: "Create, check off, and print interactive checklists online with zero signup. Auto-saves locally in your browser for daily tasks.",
       h1: "Free Online Checklist Maker"
     },
@@ -775,7 +775,7 @@ function build(options) {
       h1: "Find & Replace"
     },
     "text-cleaner": {
-      title: "Free Online Text Cleaner – Remove Spaces & Formatting | Quicktoolls",
+      title: "Text Cleaner Online – Remove Spaces & Formatting | Quicktoolls",
       desc: "Clean messy text in one click. Remove extra spaces, empty lines, duplicate lines, and unwanted formatting instantly in your browser. 100% free.",
       h1: "Text Cleaner"
     },
@@ -784,11 +784,11 @@ function build(options) {
       desc: "Use a free online stopwatch with lap times or set a countdown with presets and an alert. Start, pause and reset instantly in your browser."
     },
     "url-codec": {
-      title: "URL Encode & Decode Online – Free Instant Converter | Quicktoolls",
+      title: "URL Encode & Decode Online | Quicktoolls",
       desc: "Encode or decode URLs, query parameters, and special characters safely in one click. Free developer tool that runs 100% client-side with zero data uploads."
     },
     "password-generator": {
-      title: "Strong Random Password Generator – Secure & Private | Quicktoolls",
+      title: "Password Generator Online – Secure & Free | Quicktoolls",
       desc: "Generate strong, random passwords with custom length, symbols, and numbers. Created locally in your browser so passwords never leave."
     },
     "case-converter": {
@@ -870,7 +870,7 @@ function build(options) {
       desc: "Calculate exact age in years, months and days, including total days and the next birthday. Free online calculator with no account required."
     },
     "business-days": {
-      title: "Business Days Calculator – Working Days & Holidays | Quicktoolls",
+      title: "Business Days Calculator – Working Days | Quicktoolls",
       desc: "Count working days between two dates or add business days to any start date. Automatically excludes weekends and custom holidays. Free and instant.",
       h1: "Calculate Business Days Between Dates"
     },
@@ -887,8 +887,8 @@ function build(options) {
       desc: "Generate random integers within a range, with optional unique values and sorting. Free online tool that runs in your browser with no account."
     },
     "pdf-organize-pages": {
-      title: "Organize PDF Pages Online – Reorder, Rotate & Delete Free | Quicktoolls",
-      desc: "Reorder, rotate, or delete PDF pages easily in your browser. Zero file uploads, 100% private client-side PDF organizer with no watermark.",
+      title: "Organize PDF Pages Online – Free & Private | Quicktoolls",
+      desc: "Reorder, rotate, duplicate or delete PDF pages in your browser. Preview the new order and save a private copy without uploading the file.",
       h1: "Organize PDF Pages"
     },
   };
