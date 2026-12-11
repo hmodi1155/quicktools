@@ -54,7 +54,7 @@ for (const locale of RETIRED) {
 
     if (hasEnglishTarget && base) {
       const route = rel.replace(/index\.html$/, "");
-      const sourceUrl = base.replace(/^https?:\\/\\//, "") + "/" + locale + "/" + route;
+      const sourceUrl = base.replace(/^https?:\/\//, "") + "/" + locale + "/" + route;
       const targetUrl = base + "/" + route;
       output = redirectPage(targetUrl);
       redirectRows.push([sourceUrl, targetUrl, "301", "true", "false", "false", "false"]);
