@@ -41,6 +41,7 @@ function redirectPage(targetUrl) {
 
 let redirected = 0;
 let noindexed = 0;
+const redirectRows = [];
 for (const locale of RETIRED) {
   const localeRoot = path.join(ROOT, locale);
   for (const file of htmlFiles(localeRoot)) {
@@ -53,7 +54,10 @@ for (const locale of RETIRED) {
 
     if (hasEnglishTarget && base) {
       const route = rel.replace(/index\.html$/, "");
-      output = redirectPage(base + "/" + route);
+      const sourceUrl = base + "/" + locale + "/" + route;
+      const targetUrl = base + "/" + route;
+      output = redirectPage(targetUrl);
+      redirectRows.push([sourceUrl, targetUrl, "301", "true", "false", "false", "false"]);
       redirected++;
     } else {
       output = noindexPage(original);
@@ -101,5 +105,13 @@ if (fs.existsSync(sitemapPath)) {
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
   fs.writeFileSync(sitemapPath, header + kept.join("\n") + "\n</urlset>\n", "utf8");
 }
+
+const redirectDir = path.join(ROOT, "seo");
+fs.mkdirSync(redirectDir, { recursive: true });
+fs.writeFileSync(
+  path.join(redirectDir, "cloudflare-bulk-redirects.csv"),
+  redirectRows.map(row => row.join(",")).join("\n") + "\n",
+  "utf8"
+);
 
 console.log("Legacy locale retirement: " + redirected + " client-redirect pages; " + noindexed + " unmatched pages retained as noindex.");
