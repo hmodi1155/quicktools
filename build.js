@@ -625,7 +625,7 @@ function build(options) {
     pdf: (count) => "PDF Tools Online — " + count + " Free Tools | Quicktoolls",
     data: (count) => "CSV and JSON Tools — " + count + " Free Tools | Quicktoolls",
     life: (count) => "Everyday Online Tools — " + count + " Free Tools | Quicktoolls",
-    productivity: (count) => "Free Productivity Tools — " + count + " Tools | Quicktoolls"
+    productivity: () => "Free Online Productivity Tools – Timers, Checklists & More | Quicktoolls"
   };
   for (const key of catKeys) {
     if (!catTools[key].length) continue;
@@ -646,7 +646,7 @@ function build(options) {
       root: "../../",
       current: "categories",
       title: categorySeoTitles[key] ? categorySeoTitles[key](list.length) : cat.name + " — " + plural(list.length, "Free Online Tool", "Free Online Tools") + " | " + SITE_NAME,
-      desc: clamp(cat.blurb + " " + categoryGuide[key][0], 158),
+      desc: key === "productivity" ? "Boost your daily workflow with free browser-based productivity tools, including checklists, timers, and date calculators. Fast, private, and no signup." : clamp(cat.blurb + " " + categoryGuide[key][0], 158),
       path: "categories/" + key + "/",
       ld: [{
         "@context": "https://schema.org",
