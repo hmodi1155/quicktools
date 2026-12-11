@@ -221,6 +221,70 @@ function buildArticle(tool, locale) {
     "pdf-extract-pages": {
       headline: "How to Extract Pages from a PDF",
       description: "Learn how to extract selected pages or split a PDF into smaller files. Check page ranges and download your new PDFs with the free browser tool."
+    },
+    "case-converter": {
+      headline: "How to Change Text Case Online",
+      description: "Learn how to convert text to uppercase, lowercase, title case, camelCase and snake_case. Choose the format you need and copy the result with the free text case converter."
+    },
+    "xml-formatter": {
+      headline: "How to Format and Validate XML Online",
+      description: "Format XML with readable indentation and check whether the markup is valid. Follow the steps, fix common syntax issues and copy clean XML from your browser."
+    },
+    "markdown-preview": {
+      headline: "How to Preview Markdown Online",
+      description: "Write or paste Markdown and preview headings, lists, links and code blocks as formatted content. Check the result and copy the HTML with this free browser tool."
+    },
+    "find-replace": {
+      headline: "How to Find and Replace Text Online",
+      description: "Find words or phrases in a text and replace them in seconds. Learn how to match case, use whole words or regular expressions and review changes before copying."
+    },
+    "stopwatch-timer": {
+      headline: "How to Use an Online Stopwatch and Countdown Timer",
+      description: "Learn how to start and pause a stopwatch, record lap times and set a countdown. Use the free online timer in your browser without installing an app."
+    },
+    "percentage-calculator": {
+      headline: "How to Calculate Percentages Online",
+      description: "Learn how to find a percentage of a number, calculate percentage increase or decrease and work out discounts. Follow clear examples with the free calculator."
+    },
+    "unit-converter": {
+      headline: "How to Convert Units Online",
+      description: "Learn how to convert length, weight, temperature, area, volume, speed and data units. Choose the starting and target units and get an instant result."
+    },
+    "password-strength": {
+      headline: "How to Check Password Strength",
+      description: "Learn what makes a password stronger and how length, character variety and predictable patterns affect security. Check a password locally in your browser."
+    },
+    "url-parser": {
+      headline: "How to Parse a URL and Read Its Components",
+      description: "Learn how to inspect a URL's protocol, hostname, path, port, fragment and query parameters. Paste a link to parse it without opening the destination."
+    },
+    "html-entities": {
+      headline: "How to Encode and Decode HTML Entities",
+      description: "Learn how to convert special characters to HTML entities and decode them back to readable text. Use the free browser tool for safe markup and text handling."
+    },
+    "pdf-rotate": {
+      headline: "How to Rotate PDF Pages Online",
+      description: "Learn how to rotate all or selected PDF pages by 90, 180 or 270 degrees. Check page orientation and download the corrected PDF in your browser."
+    },
+    "business-days": {
+      headline: "How to Calculate Business Days Between Dates",
+      description: "Learn how to count working days between two dates, exclude weekends and add holidays. Check whether the end date is included with the free business days calculator."
+    },
+    "sales-tax-calculator": {
+      headline: "How to Calculate Sales Tax",
+      description: "Learn how to calculate sales tax from a price and tax rate, find the tax amount and work out the final total. Includes a simple example and free calculator."
+    },
+    "statistics-calculator": {
+      headline: "How to Calculate Statistics for a Data Set",
+      description: "Learn how to find the mean, median, mode, range and other summary statistics for a list of numbers. Paste your data into the free online calculator."
+    },
+    "image-resizer": {
+      headline: "How to Resize an Image Online",
+      description: "Learn how to resize an image by pixel width and height while keeping its proportions. Choose output settings and download the resized picture in your browser."
+    },
+    "word-counter": {
+      headline: "How to Count Words and Characters Online",
+      description: "Learn how to count words, characters, sentences and reading time in a text. Paste your writing into the free word counter and see the totals update instantly."
     }
   })[tool.id] : null;
   const headline = articleSeo?.headline || (locale === "ar" ? "كيفية استخدام " + name : locale === "es" ? "Cómo usar " + name : locale === "hi" ? name + " का उपयोग कैसे करें" : "How to Use " + name);
