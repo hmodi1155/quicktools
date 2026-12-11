@@ -495,6 +495,21 @@ check("related tool links point to real tools", () => {
   return "ok";
 });
 
+check("every published tool page shows four to six related tools", () => {
+  let checked = 0;
+  for (const tool of tools) {
+    for (const locale of ["en", "es", "ar"]) {
+      const prefix = locale === "en" ? "" : locale + "/";
+      const html = read(prefix + "tools/" + tool.id + "/index.html");
+      const section = /<section class="related">([\s\S]*?)<\/section>/.exec(html);
+      const count = section ? [...section[1].matchAll(/<article class="card"/g)].length : 0;
+      assert(count >= 4 && count <= 6, prefix + tool.id + " has " + count + " related tools");
+      checked++;
+    }
+  }
+  return checked + " published tool pages have 4–6 related cards";
+});
+
 check("static page definitions are valid", () => {
   const keys = Object.keys(pages);
   assert(keys.length >= 8, "expected at least 8 static pages, found " + keys.length);
