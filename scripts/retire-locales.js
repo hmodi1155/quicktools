@@ -46,7 +46,8 @@ for (const locale of RETIRED) {
   for (const file of htmlFiles(localeRoot)) {
     const rel = path.relative(localeRoot, file).split(path.sep).join("/");
     const englishTarget = path.join(ROOT, rel);
-    const hasEnglishTarget = fs.existsSync(englishTarget) && /<html\b/.test(fs.readFileSync(englishTarget, "utf8"));
+    const targetHtml = fs.existsSync(englishTarget) ? fs.readFileSync(englishTarget, "utf8") : "";
+    const hasEnglishTarget = /<html\b/i.test(targetHtml) && !/<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(targetHtml);
     const original = fs.readFileSync(file, "utf8");
     let output = original;
 
