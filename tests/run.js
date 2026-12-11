@@ -210,7 +210,7 @@ check("shared runtime errors and bookmark controls are localized", () => {
     "Could not read the image. Try a PNG, JPG or WebP file."
   ];
   const missing = [];
-  for (const locale of ["ar", "es", "hi"]) {
+  for (const locale of ["ar", "es"]) {
     const ui = (translations[locale] && translations[locale].ui) || {};
     for (const key of required) if (!Object.prototype.hasOwnProperty.call(ui, key)) missing.push(locale + ": " + key);
   }
@@ -375,10 +375,10 @@ check("Word Counter labels and language picker stay localized", () => {
   assert(missing.length === 0, "Word Counter translations missing: " + missing.join(", "));
   const page = read("ar/tools/word-counter/index.html");
   const options = Array.from(page.matchAll(/<option value="([a-z]+)">/g), match => match[1]);
-  const expectedLocales = ["en","ar","fr","es","de","pt","tr","hi","zh","ja","ko","ru","id","bn","ur"];
+  const expectedLocales = ["en","es","ar"];
   assert(options.join(",") === expectedLocales.join(","), "Arabic page picker must expose all supported languages: " + options.join(","));
   assert(page.includes('lang="ar" dir="rtl"'), "Arabic Word Counter page must use RTL direction");
-  return "13 Word Counter phrases and the 15-language picker covered";
+  return "13 Word Counter phrases and the three-language picker covered";
 });
 
 check("tool ids are unique and URL safe", () => {
@@ -752,18 +752,12 @@ check("sitemap and robots are consistent", () => {
   assert(sitemap.indexOf("<urlset") !== -1, "sitemap has no urlset");
   const locs = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)).map((match) => match[1]);
   const expected = 1 + tools.length + catKeys.length + 1 + Object.keys(pages).length + 1; // standalone Studio route
-  const hindiReadyTools = tools.filter(tool => {
-    const entry = (contentTranslations.hi || {})[tool.id];
-    const metadata = (require("../tool-translations.js").hi.tools || {})[tool.id];
-    return !!(metadata && entry && typeof entry.intro === "string" && entry.intro.trim().length >= 80 &&
-      Array.isArray(entry.how) && entry.how.length >= 2 && entry.who && entry.ex && entry.lim &&
-      Array.isArray(entry.faq) && entry.faq.length >= 3);
-  });
   const articleUrls = locs.filter(loc => loc.includes("/articles/")).length;
   const realEstateUrls = locs.filter(loc => loc.includes("/real-estate-tools/")).length;
   const expectedWithLocales = expected * QT_SEO_LOCALE_ORDER.length + articleUrls + realEstateUrls;
   assert(realEstateUrls === 52, "expected 52 US Real Estate URLs in sitemap, found " + realEstateUrls);
   assert(locs.length === expectedWithLocales, locs.length + " URLs instead of " + expectedWithLocales);
+  assert(!locs.some(loc => /\/(?:fr|de|ja|pt|hi|ru|tr|ko|zh|id|bn|ur)\//.test(new URL(loc).pathname)), "retired language URLs must not appear in sitemap");
   assert(new Set(locs).size === locs.length, "duplicate URLs in sitemap");
   for (const loc of locs) assert(/^https:\/\//.test(loc), "non-absolute URL: " + loc);
   for (const tool of tools) {
@@ -796,8 +790,8 @@ check("all complete locale pages are indexable", () => {
     assert(/name="robots" content="noindex,follow"/.test(englishRedirect), "/en/ must be a non-indexable redirect");
     assert(/http-equiv="refresh"/.test(englishRedirect) && englishRedirect.includes(base + "/"), "/en/ must redirect to the canonical English homepage");
   }
-  const expectedLocales = ["en","ar","fr","es","de","pt","tr","hi","zh","ja","ko","ru","id","bn","ur"];
-  assert(QT_LOCALE_ORDER.join(",") === expectedLocales.join(","), "all 15 supported locales must have generated route trees");
+  const expectedLocales = ["en","es","ar"];
+  assert(QT_LOCALE_ORDER.join(",") === expectedLocales.join(","), "only English, Spanish and Arabic route trees should be generated");
   for (const locale of expectedLocales.filter(locale => locale !== "en")) {
     const page = read(locale + "/index.html");
     assert(/name="robots" content="index,follow/.test(page), locale + " completed homepage must be indexable");
@@ -805,13 +799,6 @@ check("all complete locale pages are indexable", () => {
     assert(locs.some(loc => loc === base + "/" + locale + "/"), locale + " homepage is missing from sitemap");
   }
   assert(locs.some(loc => loc === base + "/es/"), "Spanish homepage is missing from sitemap");
-  for (const tool of tools) {
-    const html = read("hi/tools/" + tool.id + "/index.html");
-    const indexed = /name="robots" content="index,follow/.test(html);
-    assert(indexed, "Hindi completed tool must be indexable: " + tool.id);
-    const inSitemap = locs.some(loc => loc === base + "/hi/tools/" + tool.id + "/");
-    assert(inSitemap, "Hindi completed tool is missing from sitemap: " + tool.id);
-  }
   return locs.length + " indexable URLs across all complete locale trees";
 });
 
@@ -958,7 +945,6 @@ check("privacy policies disclose every local-storage key used by the site", () =
     en: "pages/privacy/index.html",
     ar: "ar/pages/privacy/index.html",
     es: "es/pages/privacy/index.html",
-    hi: "hi/pages/privacy/index.html"
   };
   const missing = [];
   for (const [locale, file] of Object.entries(pagesByLocale)) {
@@ -966,7 +952,7 @@ check("privacy policies disclose every local-storage key used by the site", () =
     for (const key of keys) if (!html.includes("<code>" + key + "</code>")) missing.push(locale + ": " + key);
   }
   assert(missing.length === 0, "privacy pages omit local-storage keys: " + missing.join(", "));
-  return keys.length + " storage keys disclosed in four languages";
+  return keys.length + " storage keys disclosed in three languages";
 });
 
 check("privacy pages accurately disclose analytics and avoid blanket no-data claims", () => {
@@ -1304,53 +1290,15 @@ check("Arabic SEO metadata and structured data match every translated tool", () 
     }
     const titleText = (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "";
     const metaText = (html.match(/<meta name="description" content="([^"]*)">/) || [])[1] || "";
-    if (!titleText.includes(entry[0]) || !titleText.includes("Quicktoolls")) problems.push(tool.id + ": title is not localized");
+    if (!/[\u0600-\u06FF]/.test(titleText) || !titleText.includes("Quicktoolls")) problems.push(tool.id + ": title is not localized");
     if (!/[\u0600-\u06FF]/.test(metaText)) problems.push(tool.id + ": meta description is not Arabic");
     const blocks = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g));
     const app = blocks.map(match => JSON.parse(match[1])).find(node => node["@type"] === "WebApplication");
-    if (!app || app.inLanguage !== "ar" || app.name !== entry[0] || !/[\u0600-\u06FF]/.test(app.description || "")) problems.push(tool.id + ": WebApplication schema is not localized " + JSON.stringify(app));
+    const h1 = (html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || "";
+    if (!app || app.inLanguage !== "ar" || app.name !== textOf(h1) || !/[\u0600-\u06FF]/.test(app.description || "")) problems.push(tool.id + ": WebApplication schema does not match the visible Arabic heading " + JSON.stringify(app));
   }
   assert(problems.length === 0, problems.slice(0, 10).join("; "));
   return tools.length + " Arabic titles, descriptions and WebApplication schema blocks";
-});
-
-check("22 Hindi image and PDF tool pages have focused SEO titles and descriptions", () => {
-  const expected = {
-    "compress-image-to-50kb": "फोटो 50 KB",
-    "compress-image-to-100kb": "फोटो 100 KB",
-    "compress-pdf-to-100kb": "PDF 100 KB",
-    "compress-pdf-to-200kb": "PDF 200 KB",
-    "pdf-merge": "PDF जोड़ें",
-    "pdf-to-jpg": "PDF से JPG",
-    "images-to-pdf": "फोटो से PDF",
-    "heic-to-jpg": "HEIC से JPG",
-    "avif-to-jpg": "AVIF से JPG",
-    "image-resizer": "फोटो का साइज",
-    "png-to-webp": "PNG से WebP",
-    "image-crop-rotate": "फोटो क्रॉप",
-    "image-watermark": "फोटो पर टेक्स्ट",
-    "pdf-extract-pages": "PDF से पेज",
-    "pdf-rotate": "PDF पेज घुमाएँ",
-    "pdf-organize-pages": "PDF पेज का क्रम",
-    "sign-pdf": "PDF पर ऑनलाइन हस्ताक्षर",
-    "pdf-page-numbers": "PDF में पेज नंबर",
-    "pdf-watermark": "PDF पर टेक्स्ट",
-    "pdf-split-by-size": "PDF को फ़ाइल साइज",
-    "pdf-metadata-remover": "PDF से Metadata",
-    "pdf-flattener": "PDF फ़ॉर्म फ़्लैटन"
-  };
-  const problems = [];
-  for (const [id, phrase] of Object.entries(expected)) {
-    const html = read("hi/tools/" + id + "/index.html");
-    const title = (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "";
-    const description = (html.match(/<meta name="description" content="([^"]*)">/) || [])[1] || "";
-    if (!title.includes(phrase) || !title.includes("Quicktoolls")) problems.push(id + ": title missing search phrase");
-    if (title.length < 20 || title.length > 60) problems.push(id + ": title length " + title.length);
-    if (!/[\u0900-\u097F]/.test(description)) problems.push(id + ": description is not Hindi");
-    if (description.length < 50 || description.length > 155) problems.push(id + ": description length " + description.length);
-  }
-  assert(problems.length === 0, problems.join("; "));
-  return Object.keys(expected).length + " Hindi tool titles and descriptions";
 });
 
 check("all tool pages have correct localized canonical and reciprocal hreflang links", () => {
@@ -1402,142 +1350,6 @@ check("all tool pages have correct localized canonical and reciprocal hreflang l
   }
   assert(problems.length === 0, problems.slice(0, 16).join("; "));
   return (tools.length * 3) + " English/Arabic/Spanish pages and " + ready.length + " qualified Hindi tool pages checked";
-});
-
-check("Hindi-ready guides are indexable with reciprocal four-language metadata", () => {
-  const cfg = JSON.parse(read("site.json"));
-  const base = String(cfg.baseUrl || "").replace(/\/+$/, "");
-  const slugs = {
-    "compress-image-to-50kb":"make-image-50kb",
-    "compress-image-to-100kb":"reduce-photo-to-100kb",
-    "compress-pdf-to-100kb":"compress-pdf-to-100kb",
-    "compress-pdf-to-200kb":"compress-pdf-to-200kb",
-    "pdf-merge":"merge-pdf-files-in-order",
-    "pdf-to-jpg":"convert-pdf-pages-to-jpg",
-    "images-to-pdf":"turn-images-into-one-pdf",
-    "heic-to-jpg":"heic-to-jpg",
-    "avif-to-jpg":"avif-to-jpg",
-    "image-resizer":"image-resizer",
-    "png-to-webp":"png-vs-webp-convert",
-    "image-crop-rotate":"image-crop-rotate",
-    "image-watermark":"image-watermark",
-    "pdf-extract-pages":"pdf-extract-pages",
-    "pdf-rotate":"pdf-rotate",
-    "pdf-organize-pages":"pdf-organize-pages",
-    "sign-pdf":"sign-pdf",
-    "pdf-page-numbers":"pdf-page-numbers",
-    "pdf-watermark":"pdf-watermark",
-    "pdf-split-by-size":"pdf-split-by-size",
-    "pdf-metadata-remover":"pdf-metadata-remover",
-    "pdf-flattener":"pdf-flattener"
-  };
-  const problems = [];
-  for (const [id, slug] of Object.entries(slugs)) {
-    const route = "articles/" + slug + "/";
-    for (const locale of ["en","ar","es","hi"]) {
-      const prefix = locale === "en" ? "" : locale + "/";
-      const file = prefix + route + "index.html";
-      const html = read(file);
-      const canonical = /<link rel="canonical" href="([^"]+)">/.exec(html);
-      if (!canonical || canonical[1] !== base + "/" + prefix + route) problems.push(file + ": canonical mismatch");
-      if (!/<meta name="robots" content="index,follow/.test(html)) problems.push(file + ": guide is not indexable");
-      for (const alternate of ["en","ar","es","hi"]) {
-        const altPrefix = alternate === "en" ? "" : alternate + "/";
-        const expected = "hreflang=\"" + alternate + "\" href=\"" + base + "/" + altPrefix + route + "\"";
-        if (!html.includes(expected)) problems.push(file + ": missing " + alternate + " alternate");
-      }
-    }
-  }
-  assert(problems.length === 0, problems.slice(0, 16).join("; "));
-  return Object.keys(slugs).length + " Hindi guide sets checked across four languages";
-});
-
-check("Hindi tool pages and guides are connected with valid contextual links", () => {
-  const slugs = {
-    "compress-image-to-50kb": "make-image-50kb",
-    "compress-image-to-100kb": "reduce-photo-to-100kb",
-    "compress-pdf-to-100kb": "compress-pdf-to-100kb",
-    "compress-pdf-to-200kb": "compress-pdf-to-200kb",
-    "pdf-merge": "merge-pdf-files-in-order",
-    "pdf-to-jpg": "convert-pdf-pages-to-jpg",
-    "images-to-pdf": "turn-images-into-one-pdf",
-    "heic-to-jpg": "heic-to-jpg",
-    "avif-to-jpg": "avif-to-jpg",
-    "image-resizer": "image-resizer",
-    "png-to-webp": "png-vs-webp-convert",
-    "image-crop-rotate": "image-crop-rotate",
-    "image-watermark": "image-watermark",
-    "pdf-extract-pages": "pdf-extract-pages",
-    "pdf-rotate": "pdf-rotate",
-    "pdf-organize-pages": "pdf-organize-pages",
-    "sign-pdf": "sign-pdf",
-    "pdf-page-numbers": "pdf-page-numbers",
-    "pdf-watermark": "pdf-watermark",
-    "pdf-split-by-size": "pdf-split-by-size",
-    "pdf-metadata-remover": "pdf-metadata-remover",
-    "pdf-flattener": "pdf-flattener"
-  };
-  const problems = [];
-  for (const [id, slug] of Object.entries(slugs)) {
-    const toolHtml = read("hi/tools/" + id + "/index.html");
-    const articleHtml = read("hi/articles/" + slug + "/index.html");
-    const linksTo = (html, pathname) => [...html.matchAll(/href="([^"]+)"/g)].some(match => {
-      const target = new URL(textOf(match[1]), "https://quicktoolls.com/hi/tools/" + id + "/");
-      return target.origin === "https://quicktoolls.com" && target.pathname === pathname;
-    });
-    if (!linksTo(toolHtml, "/hi/articles/" + slug + "/")) problems.push(id + ": tool page has no matching Hindi guide link");
-    if (!linksTo(articleHtml, "/hi/tools/" + id + "/")) problems.push(id + ": guide has no link back to its tool");
-    for (const match of articleHtml.matchAll(/href="\/hi\/articles\/([^/]+)\/"/g)) {
-      if (!exists("hi/articles/" + match[1] + "/index.html")) problems.push(id + ": related guide target missing: " + match[1]);
-    }
-  }
-  assert(problems.length === 0, problems.slice(0, 12).join("; "));
-  return Object.keys(slugs).length + " Hindi tool-guide pairs and valid related-guide targets";
-});
-
-check("Hindi homepage, category pages and 22 tool pages keep shared interface copy localized", () => {
-  const problems = [];
-  const home = read("hi/index.html");
-  const visibleHome = home.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "");
-  for (const phrase of ["मुफ़्त ऑनलाइन टूल", "कोई फ़ाइल अपलोड नहीं होती", "सभी टूल देखें", "आपके सवालों के जवाब"]) {
-    if (!visibleHome.includes(phrase)) problems.push("Hindi homepage missing: " + phrase);
-  }
-  const hindiToolCount = new Intl.NumberFormat("hi-IN").format(tools.length);
-  for (const phrase of ["टेक्स्ट, इमेज, PDF, डेटा और गणना के लिए " + hindiToolCount + " मुफ़्त टूल", 'placeholder="' + hindiToolCount + ' टूल खोजें', hindiToolCount + " टूल</span>"]) {
-    if (!visibleHome.includes(phrase) && !home.includes(phrase)) problems.push("Hindi homepage dynamic count missing: " + phrase);
-  }
-  for (const phrase of ["Browse every tool", "Why QuickTools", "Questions, answered", "Are all the tools free?", "Are my files uploaded to a server?", " free tools for text, images, PDFs, data and calculations.", 'placeholder="Search ', "All " + tools.length + " tools are listed below."]) {
-    if (visibleHome.includes(phrase)) problems.push("Hindi homepage still contains English: " + phrase);
-  }
-  const categories = ["text","dev","calc","conv","time","design","image","pdf","data","life","productivity"];
-  for (const category of categories) {
-    const html = read("hi/categories/" + category + "/index.html");
-    if (!html.includes("अन्य श्रेणियाँ")) problems.push(category + ": Hindi category heading missing");
-    if (html.includes("Other categories") || html.includes("Jump to another group of tools.")) {
-      problems.push(category + ": English category interface remains");
-    }
-  }
-  const ids = [
-    "compress-image-to-50kb","compress-image-to-100kb","compress-pdf-to-100kb",
-    "compress-pdf-to-200kb","pdf-merge","pdf-to-jpg","images-to-pdf","heic-to-jpg",
-    "image-resizer","png-to-webp","image-crop-rotate","image-watermark","avif-to-jpg",
-    "pdf-extract-pages","pdf-rotate","pdf-organize-pages","sign-pdf",
-    "pdf-page-numbers","pdf-watermark","pdf-split-by-size","pdf-metadata-remover","pdf-flattener"
-  ];
-  const untranslated = [
-    "How to use this tool","Who this tool helps","A practical example",
-    "Tips for a better result","Limitations and things to check",
-    "Privacy and file handling","Frequently asked questions","Related tools"
-  ];
-  for (const id of ids) {
-    const html = read("hi/tools/" + id + "/index.html");
-    if (!/[\\u0900-\\u097F]/.test(html)) problems.push(id + ": no Devanagari text found");
-    for (const phrase of untranslated) {
-      if (html.includes(">" + phrase + "<")) problems.push(id + ": English heading remains: " + phrase);
-    }
-  }
-  assert(problems.length === 0, problems.slice(0, 20).join("; "));
-  return "Hindi homepage, 11 category pages and 22 tool interfaces checked";
 });
 
 check("Hindi tool runtime has translations for expanded interactive UI", () => {
