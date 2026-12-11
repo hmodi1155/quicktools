@@ -728,7 +728,7 @@ function build(options) {
       desc: "Encode text to Base64 or decode Base64 strings to plain text in seconds. Supports UTF-8 and runs locally in your browser so your data stays private."
     },
     "json-formatter": {
-      title: "JSON Formatter & Validator Online – Beautify JSON Free | Quicktoolls",
+      title: "JSON Formatter & Validator Online | Quicktoolls",
       desc: "Format, validate, and beautify JSON data online with syntax highlighting and instant error detection. 100% client-side privacy."
     },
     "pdf-organize-pages": {
