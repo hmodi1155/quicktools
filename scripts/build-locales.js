@@ -2432,6 +2432,16 @@ function localize(html, locale, rel) {
     out = out.replace(/<section[^>]*data-en-only-block="true"[\s\S]*?<\/section>/gi, "");
     out = out.replace(/href="((?:\.\.\/)*)real-estate-tools\/"/g, 'href="../$1real-estate-tools/"');
   }
+  if (toolRoute) {
+    const descriptionMatch = out.match(/<meta name="description" content="([^"]*)">/);
+    if (descriptionMatch) {
+      const description = fitMetaDescription(visibleText(descriptionMatch[1]), locale);
+      out = out
+        .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(description) + '">')
+        .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(description) + '">')
+        .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(description) + '">');
+    }
+  }
   out = alignVisibleSchema(out, locale, rel);
   const ogLocale = OG_LOCALE[locale] || locale;
   const ogAlternates = QT_SEO_LOCALE_ORDER.filter(code => code !== locale)
