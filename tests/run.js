@@ -1321,19 +1321,19 @@ check("Cloudflare bulk redirect map contains only exact legacy-to-English 301 ma
   const seen = new Set();
   for (const row of rows) {
     const fields = row.split(",");
-    assert.equal(fields.length, 7, "Cloudflare CSV must contain seven columns");
+    assert(fields.length === 7, "Cloudflare CSV must contain seven columns");
     const [source, target, status, preserveQuery, includeSubdomains, subpath, preserveSuffix] = fields;
     const from = new URL(source.startsWith("http") ? source : "https://" + source), to = new URL(target);
     const locale = from.pathname.split("/")[1];
-    assert.equal(from.hostname, "quicktoolls.com");
-    assert.equal(to.hostname, "quicktoolls.com");
+    assert(from.hostname === "quicktoolls.com", "unexpected source host: " + source);
+    assert(to.hostname === "quicktoolls.com", "unexpected target host: " + target);
     assert(retired.has(locale), "source must use a retired locale: " + source);
-    assert.equal(to.pathname, from.pathname.replace(/^\/[a-z]{2}\//, "/"), "target must be the matching English path: " + source);
-    assert.equal(status, "301");
-    assert.equal(preserveQuery, "true");
-    assert.equal(includeSubdomains, "false");
-    assert.equal(subpath, "false");
-    assert.equal(preserveSuffix, "false");
+    assert(to.pathname === from.pathname.replace(/^\/[a-z]{2}\//, "/"), "target must be the matching English path: " + source);
+    assert(status === "301", "redirect must be permanent: " + source);
+    assert(preserveQuery === "true", "query strings should be preserved: " + source);
+    assert(includeSubdomains === "false", "subdomains must not be included: " + source);
+    assert(subpath === "false", "redirects must be exact path matches: " + source);
+    assert(preserveSuffix === "false", "path suffix preservation must be disabled: " + source);
     assert(!seen.has(source), "duplicate source URL: " + source);
     seen.add(source);
     const targetPath = to.pathname.replace(/^\/+/, "");
