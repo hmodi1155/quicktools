@@ -856,7 +856,7 @@ check("Arabic and Spanish pages render every tool-specific translated FAQ", () =
         problems.push(locale + "/" + tool.id + ": FAQ count mismatch");
         continue;
       }
-      const retained = entry.faq.filter((pair, index) => !/(Is this tool free to use|Can I use this tool on a phone|Do I need to install an app|Is my input uploaded to a server)/i.test(content[tool.id].faq[index][0]));
+      const retained = entry.faq.slice(0, content[tool.id].faq.length).filter((pair, index) => !/(Is this tool free to use|Can I use this tool on a phone|Do I need to install an app|Is my input uploaded to a server)/i.test(content[tool.id].faq[index][0]));
       for (const pair of retained) {
         if (!html.includes(escapeHtml(pair[0]))) problems.push(locale + "/" + tool.id + ": translated FAQ question missing");
         if (!html.includes(escapeHtml(pair[1]))) problems.push(locale + "/" + tool.id + ": translated FAQ answer missing");
