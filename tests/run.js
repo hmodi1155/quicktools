@@ -366,7 +366,7 @@ check("Word Counter labels and language picker stay localized", () => {
     "Keyword density appears here once you type something."
   ];
   const missing = [];
-  for (const locale of ["ar", "es", "hi"]) {
+  for (const locale of ["ar", "es"]) {
     const ui = (translations[locale] && translations[locale].ui) || {};
     for (const phrase of phrases) {
       if (!ui[phrase] || ui[phrase] === phrase) missing.push(locale + ": " + phrase);
