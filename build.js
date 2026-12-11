@@ -775,7 +775,7 @@ function build(options) {
       h1: "Find & Replace"
     },
     "text-cleaner": {
-      title: "Text Cleaner Online – Remove Spaces & Formatting | Quicktoolls",
+      title: "Text Cleaner Online – Remove Extra Spaces | Quicktoolls",
       desc: "Clean messy text in one click. Remove extra spaces, empty lines, duplicate lines, and unwanted formatting instantly in your browser. 100% free.",
       h1: "Text Cleaner"
     },
