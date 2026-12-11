@@ -14,7 +14,7 @@ module.exports = {
       "faq": [
         [
           "¿Cuenta los emojis como caracteres?",
-          "La longitud se cuenta según las unidades de código de JavaScript; por eso, un emoji formado por dos unidades puede contar como dos, aunque la mayoría de procesadores de texto lo muestran como un solo carácter."
+          "Los caracteres visibles, incluidos los emojis y los símbolos Unicode combinados, se cuentan como unidades gráficas cuando el navegador admite Intl.Segmenter."
         ],
         [
           "¿Se envía mi texto a un servidor?",
@@ -2644,7 +2644,7 @@ module.exports = {
       "faq": [
         [
           "هل تُحتسب الرموز التعبيرية أحرفًا؟",
-          "يُحتسب طول النص وفق وحدات ترميز JavaScript؛ لذلك قد يُحتسب الرمز التعبيري المؤلف من وحدتي ترميز على أنه وحدتان، بينما تعرضه معظم معالجات النصوص رمزًا واحدًا."
+          "تُحسب الأحرف المرئية، بما فيها الرموز التعبيرية ومحارف Unicode المركبة، كوحدات رسومية عند دعم المتصفح لواجهة Intl.Segmenter."
         ],
         [
           "هل يُرفع نصي إلى خادم؟",
