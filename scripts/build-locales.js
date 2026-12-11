@@ -155,8 +155,7 @@ function isIndexableRoute(locale, rel) {
   if (!QT_LOCALE_ORDER.includes(locale) || rel === "404.html" || !sourceHtml.has(rel)) return false;
   if (/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(sourceHtml.get(rel))) return false;
   if (QT_SEO_LOCALE_ORDER.includes(locale)) return true;
-  const toolRoute = /^tools\/([^/]+)\/index\.html$/.exec(rel);
-  return locale === "hi" && !!toolRoute && isHindiEditorialReady(toolRoute[1]);
+  return false;
 }
 
 function replaceCopy(html, pairs) {
@@ -2624,18 +2623,7 @@ if (base) {
       );
     }
   }
-  for (const rel of pageFiles) {
-    const match = /^tools\/([^/]+)\/index\.html$/.exec(rel);
-    if (!match || !isHindiEditorialReady(match[1])) continue;
-    const loc = urlFor("hi", rel);
-    if (existingLocs.has(loc)) continue;
-    existingLocs.add(loc);
-    translatedBlocks.push(
-      "<url><loc>" + esc(loc) + "</loc>" + lastmodXml(rel) +
-      "<changefreq>monthly</changefreq><priority>0.5</priority></url>"
-    );
-  }
-
+  
   const header = '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
   fs.writeFileSync(
