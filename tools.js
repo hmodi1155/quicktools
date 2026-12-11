@@ -1346,8 +1346,8 @@
     added: "2026-11-30",
     updated: "2026-12-07",
     kw: "date calculator, online date calculator, days between dates, add days to a date",
-    desc: "Find the days between two dates, or add and subtract years, months, weeks and days.",
-    intro: "Compare two dates in calendar days, with an option to include both endpoints, or add and subtract years, months, weeks, and days. Results include the weekday and ISO date. For weekday counts that exclude weekends, use the Business Days Calculator.",
+    desc: "Calculate the days between two dates, or add and subtract days, weeks, months and years. Free, instant and private in your browser.",
+    intro: "Find the number of calendar days between two dates, choose whether to include both endpoints, or add and subtract years, months, weeks and days from a date. Results include the weekday and ISO date. For working-day counts that exclude weekends and your chosen holidays, use the Business Days Calculator.",
     related: ["age-calculator", "business-days", "days-until"],
     render: function (el) {
       var from = E("input", { type: "date" });
