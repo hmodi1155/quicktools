@@ -928,7 +928,7 @@ function build(options) {
     }
   };
 
-  function seoTitle(name, toolId) {[{ name: "Home", path: "" }, { name: cat.name, path: "categories/" + tool.cat + "/" }, { name: tool.name, path: urlPath }]),
+    breadcrumbLd([{ name: "Home", path: "" }, { name: cat.name, path: "categories/" + tool.cat + "/" }, { name: tool.name, path: urlPath }]),
     {
       "@context": "https://schema.org",
       "@type": "HowTo",
