@@ -42,7 +42,7 @@ const articleSlug = id => slugByTool[id] || id;
 const prefix = locale => locale === "en" ? "" : "/" + locale;
 const articleRoute = (id, locale) => prefix(locale) + "/articles/" + articleSlug(id) + "/";
 const hubRoute = locale => routes.has(prefix(locale) + "/articles/") ? prefix(locale) + "/articles/" : "/articles/";
-const locales = ["en", "ar", "es", "hi"];
+const locales = ["en", "es", "ar"];
 const localeLabels = { en: "English", ar: "العربية", es: "Español", hi: "हिन्दी" };
 const copy = {
   en: { hubTitle: "Tools & How-to Guides", hubIntro: "Practical guides to selected Quicktoolls tools, with instructions, examples and limitations.", crumb: "Articles", label: "Practical tool guide", steps: "How to use this tool", audience: "Who this tool helps", example: "A practical example", limits: "Limitations and things to check", related: "Related tools", faq: "Frequently asked questions", open: "Open the free tool", all: "All tools", language: "Language", theme: "Toggle theme", what: "What does this tool do?", support: "Thanks for your support! This ad helps us keep this tool free to use.", ad: "Ad supporting the free service" },
