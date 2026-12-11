@@ -914,7 +914,7 @@ function build(options) {
     return clamp(name, 60 - brand.length) + brand;
   }
   function seoDescription(tool) {
-    if (tool.id === "pdf-organize-pages") return "Reorder, rotate, duplicate or delete PDF pages online. Preview the page order, then download a separate PDF. Free, private and processed locally in your browser without upload.";
+    if (tool.id === "pdf-organize-pages") return "Reorder, rotate, duplicate or delete PDF pages in your browser. Preview the new order and save a private copy without uploading the file.";
     if (TOOL_META[tool.id]) return TOOL_META[tool.id].desc;
     if (tool.id === "pdf-to-jpg") return "Convert PDF pages to JPG images online. Preview each page and download every image in one ZIP. Free, private and processed in your browser—no uploads.";
 
