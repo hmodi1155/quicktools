@@ -23,7 +23,7 @@ if (routes.size !== published.routes.length) throw new Error("Duplicate publishe
 const routePattern = /^\/(?:([a-z]{2})\/)?articles\/(?:([a-z0-9-]+)\/)?$/;
 for (const route of routes) {
   const match = route.match(routePattern);
-  if (!match || !["en", "ar", "es", "hi"].includes(match[1] || "en")) throw new Error("Unsupported published article route: " + route);
+  if (!match || !["en", "ar", "es"].includes(match[1] || "en")) throw new Error("Unsupported published article route: " + route);
 }
 const existing = {
   "compress-pdf-to-100kb": "compress-pdf-to-100kb",
@@ -43,7 +43,7 @@ const prefix = locale => locale === "en" ? "" : "/" + locale;
 const articleRoute = (id, locale) => prefix(locale) + "/articles/" + articleSlug(id) + "/";
 const hubRoute = locale => routes.has(prefix(locale) + "/articles/") ? prefix(locale) + "/articles/" : "/articles/";
 const locales = ["en", "es", "ar"];
-const localeLabels = { en: "English", ar: "العربية", es: "Español", hi: "हिन्दी" };
+const localeLabels = { en: "English", ar: "العربية", es: "Español" };
 const copy = {
   en: { hubTitle: "Tools & How-to Guides", hubIntro: "Practical guides to selected Quicktoolls tools, with instructions, examples and limitations.", crumb: "Articles", label: "Practical tool guide", steps: "How to use this tool", audience: "Who this tool helps", example: "A practical example", limits: "Limitations and things to check", related: "Related tools", faq: "Frequently asked questions", open: "Open the free tool", all: "All tools", language: "Language", theme: "Toggle theme", what: "What does this tool do?", support: "Thanks for your support! This ad helps us keep this tool free to use.", ad: "Ad supporting the free service" },
   ar: { hubTitle: "مقالات وأدلة استخدام الأدوات", hubIntro: "أدلة عملية لأدوات مختارة من Quicktoolls، مع خطوات الاستخدام والأمثلة والقيود.", crumb: "المقالات", label: "دليل استخدام الأداة", steps: "طريقة استخدام الأداة", audience: "لمن تفيد هذه الأداة", example: "مثال عملي", limits: "القيود والنقاط التي يجب مراجعتها", related: "أدوات ذات صلة", faq: "الأسئلة الشائعة", open: "افتح الأداة المجانية", all: "جميع الأدوات", language: "اللغة", theme: "تبديل المظهر", what: "ما الذي تفعله الأداة؟", support: "نشكر دعمك! هذا الإعلان يساعدنا على إبقاء هذه الأداة مجانية.", ad: "إعلان يدعم الخدمة المجانية" },
@@ -375,7 +375,7 @@ function updateSitemap(xml) {
   // with the preservation allowlist, while leaving every non-article entry untouched.
   xml = xml.replace(/<url\b[^>]*>[\s\S]*?<\/url>/g, block => {
     const loc = text(block.match(/<loc>([\s\S]*?)<\/loc>/)?.[1]);
-    try { return routePattern.test(new URL(loc).pathname) ? "" : block; } catch { return block; }
+    try { return /^\/(?:[a-z]{2}\/)?articles\/(?:[a-z0-9-]+\/)?$/.test(new URL(loc).pathname) ? "" : block; } catch { return block; }
   });
   const blocks = published.routes.map(route => '<url><loc>' + BASE + route + '</loc>' + (/^\d{4}-\d{2}-\d{2}$/.test(published.lastmod?.[route] || "") ? '<lastmod>' + published.lastmod[route] + '</lastmod>' : "") + '<changefreq>' + (route.endsWith('/articles/') ? "weekly" : "monthly") + '</changefreq><priority>' + (route.endsWith('/articles/') ? "0.7" : "0.6") + '</priority></url>').join("\n");
   if (!xml.includes("</urlset>")) throw new Error("Invalid sitemap: missing urlset closing tag");
