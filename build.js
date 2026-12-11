@@ -761,7 +761,7 @@ function build(options) {
       h1: "Date Calculator for Days Between Dates"
     },
     "csv-viewer": {
-      title: "Free Online CSV Viewer – Open, Search & Inspect Files | Quicktoolls",
+      title: "CSV Viewer Online – Open & Search Files | Quicktoolls",
       desc: "Open CSV files in a searchable table in your browser. No Excel or sign-up needed. Private, client-side CSV viewing with a 20 MB file limit.",
       h1: "Free Online CSV Viewer"
     },
