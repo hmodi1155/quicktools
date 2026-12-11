@@ -732,9 +732,17 @@ function build(options) {
       title: "JSON Formatter & Validator Online Free | Quicktoolls",
       desc: "Format, validate, and beautify JSON data online with syntax highlighting and instant error detection. 100% client-side privacy."
     },
+    "business-days": {
+      title: "Business Days Calculator – Count Working Days & Exclude Holidays | Quicktoolls",
+      desc: "Calculate working days between two dates, excluding weekends and holidays. Count business days for deadlines, delivery estimates, and schedules with this free online calculator."
+    },
+    "url-parser": {
+      title: "Free Online URL Parser – Inspect URL Components & Query Parameters | Quicktoolls",
+      desc: "Parse any URL online and inspect its protocol, hostname, port, path, fragment, and decoded query parameters. Free browser-based URL parser for developers and marketers."
+    },
     "pdf-organize-pages": {
-      title: "Organize PDF Pages Online Free | Quicktoolls",
-      desc: "Reorder, rotate, duplicate or delete PDF pages in your browser. Preview the new order and download a separate PDF. Free and private.",
+      title: "Organize PDF Online Free – Reorder, Rotate & Delete Pages | Quicktoolls",
+      desc: "Organize PDF pages online for free. Reorder, rotate, duplicate, or delete pages and download a new PDF. Edit files locally in your browser without installing software.",
       h1: "Organize PDF Pages"
     },
     "pdf-merge": {
