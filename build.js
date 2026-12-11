@@ -807,7 +807,7 @@ function build(options) {
       desc: "Generate strong, random passwords with custom length, symbols, and numbers. Created locally in your browser so passwords never leave."
     },
     "case-converter": {
-      title: "Free Text Case Converter – Uppercase, Lowercase & More | Quicktoolls",
+      title: "Text Case Converter – Uppercase & Lowercase | Quicktoolls",
       desc: "Convert text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case and more. Free, fast and browser-based.",
       h1: "Free Text Case Converter"
     },
