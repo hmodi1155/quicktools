@@ -63,7 +63,7 @@ for (const locale of RETIRED) {
 // Final sitemap guard: no retired locale URL is eligible for discovery.
 const sitemapPath = path.join(ROOT, "sitemap.xml");
 if (fs.existsSync(sitemapPath)) {
-  const retiredPath = /^\\/(?:bn|de|fr|hi|id|ja|ko|pt|ru|tr|ur|zh)\\//;
+  const retiredPath = /^\/(?:bn|de|fr|hi|id|ja|ko|pt|ru|tr|ur|zh)\//;
   const sitemap = fs.readFileSync(sitemapPath, "utf8");
   const blocks = sitemap.match(/<url>[\s\S]*?<\/url>/g) || [];
   const kept = blocks.filter(block => {
