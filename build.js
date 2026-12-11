@@ -316,7 +316,7 @@ function build(options) {
     ).join("");
     const mobile = links.map(([href, label]) => '<a href="' + href + '">' + label + "</a>").join("") +
       '<a href="' + root + 'pages/privacy/">Privacy</a>';
-    const languageOptions = ["en", "ar", "es", "hi"].map((code) => '<option value="' + code + '">' + esc(LOCALES[code].native) + '</option>').join("");
+    const languageOptions = ["en", "es", "ar"].map((code) => '<option value="' + code + '">' + esc(LOCALES[code].native) + '</option>').join("");
     return '<a class="skip" href="#main">Skip to content</a>\n' +
       '<header class="site">\n' +
       '<div class="w nav">\n' +
@@ -646,7 +646,7 @@ function build(options) {
       root: "../../",
       current: "categories",
       title: categorySeoTitles[key] ? categorySeoTitles[key](list.length) : cat.name + " — " + plural(list.length, "Free Online Tool", "Free Online Tools") + " | " + SITE_NAME,
-      desc: key === "productivity" ? "Boost your daily workflow with free browser-based productivity tools, including checklists, timers, and date calculators. Fast, private, and no signup." : clamp(cat.blurb + " " + categoryGuide[key][0], 158),
+      desc: clamp(cat.blurb + " " + categoryGuide[key][0], 158),
       path: "categories/" + key + "/",
       ld: [{
         "@context": "https://schema.org",
@@ -716,7 +716,7 @@ function build(options) {
   };
   const TOOL_META = {
     "word-counter": {
-      title: "Word Counter & Character Count Online – Free Instant Tool | Quicktoolls",
+      title: "Word Counter & Character Count Online | Quicktoolls",
       desc: "Count words, characters, sentences, paragraphs, and reading time in real time. Free online word counter with zero ads or signup."
     },
     "text-diff": {
@@ -730,6 +730,10 @@ function build(options) {
     "json-formatter": {
       title: "JSON Formatter & Validator Online – Beautify JSON Free | Quicktoolls",
       desc: "Format, validate, and beautify JSON data online with syntax highlighting and instant error detection. 100% client-side privacy."
+    },
+    "pdf-organize-pages": {
+      title: "Organize PDF Pages Online – Free & Private | Quicktoolls",
+      desc: "Reorder, rotate, duplicate or delete PDF pages in your browser. Preview the new order and download a separate PDF. Free, private and no upload required."
     },
     "pdf-merge": {
       title: "Merge PDF Online Free — Combine PDF Files | Quicktoolls",
