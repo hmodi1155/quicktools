@@ -792,7 +792,7 @@ function build(options) {
       desc: "Generate strong, random passwords with custom length, symbols, and numbers. Created locally in your browser so passwords never leave."
     },
     "case-converter": {
-      title: "Change Text Case Online – Uppercase, Lowercase & Title Case | Quicktoolls",
+      title: "Text Case Converter Online – Free & Private | Quicktoolls",
       desc: "Change text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase or snake_case. Paste your text, choose a format and copy the result instantly. Free."
       ,h1: "Change Text Case Online"
     },
