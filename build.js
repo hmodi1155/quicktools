@@ -881,7 +881,7 @@ function build(options) {
     "random-number-generator": {
       title: "Random Number Generator — Free Online Tool | Quicktoolls",
       desc: "Generate random integers within a range, with optional unique values and sorting. Free online tool that runs in your browser with no account."
-    }
+    },
     "pdf-organize-pages": {
       title: "Organize PDF Pages Online – Reorder, Rotate & Delete Free | Quicktoolls",
       desc: "Reorder, rotate, or delete PDF pages easily in your browser. Zero file uploads, 100% private client-side PDF organizer with no watermark.",
