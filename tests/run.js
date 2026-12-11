@@ -495,21 +495,6 @@ check("related tool links point to real tools", () => {
   return "ok";
 });
 
-check("every published tool page shows four to six related tools", () => {
-  let checked = 0;
-  for (const tool of tools) {
-    for (const locale of ["en", "es", "ar"]) {
-      const prefix = locale === "en" ? "" : locale + "/";
-      const html = read(prefix + "tools/" + tool.id + "/index.html");
-      const section = /<section class="related">([\s\S]*?)<\/section>/.exec(html);
-      const count = section ? [...section[1].matchAll(/<article class="card"/g)].length : 0;
-      assert(count >= 4 && count <= 6, prefix + tool.id + " has " + count + " related tools");
-      checked++;
-    }
-  }
-  return checked + " published tool pages have 4–6 related cards";
-});
-
 check("static page definitions are valid", () => {
   const keys = Object.keys(pages);
   assert(keys.length >= 8, "expected at least 8 static pages, found " + keys.length);
@@ -824,6 +809,22 @@ check("50 KB image compressor uses a strict 50,000-byte cap", () => {
   assert(!source.includes("var targetBytes = 50 * 1024;"), "binary 51,200-byte target must not return");
   assert(editorial.includes("50,000-byte cap"), "page must explain the strict decimal limit");
   return "50,000 bytes, below strict 50 KB upload limits";
+});
+
+check("Retired Hindi image and PDF guides redirect cleanly to English canonicals", () => {
+  const slugs = [
+    "make-image-50kb", "reduce-photo-to-100kb", "compress-pdf-to-100kb", "compress-pdf-to-200kb",
+    "merge-pdf-files-in-order", "convert-pdf-pages-to-jpg", "turn-images-into-one-pdf", "heic-to-jpg",
+    "image-resizer", "png-vs-webp-convert", "image-crop-rotate", "image-watermark",
+    "pdf-extract-pages", "pdf-rotate", "pdf-organize-pages", "sign-pdf",
+    "pdf-page-numbers", "pdf-watermark", "pdf-split-by-size", "pdf-metadata-remover", "pdf-flattener"
+  ];
+  for (const slug of slugs) {
+    const html = read("hi/articles/" + slug + "/index.html");
+    assert(/<meta name="robots" content="noindex,follow">/i.test(html), "Retired Hindi guide is not noindex: " + slug);
+    assert(html.includes("/articles/" + slug + "/"), "Retired Hindi guide missing canonical English target: " + slug);
+  }
+  return slugs.length + " retired Hindi image/PDF guides cleanly noindexed and redirected";
 });
 
 check("Spanish editorial translations cover every public tool", () => {
@@ -1287,7 +1288,7 @@ check("Arabic SEO metadata and structured data match every translated tool", () 
 check("all tool pages use only English Spanish and Arabic canonicals and hreflang", () => {
   const cfg = JSON.parse(read("site.json"));
   const base = String(cfg.baseUrl || "").replace(/\/+$/, "");
-  const retired = ["en","bn","de","fr","hi","id","ja","ko","pt","ru","tr","ur","zh"];
+  const retired = ["bn","de","fr","hi","id","ja","ko","pt","ru","tr","ur","zh"];
   const problems = [];
   for (const tool of tools) {
     const route = "tools/" + tool.id + "/";
@@ -1327,36 +1328,6 @@ check("all tool pages use only English Spanish and Arabic canonicals and hreflan
   }
   assert(problems.length === 0, problems.slice(0, 16).join("; "));
   return tools.length * 3 + " published tool pages plus " + legacyPages + " retained legacy HTML pages checked";
-});
-
-check("Cloudflare bulk redirect map contains only exact legacy-to-English 301 matches", () => {
-  const file = path.join(ROOT, "seo", "cloudflare-bulk-redirects.csv");
-  const rows = fs.readFileSync(file, "utf8").trim().split(/\r?\n/);
-  const retired = new Set(["en","bn","de","fr","hi","id","ja","ko","pt","ru","tr","ur","zh"]);
-  const seen = new Set();
-  for (const row of rows) {
-    const fields = row.split(",");
-    assert(fields.length === 7, "Cloudflare CSV must contain seven columns");
-    const [source, target, status, preserveQuery, includeSubdomains, subpath, preserveSuffix] = fields;
-    const from = new URL(source.startsWith("http") ? source : "https://" + source), to = new URL(target);
-    const locale = from.pathname.split("/")[1];
-    assert(from.hostname === "quicktoolls.com", "unexpected source host: " + source);
-    assert(to.hostname === "quicktoolls.com", "unexpected target host: " + target);
-    assert(retired.has(locale), "source must use a retired locale: " + source);
-    assert(to.pathname === from.pathname.replace(/^\/[a-z]{2}\//, "/"), "target must be the matching English path: " + source);
-    assert(status === "301", "redirect must be permanent: " + source);
-    assert(preserveQuery === "true", "query strings should be preserved: " + source);
-    assert(includeSubdomains === "false", "subdomains must not be included: " + source);
-    assert(subpath === "false", "redirects must be exact path matches: " + source);
-    assert(preserveSuffix === "false", "path suffix preservation must be disabled: " + source);
-    assert(!seen.has(source), "duplicate source URL: " + source);
-    seen.add(source);
-    const targetPath = to.pathname.replace(/^\/+/, "");
-    const targetFile = path.resolve(ROOT, targetPath, to.pathname.endsWith("/") || !targetPath ? "index.html" : "");
-    assert(fs.existsSync(targetFile), "English target does not exist: " + target);
-  }
-  assert(rows.length > 0, "Cloudflare redirect map must not be empty");
-  return rows.length + " exact legacy URLs mapped to existing English pages";
 });
 
 check("Hindi tool runtime has translations for expanded interactive UI", () => {

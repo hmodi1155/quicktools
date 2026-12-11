@@ -40,12 +40,13 @@ const CSP = [
   "default-src 'self'",
   "base-uri 'self'",
   "object-src 'none'",
-  "script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com",
+  "script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://www.google-analytics.com",
+  "img-src 'self' data: blob: https://www.google-analytics.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google",
   "font-src 'self'",
   "worker-src 'self' blob:",
-  "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+  "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com",
+  "frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://ep2.adtrafficquality.google https://www.google.com https://fundingchoicesmessages.google.com",
   "media-src 'self' blob:",
   "form-action 'none'"
 ].join("; ");
@@ -717,23 +718,24 @@ function build(options) {
   const TOOL_META = {
     "word-counter": {
       title: "Word Counter & Character Count Online | Quicktoolls",
-      desc: "Count words, characters, sentences, paragraphs, and reading time in real time. Free online word counter with zero ads or signup."
+      desc: "Count words, characters, sentences, paragraphs, and reading time in real time. Free, private online word counter with no signup required."
     },
     "text-diff": {
-      title: "Text Diff Checker Online – Compare Texts | Quicktoolls",
+      title: "Text Diff Checker \u2014 Compare Text Online | Quicktoolls",
       desc: "Compare two text blocks or code files side by side and highlight every difference instantly. Free, fast, and 100% private in-browser tool."
     },
     "base64": {
-      title: "Base64 Encode & Decode Online | Quicktoolls",
-      desc: "Encode text to Base64 or decode Base64 strings to plain text in seconds. Supports UTF-8 and runs locally in your browser so your data stays private."
+      title: "Base64 Encode & Decode Online Free | Quicktoolls",
+      desc: "Encode text to Base64 or decode Base64 strings to plain text in seconds. Supports UTF-8 and runs locally in your browser for full privacy."
     },
     "json-formatter": {
-      title: "JSON Formatter & Validator Online | Quicktoolls",
+      title: "JSON Formatter & Validator Online Free | Quicktoolls",
       desc: "Format, validate, and beautify JSON data online with syntax highlighting and instant error detection. 100% client-side privacy."
     },
     "pdf-organize-pages": {
-      title: "Organize PDF Pages Online – Free & Private | Quicktoolls",
-      desc: "Reorder, rotate, duplicate or delete PDF pages in your browser. Preview the new order and download a separate PDF. Free, private and no upload required."
+      title: "Organize PDF Pages Online Free | Quicktoolls",
+      desc: "Reorder, rotate, duplicate or delete PDF pages in your browser. Preview the new order and download a separate PDF. Free and private.",
+      h1: "Organize PDF Pages"
     },
     "pdf-merge": {
       title: "Merge PDF Online Free — Combine PDF Files | Quicktoolls",
@@ -746,12 +748,12 @@ function build(options) {
       h1: "Free Online Percentage Calculator"
     },
     "date-calculator": {
-      title: "Date Calculator – Days Between Dates | Quicktoolls",
-      desc: "Calculate the exact number of days, weeks, or months between two dates, or add and subtract days from any date. Free, fast, and works right in your browser.",
+      title: "Online Date Calculator \u2014 Days & Dates | Quicktoolls",
+      desc: "Free online calendar date calculator: find exact days, weeks, or months between two dates, or add and subtract days instantly in your browser.",
       h1: "Date Calculator for Days Between Dates"
     },
     "csv-viewer": {
-      title: "CSV Viewer Online – Free & Private | Quicktoolls",
+      title: "CSV Viewer Online \u2014 View & Sort Tables | Quicktoolls",
       desc: "Open, view, search, and sort large CSV files right in your browser. 100% private client-side CSV viewer with instant table preview.",
       h1: "CSV Viewer Online"
     },
@@ -761,12 +763,12 @@ function build(options) {
       h1: "Compress Image Online Free"
     },
     "unit-converter": {
-      title: "Unit Converter Online – Free & Accurate | Quicktoolls",
-      desc: "Convert units of length, weight, temperature, volume, speed, and area with instant precision. Clean, fast, and free online converter with no ads or signup."
+      title: "Free Online Unit Converter \u2014 Instant | Quicktoolls",
+      desc: "Convert length, weight, temperature, volume, speed, and area with instant precision. Clean, fast, private online converter with no signup."
     },
     "checklist": {
-      title: "Online Checklist Maker – Free & Printable | Quicktoolls",
-      desc: "Create, check off, and print interactive checklists online with zero signup. Auto-saves locally in your browser for daily tasks.",
+      title: "Free Online Checklist Maker & To-Do | Quicktoolls",
+      desc: "Create, check off, and print interactive checklists online with zero signup. Auto-saves privately in your browser for daily tasks.",
       h1: "Free Online Checklist Maker"
     },
     "find-replace": {
@@ -775,8 +777,8 @@ function build(options) {
       h1: "Find & Replace"
     },
     "text-cleaner": {
-      title: "Text Cleaner Online – Remove Extra Spaces | Quicktoolls",
-      desc: "Clean messy text in one click. Remove extra spaces, empty lines, duplicate lines, and unwanted formatting instantly in your browser. 100% free.",
+      title: "Free Online Text Cleaner \u2014 Fix Spaces | Quicktoolls",
+      desc: "Clean messy text in one click. Remove extra spaces, empty lines, duplicate lines, and unwanted formatting instantly in your browser.",
       h1: "Text Cleaner"
     },
     "stopwatch-timer": {
@@ -784,11 +786,11 @@ function build(options) {
       desc: "Use a free online stopwatch with lap times or set a countdown with presets and an alert. Start, pause and reset instantly in your browser."
     },
     "url-codec": {
-      title: "URL Encode & Decode Online | Quicktoolls",
-      desc: "Encode or decode URLs, query parameters, and special characters safely in one click. Free developer tool that runs 100% client-side with zero data uploads."
+      title: "URL Encode & Decode Online Free Tool | Quicktoolls",
+      desc: "Encode or decode URLs, query parameters, and special characters safely in one click. Fast, free, and processed privately in your browser."
     },
     "password-generator": {
-      title: "Password Generator Online – Secure & Free | Quicktoolls",
+      title: "Random Password Generator \u2014 Secure | Quicktoolls",
       desc: "Generate strong, random passwords with custom length, symbols, and numbers. Created locally in your browser so passwords never leave."
     },
     "case-converter": {
@@ -870,8 +872,8 @@ function build(options) {
       desc: "Calculate exact age in years, months and days, including total days and the next birthday. Free online calculator with no account required."
     },
     "business-days": {
-      title: "Business Days Calculator – Working Days | Quicktoolls",
-      desc: "Count working days between two dates or add business days to any start date. Automatically excludes weekends and custom holidays. Free and instant.",
+      title: "Business Days Calculator From Today | Quicktoolls",
+      desc: "Calculate 5, 10, or any business days from today, or count working days between dates excluding weekends and holidays. Free and instant.",
       h1: "Calculate Business Days Between Dates"
     },
     "discount-calculator": {
@@ -886,11 +888,11 @@ function build(options) {
       title: "Random Number Generator — Free Online Tool | Quicktoolls",
       desc: "Generate random integers within a range, with optional unique values and sorting. Free online tool that runs in your browser with no account."
     },
-    "pdf-organize-pages": {
-      title: "Organize PDF Pages Online – Free & Private | Quicktoolls",
-      desc: "Reorder, rotate, duplicate or delete PDF pages in your browser. Preview the new order and save a private copy without uploading the file.",
-      h1: "Organize PDF Pages"
-    },
+    "box-shadow-generator": {
+      title: "CSS Box & Inner Shadow Generator | Quicktoolls",
+      desc: "Design outer and inset (inner) CSS box shadows visually with live sliders. Preview your shadow and copy clean CSS code in one click.",
+      h1: "CSS Box Shadow Generator"
+    }
   };
   function seoTitle(name, toolId) {
     if (TOOL_META[toolId]) return TOOL_META[toolId].title;
@@ -914,7 +916,6 @@ function build(options) {
     return clamp(name, 60 - brand.length) + brand;
   }
   function seoDescription(tool) {
-    if (tool.id === "pdf-organize-pages") return "Reorder, rotate, duplicate or delete PDF pages in your browser. Preview the new order and save a private copy without uploading the file.";
     if (TOOL_META[tool.id]) return TOOL_META[tool.id].desc;
     if (tool.id === "pdf-to-jpg") return "Convert PDF pages to JPG images online. Preview each page and download every image in one ZIP. Free, private and processed in your browser—no uploads.";
 
@@ -954,23 +955,11 @@ function build(options) {
     const toolFaq = item.faq.filter(pair => !/(Is this tool free to use|Can I use this tool on a phone|Do I need to install an app|Is my input uploaded to a server)/i.test(pair[0]));
     const steps = String(item.how).split("|").map((step) => step.trim()).filter(Boolean);
     const updated = tool.updated || tool.added || BUILD_DATE;
-    const relatedIds = new Set((tool.related || []).filter(id => byId[id] && id !== tool.id));
-    const sameCategoryTools = tools.filter(other => other.cat === tool.cat && other.id !== tool.id);
-    for (const other of sameCategoryTools) {
-      if (relatedIds.size >= 5) break;
-      relatedIds.add(other.id);
-    }
-    if (relatedIds.size < 5) {
-      for (const seedId of Array.from(relatedIds)) {
-        const seed = byId[seedId];
-        for (const relatedId of (seed && seed.related) || []) {
-          if (relatedIds.size >= 5) break;
-          if (byId[relatedId] && relatedId !== tool.id) relatedIds.add(relatedId);
-        }
-        if (relatedIds.size >= 5) break;
-      }
-    }
-    const related = Array.from(relatedIds).slice(0, 5).map(id => byId[id]).filter(Boolean);
+    const relatedIds = new Set(tool.related || []);
+    tools.filter(other => other.cat === tool.cat && other.id !== tool.id).slice(0, 3).forEach(other => {
+      if (relatedIds.size < 3) relatedIds.add(other.id);
+    });
+    const related = Array.from(relatedIds).map(id => byId[id]).filter(Boolean);
     const privacy = tool.cat === "image" || tool.cat === "pdf"
       ? "Files you open are read by your browser and processed on this device. They are not uploaded to Quicktoolls or to any third party. Closing the tab discards them."
       : "What you type or paste is processed in memory in this tab. It is not sent to a server, and nothing is saved after you close the page unless the tool says otherwise.";

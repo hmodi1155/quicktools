@@ -1266,13 +1266,13 @@ const hindiSeoMetadata = {
 function seoMetaTitle(name, locale, toolId) {
   if (locale === "es") {
     if (toolId === "sales-tax-calculator") return "Calculadora de Impuestos (IVA) Online Gratis | Quicktoolls";
-    if (toolId === "unit-converter") return "Conversor de Unidades Online Gratis – Rápido y Preciso | Quicktoolls";
+    if (toolId === "unit-converter") return "Convertidor de Unidades Online Gratis | Quicktoolls";
     if (toolId === "date-calculator") return "Calculadora de Días Entre Fechas Online Gratis | Quicktoolls";
   }
   if (locale === "ar") {
     if (toolId === "find-replace") return "أداة البحث والاستبدال في النصوص أونلاين مجاناً | Quicktoolls";
-    if (toolId === "text-cleaner") return "منظّف النصوص أونلاين – إزالة المسافات والأسطر الفارغة | Quicktoolls";
-    if (toolId === "unit-converter") return "محوّل الوحدات أونلاين مجاناً – الطول والوزن والحرارة | Quicktoolls";
+    if (toolId === "text-cleaner") return "منظّف النصوص أونلاين – إزالة المسافات | Quicktoolls";
+    if (toolId === "unit-converter") return "محوّل الوحدات أونلاين – الطول والوزن | Quicktoolls";
     if (toolId === "pdf-merge") return "دمج ملفات PDF أونلاين مجاناً – بدون رفع ملفات | Quicktoolls";
   }
   if (locale === "hi" && hindiSeoMetadata[toolId]) return hindiSeoMetadata[toolId].title;
@@ -1379,7 +1379,7 @@ function seoMetaDescription(description, locale, toolId) {
   if (locale === "ar") {
     if (toolId === "find-replace") return "ابحث عن أي كلمة أو عبارة واستبدلها في النص بالكامل بضغطة واحدة. أداة مجانية سريعة تعمل داخل متصفحك بخصوصية تامة بدون تسجيل.";
     if (toolId === "text-cleaner") return "نظّف النصوص العربية والإنجليزية فوراً: احذف المسافات الزائدة والأسطر المكررة والتنسيقات غير المرغوبة بضغطة زر ومجاناً.";
-    if (toolId === "unit-converter") return "حوّل بين وحدات القياس (المتر، الكيلومتر، الكيلوجرام، الباوند، الحرارة والحجم) بدقة فورية. محوّل مجاني وسريع بدون إعلانات مزعجة.";
+    if (toolId === "unit-converter") return "حوّل بين وحدات القياس (المتر، الكيلوجرام، الحرارة والحجم) بدقة فورية. محوّل مجاني وسريع يعمل بخصوصية كاملة داخل متصفحك دون تسجيل.";
     if (toolId === "pdf-merge") return "ادمج عدة ملفات PDF في ملف واحد بالترتيب الذي تختاره مجاناً وبخصوصية 100% داخل متصفحك دون رفع مستنداتك لأي خادم.";
   }
   if (locale === "hi" && hindiSeoMetadata[toolId]) return hindiSeoMetadata[toolId].description;
@@ -2431,16 +2431,6 @@ function localize(html, locale, rel) {
        and point nav/footer links cleanly up to the canonical English /real-estate-tools/. */
     out = out.replace(/<section[^>]*data-en-only-block="true"[\s\S]*?<\/section>/gi, "");
     out = out.replace(/href="((?:\.\.\/)*)real-estate-tools\/"/g, 'href="../$1real-estate-tools/"');
-  }
-  if (toolRoute) {
-    const descriptionMatch = out.match(/<meta name="description" content="([^"]*)">/);
-    if (descriptionMatch) {
-      const description = fitMetaDescription(visibleText(descriptionMatch[1]), locale);
-      out = out
-        .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(description) + '">')
-        .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(description) + '">')
-        .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(description) + '">');
-    }
   }
   out = alignVisibleSchema(out, locale, rel);
   const ogLocale = OG_LOCALE[locale] || locale;
