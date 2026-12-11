@@ -1265,6 +1265,17 @@ const hindiSeoMetadata = {
 };
 
 function seoMetaTitle(name, locale, toolId) {
+  if (locale === "es") {
+    if (toolId === "sales-tax-calculator") return "Calculadora de Impuestos (IVA) Online Gratis | Quicktoolls";
+    if (toolId === "unit-converter") return "Conversor de Unidades Online Gratis – Rápido y Preciso | Quicktoolls";
+    if (toolId === "date-calculator") return "Calculadora de Días Entre Fechas Online Gratis | Quicktoolls";
+  }
+  if (locale === "ar") {
+    if (toolId === "find-replace") return "أداة البحث والاستبدال في النصوص أونلاين مجاناً | Quicktoolls";
+    if (toolId === "text-cleaner") return "منظّف النصوص أونلاين – إزالة المسافات والأسطر الفارغة | Quicktoolls";
+    if (toolId === "unit-converter") return "محوّل الوحدات أونلاين مجاناً – الطول والوزن والحرارة | Quicktoolls";
+    if (toolId === "pdf-merge") return "دمج ملفات PDF أونلاين مجاناً – بدون رفع ملفات | Quicktoolls";
+  }
   if (locale === "hi" && hindiSeoMetadata[toolId]) return hindiSeoMetadata[toolId].title;
   if (toolId === "pdf-organize-pages") {
     if (locale === "ar") return "تنظيم صفحات PDF أونلاين مجانًا مع المعاينة | Quicktoolls";
@@ -1345,6 +1356,17 @@ function seoMetaTitle(name, locale, toolId) {
   return clampText(String(name), 60 - suffix.length) + suffix;
 }
 function seoMetaDescription(description, locale, toolId) {
+  if (locale === "es") {
+    if (toolId === "sales-tax-calculator") return "Calcula el IVA o impuesto sobre ventas al instante: añade o desglosa impuestos de cualquier precio. Gratis, rápida y sin registro.";
+    if (toolId === "unit-converter") return "Convierte unidades de longitud, peso, temperatura, volumen y más al instante. Herramienta online gratuita, precisa y sin registro desde tu navegador.";
+    if (toolId === "date-calculator") return "Calcula exactamente cuántos días, semanas o meses hay entre dos fechas, o suma y resta días al instante. Gratis y 100% en tu navegador.";
+  }
+  if (locale === "ar") {
+    if (toolId === "find-replace") return "ابحث عن أي كلمة أو عبارة واستبدلها في النص بالكامل بضغطة واحدة. أداة مجانية سريعة تعمل داخل متصفحك بخصوصية تامة بدون تسجيل.";
+    if (toolId === "text-cleaner") return "نظّف النصوص العربية والإنجليزية فوراً: احذف المسافات الزائدة والأسطر المكررة والتنسيقات غير المرغوبة بضغطة زر ومجاناً.";
+    if (toolId === "unit-converter") return "حوّل بين وحدات القياس (المتر، الكيلومتر، الكيلوجرام، الباوند، الحرارة والحجم) بدقة فورية. محوّل مجاني وسريع بدون إعلانات مزعجة.";
+    if (toolId === "pdf-merge") return "ادمج عدة ملفات PDF في ملف واحد بالترتيب الذي تختاره مجاناً وبخصوصية 100% داخل متصفحك دون رفع مستنداتك لأي خادم.";
+  }
   if (locale === "hi" && hindiSeoMetadata[toolId]) return hindiSeoMetadata[toolId].description;
   if (toolId === "pdf-organize-pages") {
     if (locale === "ar") return "رتّب صفحات ملفات PDF أو دوّرها أو كررها أو احذفها، ثم نزّل نسخة جديدة. معاينة مباشرة ومعالجة مجانية داخل المتصفح دون رفع الملف.";
