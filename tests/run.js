@@ -1315,11 +1315,11 @@ check("all tool pages have correct localized canonical and reciprocal hreflang l
       if (!canonical || canonical[1] !== base + "/" + prefix + route) problems.push(file + ": canonical mismatch");
       for (const alternate of ["en","ar","es"]) {
         const altPrefix = alternate === "en" ? "" : alternate + "/";
-        const expected = "hreflang=\\"" + alternate + "\\" href=\\"" + base + "/" + altPrefix + route + "\\"";
+        const expected = 'hreflang="' + alternate + '" href="' + base + "/" + altPrefix + route + '"';
         if (!html.includes(expected)) problems.push(file + ": missing " + alternate + " alternate");
       }
       if (html.includes('hreflang="hi"')) problems.push(file + ": retired Hindi alternate remains");
-      const defaultExpected = "hreflang=\\"x-default\\" href=\\"" + base + "/" + route + "\\"";
+      const defaultExpected = 'hreflang="x-default" href="' + base + "/" + route + '"';
       if (!html.includes(defaultExpected)) problems.push(file + ": x-default mismatch");
     }
   }
