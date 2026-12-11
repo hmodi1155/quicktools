@@ -737,7 +737,7 @@ function build(options) {
       desc: "Count working days between two dates, excluding weekends and holidays. Free business days calculator for deadlines, delivery estimates, and schedules."
     },
     "url-parser": {
-      title: "Free URL Parser – Query Parameters & Components | Quicktoolls",
+      title: "URL Parser – Query Parameters & Components | Quicktoolls",
       desc: "Parse URLs online and inspect protocol, hostname, port, path, fragment, and decoded query parameters. Free browser-based URL parser."
     },
     "pdf-organize-pages": {
@@ -775,17 +775,17 @@ function build(options) {
       desc: "Convert length, weight, temperature, volume, speed, and area with instant precision. Clean, fast, private online converter with no signup."
     },
     "qr-code-generator": {
-      title: "Free QR Code Generator Online – Create & Download | Quicktoolls",
+      title: "Free QR Code Generator – Create & Download | Quicktoolls",
       desc: "Generate static QR codes for URLs, Wi-Fi, text, email and contacts. Customize colors and download PNG or SVG. Free, with no sign-up.",
       h1: "Free QR Code Generator"
     },
     "checklist": {
-      title: "Free Online Checklist Maker – Create & Print Lists | Quicktoolls",
+      title: "Free Checklist Maker – Create & Print Lists | Quicktoolls",
       desc: "Create and manage free online checklists for daily tasks, travel and projects. Check off items and export a text copy. No account required.",
       h1: "Free Online Checklist Maker"
     },
         "find-replace": {
-      title: "Find and Replace Text Online – Free Bulk Text Replacer | Quicktoolls",
+      title: "Find & Replace Text Online | Quicktoolls",
       desc: "Find and replace words, phrases or regex patterns in text. Use case-sensitive or whole-word matching for quick bulk edits. Free and browser-based.",
       h1: "Find and Replace Text Online"
     },
@@ -876,7 +876,7 @@ function build(options) {
       h1: "AVIF to JPG Converter Online"
     },
         "images-to-pdf": {
-      title: "Convert JPG to PDF Online Free – Private & No Watermark | Quicktoolls",
+      title: "JPG to PDF Converter – Free & Private | Quicktoolls",
       desc: "Convert JPG, JPEG, PNG and WebP images into one multi-page PDF. Choose page size and margins; files stay on your device. Free, no upload.",
       h1: "JPG to PDF Converter Online"
     },
@@ -907,17 +907,17 @@ function build(options) {
       h1: "CSS Box Shadow Generator"
     },
     "slug-generator": {
-      title: "Free URL Slug Generator – Create SEO-Friendly URLs | Quicktoolls",
+      title: "URL Slug Generator – SEO-Friendly URLs | Quicktoolls",
       desc: "Turn a title or text into a clean, lowercase URL slug. Choose hyphens or underscores, remove filler words and normalize accents. Free and browser-based.",
       h1: "Free URL Slug Generator"
     },
     "random-picker": {
-      title: "Free Random Picker – Pick a Name, Item or Winner | Quicktoolls",
+      title: "Random Picker – Names & Winners | Quicktoolls",
       desc: "Pick random names or items from a list, draw multiple winners and remove selected entries to avoid repeats. Free random picker with no sign-up.",
       h1: "Free Random Name Picker"
     },
     "password-strength": {
-      title: "Free Password Strength Checker – Estimate Crack Time | Quicktoolls",
+      title: "Password Strength Checker – Free Online | Quicktoolls",
       desc: "Check password strength, estimated entropy and approximate crack time in your browser. Your input is not sent to Quicktoolls. Free and private.",
       h1: "Password Strength Checker"
     },
