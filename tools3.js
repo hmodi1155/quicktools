@@ -1008,8 +1008,8 @@
     icon: "🧩",
     added: "2026-11-30",
     updated: "2026-12-07",
-    kw: "url parser, parse url online, query string parser, URL components, decode URL parameters",
-    desc: "Parse a URL into its protocol, host, port, path, query parameters and fragment.",
+    kw: "free url parser, url parser online, parse url, query string parser, URL components, decode URL parameters, URL query parameters", 
+    desc: "Parse any URL online and inspect its protocol, hostname, port, path, fragment and decoded query parameters. Free browser-based URL parser for developers and marketers.",
     intro: "Paste a URL to inspect its protocol, host, port, origin, path, fragment and decoded query parameters. Copy the query parameters as JSON. If no protocol is present, the parser assumes https://; it does not open the destination or follow redirects.",
     related: ["url-codec", "regex-tester", "json-formatter"],
     render: function (el) {
@@ -2202,8 +2202,8 @@
     icon: "💼",
     added: "2026-11-30",
     updated: "2026-12-07",
-    kw: "business days calculator, business days between dates, working days, weekdays between dates, holiday dates",
-    desc: "Calculate working days between two dates, excluding weekends and any holiday dates you enter. Choose whether to include the end date.",
+    kw: "business days calculator, business days between dates, working days calculator, weekdays between dates, exclude weekends, exclude holidays, working days calculator online", 
+    desc: "Calculate working days between two dates, excluding weekends and holidays. Count business days for deadlines, delivery estimates and schedules with this free online calculator.",
     intro: "Calculate the number of Monday-through-Friday working days between two dates. Choose a weekend pattern, enter holiday dates in YYYY-MM-DD format, and decide whether to include the end date. Holidays are not preloaded, so you control which dates are excluded.",
     related: ["date-calculator", "days-until", "age-calculator"],
     render: function (el) {
