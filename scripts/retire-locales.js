@@ -75,6 +75,28 @@ if (fs.existsSync(sitemapPath)) {
     try { return !retiredPath.test(new URL(match[1]).pathname); }
     catch (_) { return false; }
   });
+
+  // Remove stale hreflang links from every canonical page in the final sitemap.
+  // Some legacy hub pages were authored before the locale policy changed.
+  const retiredHreflang = /<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=["'](?:bn|de|fr|hi|id|ja|ko|pt|ru|tr|ur|zh)["'])[^>]*>\s*/gi;
+  for (const block of kept) {
+    const match = block.match(/<loc>([\s\S]*?)<\/loc>/);
+    if (!match) continue;
+    try {
+      const pathname = new URL(match[1]).pathname;
+      const relative = pathname.replace(/^\/+/, "");
+      const file = path.resolve(ROOT, relative, relative.endsWith("/") || !relative ? "index.html" : "");
+      if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file)) continue;
+      const original = fs.readFileSync(file, "utf8");
+      const sanitized = original
+        .replace(retiredHreflang, "")
+        .replace(/<meta\s+property=["']og:locale:alternate["']\s+content=["'](?:fr_FR|de_DE|ja_JP|pt_PT|hi_IN|ru_RU|tr_TR|ko_KR|zh_CN|id_ID|bn_BD|ur_PK)["']\s*\/?>(?:\r?\n)?/gi, "");
+      if (sanitized !== original) fs.writeFileSync(file, sanitized, "utf8");
+    } catch (_) {
+      // A malformed sitemap entry is excluded by the deployment validation step.
+    }
+  }
+
   const header = '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
   fs.writeFileSync(sitemapPath, header + kept.join("\n") + "\n</urlset>\n", "utf8");
