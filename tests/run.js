@@ -1314,6 +1314,36 @@ check("all tool pages use only English Spanish and Arabic canonicals and hreflan
   return tools.length * 3 + " published tool pages plus " + legacyPages + " retained legacy HTML pages checked";
 });
 
+check("Cloudflare bulk redirect map contains only exact legacy-to-English 301 matches", () => {
+  const file = path.join(ROOT, "seo", "cloudflare-bulk-redirects.csv");
+  const rows = fs.readFileSync(file, "utf8").trim().split(/\r?\n/);
+  const retired = new Set(["bn","de","fr","hi","id","ja","ko","pt","ru","tr","ur","zh"]);
+  const seen = new Set();
+  for (const row of rows) {
+    const fields = row.split(",");
+    assert.equal(fields.length, 7, "Cloudflare CSV must contain seven columns");
+    const [source, target, status, preserveQuery, includeSubdomains, subpath, preserveSuffix] = fields;
+    const from = new URL(source), to = new URL(target);
+    const locale = from.pathname.split("/")[1];
+    assert.equal(from.hostname, "quicktoolls.com");
+    assert.equal(to.hostname, "quicktoolls.com");
+    assert(retired.has(locale), "source must use a retired locale: " + source);
+    assert.equal(to.pathname, from.pathname.replace(/^\/[a-z]{2}\//, "/"), "target must be the matching English path: " + source);
+    assert.equal(status, "301");
+    assert.equal(preserveQuery, "true");
+    assert.equal(includeSubdomains, "false");
+    assert.equal(subpath, "false");
+    assert.equal(preserveSuffix, "false");
+    assert(!seen.has(source), "duplicate source URL: " + source);
+    seen.add(source);
+    const targetPath = to.pathname.replace(/^\/+/, "");
+    const targetFile = path.resolve(ROOT, targetPath, to.pathname.endsWith("/") || !targetPath ? "index.html" : "");
+    assert(fs.existsSync(targetFile), "English target does not exist: " + target);
+  }
+  assert(rows.length > 0, "Cloudflare redirect map must not be empty");
+  return rows.length + " exact legacy URLs mapped to existing English pages";
+});
+
 check("Hindi tool runtime has translations for expanded interactive UI", () => {
   const ui = (registry.translations.hi || {}).ui || {};
   const required = [
