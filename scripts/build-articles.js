@@ -213,9 +213,19 @@ function buildArticle(tool, locale) {
   const intro = text(e.intro || (locale === "en" ? tool.intro : "") || desc), how = list(e.how), who = text(e.who), example = text(e.ex), limit = text(e.lim);
   // Validate actual editorial fields; do not pad to a fabricated word-count target.
   if (!intro || !how.length || !who || !example || !limit) throw new Error("Incomplete localized published article: " + route);
-  const headline = locale === "ar" ? "كيفية استخدام " + name : locale === "es" ? "Cómo usar " + name : locale === "hi" ? name + " का उपयोग कैसे करें" : "How to Use " + name;
+  const articleSeo = locale === "en" ? ({
+    "checklist": {
+      headline: "How to Make a Checklist Online",
+      description: "Create a checklist online, organize tasks, mark completed items and export your list. Follow this quick guide, then open the free checklist maker."
+    },
+    "pdf-extract-pages": {
+      headline: "How to Extract Pages from a PDF",
+      description: "Learn how to extract selected pages or split a PDF into smaller files. Check page ranges and download your new PDFs with the free browser tool."
+    }
+  })[tool.id] : null;
+  const headline = articleSeo?.headline || (locale === "ar" ? "كيفية استخدام " + name : locale === "es" ? "Cómo usar " + name : locale === "hi" ? name + " का उपयोग कैसे करें" : "How to Use " + name);
   const metaBase = (locale === "ar" ? "خطوات استخدام " : locale === "es" ? "Cómo utilizar " : locale === "hi" ? "उपयोग गाइड: " : "A guide to ") + name + ". " + desc;
-  let meta = metaBase.length > 158 ? metaBase.slice(0,155).replace(/\s+\S*$/, "") + "…" : metaBase;
+  let meta = articleSeo?.description || (metaBase.length > 158 ? metaBase.slice(0,155).replace(/\s+\S*$/, "") + "…" : metaBase);
   if (meta.length < 70) {
     const suffix = locale === "ar" ? " أداة مجانية تعمل في المتصفح دون رفع ملفات." : locale === "es" ? " Herramienta online gratis que funciona en tu navegador." : locale === "hi" ? " मुफ़्त ऑनलाइन टूल, आपके ब्राउज़र में चलता है।" : " Free online tool that runs in your browser.";
     meta = (meta + suffix).slice(0, 158);
