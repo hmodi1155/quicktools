@@ -751,8 +751,8 @@ function build(options) {
       h1: "Merge PDF Files Online Free"
     },
     "percentage-calculator": {
-      title: "Free Online Percentage Calculator | Quicktoolls",
-      desc: "Use this free percentage calculator to find a percent of a number, compare two values, or calculate an increase or decrease. Each result shows its formula.",
+      title: "Free Percentage Calculator – Increase, Decrease & Change | Quicktoolls",
+      desc: "Calculate percentages, percentage increase, decrease and discounts in seconds. Free online percentage calculator with instant results and no sign-up.",
       h1: "Free Online Percentage Calculator"
     },
     "date-calculator": {
@@ -761,9 +761,9 @@ function build(options) {
       h1: "Date Calculator for Days Between Dates"
     },
     "csv-viewer": {
-      title: "CSV Viewer Online \u2014 View & Sort Tables | Quicktoolls",
-      desc: "Open, view, search, and sort large CSV files right in your browser. 100% private client-side CSV viewer with instant table preview.",
-      h1: "CSV Viewer Online"
+      title: "Free Online CSV Viewer – Open, Search & Inspect Files | Quicktoolls",
+      desc: "Open CSV files in a searchable table in your browser. No Excel or sign-up needed. Private, client-side CSV viewing with a 20 MB file limit.",
+      h1: "Free Online CSV Viewer"
     },
     "image-tool": {
       title: "Compress Image Online Free — Resize & Convert | Quicktoolls",
@@ -774,9 +774,14 @@ function build(options) {
       title: "Free Online Unit Converter \u2014 Instant | Quicktoolls",
       desc: "Convert length, weight, temperature, volume, speed, and area with instant precision. Clean, fast, private online converter with no signup."
     },
+    "qr-code-generator": {
+      title: "Free QR Code Generator Online – Create & Download | Quicktoolls",
+      desc: "Generate static QR codes for URLs, Wi-Fi, text, email and contacts. Customize colors and download PNG or SVG. Free, with no sign-up.",
+      h1: "Free QR Code Generator"
+    },
     "checklist": {
-      title: "Free Online Checklist Maker & To-Do | Quicktoolls",
-      desc: "Create, check off, and print interactive checklists online with zero signup. Auto-saves privately in your browser for daily tasks.",
+      title: "Free Online Checklist Maker – Create & Print Lists | Quicktoolls",
+      desc: "Create and manage free online checklists for daily tasks, travel and projects. Check off items and export a text copy. No account required.",
       h1: "Free Online Checklist Maker"
     },
     "find-replace": {
@@ -802,9 +807,9 @@ function build(options) {
       desc: "Generate strong, random passwords with custom length, symbols, and numbers. Created locally in your browser so passwords never leave."
     },
     "case-converter": {
-      title: "Text Case Converter Online – Free & Private | Quicktoolls",
-      desc: "Change text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase or snake_case. Paste your text, choose a format and copy the result instantly. Free."
-      ,h1: "Change Text Case Online"
+      title: "Free Text Case Converter – Uppercase, Lowercase & More | Quicktoolls",
+      desc: "Convert text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case and more. Free, fast and browser-based.",
+      h1: "Free Text Case Converter"
     },
     "url-parser": {
       title: "URL Parser Online — Parse URL Components | Quicktoolls",
@@ -941,9 +946,6 @@ function build(options) {
     if (tool.id === "compress-image-to-50kb") {
       return "Compress an image to 50 KB online for forms and websites. Resize and adjust JPG quality in your browser. Free, private and no upload or sign-up required.";
     }
-    if (tool.id === "qr-code-generator") {
-      return "Create free QR codes for websites, Wi-Fi, text, phone numbers and contacts. Customize colors, then download PNG or SVG in seconds. No sign-up or uploads.";
-    }
     const description = tool.desc.replace(/[.。]+$/, "") + ".";
     const tail = SEO_TAILS[tool.id] ? " " + SEO_TAILS[tool.id] : " No account required.";
     const value = description + tail;
@@ -1041,7 +1043,7 @@ function build(options) {
       root,
       current: "tools",
       bodyAttrs: 'data-tool="' + tool.id + '" data-page="tool"',
-      title: tool.id === "qr-code-generator" ? "Free QR Code Generator for Wi-Fi & Websites | Quicktoolls" : seoTitle(tool.name, tool.id),
+      title: seoTitle(tool.name, tool.id),
       desc: seoDescription(tool),
       path: urlPath,
       ld,
