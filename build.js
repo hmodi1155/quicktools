@@ -765,6 +765,26 @@ function build(options) {
       desc: "Make a free online checklist or to-do list. Add tasks, check off completed items, track your progress and export your list as text. No account needed.",
       h1: "Free Online Checklist Maker"
     },
+    "find-replace": {
+      title: "Find and Replace Text Online – Free Tool | Quicktoolls",
+      desc: "Find words or phrases and replace them in your text. Match case, whole words or regular expressions, preview every match and copy the result. Free online tool."
+    },
+    "text-cleaner": {
+      title: "Text Cleaner Online – Remove Extra Spaces & Formatting | Quicktoolls",
+      desc: "Clean text online by trimming lines, removing extra spaces and line breaks, stripping HTML and fixing quotes. Preview the result and copy it instantly."
+    },
+    "stopwatch-timer": {
+      title: "Online Stopwatch & Countdown Timer – Free | Quicktoolls",
+      desc: "Use a free online stopwatch with lap times or set a countdown with presets and an alert. Start, pause and reset instantly in your browser."
+    },
+    "url-codec": {
+      title: "URL Encoder & Decoder Online – Free Tool | Quicktoolls",
+      desc: "Encode or decode a full URL, query string or individual parameter. Convert special characters to percent-encoding and copy the result. Free and private."
+    },
+    "password-generator": {
+      title: "Password Generator Online – Strong Random Passwords | Quicktoolls",
+      desc: "Generate a strong random password in your browser. Choose its length and include uppercase, lowercase, numbers or symbols, then copy it instantly."
+    },
     "case-converter": {
       title: "Change Text Case Online – Uppercase, Lowercase & Title Case | Quicktoolls",
       desc: "Change text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase or snake_case. Paste your text, choose a format and copy the result instantly. Free."
