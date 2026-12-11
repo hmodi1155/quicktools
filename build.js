@@ -1068,7 +1068,8 @@ function build(options) {
       path: urlPath,
       ld,
       body,
-      scripts: '<script src="' + root + "tool-translations.js" + v("tool-translations.js") + '"></script>' +
+      scripts: '<script src="' + root + "ui.js" + v("ui.js") + '"></script>' +
+        '<script src="' + root + "tool-translations.js" + v("tool-translations.js") + '"></script>' +
         '<script src="' + root + "registry.js" + v("registry.js") + '"></script>' +
         '<script src="' + root + origin[tool.id] + v(origin[tool.id]) + '"></script>' +
         '<script src="' + root + "page.js" + v("page.js") + '"></script>'
