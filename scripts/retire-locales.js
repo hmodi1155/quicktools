@@ -65,7 +65,7 @@ for (const locale of RETIRED) {
 
 const sitemapPath = path.join(ROOT, "sitemap.xml");
 if (fs.existsSync(sitemapPath)) {
-  const retiredPath = new RegExp("^/(?: " + RETIRED.join("|") + ")/".replace("?: ", "?:"));
+  const retiredPath = new RegExp("^/(" + RETIRED.join("|") + ")/");
   const sitemap = fs.readFileSync(sitemapPath, "utf8");
   const blocks = sitemap.match(/<url>[\s\S]*?<\/url>/g) || [];
   const kept = blocks.filter(block => {
