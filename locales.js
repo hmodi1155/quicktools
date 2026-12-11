@@ -163,8 +163,8 @@ Object.keys(QT_CATEGORY_BLURB_TAIL).forEach(function (locale) {
   });
 });
 
-  root.QT_LOCALE_ORDER = ["en", "ar", "fr", "es", "de", "pt", "tr", "hi", "zh", "ja", "ko", "ru", "id", "bn", "ur"];
+  root.QT_LOCALE_ORDER = ["en", "es", "ar"];
   /* All locale packs now contain authored tool, UI, editorial and static-page copy. */
-  root.QT_SEO_LOCALE_ORDER = ["en", "ar", "fr", "es", "de", "pt", "tr", "hi", "zh", "ja", "ko", "ru", "id", "bn", "ur"];
+  root.QT_SEO_LOCALE_ORDER = ["en", "es", "ar"];
 })(typeof window !== "undefined" ? window : globalThis);
 if (typeof module !== "undefined" && module.exports) module.exports = { QT_LOCALES: globalThis.QT_LOCALES, QT_LOCALE_ORDER: globalThis.QT_LOCALE_ORDER, QT_SEO_LOCALE_ORDER: globalThis.QT_SEO_LOCALE_ORDER };
