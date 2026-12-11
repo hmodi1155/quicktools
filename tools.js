@@ -403,7 +403,7 @@
         status.textContent="Reading "+file.name+" locally…";
         if(ext==="txt"){reader.onload=function(){setText(String(reader.result||""));status.textContent="Text loaded locally. No file was uploaded.";};reader.readAsText(file);return;}
         if(ext==="docx"){reader.onload=function(){readDocx(reader.result).then(function(text){setText(text);status.textContent="DOCX text extracted locally. No file was uploaded.";}).catch(function(err){status.textContent=err.message;});};reader.readAsArrayBuffer(file);return;}
-        if(ext==="pdf"){reader.onload=function(){import("../assets/vendor/pdf.mjs").then(function(pdfjs){pdfjs.GlobalWorkerOptions.workerSrc="../assets/vendor/pdf.worker.mjs";return pdfjs.getDocument({data:reader.result}).promise;}).then(function(pdf){var jobs=[];for(var p=1;p<=pdf.numPages;p++)jobs.push(pdf.getPage(p).then(function(page){return page.getTextContent().then(function(c){return c.items.map(function(x){return x.str;}).join(" ");});}));return Promise.all(jobs);}).then(function(pages){setText(pages.join("\n\n"));status.textContent="PDF text extracted locally. Scanned image-only PDFs need OCR.";}).catch(function(err){status.textContent="Could not read this PDF: "+err.message;});};reader.readAsArrayBuffer(file);return;}
+        if(ext==="pdf"){reader.onload=function(){import("../../assets/vendor/pdf.mjs").then(function(pdfjs){pdfjs.GlobalWorkerOptions.workerSrc="../../assets/vendor/pdf.worker.mjs";return pdfjs.getDocument({data:reader.result}).promise;}).then(function(pdf){var jobs=[];for(var p=1;p<=pdf.numPages;p++)jobs.push(pdf.getPage(p).then(function(page){return page.getTextContent().then(function(c){return c.items.map(function(x){return x.str;}).join(" ");});}));return Promise.all(jobs);}).then(function(pages){setText(pages.join("\n\n"));status.textContent="PDF text extracted locally. Scanned image-only PDFs need OCR.";}).catch(function(err){status.textContent="Could not read this PDF: "+err.message;});};reader.readAsArrayBuffer(file);return;}
         status.textContent="Choose a .txt, .docx or .pdf file.";
       }
       fileInput.addEventListener("change",function(){loadFile(fileInput.files&&fileInput.files[0]);});
@@ -417,6 +417,10 @@
       el.appendChild(E("h3",{},"Advanced readability & writing metrics"));el.appendChild(advanced);
       el.appendChild(E("div",{class:"tool-actions"},button("Copy statistics",function(){var r=analyse(input.value);copy("Words: "+r.words+"\nCharacters: "+r.chars+"\nSentences: "+r.sentences+"\nParagraphs: "+r.paragraphs+"\nReading time: "+minutes(r.reading));}),button("Download .txt",function(){dl(new Blob([input.value],{type:"text/plain;charset=utf-8"}),"word-counter-text.txt");})));
       el.appendChild(status);el.appendChild(E("h3",{},"Keyword density"));el.appendChild(tabs);el.appendChild(density);
+      el.appendChild(E("h3",{},"Ideal word count reference"));
+      el.appendChild(E("div",{class:"table-wrap"},E("table",{class:"wc-reference"},E("thead",{},E("tr",{},E("th",{},"Content type"),E("th",{},"Suggested range"))),E("tbody",{},[["Blog post","1,000–2,000 words"],["Academic essay","1,500–5,000 words (follow your brief)"],["Resume","1–2 pages"],["Cover letter","250–400 words"],["Meta title","About 50–60 characters"],["Meta description","About 150–160 characters"],["YouTube description","Use the space that helps viewers; front-load key details"]].map(function(row){return E("tr",{},E("td",{},row[0]),E("td",{},row[1]));})))));
+      el.appendChild(E("h3",{},"Related text tools"));
+      el.appendChild(E("p",{class:"wc-related"},E("a",{href:"../case-converter/"},"Case Converter")," · ",E("a",{href:"../text-diff/"},"Text Diff")," · ",E("a",{href:"../text-cleaner/"},"Text Cleaner")," · ",E("a",{href:"../word-frequency/"},"Word Frequency")));
       remember();update();
     }
   });
