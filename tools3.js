@@ -2203,8 +2203,8 @@
     added: "2026-11-30",
     updated: "2026-12-07",
     kw: "business days calculator, business days between dates, working days, weekdays between dates, holiday dates",
-    desc: "Count business days between two dates, excluding weekends and holiday dates you enter.",
-    intro: "Count Monday-through-Friday business days between two dates. Saturdays and Sundays are excluded automatically; enter holiday dates in YYYY-MM-DD format to exclude them, and choose whether the end date counts.",
+    desc: "Calculate working days between two dates, excluding weekends and any holiday dates you enter. Choose whether to include the end date.",
+    intro: "Calculate the number of Monday-through-Friday working days between two dates. Choose a weekend pattern, enter holiday dates in YYYY-MM-DD format, and decide whether to include the end date. Holidays are not preloaded, so you control which dates are excluded.",
     related: ["date-calculator", "days-until", "age-calculator"],
     render: function (el) {
       var start = E("input", { type: "date" });
