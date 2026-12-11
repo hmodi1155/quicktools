@@ -18,11 +18,16 @@ const ROOT = path.resolve(__dirname, "..");
 const EXPECTED_H1 = {
   "percentage-calculator": "Free Online Percentage Calculator",
   "date-calculator": "Date Calculator for Days Between Dates",
-  "csv-viewer": "CSV Viewer Online",
+  "csv-viewer": "Free Online CSV Viewer",
+  "slug-generator": "Free URL Slug Generator",
+  "find-replace": "Find and Replace Text Online",
+  "qr-code-generator": "Free QR Code Generator",
+  "random-picker": "Free Random Name Picker",
+  "xml-formatter": "XML Formatter Online",
   "url-parser": "URL Parser Online",
   "business-days": "Calculate Business Days Between Dates",
   "checklist": "Free Online Checklist Maker",
-  "case-converter": "Change Text Case Online",
+  "case-converter": "Free Text Case Converter",
   "pdf-metadata-remover": "Remove Metadata From a PDF Online",
   "compress-image-to-50kb": "Compress Image to 50KB Online",
   "compress-image-to-100kb": "Compress Image to 100KB Online",
@@ -35,7 +40,7 @@ const EXPECTED_H1 = {
   "compress-pdf-to-200kb": "Compress PDF to 200KB Online",
   "images-to-pdf": "JPG to PDF Converter Online",
   "heic-to-jpg": "HEIC to JPG Converter Online",
-  "image-resizer": "Free Image Resizer Online",
+  "image-resizer": "Free Image Resizer by Pixels",
   "png-to-webp": "PNG to WebP Converter Online"
 };
 
