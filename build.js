@@ -720,8 +720,8 @@ function build(options) {
       desc: "Count words, characters, sentences and reading time as you type. Free online word counter with no sign-up, no uploads and no daily limit."
     },
     "text-diff": {
-      title: "Text Diff Checker — Compare Text Online Free | Quicktoolls",
-      desc: "Compare two texts and highlight every addition, deletion and change. Free online diff checker for code, essays and revisions. No uploads required."
+      title: "Compare Text Online – Free Text Diff Checker | Quicktoolls",
+      desc: "Compare two versions of text side by side. Highlight added and deleted lines, ignore case or extra spaces, and copy the differences. Free, private and no sign-up."
     },
     "base64": {
       title: "Base64 Encoder and Decoder — Free Online Tool | Quicktoolls",
@@ -757,18 +757,18 @@ function build(options) {
       h1: "Compress Image Online Free"
     },
     "unit-converter": {
-      title: "Unit Converter — Length, Weight & More | Quicktoolls",
-      desc: "Convert length, weight, temperature, area, volume, speed, data and pressure in one clear unit converter. Free online tool with no account required."
+      title: "Free Unit Converter – Length, Weight, Temperature & More | Quicktoolls",
+      desc: "Convert length, weight, temperature, area, volume, speed and data units in one place. Choose units, enter a value and get an instant result. Free online converter."
     },
     "checklist": {
-      title: "Free Online Checklist Maker & To-Do List | Quicktoolls",
-      desc: "Create a checklist online, add tasks, tick off completed items, track progress and export a text file. Free, private and saved in your browser.",
+      title: "Free Checklist Maker – Online To-Do List & Task Tracker | Quicktoolls",
+      desc: "Make a free online checklist or to-do list. Add tasks, check off completed items, track your progress and export your list as text. No account needed.",
       h1: "Free Online Checklist Maker"
     },
     "case-converter": {
-      title: "Text Case Converter Online — Uppercase & More | Quicktoolls",
-      desc: "Convert text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase and more. Copy the result or download a .txt file.",
-      h1: "Text Case Converter Online"
+      title: "Change Text Case Online – Uppercase, Lowercase & Title Case | Quicktoolls",
+      desc: "Change text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase or snake_case. Paste your text, choose a format and copy the result instantly. Free."
+      ,h1: "Change Text Case Online"
     },
     "url-parser": {
       title: "URL Parser Online — Parse URL Components | Quicktoolls",
@@ -844,9 +844,9 @@ function build(options) {
       desc: "Calculate exact age in years, months and days, including total days and the next birthday. Free online calculator with no account required."
     },
     "business-days": {
-      title: "Business Days Between Dates Calculator | Quicktoolls",
-      desc: "Calculate working days between two dates. Exclude weekends, add your own holidays, and choose whether to count the end date. Free and private.",
-      h1: "Calculate Business Days Between Dates"
+      title: "Business Days Calculator – Count Working Days Between Dates | Quicktoolls",
+      desc: "Count business days between two dates in seconds. Exclude weekends, enter public holidays and choose whether to include the end date. Free working-days calculator.",
+      h1: "Business Days Calculator"
     },
     "discount-calculator": {
       title: "Discount Calculator — Sale Price & Savings | Quicktoolls",
