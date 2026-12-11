@@ -954,11 +954,23 @@ function build(options) {
     const toolFaq = item.faq.filter(pair => !/(Is this tool free to use|Can I use this tool on a phone|Do I need to install an app|Is my input uploaded to a server)/i.test(pair[0]));
     const steps = String(item.how).split("|").map((step) => step.trim()).filter(Boolean);
     const updated = tool.updated || tool.added || BUILD_DATE;
-    const relatedIds = new Set(tool.related || []);
-    tools.filter(other => other.cat === tool.cat && other.id !== tool.id).slice(0, 3).forEach(other => {
-      if (relatedIds.size < 3) relatedIds.add(other.id);
-    });
-    const related = Array.from(relatedIds).map(id => byId[id]).filter(Boolean);
+    const relatedIds = new Set((tool.related || []).filter(id => byId[id] && id !== tool.id));
+    const sameCategoryTools = tools.filter(other => other.cat === tool.cat && other.id !== tool.id);
+    for (const other of sameCategoryTools) {
+      if (relatedIds.size >= 5) break;
+      relatedIds.add(other.id);
+    }
+    if (relatedIds.size < 5) {
+      for (const seedId of Array.from(relatedIds)) {
+        const seed = byId[seedId];
+        for (const relatedId of (seed && seed.related) || []) {
+          if (relatedIds.size >= 5) break;
+          if (byId[relatedId] && relatedId !== tool.id) relatedIds.add(relatedId);
+        }
+        if (relatedIds.size >= 5) break;
+      }
+    }
+    const related = Array.from(relatedIds).slice(0, 5).map(id => byId[id]).filter(Boolean);
     const privacy = tool.cat === "image" || tool.cat === "pdf"
       ? "Files you open are read by your browser and processed on this device. They are not uploaded to Quicktoolls or to any third party. Closing the tab discards them."
       : "What you type or paste is processed in memory in this tab. It is not sent to a server, and nothing is saved after you close the page unless the tool says otherwise.";
