@@ -760,7 +760,9 @@ check("sitemap and robots are consistent", () => {
       Array.isArray(entry.faq) && entry.faq.length >= 3);
   });
   const articleUrls = locs.filter(loc => loc.includes("/articles/")).length;
-  const expectedWithLocales = expected * QT_SEO_LOCALE_ORDER.length + articleUrls;
+  const realEstateUrls = locs.filter(loc => loc.includes("/real-estate-tools/")).length;
+  const expectedWithLocales = expected * QT_SEO_LOCALE_ORDER.length + articleUrls + realEstateUrls;
+  assert(realEstateUrls === 52, "expected 52 US Real Estate URLs in sitemap, found " + realEstateUrls);
   assert(locs.length === expectedWithLocales, locs.length + " URLs instead of " + expectedWithLocales);
   assert(new Set(locs).size === locs.length, "duplicate URLs in sitemap");
   for (const loc of locs) assert(/^https:\/\//.test(loc), "non-absolute URL: " + loc);
@@ -1738,6 +1740,29 @@ check("Quicktoolls Studio page and runtime are generated", () => {
   assert(html.includes("studio.js"), "Studio runtime is not loaded");
   assert(runtime.includes("createImageBitmap") && runtime.includes("JSON.parse") && runtime.includes("qt-fav"), "Studio interactions are incomplete");
   return "workspace, batch images, writing lab and developer desk";
+});
+
+check("US Real Estate Tools hub and all 51 calculators are generated and English-only", () => {
+  assert(exists("real-estate-tools/index.html"), "real-estate-tools/index.html is missing");
+  const hub = read("real-estate-tools/index.html");
+  assert(hub.includes('data-en-only="true"'), "real estate hub missing data-en-only attribute");
+  assert(!exists("ar/real-estate-tools/index.html") && !exists("es/real-estate-tools/index.html") && !exists("hi/real-estate-tools/index.html"), "real-estate-tools must not be translated into other locales");
+  const catalogs = ["seo/real-estate-cat-ab.json", "seo/real-estate-cat-cd.json", "seo/real-estate-cat-ef.json"];
+  const reTools = catalogs.flatMap(f => JSON.parse(read(f)).tools);
+  assert(reTools.length === 51, "expected 51 US real estate calculators, found " + reTools.length);
+  const disclaimer = "All results are estimates for informational and educational purposes only.";
+  for (const t of reTools) {
+    const file = "real-estate-tools/" + t.id + "/index.html";
+    assert(exists(file), "missing real estate calculator page: " + file);
+    const html = read(file);
+    assert(html.includes('lang="en"') && html.includes('data-en-only="true"'), t.id + " must be English-only");
+    assert(html.includes(disclaimer), t.id + " missing mandatory disclaimer");
+    assert(html.includes('id="re-tool-mount"'), t.id + " missing calculator mount");
+    assert(html.includes('"@type":"WebApplication"') && html.includes('"@type":"FAQPage"'), t.id + " missing structured data");
+  }
+  const appCode = read("assets/real-estate-app.js") + read("assets/real-estate-calcs.js");
+  assert(!/\bfetch\s*\(|XMLHttpRequest|new\s+WebSocket|navigator\.sendBeacon/.test(appCode), "real estate runtime must not make network calls");
+  return "1 hub + 51 English-only US calculators verified";
 });
 
 check("no third-party requests are referenced anywhere", () => {

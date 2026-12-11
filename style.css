@@ -1516,3 +1516,21 @@ html { scroll-padding-top: calc(var(--header, 64px) + 14px); }
 .bookmark-dialog-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
 .bookmark-dialog-actions .btn { cursor:pointer; }
 @media(max-width:600px) { .bookmark-btn { padding:0 9px; font-size:.78rem; } .bookmark-btn span { display:none; } .bookmark-dialog-inner { padding:23px 19px; } }
+
+/* US Real Estate Tools homepage promo card */
+.re-home-promo { padding-top: 2px; padding-bottom: 10px; }
+.re-home-promo-card {
+  display: flex; align-items: center; gap: 18px; width: 100%; box-sizing: border-box;
+  padding: clamp(18px, 3vw, 28px); border: 1px solid color-mix(in srgb, #047857 26%, var(--border));
+  border-radius: 20px; text-decoration: none; color: var(--text);
+  background: radial-gradient(ellipse at 0% 0%, color-mix(in srgb, #047857 12%, transparent), transparent 62%), var(--surface);
+  box-shadow: var(--shadow-sm, 0 6px 24px rgba(20,30,60,.06));
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.re-home-promo-card:hover { transform: translateY(-2px); border-color: #047857; box-shadow: var(--shadow-md); }
+.re-home-promo-icon { display: grid; place-items: center; flex: 0 0 54px; height: 54px; border-radius: 16px; background: var(--success-soft); color: var(--success); font-size: 1.4rem; font-weight: 800; }
+.re-home-promo-copy { display: flex; flex: 1; flex-direction: column; gap: 6px; }
+.re-home-promo-copy strong { font-size: clamp(1.05rem, 2vw, 1.3rem); font-weight: 750; }
+.re-home-promo-copy > span { color: var(--muted); line-height: 1.6; }
+.re-home-promo-arrow { color: var(--success); font-size: 1.5rem; font-weight: 700; }
+@media (max-width: 520px) { .re-home-promo-card { gap: 12px; padding: 16px; } .re-home-promo-icon { flex-basis: 44px; height: 44px; border-radius: 13px; } }

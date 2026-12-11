@@ -81,7 +81,7 @@ function walk(dir) {
 
     if (
       ent.isDirectory() &&
-      [".qt-node", "node_modules", "tests", ".git", ".github", "scripts"].includes(ent.name)
+      [".qt-node", "node_modules", "tests", ".git", ".github", "scripts", "real-estate-tools"].includes(ent.name)
     ) continue;
 
     if (ent.isDirectory()) {
@@ -2389,6 +2389,12 @@ function localize(html, locale, rel) {
       if (original) out = out.replace(pattern, () => original[0]);
     }
   }
+  if (locale !== "en") {
+    /* US Real Estate Tools is strictly English-only; strip English-only promo blocks
+       and point nav/footer links cleanly up to the canonical English /real-estate-tools/. */
+    out = out.replace(/<section[^>]*data-en-only-block="true"[\s\S]*?<\/section>/gi, "");
+    out = out.replace(/href="((?:\.\.\/)*)real-estate-tools\/"/g, 'href="../$1real-estate-tools/"');
+  }
   out = alignVisibleSchema(out, locale, rel);
   const ogLocale = OG_LOCALE[locale] || locale;
   const ogAlternates = QT_SEO_LOCALE_ORDER.filter(code => code !== locale)
@@ -2449,7 +2455,7 @@ for (const locale of QT_LOCALE_ORDER) {
         recursive: true,
         filter: (entry) => {
           const relative = path.relative(source, entry).split(path.sep).join("/");
-          return relative !== "vendor" && !relative.startsWith("vendor/");
+          return relative !== "vendor" && !relative.startsWith("vendor/") && !relative.startsWith("real-estate");
         }
       });
     } else {

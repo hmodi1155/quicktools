@@ -1,0 +1,860 @@
+/* ==========================================================================
+   Quicktoolls — US Real Estate Tools Design System
+   Extends Quicktoolls core tokens (style.css) with institutional US real
+   estate finance styling, responsive calculator workspaces, SVG charts,
+   data tables, and clear disclaimer presentation.
+   ========================================================================== */
+
+.re-shell {
+  padding-bottom: 56px;
+}
+
+/* Hero Banner (Landing Page) */
+.re-hero {
+  position: relative;
+  padding: clamp(32px, 5.5vw, 60px) 0 clamp(24px, 3.5vw, 38px);
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(ellipse at 18% 0%, color-mix(in srgb, var(--primary) 13%, transparent), transparent 58%),
+    radial-gradient(ellipse at 86% 12%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 52%),
+    var(--bg);
+}
+
+.re-hero-inner {
+  max-width: 860px;
+}
+
+.re-hero h1 {
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  letter-spacing: -.035em;
+  margin-bottom: 14px;
+}
+
+.re-hero .lede {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.5vw, 1.14rem);
+  max-width: 68ch;
+  margin: 0 0 22px;
+}
+
+.re-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  font-size: .88rem;
+  color: var(--text-soft);
+  margin-top: 18px;
+}
+
+.re-hero-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-weight: 600;
+}
+
+.re-hero-meta b {
+  color: var(--primary);
+}
+
+/* Search & Category Filter Bar */
+.re-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.re-search-wrap {
+  position: relative;
+  max-width: 600px;
+}
+
+.re-search-wrap svg {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  width: 19px;
+  height: 19px;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.re-search-wrap input[type="search"] {
+  width: 100%;
+  height: 52px;
+  padding: 0 18px 0 46px;
+  font-size: 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.re-cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 0;
+}
+
+.re-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: .88rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color .15s, background .15s, color .15s;
+}
+
+.re-tab:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.re-tab.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.re-tab .re-tab-count {
+  font-size: .78rem;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+/* Category Sections & Cards */
+.re-cat-section {
+  padding-top: 34px;
+}
+
+.re-cat-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.re-cat-header h2 {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.3vw, 1.65rem);
+}
+
+.re-cat-header p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.re-cat-pill {
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.re-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+}
+
+.re-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+.re-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.re-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.re-card-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 11px;
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+.re-card[data-cat="costs"] .re-card-badge { background: #ecfeff; color: #0e7490; border-color: #a5f3fc; }
+.re-card[data-cat="investment"] .re-card-badge { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+.re-card[data-cat="renting"] .re-card-badge { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+.re-card[data-cat="selling"] .re-card-badge { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+.re-card[data-cat="converters"] .re-card-badge { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+
+[data-theme="dark"] .re-card[data-cat="costs"] .re-card-badge { background: #0c2c38; color: #67e8f9; border-color: #164e63; }
+[data-theme="dark"] .re-card[data-cat="investment"] .re-card-badge { background: #052e24; color: #34d399; border-color: #065f46; }
+[data-theme="dark"] .re-card[data-cat="renting"] .re-card-badge { background: #2a1f08; color: #fbbf24; border-color: #78350f; }
+[data-theme="dark"] .re-card[data-cat="selling"] .re-card-badge { background: #221542; color: #c4b5fd; border-color: #4c1d95; }
+[data-theme="dark"] .re-card[data-cat="converters"] .re-card-badge { background: #172554; color: #93c5fd; border-color: #1e40af; }
+
+.re-card-cat {
+  font-size: .76rem;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+.re-card h3 {
+  margin: 2px 0 0;
+  font-size: 1.05rem;
+  line-height: 1.32;
+  color: var(--text);
+}
+
+.re-card p {
+  margin: 0;
+  font-size: .9rem;
+  line-height: 1.56;
+  color: var(--muted);
+}
+
+.re-card-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: .84rem;
+  font-weight: 650;
+  color: var(--primary);
+}
+
+.re-empty {
+  padding: 36px 20px;
+  text-align: center;
+  border: 1px dashed var(--border-strong);
+  border-radius: 16px;
+  background: var(--surface);
+  margin: 24px 0;
+}
+
+/* Individual Calculator Workspace */
+.re-page-head {
+  padding: 20px 0 22px;
+}
+
+.re-page-head h1 {
+  font-size: clamp(1.75rem, 3.8vw, 2.55rem);
+  margin: 8px 0 10px;
+}
+
+.re-page-head .lede {
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 72ch;
+  margin: 0 0 10px;
+}
+
+.re-calc-app {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.12fr);
+  gap: 22px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 920px) {
+  .re-calc-app {
+    grid-template-columns: 1fr;
+  }
+}
+
+.re-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: clamp(18px, 2.6vw, 26px);
+  box-shadow: var(--shadow-sm);
+}
+
+.re-panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.re-panel-title h2 {
+  margin: 0;
+  font-size: 1.12rem;
+}
+
+.re-panel-tag {
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+
+/* Input Groups */
+.re-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+
+.re-field-full {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 560px) {
+  .re-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+.re-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.re-field label {
+  font-size: .85rem;
+  font-weight: 650;
+  color: var(--text-soft);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.re-input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.re-prefix,
+.re-suffix {
+  position: absolute;
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 650;
+  pointer-events: none;
+}
+
+.re-prefix { left: 12px; }
+.re-suffix { right: 12px; }
+
+.re-input-box input.has-prefix { padding-left: 28px; }
+.re-input-box input.has-suffix { padding-right: 46px; }
+.re-input-box input.has-suffix-wide { padding-right: 68px; }
+
+.re-field-hint {
+  font-size: .77rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.re-toggle-group {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.re-toggle-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 7px 13px;
+  border-radius: 7px;
+  font-size: .85rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.re-toggle-btn.is-active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.re-check-field {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-size: .88rem;
+  font-weight: 550;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.re-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.re-copy-status {
+  font-size: .84rem;
+  font-weight: 650;
+  color: var(--success);
+  align-self: center;
+}
+
+/* Results Area */
+.re-hero-result {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--primary-soft), color-mix(in srgb, var(--accent) 10%, var(--surface)));
+  border: 1px solid color-mix(in srgb, var(--primary) 24%, var(--border));
+  margin-bottom: 16px;
+}
+
+.re-hero-result-label {
+  font-size: .82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.re-hero-result-value {
+  font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  color: var(--text);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.re-hero-result-sub {
+  margin-top: 6px;
+  font-size: .88rem;
+  color: var(--text-soft);
+}
+
+.re-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 440px) {
+  .re-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.re-kpi {
+  padding: 13px 14px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.re-kpi-label {
+  display: block;
+  font-size: .78rem;
+  font-weight: 650;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.re-kpi-val {
+  display: block;
+  font-size: 1.12rem;
+  font-weight: 750;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.re-kpi-val.is-positive { color: var(--success); }
+.re-kpi-val.is-negative { color: var(--danger); }
+.re-kpi-val.is-warn { color: var(--warning); }
+
+/* Breakdown List */
+.re-breakdown {
+  margin: 14px 0 0;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  overflow: hidden;
+}
+
+.re-breakdown-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: .9rem;
+}
+
+.re-breakdown-row:last-child { border-bottom: 0; }
+.re-breakdown-row.is-total {
+  background: var(--surface-2);
+  font-weight: 750;
+}
+
+.re-breakdown-label { color: var(--text-soft); }
+.re-breakdown-val { font-weight: 650; color: var(--text); text-align: right; white-space: nowrap; }
+
+.re-note-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: .86rem;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+
+.re-note-box.is-warn {
+  background: var(--warning-soft);
+  border-color: color-mix(in srgb, var(--warning) 35%, var(--border));
+}
+
+.re-note-box.is-good {
+  background: var(--success-soft);
+  border-color: color-mix(in srgb, var(--success) 35%, var(--border));
+}
+
+/* Visual Charts (Crisp inline SVG & stacked bars) */
+.re-chart-card {
+  margin-top: 16px;
+  padding: 15px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.re-chart-title {
+  font-size: .86rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+
+.re-bar-stack {
+  display: flex;
+  height: 18px;
+  width: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--border);
+  margin-bottom: 12px;
+}
+
+.re-bar-seg {
+  height: 100%;
+  min-width: 2px;
+}
+
+.re-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: .81rem;
+  color: var(--text-soft);
+}
+
+.re-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.re-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex: none;
+}
+
+.re-svg-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Data Tables (Amortization / Schedules / Comparisons) */
+.re-table-section {
+  margin-top: 18px;
+}
+
+.re-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface);
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.re-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .86rem;
+}
+
+.re-table th,
+.re-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.re-table th:first-child,
+.re-table td:first-child {
+  text-align: left;
+}
+
+.re-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 700;
+  z-index: 1;
+}
+
+.re-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Room Builder (Property Area Calculator) */
+.re-room-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.re-room-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 1.4fr) minmax(72px, .8fr) minmax(72px, .8fr) auto auto;
+  gap: 8px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+@media (max-width: 600px) {
+  .re-room-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .re-room-row input[data-room-name] {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Mandatory Disclaimer Box */
+.re-disclaimer {
+  margin: 22px 0 26px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--warning) 35%, var(--border));
+  border-left: 4px solid var(--warning);
+  background: var(--warning-soft);
+  color: var(--text-soft);
+  font-size: .89rem;
+  line-height: 1.65;
+}
+
+.re-disclaimer strong {
+  color: var(--text);
+}
+
+/* AdSense Placement (Separated cleanly from controls) */
+.re-ad-wrap {
+  margin: 26px 0;
+  text-align: center;
+}
+
+.re-ad-banner {
+  width: min(100%, 728px);
+  min-height: 98px;
+  margin: 0 auto 8px;
+  padding: 10px;
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.re-ad-note {
+  margin: 0;
+  font-size: .82rem;
+  color: var(--muted);
+}
+
+/* Editorial Content & Related Tools */
+.re-editorial {
+  max-width: 860px;
+  margin-top: 28px;
+}
+
+.re-editorial h2 {
+  font-size: 1.35rem;
+  margin: 28px 0 10px;
+}
+
+.re-editorial p,
+.re-editorial li {
+  color: var(--text-soft);
+  line-height: 1.72;
+}
+
+.re-example-card {
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin: 12px 0 18px;
+}
+
+.re-assumptions {
+  padding-left: 20px;
+  margin: 8px 0 18px;
+}
+
+.re-related-section {
+  margin-top: 38px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+/* Homepage US Real Estate Promo Banner (on main Quicktoolls index) */
+.re-home-promo {
+  padding-top: 2px;
+  padding-bottom: 14px;
+}
+
+.re-home-promo-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid color-mix(in srgb, #047857 28%, var(--border));
+  border-radius: 20px;
+  text-decoration: none;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 0% 0%, color-mix(in srgb, #047857 12%, transparent), transparent 62%),
+    var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.re-home-promo-card:hover {
+  transform: translateY(-2px);
+  border-color: #047857;
+  box-shadow: var(--shadow-md);
+}
+
+.re-home-promo-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: var(--success-soft);
+  color: var(--success);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.re-home-promo-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.re-home-promo-copy strong {
+  font-size: clamp(1.05rem, 2vw, 1.28rem);
+  font-weight: 750;
+}
+
+.re-home-promo-copy > span {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.re-home-promo-arrow {
+  color: var(--success);
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+@media (max-width: 520px) {
+  .re-home-promo-card { gap: 12px; padding: 16px; }
+  .re-home-promo-icon { flex-basis: 44px; height: 44px; border-radius: 13px; }
+}

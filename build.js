@@ -305,6 +305,7 @@ function build(options) {
   function header(root, current) {
     const links = [
       [root + "#directory", "All tools", "tools"],
+      [root + "real-estate-tools/", "Real Estate", "real-estate"],
       [root + "categories/", "Categories", "categories"],
       [root + "pages/studio/", "Studio", "studio"],
       [root + "pages/about/", "About", "about"],
@@ -343,6 +344,7 @@ function build(options) {
       "<div><h3>Categories</h3>" + catLinks + '<a href="' + root + 'categories/">All categories</a></div>\n' +
       "<div><h3>Popular tools</h3>" + popular + "</div>\n" +
       "<div><h3>Site</h3>" +
+      '<a href="' + root + 'real-estate-tools/">US Real Estate Tools</a>' +
       '<a href="' + root + 'pages/studio/">Studio</a>' +
       '<a href="' + root + 'pages/about/">About</a>' +
       '<a href="' + root + 'pages/contact/">Contact</a>' +
@@ -537,6 +539,7 @@ function build(options) {
     "</div></div></section>" +
     '<section class="w section popular-home" aria-labelledby="popular-home-title"><div class="section-head"><div><h2 id="popular-home-title">Popular tools</h2><p>Quick links to useful free online tools.</p></div></div><nav class="grid popular-tool-grid" aria-label="Popular tools">' + popularHomeLinks + '</nav></section>' +
     '<section class="w section articles-promo" aria-labelledby="articles-promo-title"><a class="articles-promo-card" href="articles/"><span class="articles-promo-icon" aria-hidden="true">✦</span><span class="articles-promo-copy"><strong id="articles-promo-title">Articles and guides</strong><span>Practical tips, step-by-step guides, and answers to everyday digital tasks.</span></span><span class="articles-promo-arrow" aria-hidden="true">↗</span></a></section>' +
+    '<section class="w section re-home-promo" data-en-only-block="true" aria-labelledby="re-home-promo-title"><a class="re-home-promo-card" href="real-estate-tools/"><span class="re-home-promo-icon" aria-hidden="true">$</span><span class="re-home-promo-copy"><strong id="re-home-promo-title">US Real Estate Tools — 51 Free Calculators</strong><span>Mortgages, FHA/VA/USDA loans, property taxes, closing costs, rental ROI, Cap Rate, DSCR, BRRRR, rent vs. buy, and lot converters for the US market.</span></span><span class="re-home-promo-arrow" aria-hidden="true">↗</span></a></section>' +
     '<section class="w section" id="directory">' +
     '<div class="section-head"><div><h2>Browse every tool</h2><p>Filter by category or search by name, task or keyword.</p></div></div>' +
     '<div class="chips">' + chips + "</div>" +
