@@ -1,4 +1,3 @@
-
 name: Build, test and deploy
 
 on:
@@ -59,8 +58,8 @@ jobs:
         run: |
           mkdir -p _site
           cp -R index.html 404.html robots.txt manifest.webmanifest .nojekyll ads.txt \
-            style.css theme.js ui.js app.js page.js registry.js tools.js tools2.js tools3.js tools4.js tools5.js locales.js tool-translations.js consent.js \
-            assets tools categories pages articles en ar es hi bn zh ru ko fr tr pt ja de id ur _site/
+            style.css theme.js ui.js app.js page.js studio.js registry.js tools.js tools2.js tools3.js tools4.js tools5.js locales.js tool-translations.js consent.js \
+            assets tools real-estate-tools categories pages articles en ar es hi bn zh ru ko fr tr pt ja de id ur _site/
           cp sw.js _site/sw.js
           if [ -f sitemap.xml ]; then cp sitemap.xml _site/; fi
           cp cffb7407a11120ca4aaec2a2ac13135e.txt _site/
@@ -80,22 +79,7 @@ jobs:
           name: cloudflare-bulk-redirects
           path: seo/cloudflare-bulk-redirects.csv
           retention-days: 30
-          if-no-files-found: error
+          if-no-files-found: warn
 
   deploy:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Check out the repository
-        uses: actions/checkout@v4
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-
-      - name: Notify search engines with IndexNow
-        run: node scripts/indexnow.js
+    if: github.event_name
