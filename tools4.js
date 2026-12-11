@@ -241,7 +241,7 @@
     added: "2026-12-02",
     updated: "2026-12-02",
     kw: "organize pdf pages, rearrange pdf pages, reorder pdf pages, delete pdf pages, rotate pdf pages, duplicate pdf page, pdf page organizer",
-    desc: "Organize PDF pages online for free. Reorder, rotate, duplicate, or delete pages and download a new PDF. Edit files locally in your browser without installing software.",
+    desc: "Reorder, rotate, duplicate, or delete PDF pages online. Download a new PDF with no installation. Free, private, and processed in your browser.",
     intro: "Arrange a PDF exactly how you need it. Preview page thumbnails, move pages up or down, rotate a page, duplicate it or remove pages you do not need. Save a new PDF without uploading the original document.",
     related: ["pdf-rotate", "pdf-extract-pages", "pdf-merge"],
     render: renderPdfOrganizer
