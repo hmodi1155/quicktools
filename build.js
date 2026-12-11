@@ -905,7 +905,7 @@ function build(options) {
       title: "CSS Box Shadow Generator – Visual Shadow Maker | Quicktoolls",
       desc: "Create CSS box shadows with live preview. Adjust offsets, blur, spread, color and inset settings, then copy the CSS code instantly.",
       h1: "CSS Box Shadow Generator"
-    },,
+    },
     "slug-generator": {
       title: "Free URL Slug Generator – Create SEO-Friendly URLs | Quicktoolls",
       desc: "Turn a title or text into a clean, lowercase URL slug. Choose hyphens or underscores, remove filler words and normalize accents. Free and browser-based.",
