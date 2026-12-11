@@ -298,131 +298,126 @@
     intro: "Paste or type your text to see live word, character, sentence and paragraph counts. Reading time assumes about 200 words per minute and speaking time about 130 words per minute, the usual planning averages.",
     related: ["case-converter", "text-diff", "word-frequency"],
     render: function (el) {
-      var input = E("textarea", {
-        class: "area tall",
-        placeholder: "Type or paste your text here…",
-        "aria-label": "Text to analyse"
-      });
+      var input = E("textarea", { class: "area tall wc-editor", placeholder: "Type or paste your text here…", "aria-label": "Text to analyse", spellcheck: "true" });
       var grid = E("div", { class: "stats-grid" });
       var status = E("p", { class: "hint", "aria-live": "polite" });
       var density = E("div", { class: "density" });
-      var exclude = E("input", { type: "checkbox", class: "checkbox" });
-      exclude.checked = true;
-      var excludeLabel = E("label", { class: "check" }, exclude, E("span", {}, "Hide common English words in the keyword list"));
-
-      var STOP = Object.create(null);
-      ("the a an and or but if in on at to of for with from by as is are was were be been being this that these those it its " +
-        "i you he she we they my your our their not no so do does did have has had will would can could should than then there " +
-        "here what which who whom when where why how all any both each few more most other some such only own same too very just")
-        .split(" ").forEach(function (w) { STOP[w] = true; });
-
-      function analyse(text) {
-        var words = text.match(/[\p{L}\p{N}](?:[\p{L}\p{M}\p{N}'’\-]*[\p{L}\p{M}\p{N}])?/gu) || [];
-        var compact = text.replace(/\s+/g, " ").trim();
-        var sentences = compact
-          ? compact.split(/[.!?…؟。！？।॥۔]+(?:\s+|$)/).filter(function (s) { return /\S/.test(s); })
-          : [];
-        var paragraphs = text.split(/\n\s*\n/).filter(function (p) { return p.trim(); });
-        var lower = words.map(function (w) { return w.replace(/’/g, "'").toLowerCase(); });
-        var unique = Object.create(null);
-        lower.forEach(function (w) { unique[w] = (unique[w] || 0) + 1; });
-        var totalLength = words.reduce(function (sum, w) { return sum + Array.from(w).length; }, 0);
-        return {
-          words: words.length,
-          chars: Array.from(text).length,
-          charsNoSpace: Array.from(text.replace(/\s/g, "")).length,
-          sentences: sentences.length,
-          paragraphs: paragraphs.length,
-          unique: Object.keys(unique).length,
-          avg: words.length ? totalLength / words.length : 0,
-          counts: unique,
-          reading: words.length / 200,
-          speaking: words.length / 130
-        };
+      var advanced = E("div", { class: "wc-advanced" });
+      var limits = E("div", { class: "wc-limits" });
+      var history = [], historyIndex = -1, restoring = false, densityMode = 1;
+      var storageKey = "quicktoolls:word-counter:v2";
+      var STOP = new Set(("a an and are as at be been but by can could did do does for from had has have he her hers him his how i if in into is it its may me might more most my no nor not of on or our ours she should so than that the their theirs them then there these they this those through to too under up us was we were what when where which who why will with would you your yours mr mrs ms dr prof e g i e vs etc").split(/\s+/));
+      try { input.value = localStorage.getItem(storageKey) || ""; } catch (err) {}
+      function segmentCount(value) {
+        try { return Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(value)).length; }
+        catch (err) { return Array.from(value).length; }
       }
-
-      function minutes(value) {
-        if (!value) return QT.quantity(0, "minute");
-        if (value < 1) {
-          var secs = Math.max(1, Math.round(value * 60));
-          return secs >= 60 ? QT.quantity(1, "minute") : QT.quantity(secs, "second");
+      function wordsOf(value) { return value.match(/[\p{L}\p{N}](?:[\p{L}\p{M}\p{N}'’\-]*[\p{L}\p{M}\p{N}])?/gu) || []; }
+      function sentenceList(value) {
+        var cleaned = value.replace(/https?:\/\/\S+|www\.\S+/gi, " ").replace(/\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|e\.g|i\.e)\./gi, function (m) { return m.replace(/\./g, ""); }).replace(/(\d)\.(\d)/g, "$1<decimal>$2");
+        return cleaned.split(/[.!?…؟。！？।॥۔]+(?:\s+|$)/).map(function (s) { return s.replace(/<decimal>/g, ".").trim(); }).filter(Boolean);
+      }
+      function analyse(value) {
+        var words = wordsOf(value), sentences = sentenceList(value);
+        var lower = words.map(function (w) { return w.replace(/’/g, "'").toLocaleLowerCase(); });
+        var counts = Object.create(null), ngrams = [Object.create(null),Object.create(null),Object.create(null)];
+        lower.forEach(function (w) { counts[w] = (counts[w] || 0) + 1; });
+        for (var n=1;n<=3;n++) for (var i=0;i<=lower.length-n;i++) {
+          var phrase=lower.slice(i,i+n);
+          if (phrase.some(function(w){return STOP.has(w);})) continue;
+          var key=phrase.join(" ");
+          ngrams[n-1][key]=(ngrams[n-1][key]||0)+1;
         }
-        var amount = value < 10 ? Math.round(value * 10) / 10 : Math.round(value);
-        return QT.quantity(amount, "minute");
+        var lengths=words.map(function(w){return segmentCount(w);});
+        var syllables=words.reduce(function(sum,w){return sum+Math.max(1,(w.toLowerCase().match(/[aeiouy]+/g)||[]).length);},0);
+        var avgSentence=sentences.length?words.length/sentences.length:0;
+        var flesch=words.length&&sentences.length?206.835-1.015*avgSentence-84.6*(syllables/words.length):null;
+        var grade=words.length&&sentences.length?0.39*avgSentence+11.8*(syllables/words.length)-15.59:null;
+        return {words:words.length,chars:segmentCount(value),charsNoSpace:segmentCount(value.replace(/\s/gu,"")),sentences:sentences.length,paragraphs:value.split(/\n\s*\n/).filter(function(p){return p.trim();}).length,unique:Object.keys(counts).length,counts:counts,ngrams:ngrams,avgWord:lengths.length?lengths.reduce(function(a,b){return a+b;},0)/lengths.length:0,avgSentence:avgSentence,longest:sentences.reduce(function(m,s){return Math.max(m,wordsOf(s).length);},0),pages:words.length/275,reading:words.length/200,speaking:words.length/130,flesch:flesch,grade:grade};
       }
-
-      function buildSummary(result) {
-        return [
-          QT.t("Words") + ": " + nf(result.words, 0),
-          QT.t("Characters") + ": " + nf(result.chars, 0),
-          QT.t("Without spaces") + ": " + nf(result.charsNoSpace, 0),
-          QT.t("Sentences") + ": " + nf(result.sentences, 0),
-          QT.t("Paragraphs") + ": " + nf(result.paragraphs, 0),
-          QT.t("Unique words") + ": " + nf(result.unique, 0),
-          QT.t("Reading time") + ": " + minutes(result.reading),
-          QT.t("Speaking time") + ": " + minutes(result.speaking)
-        ].join("\n");
+      function minutes(value) { if(!value)return "0 min"; if(value<1)return Math.max(1,Math.round(value*60))+" sec"; return (value<10?Math.round(value*10)/10:Math.round(value))+" min"; }
+      function button(label,fn,cls){return E("button",{type:"button",class:"btn "+(cls||""),onclick:fn},label);}
+      function setText(value){input.value=value; update(); input.focus();}
+      function remember(){if(restoring)return;var value=input.value;if(historyIndex<0||history[historyIndex]!==value){history=history.slice(0,historyIndex+1);history.push(value);if(history.length>80)history.shift();historyIndex=history.length-1;}}
+      function copy(value){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(function(){status.textContent="Copied to clipboard.";}).catch(function(){status.textContent="Copy was blocked by the browser.";});}else{input.focus();input.select();status.textContent="Select and copy the text.";}}
+      var toolbar=E("div",{class:"wc-toolbar"},
+        button("Copy text",function(){copy(input.value);}),
+        button("Clear",function(){setText("");}),
+        button("Undo",function(){if(historyIndex>0){historyIndex--;restoring=true;input.value=history[historyIndex];restoring=false;update();}}),
+        button("Redo",function(){if(historyIndex<history.length-1){historyIndex++;restoring=true;input.value=history[historyIndex];restoring=false;update();}}),
+        button("Clean text",function(){setText(input.value.replace(/[ \t]+/g," ").replace(/\n[ \t]+/g,"\n").replace(/\n{3,}/g,"\n\n").trim());}),
+        button("UPPERCASE",function(){setText(input.value.toLocaleUpperCase());}),
+        button("lowercase",function(){setText(input.value.toLocaleLowerCase());}),
+        button("Title Case",function(){setText(input.value.toLocaleLowerCase().replace(/(^|[\s([{])(\p{L})/gu,function(_,a,b){return a+b.toLocaleUpperCase();}));})
+      );
+      var goalInput=E("input",{type:"number",min:"1",max:"1000000",placeholder:"e.g. 500","aria-label":"Writing goal (words)",class:"wc-goal-input"});
+      var goalBar=E("div",{class:"wc-progress"},E("div",{class:"wc-progress-fill"}));
+      var goalLabel=E("p",{class:"hint"},"Set a word goal to track your progress.");
+      var goalWrap=E("div",{class:"wc-goal"},E("label",{},"Writing goal (words) ",goalInput),goalBar,goalLabel);
+      var fileInput=E("input",{type:"file",accept:".txt,.docx,.pdf,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document",class:"wc-file-input","aria-label":"Choose TXT DOCX or PDF file"});
+      var drop=E("label",{class:"wc-drop"},"Drop a TXT, DOCX or PDF file here, or choose a file ",fileInput);
+      var tabs=E("div",{class:"wc-tabs","role":"tablist","aria-label":"Keyword phrase length"},[1,2,3].map(function(n){return button(n+"-word",function(){densityMode=n;update();},n===1?"is-active":"");}));
+      function renderDensity(result){
+        density.textContent="";
+        var map=result.ngrams[densityMode-1], denominator=Math.max(1,result.words-densityMode+1);
+        var rows=Object.keys(map).map(function(k){return [k,map[k]];}).sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0]);}).slice(0,12);
+        if(!rows.length){density.appendChild(E("p",{class:"hint"},"Keyword phrases appear here as you type. Common stop words are filtered out."));return;}
+        density.appendChild(E("div",{class:"table-wrap"},E("table",{class:"table"},E("thead",{},E("tr",{},E("th",{},"Phrase"),E("th",{},"Count"),E("th",{},"Density"))),E("tbody",{},rows.map(function(r){return E("tr",{},E("td",{},raw(r[0])),E("td",{},nf(r[1],0)),E("td",{},(r[1]/denominator*100).toFixed(2)+"%"));})))));
       }
-
-      function renderDensity(result) {
-        var entries = Object.keys(result.counts)
-          .filter(function (w) { return !exclude.checked || !STOP[w]; })
-          .map(function (w) { return [w, result.counts[w]]; })
-          .sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0], QT.locale); })
-          .slice(0, 10);
-        density.className = "density";
-        density.textContent = "";
-        if (!entries.length) {
-          density.appendChild(E("p", { class: "hint" }, "Keyword density appears here once you type something."));
-          return;
-        }
-        var table = E("table", { class: "table" },
-          E("thead", {}, E("tr", {}, E("th", { scope: "col" }, "Word"), E("th", { scope: "col" }, "Count"), E("th", { scope: "col" }, "Share"))),
-          E("tbody", {}, entries.map(function (entry) {
-            var share = result.words ? (entry[1] / result.words) * 100 : 0;
-            return E("tr", {}, E("td", {}, raw(entry[0])), E("td", {}, nf(entry[1], 0)), E("td", {}, nf(share, 1) + "%"));
-          }))
-        );
-        density.appendChild(E("div", { class: "table-wrap" }, table));
+      function renderLimits(chars){
+        limits.textContent="";
+        [["Google meta title",60],["Google meta description",160],["X / Twitter",280],["LinkedIn",3000],["Instagram",2200],["TikTok",2200]].forEach(function(item){
+          var pct=chars/item[1]*100, state=pct>100?"over":pct>=85?"near":"within";
+          limits.appendChild(E("div",{class:"wc-limit "+state},E("div",{},E("strong",{},item[0]),E("span",{},chars+" / "+item[1])),E("div",{class:"wc-limit-track"},E("span",{style:"width:"+Math.min(100,pct)+"%"})),E("small",{},state==="over"?"Over suggested limit":state==="near"?"Near suggested limit":"Within suggested limit")));
+        });
       }
-
-      function update() {
-        var result = analyse(input.value);
-        status.textContent = "";
-        status.className = "hint";
-        grid.textContent = "";
-        grid.appendChild(stats([
-          ["Words", nf(result.words)],
-          ["Characters", nf(result.chars)],
-          ["Without spaces", nf(result.charsNoSpace)],
-          ["Sentences", nf(result.sentences)],
-          ["Paragraphs", nf(result.paragraphs)],
-          ["Unique words", nf(result.unique)],
-          ["Reading time", minutes(result.reading)],
-          ["Speaking time", minutes(result.speaking)]
-        ]));
-        renderDensity(result);
+      function update(){
+        var r=analyse(input.value),goal=Number(goalInput.value)||0;
+        grid.textContent="";
+        grid.appendChild(stats([["Words",nf(r.words)],["Characters",nf(r.chars)],["Without spaces",nf(r.charsNoSpace)],["Sentences",nf(r.sentences)],["Paragraphs",nf(r.paragraphs)],["Unique words",nf(r.unique)],["Reading time",minutes(r.reading)],["Speaking time",minutes(r.speaking)]]));
+        advanced.textContent="";
+        var grade=r.flesch===null?"English readability scores appear after you enter text.":"Flesch Reading Ease: "+r.flesch.toFixed(1)+" · Grade level: "+r.grade.toFixed(1)+" (English estimate)";
+        advanced.appendChild(E("p",{},grade));
+        advanced.appendChild(E("p",{},"Average word length: "+r.avgWord.toFixed(1)+" characters · Average sentence: "+r.avgSentence.toFixed(1)+" words · Longest sentence: "+r.longest+" words · Estimated pages: "+r.pages.toFixed(1)+" (275 words/page)"));
+        var pct=goal?Math.min(100,r.words/goal*100):0;
+        goalBar.firstChild.style.width=pct+"%";goalBar.firstChild.className="wc-progress-fill"+(goal&&r.words>=goal?" reached":"");
+        goalLabel.textContent=goal?r.words+" / "+goal+" words · "+Math.round(pct)+"%"+(r.words>=goal?" — goal reached!":""):"Set a word goal to track your progress.";
+        renderDensity(r);renderLimits(r.chars);
+        try{localStorage.setItem(storageKey,input.value);}catch(err){}
+        status.textContent="";
       }
-
-      input.addEventListener("input", QT.debounce(update, 80));
-      exclude.addEventListener("change", update);
-
-      el.appendChild(F("Your text", input));
-      el.appendChild(grid);
-      el.appendChild(E("div", { class: "tool-actions" },
-        copyButton(function () { return buildSummary(analyse(input.value)); }, "Copy statistics"),
-        E("button", { type: "button", class: "btn", onclick: function () {
-          var text = input.value;
-          if (!text) { status.className = "msg er"; status.textContent = QT.t("Enter some text first."); return; }
-          dl(new Blob([text], { type: "text/plain;charset=utf-8" }), "word-counter-text.txt");
-        } }, QT.t("Download .txt")),
-        E("button", { type: "button", class: "btn", onclick: function () { input.value = ""; update(); input.focus(); } }, "Clear")
-      ));
-      el.appendChild(status);
-      el.appendChild(E("h3", {}, "Keyword density"));
-      el.appendChild(excludeLabel);
-      el.appendChild(density);
-      update();
+      function readDocx(buffer){
+        var view=new DataView(buffer), decoder=new TextDecoder(), end=-1;
+        for(var i=buffer.byteLength-22;i>=Math.max(0,buffer.byteLength-65558);i--)if(view.getUint32(i,true)===0x06054b50){end=i;break;}
+        if(end<0)throw new Error("This DOCX archive is invalid.");
+        var count=view.getUint16(end+10,true),offset=view.getUint32(end+16,true),entry=-1;
+        for(var j=0;j<count;j++){if(view.getUint32(offset,true)!==0x02014b50)break;var nameLen=view.getUint16(offset+28,true),extra=view.getUint16(offset+30,true),comment=view.getUint16(offset+32,true),name=decoder.decode(new Uint8Array(buffer,offset+46,nameLen));if(name==="word/document.xml"){entry=offset;break;}offset+=46+nameLen+extra+comment;}
+        if(entry<0)throw new Error("The DOCX document.xml file was not found.");
+        var method=view.getUint16(entry+10,true),size=view.getUint32(entry+20,true),nameLen2=view.getUint16(entry+28,true),extra2=view.getUint16(entry+30,true),local=view.getUint32(entry+42,true),dataStart=local+30+view.getUint16(local+26,true)+view.getUint16(local+28,true),bytes=new Uint8Array(buffer,dataStart,size);
+        var rawBytes=method===0?Promise.resolve(bytes):method===8&&typeof DecompressionStream!=="undefined"?new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer():Promise.reject(new Error("This browser cannot extract compressed DOCX files."));
+        return rawBytes.then(function(b){var xml=decoder.decode(b);return xml.replace(/<\/w:p>/g,"\n").replace(/<w:tab[^>]*\/>/g,"\t").replace(/<[^>]+>/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'");});
+      }
+      function loadFile(file){
+        if(!file)return;
+        var ext=(file.name.split(".").pop()||"").toLowerCase(),reader=new FileReader();
+        status.textContent="Reading "+file.name+" locally…";
+        if(ext==="txt"){reader.onload=function(){setText(String(reader.result||""));status.textContent="Text loaded locally. No file was uploaded.";};reader.readAsText(file);return;}
+        if(ext==="docx"){reader.onload=function(){readDocx(reader.result).then(function(text){setText(text);status.textContent="DOCX text extracted locally. No file was uploaded.";}).catch(function(err){status.textContent=err.message;});};reader.readAsArrayBuffer(file);return;}
+        if(ext==="pdf"){reader.onload=function(){import("../assets/vendor/pdf.mjs").then(function(pdfjs){pdfjs.GlobalWorkerOptions.workerSrc="../assets/vendor/pdf.worker.mjs";return pdfjs.getDocument({data:reader.result}).promise;}).then(function(pdf){var jobs=[];for(var p=1;p<=pdf.numPages;p++)jobs.push(pdf.getPage(p).then(function(page){return page.getTextContent().then(function(c){return c.items.map(function(x){return x.str;}).join(" ");});}));return Promise.all(jobs);}).then(function(pages){setText(pages.join("\n\n"));status.textContent="PDF text extracted locally. Scanned image-only PDFs need OCR.";}).catch(function(err){status.textContent="Could not read this PDF: "+err.message;});};reader.readAsArrayBuffer(file);return;}
+        status.textContent="Choose a .txt, .docx or .pdf file.";
+      }
+      fileInput.addEventListener("change",function(){loadFile(fileInput.files&&fileInput.files[0]);});
+      drop.addEventListener("dragover",function(ev){ev.preventDefault();drop.classList.add("dragging");});
+      drop.addEventListener("dragleave",function(){drop.classList.remove("dragging");});
+      drop.addEventListener("drop",function(ev){ev.preventDefault();drop.classList.remove("dragging");loadFile(ev.dataTransfer&&ev.dataTransfer.files[0]);});
+      input.addEventListener("input",function(){remember();update();});
+      goalInput.addEventListener("input",update);
+      el.appendChild(toolbar);el.appendChild(F("Your text",input));el.appendChild(drop);el.appendChild(grid);el.appendChild(goalWrap);
+      el.appendChild(E("h3",{},"SEO & social character limits"));el.appendChild(limits);
+      el.appendChild(E("h3",{},"Advanced readability & writing metrics"));el.appendChild(advanced);
+      el.appendChild(E("div",{class:"tool-actions"},button("Copy statistics",function(){var r=analyse(input.value);copy("Words: "+r.words+"\nCharacters: "+r.chars+"\nSentences: "+r.sentences+"\nParagraphs: "+r.paragraphs+"\nReading time: "+minutes(r.reading));}),button("Download .txt",function(){dl(new Blob([input.value],{type:"text/plain;charset=utf-8"}),"word-counter-text.txt");})));
+      el.appendChild(status);el.appendChild(E("h3",{},"Keyword density"));el.appendChild(tabs);el.appendChild(density);
+      remember();update();
     }
   });
 
