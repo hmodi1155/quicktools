@@ -292,6 +292,10 @@ function buildArticle(tool, locale) {
       checklist: {
         headline: "Cómo Crear una Lista de Verificación Efectiva (Guía)",
         description: "Aprende a crear una checklist paso a paso para organizar tareas y proyectos sin olvidar nada. Incluye consejos prácticos y acceso a nuestra herramienta gratis."
+      },
+      "qr-code-generator": {
+        headline: "Cómo Crear un Código QR que Escanee Bien (Guía)",
+        description: "Evita errores comunes al generar códigos QR: contraste, tamaño ideal y pruebas de escaneo. Usa nuestro generador de QR gratis."
       }
     },
     ar: {
