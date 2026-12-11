@@ -31,7 +31,19 @@ module.exports = {
         [
           "¿Necesito instalar una aplicación?",
           "No. Solo necesitas un navegador moderno con JavaScript activado; no hace falta instalar otra aplicación."
-        ]
+        ],
+        [
+          "¿Cómo se cuentan las palabras con guion?",
+          "Una expresión como bien conocido con guion se cuenta como una sola palabra."
+        ],
+        [
+          "¿Puedo analizar archivos TXT, DOCX y PDF?",
+          "Sí. El texto se extrae localmente en el navegador. Los PDF escaneados como imágenes necesitan OCR."
+        ],
+        [
+          "¿La puntuación de legibilidad funciona en todos los idiomas?",
+          "Las estimaciones Flesch están diseñadas para inglés; los recuentos Unicode funcionan con muchos idiomas."
+        ] 
       ]
     },
     "case-converter": {
@@ -2661,6 +2673,18 @@ module.exports = {
         [
           "هل أحتاج إلى تثبيت برنامج؟",
           "لا. افتح الصفحة في متصفح حديث مع تفعيل JavaScript؛ لا يلزم تثبيت تطبيق منفصل."
+        ],
+        [
+          "كيف تُحسب الكلمات المتصلة بشرطة؟",
+          "يُحسب التعبير المتصل بشرطة مثل well-known كلمة واحدة."
+        ],
+        [
+          "هل يمكن تحليل ملفات TXT وDOCX وPDF؟",
+          "نعم، يُستخرج النص محليًا في المتصفح. أما ملفات PDF الممسوحة ضوئيًا كصور فتحتاج إلى OCR."
+        ],
+        [
+          "هل يعمل مقياس المقروئية مع جميع اللغات؟",
+          "تقديرات Flesch مخصصة للغة الإنجليزية، بينما تدعم إحصاءات الكلمات والأحرف نصوص Unicode بلغات متعددة."
         ]
       ]
     },
