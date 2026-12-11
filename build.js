@@ -716,20 +716,20 @@ function build(options) {
   };
   const TOOL_META = {
     "word-counter": {
-      title: "Word Counter Online — Free Character Counter | Quicktoolls",
-      desc: "Count words, characters, sentences and reading time as you type. Free online word counter with no sign-up, no uploads and no daily limit."
+      title: "Word Counter & Character Count Online – Free Instant Tool | Quicktoolls",
+      desc: "Count words, characters, sentences, paragraphs, and reading time in real time. Free online word counter with zero ads or signup."
     },
     "text-diff": {
-      title: "Compare Text Online – Free Text Diff Checker | Quicktoolls",
-      desc: "Compare two versions of text side by side. Highlight added and deleted lines, ignore case or extra spaces, and copy the differences. Free, private and no sign-up."
+      title: "Text Diff Checker Online – Compare Two Texts Side by Side | Quicktoolls",
+      desc: "Compare two text blocks or code files side by side and highlight every difference instantly. Free, fast, and 100% private in-browser tool."
     },
     "base64": {
-      title: "Base64 Encoder and Decoder — Free Online Tool | Quicktoolls",
-      desc: "Encode text to Base64 or decode Base64 back to readable text in your browser. Free, private and instant, with no sign-up or file uploads."
+      title: "Base64 Encode & Decode Online – Free Instant Tool | Quicktoolls",
+      desc: "Encode text to Base64 or decode Base64 strings to plain text in seconds. Supports UTF-8 and runs locally in your browser so your data stays private."
     },
     "json-formatter": {
-      title: "JSON Formatter & Validator Online Free | Quicktoolls",
-      desc: "Format, validate and minify JSON instantly. Find syntax errors by line, then copy or download clean JSON. Free and processed in your browser."
+      title: "JSON Formatter & Validator Online – Beautify JSON Free | Quicktoolls",
+      desc: "Format, validate, and beautify JSON data online with syntax highlighting and instant error detection. 100% client-side privacy."
     },
     "pdf-merge": {
       title: "Merge PDF Online Free — Combine PDF Files | Quicktoolls",
@@ -742,13 +742,13 @@ function build(options) {
       h1: "Free Online Percentage Calculator"
     },
     "date-calculator": {
-      title: "Date Calculator Online — Days Between Dates | Quicktoolls",
-      desc: "Calculate days between two dates, or add and subtract days, weeks, months and years. Free online date calculator with instant results, no sign-up or uploads.",
+      title: "Date Calculator – Days Between Dates, Add or Subtract | Quicktoolls",
+      desc: "Calculate the exact number of days, weeks, or months between two dates, or add and subtract days from any date. Free, fast, and works right in your browser.",
       h1: "Date Calculator for Days Between Dates"
     },
     "csv-viewer": {
-      title: "CSV Viewer Online — Open & Search CSV | Quicktoolls",
-      desc: "Open a CSV file or paste text to preview, search, and filter rows in a table. This free online CSV viewer processes your data in your browser.",
+      title: "Free Online CSV Viewer & Table Explorer – No Upload | Quicktoolls",
+      desc: "Open, view, search, and sort large CSV files right in your browser. 100% private client-side CSV viewer with instant table preview.",
       h1: "CSV Viewer Online"
     },
     "image-tool": {
@@ -757,33 +757,35 @@ function build(options) {
       h1: "Compress Image Online Free"
     },
     "unit-converter": {
-      title: "Free Unit Converter – Length, Weight, Temperature & More | Quicktoolls",
-      desc: "Convert length, weight, temperature, area, volume, speed and data units in one place. Choose units, enter a value and get an instant result. Free online converter."
+      title: "Free Online Unit Converter – Length, Weight, Temp & More | Quicktoolls",
+      desc: "Convert units of length, weight, temperature, volume, speed, and area with instant precision. Clean, fast, and free online converter with no ads or signup."
     },
     "checklist": {
-      title: "Free Checklist Maker – Online To-Do List & Task Tracker | Quicktoolls",
-      desc: "Make a free online checklist or to-do list. Add tasks, check off completed items, track your progress and export your list as text. No account needed.",
+      title: "Free Online Checklist Maker – Save & Print To-Do Lists | Quicktoolls",
+      desc: "Create, check off, and print interactive checklists online with zero signup. Auto-saves locally in your browser for daily tasks.",
       h1: "Free Online Checklist Maker"
     },
     "find-replace": {
-      title: "Find and Replace Text Online – Free Tool | Quicktoolls",
-      desc: "Find words or phrases and replace them in your text. Match case, whole words or regular expressions, preview every match and copy the result. Free online tool."
+      title: "Find and Replace Text Online – Free & Instant | Quicktoolls",
+      desc: "Find and replace words, phrases, or regex patterns in any text instantly. Free, private, and runs 100% in your browser with no signup required.",
+      h1: "Find & Replace"
     },
     "text-cleaner": {
-      title: "Text Cleaner Online – Remove Extra Spaces & Formatting | Quicktoolls",
-      desc: "Clean text online by trimming lines, removing extra spaces and line breaks, stripping HTML and fixing quotes. Preview the result and copy it instantly."
+      title: "Free Online Text Cleaner – Remove Spaces & Formatting | Quicktoolls",
+      desc: "Clean messy text in one click. Remove extra spaces, empty lines, duplicate lines, and unwanted formatting instantly in your browser. 100% free.",
+      h1: "Text Cleaner"
     },
     "stopwatch-timer": {
       title: "Online Stopwatch & Countdown Timer – Free | Quicktoolls",
       desc: "Use a free online stopwatch with lap times or set a countdown with presets and an alert. Start, pause and reset instantly in your browser."
     },
     "url-codec": {
-      title: "URL Encoder & Decoder Online – Free Tool | Quicktoolls",
-      desc: "Encode or decode a full URL, query string or individual parameter. Convert special characters to percent-encoding and copy the result. Free and private."
+      title: "URL Encode & Decode Online – Free Instant Converter | Quicktoolls",
+      desc: "Encode or decode URLs, query parameters, and special characters safely in one click. Free developer tool that runs 100% client-side with zero data uploads."
     },
     "password-generator": {
-      title: "Password Generator Online – Strong Random Passwords | Quicktoolls",
-      desc: "Generate a strong random password in your browser. Choose its length and include uppercase, lowercase, numbers or symbols, then copy it instantly."
+      title: "Strong Random Password Generator – Secure & Private | Quicktoolls",
+      desc: "Generate strong, random passwords with custom length, symbols, and numbers. Created locally in your browser so passwords never leave."
     },
     "case-converter": {
       title: "Change Text Case Online – Uppercase, Lowercase & Title Case | Quicktoolls",
@@ -864,9 +866,9 @@ function build(options) {
       desc: "Calculate exact age in years, months and days, including total days and the next birthday. Free online calculator with no account required."
     },
     "business-days": {
-      title: "Business Days Calculator – Count Working Days Between Dates | Quicktoolls",
-      desc: "Count business days between two dates in seconds. Exclude weekends, enter public holidays and choose whether to include the end date. Free working-days calculator.",
-      h1: "Business Days Calculator"
+      title: "Business Days Calculator – Working Days & Holidays | Quicktoolls",
+      desc: "Count working days between two dates or add business days to any start date. Automatically excludes weekends and custom holidays. Free and instant.",
+      h1: "Calculate Business Days Between Dates"
     },
     "discount-calculator": {
       title: "Discount Calculator — Sale Price & Savings | Quicktoolls",
@@ -880,6 +882,11 @@ function build(options) {
       title: "Random Number Generator — Free Online Tool | Quicktoolls",
       desc: "Generate random integers within a range, with optional unique values and sorting. Free online tool that runs in your browser with no account."
     }
+    "pdf-organize-pages": {
+      title: "Organize PDF Pages Online – Reorder, Rotate & Delete Free | Quicktoolls",
+      desc: "Reorder, rotate, or delete PDF pages easily in your browser. Zero file uploads, 100% private client-side PDF organizer with no watermark.",
+      h1: "Organize PDF Pages"
+    },
   };
   function seoTitle(name, toolId) {
     if (TOOL_META[toolId]) return TOOL_META[toolId].title;
