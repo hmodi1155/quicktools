@@ -45,18 +45,16 @@ function fixture(route = rel) {
 }
 
 api.sourceHtml.set(rel, fixture());
-const expectedLocales = ["en", "ar", "fr", "es", "de", "pt", "tr", "hi", "zh", "ja", "ko", "ru", "id", "bn", "ur"];
-assert.deepEqual(Array.from(api.QT_LOCALE_ORDER), expectedLocales, "All 15 supported locales must be generated");
-assert.deepEqual(Array.from(api.QT_SEO_LOCALE_ORDER), expectedLocales, "All fully translated locales may be indexable by default");
+const expectedLocales = ["en", "es", "ar"];
+assert.deepEqual(Array.from(api.QT_LOCALE_ORDER), expectedLocales, "Only English, Spanish and Arabic route trees are generated");
+assert.deepEqual(Array.from(api.QT_SEO_LOCALE_ORDER), expectedLocales, "Only English, Spanish and Arabic are indexable");
 const pickerHtml = api.localize(fixture(), "en", rel);
 for (const code of expectedLocales) {
   assert(pickerHtml.includes('<option value="' + code + '">'), "Language picker must include " + code);
 }
-const germanFallback = api.localize(fixture(), "de", rel);
-assert(/content="index,follow(?:,|\")/.test(germanFallback), "Completed German pages must be indexable");
-assert(germanFallback.includes('rel="alternate"'), "Indexable German pages must emit hreflang alternates");
-const urduFallback = api.localize(fixture(), "ur", rel);
-assert(urduFallback.includes('<html lang="ur" dir="rtl"'), "Urdu pages must use RTL document direction");
+const retiredLocale = api.localize(fixture(), "hi", rel);
+assert(/content="noindex,follow"/.test(retiredLocale), "Retired language output must be noindex");
+assert(!retiredLocale.includes('hreflang="hi"'), "Retired language must not be emitted as an alternate");
 const customH1Fixture = fixture().replace("<h1>" + api.esc(tool.name) + "</h1>", "<h1>Custom optimized English headline</h1>");
 function schema(html) {
   return JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
@@ -68,9 +66,9 @@ assert.equal(schema(english)[0].description, expectedDescription);
 assert(english.includes("<h1>Custom optimized English headline</h1>"), "English SEO H1 must be preserved");
 assert(english.includes(`<p data-seo-intro>${api.esc(tool.intro)}</p>`));
 assert(!english.includes("Is this tool free to use?"));
-assert(english.includes('hreflang="hi"'), "Completed Hindi must be an alternate");
+assert(!english.includes('hreflang="hi"'), "Retired Hindi must not be an alternate");
 
-for (const locale of ["ar", "es", "hi"]) {
+for (const locale of ["ar", "es"]) {
   const output = api.localize(customH1Fixture, locale, rel);
   const nodes = schema(output);
   const translatedName = (api.TOOL_TRANSLATIONS[locale].tools[id] || [tool.name])[0];
@@ -100,7 +98,7 @@ assert.equal(api.localizedSeoParagraph("ar", "name", "description", { intro: lon
 
 const reviewed = "tools/compress-image-to-50kb/index.html";
 api.sourceHtml.set(reviewed, fixture(reviewed));
-assert(api.localize(fixture(reviewed), "en", reviewed).includes('hreflang="hi"'));
+assert(!api.localize(fixture(reviewed), "en", reviewed).includes('hreflang="hi"'));
 const missing = "tools/nonexistent/index.html";
 assert(!api.localize(fixture(missing), "en", missing).includes('hreflang="'));
 const errorPage = api.localize(fixture("404.html"), "en", "404.html");
