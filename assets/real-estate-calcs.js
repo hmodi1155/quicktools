@@ -11,9 +11,9 @@
 
   function num(v, d) { return RE.safeNum(v, d); }
   function clamp(v, lo, hi) { return RE.clampNum(v, lo, hi); }
-  function usd(v) { return RE.fmtUSD(v, 0); }
+  function usd(v) { return RE.fmtUSD(v, 2); }
   function usd2(v) { return RE.fmtUSD(v, 2); }
-  function pct(v, d) { return RE.fmtPct(v, d == null ? 2 : d); }
+  function pct(v, d) { return RE.fmtPct(v, d == null || d < 2 ? 2 : d); }
   function fmt(v, d) { return RE.fmtNum(v, d == null ? 2 : d); }
   function mos(m) { return RE.fmtMonths(m); }
 
@@ -566,7 +566,7 @@
         if (rerender) rerender();
         else if (mountEl) {
           var feeIn = mountEl.querySelector("#re-in-fundingFeePct");
-          if (feeIn) feeIn.value = suggested;
+          if (feeIn) feeIn.value = RE.fmtFixed(suggested, 2);
         }
       }
     },
@@ -2771,7 +2771,7 @@
           headers: ["Total Rate", "Total Commission", "50% Side Split", "Net After Commission"],
           rows: rates.map(function (r) {
             var c = price * (r / 100);
-            return [r.toFixed(1) + "%", usd(c), usd(c / 2), usd(price - c)];
+            return [pct(r, 2), usd(c), usd(c / 2), usd(price - c)];
           })
         }
       };
