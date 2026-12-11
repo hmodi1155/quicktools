@@ -741,8 +741,8 @@ function build(options) {
       desc: "Parse URLs online and inspect protocol, hostname, port, path, fragment, and decoded query parameters. Free browser-based URL parser."
     },
     "pdf-organize-pages": {
-      title: "Organize PDF Online – Reorder, Rotate & Delete | Quicktoolls",
-      desc: "Reorder, rotate, duplicate, or delete PDF pages online. Download a new PDF with no installation. Free, private, and processed in your browser.",
+      title: "Organize PDF Pages Online – Reorder & Rotate | Quicktoolls",
+      desc: "Reorder, rotate, duplicate or delete PDF pages in your browser. Download a new PDF without installation. Free and private.",
       h1: "Organize PDF Pages"
     },
     "pdf-merge": {
@@ -751,7 +751,7 @@ function build(options) {
       h1: "Merge PDF Files Online Free"
     },
     "percentage-calculator": {
-      title: "Free Percentage Calculator – Increase, Decrease & Change | Quicktoolls",
+      title: "Percentage Calculator – Increase & Decrease | Quicktoolls",
       desc: "Calculate percentages, percentage increase, decrease and discounts in seconds. Free online percentage calculator with instant results and no sign-up.",
       h1: "Free Online Percentage Calculator"
     },
