@@ -720,7 +720,7 @@ function build(options) {
       desc: "Count words, characters, sentences, paragraphs, and reading time in real time. Free online word counter with zero ads or signup."
     },
     "text-diff": {
-      title: "Text Diff Checker Online – Compare Two Texts Side by Side | Quicktoolls",
+      title: "Text Diff Checker Online – Compare Texts | Quicktoolls",
       desc: "Compare two text blocks or code files side by side and highlight every difference instantly. Free, fast, and 100% private in-browser tool."
     },
     "base64": {
@@ -914,6 +914,7 @@ function build(options) {
     return clamp(name, 60 - brand.length) + brand;
   }
   function seoDescription(tool) {
+    if (tool.id === "pdf-organize-pages") return "Reorder, rotate, duplicate or delete PDF pages online. Preview the page order, then download a separate PDF. Free, private and processed locally in your browser without upload.";
     if (TOOL_META[tool.id]) return TOOL_META[tool.id].desc;
     if (tool.id === "pdf-to-jpg") return "Convert PDF pages to JPG images online. Preview each page and download every image in one ZIP. Free, private and processed in your browser—no uploads.";
 
