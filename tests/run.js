@@ -1303,53 +1303,28 @@ check("Arabic SEO metadata and structured data match every translated tool", () 
 
 check("all tool pages have correct localized canonical and reciprocal hreflang links", () => {
   const cfg = JSON.parse(read("site.json"));
-  const base = String(cfg.baseUrl || "").replace(/\/+$/, "");
-  const ready = tools.filter((tool) => {
-    const entry = (contentTranslations.hi || {})[tool.id];
-    return !!(
-      entry &&
-      typeof entry.intro === "string" && entry.intro.trim().length >= 80 &&
-      Array.isArray(entry.how) && entry.how.length >= 2 &&
-      typeof entry.who === "string" && entry.who.trim() &&
-      typeof entry.ex === "string" && entry.ex.trim() &&
-      typeof entry.lim === "string" && entry.lim.trim() &&
-      Array.isArray(entry.faq) && entry.faq.length >= 3
-    );
-  });
-  const readyIds = new Set(ready.map((tool) => tool.id));
+  const base = String(cfg.baseUrl || "").replace(/\\/+$/, "");
   const problems = [];
   for (const tool of tools) {
     const route = "tools/" + tool.id + "/";
-    const alternates = readyIds.has(tool.id) ? ["en","ar","es","hi"] : ["en","ar","es"];
     for (const locale of ["en","ar","es"]) {
       const prefix = locale === "en" ? "" : locale + "/";
       const file = prefix + route + "index.html";
       const html = read(file);
       const canonical = /<link rel="canonical" href="([^"]+)">/.exec(html);
       if (!canonical || canonical[1] !== base + "/" + prefix + route) problems.push(file + ": canonical mismatch");
-      for (const alternate of alternates) {
+      for (const alternate of ["en","ar","es"]) {
         const altPrefix = alternate === "en" ? "" : alternate + "/";
-        const expected = "hreflang=\"" + alternate + "\" href=\"" + base + "/" + altPrefix + route + "\"";
+        const expected = "hreflang=\\"" + alternate + "\\" href=\\"" + base + "/" + altPrefix + route + "\\"";
         if (!html.includes(expected)) problems.push(file + ": missing " + alternate + " alternate");
       }
-      const defaultExpected = "hreflang=\"x-default\" href=\"" + base + "/" + route + "\"";
+      if (html.includes('hreflang="hi"')) problems.push(file + ": retired Hindi alternate remains");
+      const defaultExpected = "hreflang=\\"x-default\\" href=\\"" + base + "/" + route + "\\"";
       if (!html.includes(defaultExpected)) problems.push(file + ": x-default mismatch");
-    }
-    if (readyIds.has(tool.id)) {
-      const file = "hi/" + route + "index.html";
-      const html = read(file);
-      const canonical = /<link rel="canonical" href="([^"]+)">/.exec(html);
-      if (!/<meta name="robots" content="index,follow/.test(html)) problems.push(file + ": Hindi tool not indexable");
-      if (!canonical || canonical[1] !== base + "/hi/" + route) problems.push(file + ": canonical mismatch");
-      for (const alternate of ["en","ar","es","hi"]) {
-        const altPrefix = alternate === "en" ? "" : alternate + "/";
-        const expected = "hreflang=\"" + alternate + "\" href=\"" + base + "/" + altPrefix + route + "\"";
-        if (!html.includes(expected)) problems.push(file + ": missing " + alternate + " alternate");
-      }
     }
   }
   assert(problems.length === 0, problems.slice(0, 16).join("; "));
-  return (tools.length * 3) + " English/Arabic/Spanish pages and " + ready.length + " qualified Hindi tool pages checked";
+  return (tools.length * 3) + " English/Spanish/Arabic pages checked";
 });
 
 check("Hindi tool runtime has translations for expanded interactive UI", () => {
