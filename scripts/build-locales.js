@@ -1355,6 +1355,22 @@ function seoMetaTitle(name, locale, toolId) {
   if (title.length <= 60) return title;
   return clampText(String(name), 60 - suffix.length) + suffix;
 }
+function seoMetaH1(name, locale, toolId) {
+  const titles = {
+    es: {
+      "sales-tax-calculator": "Calculadora de impuestos e IVA online",
+      "unit-converter": "Conversor de unidades online",
+      "date-calculator": "Calculadora de días entre fechas"
+    },
+    ar: {
+      "find-replace": "أداة البحث والاستبدال في النصوص",
+      "text-cleaner": "منظّف النصوص العربية والإنجليزية",
+      "unit-converter": "محوّل الوحدات أونلاين مجاناً",
+      "pdf-merge": "دمج ملفات PDF أونلاين بدون رفع ملفات"
+    }
+  };
+  return (titles[locale] && titles[locale][toolId]) || name;
+}
 function seoMetaDescription(description, locale, toolId) {
   if (locale === "es") {
     if (toolId === "sales-tax-calculator") return "Calcula el IVA o impuesto sobre ventas al instante: añade o desglosa impuestos de cualquier precio. Gratis, rápida y sin registro.";
@@ -1821,7 +1837,7 @@ function localize(html, locale, rel) {
         .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(description) + '">')
         .replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="' + esc(title) + '">')
         .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(description) + '">')
-        .replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/, '<h1>' + esc(localizedTool[0]) + '</h1>')
+        .replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/, '<h1>' + esc(seoMetaH1(localizedTool[0], locale, toolRoute[1])) + '</h1>')
         .replace(/(<p class="lede">)[\s\S]*?(<\/p>)/, "$1" + esc(localizedTool[1]) + "$2")
         .replace(/<p data-seo-intro>[\s\S]*?<\/p>/, '<p data-seo-intro>' + esc(seoIntro) + '</p>');
       if (locale === "hi" && isHindiEditorialReady(toolRoute[1])) {
