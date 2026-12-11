@@ -7,10 +7,10 @@ const articles = require("../scripts/build-articles.js");
 const root = path.resolve(__dirname,"..");
 const plan = articles.articlePlan();
 const routes = articles.published.routes;
-assert.equal(routes.length,271);
-assert.equal(plan.filter(entry => entry.slug).length,268);
+assert.equal(routes.length,249);
+assert.equal(plan.filter(entry => entry.slug).length,246);
 assert.equal(plan.filter(entry => !entry.slug).length,3);
-assert.equal(plan.filter(entry => entry.locale === "hi").length,22);
+assert.equal(plan.filter(entry => entry.locale === "hi").length,0);
 assert(plan.filter(entry => entry.slug).every(entry => entry.tool),"Every captured published guide maps to a current tool");
 const capture = path.resolve(root,"../quicktools-seo/audit/live-sitemap.xml");
 if (fs.existsSync(capture)) {
@@ -22,7 +22,7 @@ assert.throws(() => articles.buildArticle({ id: "word-counter" },"hi"),/not publ
 assert.deepEqual(articles.articleLocales("word-counter"),["en","ar","es"]);
 assert(!articles.alternateLinks("word-counter").includes('hreflang="hi"'));
 // AVIF is in the captured sitemap; preserve it rather than relying on an assumption.
-assert.deepEqual(articles.articleLocales("avif-to-jpg"),["en","ar","es","hi"]);
+assert.deepEqual(articles.articleLocales("avif-to-jpg"),["en","ar","es"]);
 let rendered = 0;
 for (const entry of plan.filter(entry => entry.slug)) {
   const built = articles.buildArticle(entry.tool,entry.locale);
@@ -44,7 +44,7 @@ for (const entry of plan.filter(entry => entry.slug)) {
       assert(built.html.includes('<p>' + escape(question.acceptedAnswer.text) + '</p>'));
     }
   }
-  for (const match of built.html.matchAll(/href="(\/hi\/articles\/[^"\s]*)"/g)) assert(routes.includes(match[1]),"No absent Hindi article targets");
+  assert(!built.html.includes("/hi/articles/"),"Retired Hindi article routes must not be linked");
   for (const match of built.html.matchAll(/hreflang="[^"\s]+" href="https:\/\/quicktoolls.com([^"\s]*)"/g)) assert(routes.includes(match[1]),"All article alternates are published");
   rendered++;
 }
@@ -70,4 +70,4 @@ assert.deepEqual(actual,routes);
 assert.equal(new Set(actual).size,actual.length);
 assert.deepEqual([...articles.updateSitemap(sitemap).matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]),[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]));
 for (const route of routes) assert(sitemap.includes('<loc>' + articles.published.origin + route + '</loc><lastmod>' + articles.published.lastmod[route] + '</lastmod>'));
-console.log('SEO articles: passed; ' + rendered + ' pure renders checked, 271 exact published routes, stable sitemap dates, no filesystem build or deletions.');
+console.log('SEO articles: passed; ' + rendered + ' pure renders checked, 249 exact published routes across three languages, stable sitemap dates, no filesystem build or deletions.');
