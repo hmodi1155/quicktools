@@ -779,32 +779,12 @@ function build(options) {
       desc: "Generate static QR codes for URLs, Wi-Fi, text, email and contacts. Customize colors and download PNG or SVG. Free, with no sign-up.",
       h1: "Free QR Code Generator"
     },
-    "slug-generator": {
-      title: "Free URL Slug Generator – Create SEO-Friendly URLs | Quicktoolls",
-      desc: "Turn a title or text into a clean, lowercase URL slug. Choose hyphens or underscores, remove filler words and normalize accents. Free and browser-based.",
-      h1: "Free URL Slug Generator"
-    },
-    "random-picker": {
-      title: "Free Random Picker – Pick a Name, Item or Winner | Quicktoolls",
-      desc: "Pick random names or items from a list, draw multiple winners and remove selected entries to avoid repeats. Free random picker with no sign-up.",
-      h1: "Free Random Name Picker"
-    },
-    "password-strength": {
-      title: "Free Password Strength Checker – Estimate Crack Time | Quicktoolls",
-      desc: "Check password strength, estimated entropy and approximate crack time in your browser. Your input is not sent to Quicktoolls. Free and private.",
-      h1: "Password Strength Checker"
-    },
-    "xml-formatter": {
-      title: "Free XML Formatter & Beautifier Online | Quicktoolls",
-      desc: "Format and validate XML syntax with readable indentation in your browser. Detect malformed tags and download the formatted XML. Free and private.",
-      h1: "XML Formatter Online"
-    },
     "checklist": {
       title: "Free Online Checklist Maker – Create & Print Lists | Quicktoolls",
       desc: "Create and manage free online checklists for daily tasks, travel and projects. Check off items and export a text copy. No account required.",
       h1: "Free Online Checklist Maker"
     },
-    "find-replace": {
+        "find-replace": {
       title: "Find and Replace Text Online – Free Bulk Text Replacer | Quicktoolls",
       desc: "Find and replace words, phrases or regex patterns in text. Use case-sensitive or whole-word matching for quick bulk edits. Free and browser-based.",
       h1: "Find and Replace Text Online"
@@ -850,7 +830,7 @@ function build(options) {
       title: "Rotate PDF Pages Online — Free Tool | Quicktoolls",
       desc: "Rotate all or selected PDF pages by 90, 180 or 270 degrees, then download the corrected file. Free, private and processed in your browser."
     },
-    "image-resizer": {
+        "image-resizer": {
       title: "Free Image Resizer & Pixel Reducer Online | Quicktoolls",
       desc: "Resize images to exact pixel limits while preserving aspect ratio. Export PNG, JPG or WebP and adjust quality in your browser. Free and private.",
       h1: "Free Image Resizer by Pixels"
@@ -895,7 +875,7 @@ function build(options) {
       desc: "Convert AVIF images to JPG online. Choose JPG quality, handle transparency and download the converted image privately in your browser.",
       h1: "AVIF to JPG Converter Online"
     },
-    "images-to-pdf": {
+        "images-to-pdf": {
       title: "Convert JPG to PDF Online Free – Private & No Watermark | Quicktoolls",
       desc: "Convert JPG, JPEG, PNG and WebP images into one multi-page PDF. Choose page size and margins; files stay on your device. Free, no upload.",
       h1: "JPG to PDF Converter Online"
@@ -921,13 +901,122 @@ function build(options) {
       title: "Random Number Generator — Free Online Tool | Quicktoolls",
       desc: "Generate random integers within a range, with optional unique values and sorting. Free online tool that runs in your browser with no account."
     },
-    "box-shadow-generator": {
+        "box-shadow-generator": {
       title: "CSS Box Shadow Generator – Visual Shadow Maker | Quicktoolls",
       desc: "Create CSS box shadows with live preview. Adjust offsets, blur, spread, color and inset settings, then copy the CSS code instantly.",
       h1: "CSS Box Shadow Generator"
-    }
+    },,
+    "slug-generator": {
+      title: "Free URL Slug Generator – Create SEO-Friendly URLs | Quicktoolls",
+      desc: "Turn a title or text into a clean, lowercase URL slug. Choose hyphens or underscores, remove filler words and normalize accents. Free and browser-based.",
+      h1: "Free URL Slug Generator"
+    },
+    "random-picker": {
+      title: "Free Random Picker – Pick a Name, Item or Winner | Quicktoolls",
+      desc: "Pick random names or items from a list, draw multiple winners and remove selected entries to avoid repeats. Free random picker with no sign-up.",
+      h1: "Free Random Name Picker"
+    },
+    "password-strength": {
+      title: "Free Password Strength Checker – Estimate Crack Time | Quicktoolls",
+      desc: "Check password strength, estimated entropy and approximate crack time in your browser. Your input is not sent to Quicktoolls. Free and private.",
+      h1: "Password Strength Checker"
+    },
+    "xml-formatter": {
+      title: "Free XML Formatter & Beautifier Online | Quicktoolls",
+      desc: "Format and validate XML syntax with readable indentation in your browser. Detect malformed tags and download the formatted XML. Free and private.",
+      h1: "XML Formatter Online"
+    },
   };
+  function seoTitle(name, toolId) {
+    if (TOOL_META[toolId]) return TOOL_META[toolId].title;
+    if (toolId === "pdf-to-jpg") return "PDF to JPG Converter Online Free & Private | Quicktoolls";
 
+    if (toolId === "pdf-organize-pages") return "Organize PDF Pages Online Free & Private Tool | Quicktoolls";
+    if (toolId === "sign-pdf") return "Draw a Signature on PDF Online Free & Private | Quicktoolls";
+    if (toolId === "heic-to-jpg") return "HEIC to JPG Converter Online Free & Private | Quicktoolls";
+    if (toolId === "ocr-pdf") return "OCR PDF Online Free: Extract Text from PDFs | Quicktoolls";
+
+    if (toolId === "compress-pdf-to-100kb") return "Compress PDF to 100KB Online Free & Private | Quicktoolls";
+    if (toolId === "compress-pdf-to-200kb") return "Compress PDF to 200KB Online Free & Private | Quicktoolls";
+    if (toolId === "compress-image-to-50kb") return "Compress Image to 50KB Online Free & Private | Quicktoolls";
+    const brand = " | Quicktoolls";
+    const preferred = name + " — Free Online" + brand;
+    if (preferred.length <= 60) return preferred;
+    const compact = name + " — Free" + brand;
+    if (compact.length <= 60) return compact;
+    const plain = name + brand;
+    if (plain.length <= 60) return plain;
+    return clamp(name, 60 - brand.length) + brand;
+  }
+  function seoDescription(tool) {
+    if (TOOL_META[tool.id]) return TOOL_META[tool.id].desc;
+    if (tool.id === "pdf-to-jpg") return "Convert PDF pages to JPG images online. Preview each page and download every image in one ZIP. Free, private and processed in your browser—no uploads.";
+
+    if (tool.id === "pdf-organize-pages") return "Reorder, rotate, duplicate or delete PDF pages online. Preview changes and download your organized PDF in your browser, free and without an account.";
+    if (tool.id === "sign-pdf") return "Draw a signature and add it to a PDF online. Choose a page, adjust signature size and download a signed copy. Free, private and processed in your browser.";
+    if (tool.id === "heic-to-jpg") return "Convert HEIC and HEIF iPhone photos to JPG online. Set quality and convert multiple photos. Download your JPEGs free, privately in your browser now.";
+    if (tool.id === "ocr-pdf") return "Extract text from scanned PDFs with OCR. Recognize English, Arabic, Hindi or Spanish and download editable text files. Free, private and processed locally.";
+
+    if (tool.id === "compress-pdf-to-100kb") {
+      return "Reduce PDF size toward a 100 KB upload limit in your browser. Adjust quality and check readability before downloading. Exact target size is not guaranteed.";
+    }
+    if (tool.id === "compress-pdf-to-200kb") {
+      return "Compress PDF files toward a 200 KB limit for forms and attachments. Process locally, then check file size and page quality. No account or upload required.";
+    }
+    if (tool.id === "compress-image-to-50kb") {
+      return "Compress an image to 50 KB online for forms and websites. Resize and adjust JPG quality in your browser. Free, private and no upload or sign-up required.";
+    }
+    const description = tool.desc.replace(/[.。]+$/, "") + ".";
+    const tail = SEO_TAILS[tool.id] ? " " + SEO_TAILS[tool.id] : " No account required.";
+    const value = description + tail;
+    return value.length <= 158 ? value : clamp(description + tail, 158);
+  }
+  function seoParagraph(tool, item, privacy) {
+    // Existing authored introductions describe real capabilities; never pad or cut sentences.
+    return String(tool.intro || tool.desc).trim();
+  }
+  /* ------------------------------ tool pages ------------------------------ */
+  const toolPages = {};
+  for (const tool of tools) {
+    const item = content[tool.id];
+    const cat = cats[tool.cat];
+    const root = "../../";
+    const urlPath = "tools/" + tool.id + "/";
+    const toolFaq = item.faq.filter(pair => !/(Is this tool free to use|Can I use this tool on a phone|Do I need to install an app|Is my input uploaded to a server)/i.test(pair[0]));
+    const steps = String(item.how).split("|").map((step) => step.trim()).filter(Boolean);
+    const updated = tool.updated || tool.added || BUILD_DATE;
+    const relatedIds = new Set(tool.related || []);
+    tools.filter(other => other.cat === tool.cat && other.id !== tool.id).slice(0, 3).forEach(other => {
+      if (relatedIds.size < 3) relatedIds.add(other.id);
+    });
+    const related = Array.from(relatedIds).map(id => byId[id]).filter(Boolean);
+    const privacy = tool.cat === "image" || tool.cat === "pdf"
+      ? "Files you open are read by your browser and processed on this device. They are not uploaded to Quicktoolls or to any third party. Closing the tab discards them."
+      : "What you type or paste is processed in memory in this tab. It is not sent to a server, and nothing is saved after you close the page unless the tool says otherwise.";
+
+    const ld = [{
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: tool.name,
+      description: seoDescription(tool),
+      applicationCategory: "UtilitiesApplication",
+      applicationSubCategory: cat.name,
+      operatingSystem: "Any (modern web browser)",
+      browserRequirements: "Requires JavaScript",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      dateModified: updated,
+      inLanguage: "en",
+      ...(base ? {
+        url: abs(urlPath),
+        publisher: {
+          "@type": "Organization",
+          name: SITE_NAME,
+          url: base + "/",
+          logo: { "@type": "ImageObject", url: base + "/assets/icon.svg" }
+        }
+      } : {})
+    },
     breadcrumbLd([{ name: "Home", path: "" }, { name: cat.name, path: "categories/" + tool.cat + "/" }, { name: tool.name, path: urlPath }]),
     {
       "@context": "https://schema.org",
