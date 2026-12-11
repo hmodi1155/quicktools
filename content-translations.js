@@ -14,7 +14,7 @@ module.exports = {
       "faq": [
         [
           "¿Cuenta los emojis como caracteres?",
-          "La longitud se cuenta según las unidades de código de JavaScript; por eso, un emoji formado por dos unidades puede contar como dos, aunque la mayoría de procesadores de texto lo muestran como un solo carácter."
+          "Los caracteres visibles, incluidos los emojis y los símbolos Unicode combinados, se cuentan como unidades gráficas cuando el navegador admite Intl.Segmenter."
         ],
         [
           "¿Se envía mi texto a un servidor?",
@@ -31,7 +31,19 @@ module.exports = {
         [
           "¿Necesito instalar una aplicación?",
           "No. Solo necesitas un navegador moderno con JavaScript activado; no hace falta instalar otra aplicación."
-        ]
+        ],
+        [
+          "¿Cómo se cuentan las palabras con guion?",
+          "Una expresión como bien conocido con guion se cuenta como una sola palabra."
+        ],
+        [
+          "¿Puedo analizar archivos TXT, DOCX y PDF?",
+          "Sí. El texto se extrae localmente en el navegador. Los PDF escaneados como imágenes necesitan OCR."
+        ],
+        [
+          "¿La puntuación de legibilidad funciona en todos los idiomas?",
+          "Las estimaciones Flesch están diseñadas para inglés; los recuentos Unicode funcionan con muchos idiomas."
+        ] 
       ]
     },
     "case-converter": {
@@ -2644,7 +2656,7 @@ module.exports = {
       "faq": [
         [
           "هل تُحتسب الرموز التعبيرية أحرفًا؟",
-          "يُحتسب طول النص وفق وحدات ترميز JavaScript؛ لذلك قد يُحتسب الرمز التعبيري المؤلف من وحدتي ترميز على أنه وحدتان، بينما تعرضه معظم معالجات النصوص رمزًا واحدًا."
+          "تُحسب الأحرف المرئية، بما فيها الرموز التعبيرية ومحارف Unicode المركبة، كوحدات رسومية عند دعم المتصفح لواجهة Intl.Segmenter."
         ],
         [
           "هل يُرفع نصي إلى خادم؟",
@@ -2661,6 +2673,18 @@ module.exports = {
         [
           "هل أحتاج إلى تثبيت برنامج؟",
           "لا. افتح الصفحة في متصفح حديث مع تفعيل JavaScript؛ لا يلزم تثبيت تطبيق منفصل."
+        ],
+        [
+          "كيف تُحسب الكلمات المتصلة بشرطة؟",
+          "يُحسب التعبير المتصل بشرطة مثل well-known كلمة واحدة."
+        ],
+        [
+          "هل يمكن تحليل ملفات TXT وDOCX وPDF؟",
+          "نعم، يُستخرج النص محليًا في المتصفح. أما ملفات PDF الممسوحة ضوئيًا كصور فتحتاج إلى OCR."
+        ],
+        [
+          "هل يعمل مقياس المقروئية مع جميع اللغات؟",
+          "تقديرات Flesch مخصصة للغة الإنجليزية، بينما تدعم إحصاءات الكلمات والأحرف نصوص Unicode بلغات متعددة."
         ]
       ]
     },

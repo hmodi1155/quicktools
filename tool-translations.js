@@ -1948,6 +1948,7 @@
       "قلّل حجم ملفات CSS بإزالة التعليقات والمسافات غير الضرورية لتجهيزها للنشر."
     ],
     "ui": {
+"Text Tools": "أدوات النصوص", "Text": "النصوص", "Count, clean, convert, compare and analyse text with focused browser-based tools.": "أدوات بسيطة لعدّ النصوص وتنظيفها وتحويلها ومقارنتها وتحليلها داخل المتصفح.",
       "Website URL": "رابط الموقع الإلكتروني",
       "Plain text": "نص عادي",
       "Wi-Fi network": "شبكة Wi-Fi",
@@ -3552,6 +3553,7 @@
       ]
     },
     "ui": {
+"Text Tools": "Herramientas de texto", "Text": "Texto", "Count, clean, convert, compare and analyse text with focused browser-based tools.": "Cuenta, limpia, convierte, compara y analiza texto con herramientas sencillas en el navegador.",
       "Cancel": "Cancelar",
       "Done": "Listo",
       "Close": "Cerrar",

@@ -63,14 +63,14 @@
    * ------------------------------------------------------------------ */
   var CATS = {
     text: {
-      name: "أدوات النصوص",
-      short: "النصوص",
-      blurb: "عدّ النصوص ونظّفها وحوّلها وقارن بينها وحلّلها بسهولة."
+      name: "Text Tools",
+      short: "Text",
+      blurb: "Count, clean, convert, compare and analyse text with focused browser-based tools."
     },
     dev: {
-      name: "أدوات المطورين",
-      short: "المطورون",
-      blurb: "أدوات JSON وBase64 والتجزئة والتعبيرات النمطية والروابط والطوابع الزمنية."
+      name: "Developer Tools",
+      short: "Developer",
+      blurb: "Utilities for JSON, Base64, hashes, regular expressions, URLs and timestamps."
     },
     calc: {
       name: "الحاسبات",
