@@ -2584,7 +2584,13 @@ if (base) {
   const existing = fs.existsSync(sitemapPath)
     ? fs.readFileSync(sitemapPath, "utf8")
     : "";
-  const existingBlocks = existing.match(/<url>[\s\S]*?<\/url>/g) || [];
+  const retiredLocalePath = /^\/(?:bn|de|fr|hi|id|ja|ko|pt|ru|tr|ur|zh)\//;
+  const existingBlocks = (existing.match(/<url>[\s\S]*?<\/url>/g) || []).filter(block => {
+    const match = block.match(/<loc>([\s\S]*?)<\/loc>/);
+    if (!match) return false;
+    try { return !retiredLocalePath.test(new URL(match[1]).pathname); }
+    catch (_) { return false; }
+  });
   const existingLocs = new Set(
     existingBlocks.map(block => {
       const match = block.match(/<loc>([\s\S]*?)<\/loc>/);
