@@ -1303,7 +1303,7 @@ check("Arabic SEO metadata and structured data match every translated tool", () 
 
 check("all tool pages use only English Spanish and Arabic canonicals and hreflang", () => {
   const cfg = JSON.parse(read("site.json"));
-  const base = String(cfg.baseUrl || "").replace(/\\/+$/, "");
+  const base = String(cfg.baseUrl || "").replace(/\/+$/, "");
   const retired = ["bn","de","fr","hi","id","ja","ko","pt","ru","tr","ur","zh"];
   const problems = [];
   for (const tool of tools) {
@@ -1316,10 +1316,10 @@ check("all tool pages use only English Spanish and Arabic canonicals and hreflan
       if (!canonical || canonical[1] !== base + "/" + prefix + route) problems.push(file + ": canonical mismatch");
       for (const alternate of ["en","ar","es"]) {
         const altPrefix = alternate === "en" ? "" : alternate + "/";
-        const expected = "hreflang=\\""+alternate+"\\" href=\\""+base+"/"+altPrefix+route+"\\"";
+        const expected = 'hreflang="' + alternate + '" href="' + base + "/" + altPrefix + route + '"';
         if (!html.includes(expected)) problems.push(file + ": missing " + alternate + " alternate");
       }
-      if (html.includes('hreflang="hi"')) problems.push(file + ": retired Hindi alternate remains");
+      if (/hreflang=["'](?:bn|de|fr|hi|id|ja|ko|pt|ru|tr|ur|zh)["']/i.test(html)) problems.push(file + ": retired alternate remains");
       const defaultExpected = 'hreflang="x-default" href="' + base + "/" + route + '"';
       if (!html.includes(defaultExpected)) problems.push(file + ": x-default mismatch");
     }
@@ -1332,10 +1332,20 @@ check("all tool pages use only English Spanish and Arabic canonicals and hreflan
       for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
         const full = path.join(current, entry.name);
         if (entry.isDirectory()) walk(full);
-        else if (entry.isFile() && entry.name.endsWith(".html")) {
+        else if (entry.isFile() && entry.name.toLowerCase().endsWith(".html")) {
           const html = fs.readFileSync(full, "utf8");
-          if (!/<meta name="robots" content="noindex,follow">/i.test(html)) problems.push(path.relative(ROOT, full) + ": retired locale page is not noindex");
-          if (/hreflang=["'](?:bn|de|fr|hi|id|ja|ko|pt|ru|tr|ur|zh)["']/i.test(html)) problems.push(path.relative(ROOT, full) + ": retired hreflang remains");
+          const relative = path.relative(ROOT, full);
+          if (!/<meta name="robots" content="noindex,follow">/i.test(html)) problems.push(relative + ": retired locale page is not noindex");
+          if (/hreflang=["'](?:bn|de|fr|hi|id|ja|ko|pt|ru|tr|ur|zh)["']/i.test(html)) problems.push(relative + ": retired hreflang remains");
+          const englishTarget = path.join(ROOT, path.relative(dir, full));
+          if (fs.existsSync(englishTarget)) {
+            const targetHtml = fs.readFileSync(englishTarget, "utf8");
+            if (/<html\b/i.test(targetHtml) && !/<meta name="robots" content="[^"]*noindex/i.test(targetHtml)) {
+              const expectedCanonical = base + "/" + path.relative(dir, full).split(path.sep).join("/").replace(/index\.html$/, "");
+              const canonical = /<link rel="canonical" href="([^"]+)">/i.exec(html);
+              if (!canonical || canonical[1] !== expectedCanonical) problems.push(relative + ": canonical does not point to the matching English route");
+            }
+          }
           legacyPages++;
         }
       }
