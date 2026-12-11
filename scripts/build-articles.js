@@ -287,9 +287,24 @@ function buildArticle(tool, locale) {
       description: "Learn how to count words, characters, sentences and reading time in a text. Paste your writing into the free word counter and see the totals update instantly."
     }
   })[tool.id] : null;
-  const headline = articleSeo?.headline || (locale === "ar" ? "كيفية استخدام " + name : locale === "es" ? "Cómo usar " + name : locale === "hi" ? name + " का उपयोग कैसे करें" : "How to Use " + name);
+  const localizedArticleSeo = {
+    es: {
+      checklist: {
+        headline: "Cómo Crear una Lista de Verificación Efectiva (Guía)",
+        description: "Aprende a crear una checklist paso a paso para organizar tareas y proyectos sin olvidar nada. Incluye consejos prácticos y acceso a nuestra herramienta gratis."
+      }
+    },
+    ar: {
+      "scientific-calculator": {
+        headline: "شرح استخدام الآلة الحاسبة العلمية أونلاين خطوة بخطوة",
+        description: "تعلّم كيفية استخدام الدوال العلمية والأسس واللوغاريتمات بسهولة، وجرّب الآلة الحاسبة العلمية المجانية مباشرة من متصفحك بدون تحميل."
+      }
+    }
+  };
+  const selectedArticleSeo = (localizedArticleSeo[locale] || {})[tool.id] || articleSeo;
+  const headline = selectedArticleSeo?.headline || (locale === "ar" ? "كيفية استخدام " + name : locale === "es" ? "Cómo usar " + name : locale === "hi" ? name + " का उपयोग कैसे करें" : "How to Use " + name);
   const metaBase = (locale === "ar" ? "خطوات استخدام " : locale === "es" ? "Cómo utilizar " : locale === "hi" ? "उपयोग गाइड: " : "A guide to ") + name + ". " + desc;
-  let meta = articleSeo?.description || (metaBase.length > 158 ? metaBase.slice(0,155).replace(/\s+\S*$/, "") + "…" : metaBase);
+  let meta = selectedArticleSeo?.description || (metaBase.length > 158 ? metaBase.slice(0,155).replace(/\s+\S*$/, "") + "…" : metaBase);
   if (meta.length < 70) {
     const suffix = locale === "ar" ? " أداة مجانية تعمل في المتصفح دون رفع ملفات." : locale === "es" ? " Herramienta online gratis que funciona en tu navegador." : locale === "hi" ? " मुफ़्त ऑनलाइन टूल, आपके ब्राउज़र में चलता है।" : " Free online tool that runs in your browser.";
     meta = (meta + suffix).slice(0, 158);
