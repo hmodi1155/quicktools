@@ -10,13 +10,9 @@ const ARTICLES = require("../seo/magazine/index.js");
 const ROOT = path.resolve(__dirname, "..");
 const BASE = "https://quicktoolls.com";
 const PUB_DATE = "2026-12-10";
-const LOCALES = ["en", "ar", "fr", "es", "de", "pt", "tr", "hi", "zh", "ja", "ko", "ru", "id", "bn", "ur"];
-const RTL = new Set(["ar", "ur"]);
-const LOCALE_NAMES = {
-  en: "English", ar: "العربية", fr: "Français", es: "Español", de: "Deutsch",
-  pt: "Português", tr: "Türkçe", hi: "हिन्दी", zh: "中文", ja: "日本語",
-  ko: "한국어", ru: "Русский", id: "Bahasa Indonesia", bn: "বাংলা", ur: "اردو"
-};
+const LOCALES = ["en", "es", "ar"];
+const RTL = new Set(["ar"]);
+const LOCALE_NAMES = { en: "English", es: "Español", ar: "العربية" };
 
 const UI = {
   en: { hubTitle: "Practical Guides & Tutorials", hubIntro: "In-depth, practical guides to solving everyday PDF, image, developer, writing, finance, and data tasks privately in your browser.", featured: "In-Depth Practical Guides", crumb: "Articles", all: "All tools", label: "Practical Guide", open: "Try the free tool", relatedTools: "Related tools", relatedArticles: "Related guides", faq: "Frequently asked questions", sources: "References & standards", read: "Read guide →", lang: "Language", theme: "Toggle theme", privacy: "Privacy", terms: "Terms", about: "About", contact: "Contact" },
