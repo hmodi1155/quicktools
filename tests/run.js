@@ -1301,9 +1301,10 @@ check("Arabic SEO metadata and structured data match every translated tool", () 
   return tools.length + " Arabic titles, descriptions and WebApplication schema blocks";
 });
 
-check("all tool pages have correct localized canonical and reciprocal hreflang links", () => {
+check("all tool pages use only English Spanish and Arabic canonicals and hreflang", () => {
   const cfg = JSON.parse(read("site.json"));
   const base = String(cfg.baseUrl || "").replace(/\\/+$/, "");
+  const retired = ["bn","de","fr","hi","id","ja","ko","pt","ru","tr","ur","zh"];
   const problems = [];
   for (const tool of tools) {
     const route = "tools/" + tool.id + "/";
@@ -1315,7 +1316,7 @@ check("all tool pages have correct localized canonical and reciprocal hreflang l
       if (!canonical || canonical[1] !== base + "/" + prefix + route) problems.push(file + ": canonical mismatch");
       for (const alternate of ["en","ar","es"]) {
         const altPrefix = alternate === "en" ? "" : alternate + "/";
-        const expected = 'hreflang="' + alternate + '" href="' + base + "/" + altPrefix + route + '"';
+        const expected = "hreflang=\\""+alternate+"\\" href=\\""+base+"/"+altPrefix+route+"\\"";
         if (!html.includes(expected)) problems.push(file + ": missing " + alternate + " alternate");
       }
       if (html.includes('hreflang="hi"')) problems.push(file + ": retired Hindi alternate remains");
@@ -1323,8 +1324,26 @@ check("all tool pages have correct localized canonical and reciprocal hreflang l
       if (!html.includes(defaultExpected)) problems.push(file + ": x-default mismatch");
     }
   }
+  let legacyPages = 0;
+  for (const locale of retired) {
+    const dir = path.join(ROOT, locale);
+    if (!fs.existsSync(dir)) continue;
+    const walk = current => {
+      for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+        const full = path.join(current, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (entry.isFile() && entry.name.endsWith(".html")) {
+          const html = fs.readFileSync(full, "utf8");
+          if (!/<meta name="robots" content="noindex,follow">/i.test(html)) problems.push(path.relative(ROOT, full) + ": retired locale page is not noindex");
+          if (/hreflang=["'](?:bn|de|fr|hi|id|ja|ko|pt|ru|tr|ur|zh)["']/i.test(html)) problems.push(path.relative(ROOT, full) + ": retired hreflang remains");
+          legacyPages++;
+        }
+      }
+    };
+    walk(dir);
+  }
   assert(problems.length === 0, problems.slice(0, 16).join("; "));
-  return (tools.length * 3) + " English/Spanish/Arabic pages checked";
+  return tools.length * 3 + " published tool pages plus " + legacyPages + " retained legacy HTML pages checked";
 });
 
 check("Hindi tool runtime has translations for expanded interactive UI", () => {
