@@ -19,51 +19,53 @@ function htmlFiles(dir) {
   return out;
 }
 
-let updated = 0;
-let canonicalized = 0;
+function noindexPage(html) {
+  html = html.replace(/<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=["'][^"']+["'])[^>]*>\s*/gi, "");
+  html = html.replace(/<link\b[^>]*\brel=["']canonical["'][^>]*>\s*/i, "");
+  if (/<meta\s+name=["']robots["'][^>]*>/i.test(html)) {
+    return html.replace(/<meta\s+name=["']robots["'][^>]*>/i, '<meta name="robots" content="noindex,follow">');
+  }
+  return html.replace("</head>", '<meta name="robots" content="noindex,follow">\n</head>');
+}
+
+function redirectPage(targetUrl) {
+  return "<!doctype html>\n" +
+    '<html lang="en"><head><meta charset="utf-8">' +
+    '<meta name="robots" content="noindex,follow">' +
+    '<link rel="canonical" href="' + targetUrl + '">' +
+    '<meta http-equiv="refresh" content="0;url=' + targetUrl + '">' +
+    "<title>Page moved | Quicktoolls</title></head>" +
+    '<body><p>This page has moved. <a href="' + targetUrl + '">Continue to Quicktoolls</a>.</p>' +
+    "<script>location.replace(" + JSON.stringify(targetUrl) + ");</script></body></html>\n";
+}
+
+let redirected = 0;
+let noindexed = 0;
 for (const locale of RETIRED) {
   const localeRoot = path.join(ROOT, locale);
   for (const file of htmlFiles(localeRoot)) {
     const rel = path.relative(localeRoot, file).split(path.sep).join("/");
     const englishTarget = path.join(ROOT, rel);
-    const targetHtml = fs.existsSync(englishTarget) ? fs.readFileSync(englishTarget, "utf8") : "";
-    const hasEnglishTarget = /<html\b/i.test(targetHtml) && !/<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(targetHtml);
+    const hasEnglishTarget = fs.existsSync(englishTarget) && /<html\b/.test(fs.readFileSync(englishTarget, "utf8"));
     const original = fs.readFileSync(file, "utf8");
-    let html = original;
+    let output = original;
 
-    html = html.replace(/<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=["'][^"']+["'])[^>]*>\s*/gi, "");
-
-    const canonical = hasEnglishTarget && base ? base + "/" + rel.replace(/index\.html$/, "") : "";
-    if (/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i.test(html)) {
-      html = canonical
-        ? html.replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i, '<link rel="canonical" href="' + canonical + '">')
-        : html.replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>\s*/i, "");
-    } else if (canonical) {
-      html = html.replace("</head>", '<link rel="canonical" href="' + canonical + '">\n</head>');
-    }
-
-    if (canonical) {
-      html = html.replace(/<meta\s+property=["']og:url["']\s+content=["'][^"']*["']\s*\/?>/i, '<meta property="og:url" content="' + canonical + '">');
-      canonicalized++;
-    }
-
-    if (/<meta\s+name=["']robots["'][^>]*>/i.test(html)) {
-      html = html.replace(/<meta\s+name=["']robots["'][^>]*>/i, '<meta name="robots" content="noindex,follow">');
+    if (hasEnglishTarget && base) {
+      const route = rel.replace(/index\.html$/, "");
+      output = redirectPage(base + "/" + route);
+      redirected++;
     } else {
-      html = html.replace("</head>", '<meta name="robots" content="noindex,follow">\n</head>');
+      output = noindexPage(original);
+      noindexed++;
     }
 
-    if (html !== original) {
-      fs.writeFileSync(file, html, "utf8");
-      updated++;
-    }
+    if (output !== original) fs.writeFileSync(file, output, "utf8");
   }
 }
 
-// Final sitemap guard: no retired locale URL is eligible for discovery.
 const sitemapPath = path.join(ROOT, "sitemap.xml");
 if (fs.existsSync(sitemapPath)) {
-  const retiredPath = /^\/(?:bn|de|fr|hi|id|ja|ko|pt|ru|tr|ur|zh)\//;
+  const retiredPath = new RegExp("^/(?: " + RETIRED.join("|") + ")/".replace("?: ", "?:"));
   const sitemap = fs.readFileSync(sitemapPath, "utf8");
   const blocks = sitemap.match(/<url>[\s\S]*?<\/url>/g) || [];
   const kept = blocks.filter(block => {
@@ -72,8 +74,9 @@ if (fs.existsSync(sitemapPath)) {
     try { return !retiredPath.test(new URL(match[1]).pathname); }
     catch (_) { return false; }
   });
-  const header = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
+  const header = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
   fs.writeFileSync(sitemapPath, header + kept.join("\n") + "\n</urlset>\n", "utf8");
 }
 
-console.log("Retired locale pages kept for URL continuity: " + updated + " noindex pages; " + canonicalized + " canonicalized to existing English equivalents.");
+console.log("Legacy locale retirement: " + redirected + " client-redirect pages; " + noindexed + " unmatched pages retained as noindex.");
