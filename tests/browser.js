@@ -22,7 +22,7 @@ const EXPECTED_H1 = {
   "url-parser": "URL Parser Online",
   "business-days": "Calculate Business Days Between Dates",
   "checklist": "Free Online Checklist Maker",
-  "case-converter": "Text Case Converter Online",
+  "case-converter": "Change Text Case Online",
   "pdf-metadata-remover": "Remove Metadata From a PDF Online",
   "compress-image-to-50kb": "Compress Image to 50KB Online",
   "compress-image-to-100kb": "Compress Image to 100KB Online",
