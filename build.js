@@ -743,7 +743,7 @@ function build(options) {
     },
     "date-calculator": {
       title: "Date Calculator Online — Days Between Dates | Quicktoolls",
-      desc: "Find the days between two dates, or add and subtract days, weeks, months, and years. Free online date calculator; use Business Days for weekday counts.",
+      desc: "Calculate days between two dates, or add and subtract days, weeks, months and years. Free online date calculator with instant results, no sign-up or uploads.",
       h1: "Date Calculator for Days Between Dates"
     },
     "csv-viewer": {
@@ -761,8 +761,8 @@ function build(options) {
       desc: "Convert length, weight, temperature, area, volume, speed, data and pressure in one clear unit converter. Free online tool with no account required."
     },
     "checklist": {
-      title: "Free Checklist Maker — Create & Export To-Dos | Quicktoolls",
-      desc: "Create a free online checklist, mark tasks done, track progress, and export a .txt copy. Your list stays in this browser and does not sync across devices.",
+      title: "Free Online Checklist Maker & To-Do List | Quicktoolls",
+      desc: "Create a checklist online, add tasks, tick off completed items, track progress and export a text file. Free, private and saved in your browser.",
       h1: "Free Online Checklist Maker"
     },
     "case-converter": {
@@ -844,8 +844,8 @@ function build(options) {
       desc: "Calculate exact age in years, months and days, including total days and the next birthday. Free online calculator with no account required."
     },
     "business-days": {
-      title: "Business Days Calculator — Weekdays & Holidays | Quicktoolls",
-      desc: "Count business days between dates, exclude weekends, and enter your own holidays. Choose whether to count the end date; U.S. holidays are not preloaded.",
+      title: "Business Days Between Dates Calculator | Quicktoolls",
+      desc: "Calculate working days between two dates. Exclude weekends, add your own holidays, and choose whether to count the end date. Free and private.",
       h1: "Calculate Business Days Between Dates"
     },
     "discount-calculator": {
