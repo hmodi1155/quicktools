@@ -19,10 +19,10 @@ if (fs.existsSync(capture)) {
 }
 assert.throws(() => articles.buildArticle({ id: "never-published-tool" },"en"),/not published/);
 assert.throws(() => articles.buildArticle({ id: "word-counter" },"hi"),/not published/);
-assert.deepEqual(articles.articleLocales("word-counter"),["en","ar","es"]);
+assert.deepEqual(articles.articleLocales("word-counter"),["en","es","ar"]);
 assert(!articles.alternateLinks("word-counter").includes('hreflang="hi"'));
 // AVIF is in the captured sitemap; preserve it rather than relying on an assumption.
-assert.deepEqual(articles.articleLocales("avif-to-jpg"),["en","ar","es"]);
+assert.deepEqual(articles.articleLocales("avif-to-jpg"),["en","es","ar"]);
 let rendered = 0;
 for (const entry of plan.filter(entry => entry.slug)) {
   const built = articles.buildArticle(entry.tool,entry.locale);
