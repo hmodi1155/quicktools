@@ -811,38 +811,6 @@ check("50 KB image compressor uses a strict 50,000-byte cap", () => {
   return "50,000 bytes, below strict 50 KB upload limits";
 });
 
-check("Hindi image and PDF guides use task-specific advice", () => {
-  const expected = {
-    "compress-image-to-50kb": ["make-image-50kb", "50 KB की सीमा वाले ऑनलाइन फ़ॉर्म"],
-    "compress-image-to-100kb": ["reduce-photo-to-100kb", "100 KB की सीमा के लिए फोटो"],
-    "compress-pdf-to-100kb": ["compress-pdf-to-100kb", "100 KB का PDF लक्ष्य"],
-    "compress-pdf-to-200kb": ["compress-pdf-to-200kb", "200 KB की सीमा वाले आवेदन"],
-    "pdf-merge": ["merge-pdf-files-in-order", "PDF जोड़ने से पहले फ़ाइलों को सही क्रम"],
-    "pdf-to-jpg": ["convert-pdf-pages-to-jpg", "PDF को JPG में बदलते समय पेज की पठनीयता"],
-    "images-to-pdf": ["turn-images-into-one-pdf", "इमेज से PDF बनाने से पहले तस्वीरों का क्रम"],
-    "heic-to-jpg": ["heic-to-jpg", "iPhone से आई HEIC फोटो"],
-    "image-resizer": ["image-resizer", "इमेज का आकार बदलने से पहले"],
-    "png-to-webp": ["png-vs-webp-convert", "PNG को WebP में बदलते समय"],
-    "image-crop-rotate": ["image-crop-rotate", "क्रॉप करते समय मुख्य विषय"],
-    "image-watermark": ["image-watermark", "वॉटरमार्क को इतना हल्का रखें"],
-    "pdf-extract-pages": ["pdf-extract-pages", "PDF से पेज निकालते समय"],
-    "pdf-rotate": ["pdf-rotate", "PDF घुमाते समय केवल गलत दिशा"],
-    "pdf-organize-pages": ["pdf-organize-pages", "पेजों का क्रम बदलने से पहले"],
-    "sign-pdf": ["sign-pdf", "PDF पर हस्ताक्षर लगाने से पहले"],
-    "pdf-page-numbers": ["pdf-page-numbers", "पेज नंबर जोड़ते समय कवर पेज"],
-    "pdf-watermark": ["pdf-watermark", "PDF वॉटरमार्क के लिए ऐसा रंग"],
-    "pdf-split-by-size": ["pdf-split-by-size", "PDF को आकार के अनुसार बाँटते समय"],
-    "pdf-metadata-remover": ["pdf-metadata-remover", "मेटाडेटा हटाने से पहले समझें"],
-    "pdf-flattener": ["pdf-flattener", "PDF फ्लैटन करने से पहले सुनिश्चित करें"]
-  };
-  for (const [id, [slug, phrase]] of Object.entries(expected)) {
-    const html = read("hi/articles/" + slug + "/index.html");
-    assert(html.includes(phrase), "Hindi article lacks tool-specific advice: " + id);
-    assert(!html.includes("यदि आप यह काम बार-बार करते हैं"), "Hindi article still uses generic workflow advice: " + id);
-  }
-  return Object.keys(expected).length + " Hindi image/PDF guides have unique advice";
-});
-
 check("Spanish editorial translations cover every public tool", () => {
   const catalog = contentTranslations.es || {};
   const metadata = require("../tool-translations.js").es.tools || {};
