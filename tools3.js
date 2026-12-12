@@ -2204,11 +2204,12 @@
     updated: "2026-12-07",
     kw: "business days calculator, business days between dates, working days calculator, weekdays between dates, exclude weekends, exclude holidays, working days calculator online", 
     desc: "Count working days between two dates, excluding weekends and holidays. Free business days calculator for deadlines, delivery estimates, and schedules.",
-    intro: "Calculate the number of Monday-through-Friday working days between two dates. Choose a weekend pattern, enter holiday dates in YYYY-MM-DD format, and decide whether to include the end date. Holidays are not preloaded, so you control which dates are excluded.",
+    intro: "Calculate the number of Monday-through-Friday working days between two dates. Enter dates in MM/DD/YYYY format, choose a weekend pattern, add holiday dates in YYYY-MM-DD format, and decide whether to include the end date. Holidays are not preloaded, so you control which dates are excluded.",
     related: ["date-calculator", "days-until", "age-calculator"],
     render: function (el) {
-      var start = E("input", { type: "date" });
-      var end = E("input", { type: "date" });
+      // Use text fields so the date format stays consistently US English on every device.
+      var start = E("input", { type: "text", class: "ltr", dir: "ltr", inputmode: "numeric", placeholder: "MM/DD/YYYY", maxlength: "10", autocomplete: "off", "aria-label": "Start date (MM/DD/YYYY)" });
+      var end = E("input", { type: "text", class: "ltr", dir: "ltr", inputmode: "numeric", placeholder: "MM/DD/YYYY", maxlength: "10", autocomplete: "off", "aria-label": "End date (MM/DD/YYYY)" });
       var weekendMode = E("select", {},
         E("option", { value: "0,6" }, "Saturday & Sunday"),
         E("option", { value: "5,6" }, "Friday & Saturday"),
@@ -2219,18 +2220,31 @@
       var out = E("div", { class: "result-block", "aria-live": "polite" });
       var lastSummary = "";
 
-      function localIso(d) {
-        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      function formatUsDate(d) {
+        return String(d.getMonth() + 1).padStart(2, "0") + "/" +
+          String(d.getDate()).padStart(2, "0") + "/" + d.getFullYear();
       }
       var today = new Date();
-      start.value = localIso(today);
+      start.value = formatUsDate(today);
       var later = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 14);
-      end.value = localIso(later);
+      end.value = formatUsDate(later);
 
       function parse(value) {
-        var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-        if (!match) return null;
-        var y = +match[1], m = +match[2] - 1, d = +match[3];
+        var text = String(value || "").trim();
+        var match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(text);
+        var y, m, d;
+        if (match) {
+          m = +match[1] - 1;
+          d = +match[2];
+          y = +match[3];
+        } else {
+          // Keep ISO dates supported for the holiday list.
+          match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+          if (!match) return null;
+          y = +match[1];
+          m = +match[2] - 1;
+          d = +match[3];
+        }
         var dt = new Date(Date.UTC(y, m, d));
         if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m || dt.getUTCDate() !== d) return null;
         return dt;
@@ -2289,7 +2303,7 @@
       });
       el.appendChild(row(F("Start date", start), F("End date", end), F("Weekend", weekendMode)));
       el.appendChild(E("label", { class: "check" }, includeEnd, E("span", {}, "Count the end date as well")));
-      el.appendChild(F("Holidays to exclude", holidays, "One date per line in YYYY-MM-DD format. Weekends are always excluded."));
+      el.appendChild(F("Holidays to exclude", holidays, "One date per line in YYYY-MM-DD format (for example, 2026-12-25). Start and end dates use MM/DD/YYYY."));
       el.appendChild(out);
       el.appendChild(E("div", { class: "tool-actions" }, copyButton(function () { return lastSummary; }, "Copy result")));
       calculate();
