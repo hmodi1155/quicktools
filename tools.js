@@ -1237,9 +1237,11 @@
     intro: "Enter a date of birth to see the exact age on any date, the total number of days lived, the weekday you were born on and how long until the next birthday. Dates are handled in UTC so daylight saving never shifts the result.",
     related: ["date-calculator", "days-until", "time-zone-converter"],
     render: function (el) {
-      var birth = E("input", { type: "date", "aria-label": "Date of birth" });
-      var asOf = E("input", { type: "date", "aria-label": "Calculate age on" });
-      asOf.value = QT.today();
+      var birth = E("input", { type: "text", class: "ltr", dir: "ltr", inputmode: "numeric", placeholder: "MM/DD/YYYY", maxlength: "10", autocomplete: "off", "aria-label": "Date of birth (MM/DD/YYYY)" });
+      var asOf = E("input", { type: "text", class: "ltr", dir: "ltr", inputmode: "numeric", placeholder: "MM/DD/YYYY", maxlength: "10", autocomplete: "off", "aria-label": "Calculate age on (MM/DD/YYYY)" });
+      function formatUsDate(d) { return String(d.getMonth() + 1).padStart(2, "0") + "/" + String(d.getDate()).padStart(2, "0") + "/" + d.getFullYear(); }
+      function localTodayUs() { return formatUsDate(new Date()); }
+      asOf.value = localTodayUs();
       var out = E("div", { class: "age-result", "aria-live": "polite" });
 
       function utcDate(year, month, day) {
@@ -1248,9 +1250,11 @@
         return d;
       }
       function parseDate(value) {
-        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-        if (!m) return null;
-        var y = +m[1], mo = +m[2] - 1, day = +m[3];
+        var text = String(value || "").trim();
+        var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(text);
+        var y, mo, day;
+        if (m) { mo = +m[1] - 1; day = +m[2]; y = +m[3]; }
+        else { m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text); if (!m) return null; y = +m[1]; mo = +m[2] - 1; day = +m[3]; }
         var d = utcDate(y, mo, day);
         if (d.getUTCFullYear() !== y || d.getUTCMonth() !== mo || d.getUTCDate() !== day) return null;
         return d;
@@ -1328,7 +1332,7 @@
       el.appendChild(out);
       el.appendChild(E("div", { class: "tool-actions" },
         E("button", { type: "button", class: "btn primary", onclick: calculate }, "Calculate"),
-        E("button", { type: "button", class: "btn", onclick: function () { asOf.value = QT.today(); calculate(); } }, "Use today"),
+        E("button", { type: "button", class: "btn", onclick: function () { asOf.value = localTodayUs(); calculate(); } }, "Use today"),
         copyButton(function () { return lastSummary; }, "Copy result")
       ));
       calculate();
@@ -1350,12 +1354,12 @@
     intro: "Find the number of calendar days between two dates, choose whether to include both endpoints, or add and subtract years, months, weeks and days from a date. Results include the weekday and ISO date. For working-day counts that exclude weekends and your chosen holidays, use the Business Days Calculator.",
     related: ["age-calculator", "business-days", "days-until"],
     render: function (el) {
-      var from = E("input", { type: "date" });
-      var to = E("input", { type: "date" });
+      var from = E("input", { type: "text", class: "ltr", dir: "ltr", inputmode: "numeric", placeholder: "MM/DD/YYYY", maxlength: "10", autocomplete: "off", "aria-label": "From date (MM/DD/YYYY)" });
+      var to = E("input", { type: "text", class: "ltr", dir: "ltr", inputmode: "numeric", placeholder: "MM/DD/YYYY", maxlength: "10", autocomplete: "off", "aria-label": "To date (MM/DD/YYYY)" });
       var inclusive = E("input", { type: "checkbox", class: "checkbox" });
       var gap = E("div", { class: "result-block", "aria-live": "polite" });
 
-      var start = E("input", { type: "date" });
+      var start = E("input", { type: "text", class: "ltr", dir: "ltr", inputmode: "numeric", placeholder: "MM/DD/YYYY", maxlength: "10", autocomplete: "off", "aria-label": "Start date (MM/DD/YYYY)" });
       var years = E("input", { type: "number", value: "0", step: "1" });
       var months = E("input", { type: "number", value: "0", step: "1" });
       var weeks = E("input", { type: "number", value: "0", step: "1" });
@@ -1368,9 +1372,11 @@
         return d;
       }
       function parse(value) {
-        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
-        if (!m) return null;
-        var y = +m[1], mo = +m[2] - 1, day = +m[3];
+        var text = String(value || "").trim();
+        var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(text);
+        var y, mo, day;
+        if (m) { mo = +m[1] - 1; day = +m[2]; y = +m[3]; }
+        else { m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text); if (!m) return null; y = +m[1]; mo = +m[2] - 1; day = +m[3]; }
         var d = utcDate(y, mo, day);
         if (d.getUTCFullYear() !== y || d.getUTCMonth() !== mo || d.getUTCDate() !== day) return null;
         return d;
@@ -1483,9 +1489,10 @@
         ),
         moved
       ));
-      start.value = QT.today();
-      from.value = start.value;
-      to.value = start.value;
+      var todayUs = formatUsDate(new Date());
+      start.value = todayUs;
+      from.value = todayUs;
+      to.value = todayUs;
       difference();
       move();
     }
