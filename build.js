@@ -529,9 +529,9 @@ function build(options) {
     '<span class="badge"><span class="dot"></span>Free · no sign-up · nothing uploaded</span>' +
     "<h1>Free online tools.<br><span class=\"grad\">Zero uploads.</span></h1>" +
     '<p class="lede">' + tools.length + " free tools for text, images, PDFs, data and calculations. Everything runs on your device, so nothing you paste or open is sent to a server.</p>" +
-    '<div class="search js-only">' + SEARCH_SVG +
-    '<input id="tool-search" type="search" placeholder="Search ' + tools.length + ' tools — try “PDF”, “JSON” or “BMI”" aria-label="Search tools" autocomplete="off" spellcheck="false">' +
-    "<kbd>/</kbd></div>" +
+    '<form class="search js-only" role="search" action="/" method="get">' + SEARCH_SVG +
+    '<input id="tool-search" type="search" name="q" placeholder="Search ' + tools.length + ' tools — try “PDF”, “JSON” or “BMI”" aria-label="Search tools" autocomplete="off" spellcheck="false">' +
+    '<button type="submit" class="search-submit" aria-label="Search tools">Search</button><kbd>/</kbd></form>' +
     '<div class="hero-stats">' +
     "<span>" + BOLT_SVG + "<b>" + tools.length + "</b> tools</span>" +
     "<span>" + SHIELD_SVG + "<b>0</b> uploads</span>" +
