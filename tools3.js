@@ -2089,20 +2089,35 @@
     intro: "Choose a future date — a holiday, a deadline, a birthday — and see exactly how long is left. The countdown updates every second, and the same page tells you how many weeks and weekdays remain.",
     related: ["age-calculator", "date-calculator", "business-days"],
     render: function (el) {
-      var date = E("input", { type: "date" });
+      var date = E("input", { type: "text", class: "ltr", dir: "ltr", inputmode: "numeric", placeholder: "MM/DD/YYYY", maxlength: "10", autocomplete: "off", "aria-label": "Target date (MM/DD/YYYY)" });
       var label = E("input", { placeholder: "What are you counting down to? (optional)", maxlength: "80" });
       var out = E("div", { class: "countdown" });
       var detail = E("div", { class: "result-block" });
       var timer = 0;
 
+      function formatUsDate(d) {
+        return String(d.getMonth() + 1).padStart(2, "0") + "/" +
+          String(d.getDate()).padStart(2, "0") + "/" + d.getFullYear();
+      }
       var nextYear = new Date();
       nextYear.setFullYear(nextYear.getFullYear() + 1);
-      date.value = new Date(nextYear.getTime() - nextYear.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      date.value = formatUsDate(nextYear);
 
       function parseTarget() {
-        var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date.value);
-        if (!match) return null;
-        var y = +match[1], m = +match[2] - 1, d = +match[3];
+        var text = String(date.value || "").trim();
+        var match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(text);
+        var y, m, d;
+        if (match) {
+          m = +match[1] - 1;
+          d = +match[2];
+          y = +match[3];
+        } else {
+          match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+          if (!match) return null;
+          y = +match[1];
+          m = +match[2] - 1;
+          d = +match[3];
+        }
         var utc = Date.UTC(y, m, d);
         var check = new Date(utc);
         if (check.getUTCFullYear() !== y || check.getUTCMonth() !== m || check.getUTCDate() !== d) return null;
