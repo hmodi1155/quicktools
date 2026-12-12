@@ -1366,6 +1366,10 @@
       var days = E("input", { type: "number", value: "30", step: "1" });
       var moved = E("div", { class: "result-block", "aria-live": "polite" });
 
+      function formatUsDate(d) {
+        return String(d.getMonth() + 1).padStart(2, "0") + "/" +
+          String(d.getDate()).padStart(2, "0") + "/" + d.getFullYear();
+      }
       function utcDate(year, month, day) {
         var d = new Date(0);
         d.setUTCFullYear(year, month, day);
