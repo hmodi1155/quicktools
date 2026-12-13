@@ -1554,3 +1554,8 @@ html { scroll-padding-top: calc(var(--header, 64px) + 14px); }
  .search-submit { min-width:46px; width:46px; height:44px; padding:0; }
  .search-submit span { display:none; }
 }
+
+/* WhatsApp Wrapped featured homepage card */
+.whatsapp-feature-art{display:block;overflow:hidden;aspect-ratio:16/9;border-radius:16px;background:#102a27;margin:0 0 16px}
+.whatsapp-feature-art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.whatsapp-feature-card:hover .whatsapp-feature-art img{transform:scale(1.035)}
