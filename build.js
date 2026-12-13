@@ -759,9 +759,9 @@ function build(options) {
       h1: "Free Online Percentage Calculator"
     },
     "date-calculator": {
-      title: "Online Date Calculator \u2014 Days & Dates | Quicktoolls",
-      desc: "Free online calendar date calculator: find exact days, weeks, or months between two dates, or add and subtract days instantly in your browser.",
-      h1: "Date Calculator for Days Between Dates"
+      title: "Online Date Calculator – Days Between Dates & Add/Subtract Days | QuickToolls",
+      desc: "Free online date calculator to count days, weeks, months, or years between two dates, or add and subtract days from any date. Instant, private, no sign-up.",
+      h1: "Online Date Calculator"
     },
     "csv-viewer": {
       title: "CSV Viewer Online – Open & Search Files | Quicktoolls",
