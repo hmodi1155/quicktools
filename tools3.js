@@ -2216,114 +2216,254 @@
     cat: "time",
     icon: "💼",
     added: "2026-11-30",
-    updated: "2026-12-07",
-    kw: "business days calculator, business days between dates, working days calculator, weekdays between dates, exclude weekends, exclude holidays, working days calculator online", 
-    desc: "Count working days between two dates, excluding weekends and holidays. Free business days calculator for deadlines, delivery estimates, and schedules.",
-    intro: "Calculate the number of Monday-through-Friday working days between two dates. Enter dates in MM/DD/YYYY format, choose a weekend pattern, add holiday dates in YYYY-MM-DD format, and decide whether to include the end date. Holidays are not preloaded, so you control which dates are excluded.",
+    updated: "2026-12-14",
+    kw: "business days calculator, business days between dates, add business days, working days calculator, weekdays between dates, exclude weekends, exclude holidays",
+    desc: "Count working days between two dates or add business days to a start date, excluding weekends and custom holidays.",
+    intro: "Count working days between two dates or calculate the target date after adding business days. Choose a weekend pattern and enter regional holidays to exclude; all calculations run locally in your browser.",
     related: ["date-calculator", "days-until", "age-calculator"],
     render: function (el) {
-      // Use text fields so the date format stays consistently US English on every device.
-      var start = E("input", { type: "text", class: "ltr", dir: "ltr", inputmode: "numeric", placeholder: "MM/DD/YYYY", maxlength: "10", autocomplete: "off", "aria-label": "Start date (MM/DD/YYYY)" });
-      var end = E("input", { type: "text", class: "ltr", dir: "ltr", inputmode: "numeric", placeholder: "MM/DD/YYYY", maxlength: "10", autocomplete: "off", "aria-label": "End date (MM/DD/YYYY)" });
-      var weekendMode = E("select", {},
-        E("option", { value: "0,6" }, "Saturday & Sunday"),
-        E("option", { value: "5,6" }, "Friday & Saturday"),
-        E("option", { value: "0" }, "Sunday only")
-      );
-      var includeEnd = E("input", { type: "checkbox", class: "checkbox" });
-      var holidays = E("textarea", { class: "area ltr", dir: "ltr", placeholder: "2026-12-25\n2027-01-01" });
-      var out = E("div", { class: "result-block", "aria-live": "polite" });
-      var lastSummary = "";
-
-      function formatUsDate(d) {
-        return String(d.getMonth() + 1).padStart(2, "0") + "/" +
-          String(d.getDate()).padStart(2, "0") + "/" + d.getFullYear();
+      var locale = QT.locale === "ar" || QT.locale === "es" ? QT.locale : "en";
+      var words = {
+        en: {
+          between:"Days Between Dates", add:"Add Business Days", start:"Start date", end:"End date",
+          weekend:"Weekend", satSun:"Saturday & Sunday", friSat:"Friday & Saturday", sun:"Sunday only",
+          include:"Count the end date as well", holidays:"Holidays to exclude",
+          holidayHint:"One date per line in YYYY-MM-DD format (for example, 2026-12-25).",
+          chooseBoth:"Choose both dates.", chooseStart:"Choose a valid start date.",
+          invalidDays:"Enter a positive whole number of business days.",
+          tooMany:"Please enter 1 to 100,000 business days.",
+          range:"Please use a date range shorter than 60 years.",
+          swapped:"End date is earlier than start date — showing the absolute range between them.",
+          calendar:"Calendar days counted", weekendDays:"Weekend days skipped", holidayCount:"Holidays excluded",
+          resultDate:"Target date", days:"Business days", count:"Number of business days",
+          presets:"Quick add", copy:"Copy result", copied:"Copied", holidayFormat:"One date per line in YYYY-MM-DD format.",
+          ignored:"Ignored invalid holiday dates:"
+        },
+        es: {
+          between:"Días entre fechas", add:"Añadir días laborables", start:"Fecha de inicio", end:"Fecha de fin",
+          weekend:"Fin de semana", satSun:"Sábado y domingo", friSat:"Viernes y sábado", sun:"Solo domingo",
+          include:"Incluir también la fecha final", holidays:"Festivos que excluir",
+          holidayHint:"Una fecha por línea en formato YYYY-MM-DD (por ejemplo, 2026-12-25).",
+          chooseBoth:"Selecciona ambas fechas.", chooseStart:"Selecciona una fecha de inicio válida.",
+          invalidDays:"Introduce un número entero positivo de días laborables.",
+          tooMany:"Introduce entre 1 y 100.000 días laborables.",
+          range:"Utiliza un intervalo inferior a 60 años.",
+          swapped:"La fecha final es anterior a la inicial; se muestra el intervalo absoluto.",
+          calendar:"Días naturales", weekendDays:"Días de fin de semana omitidos", holidayCount:"Festivos excluidos",
+          resultDate:"Fecha resultante", days:"Días laborables", count:"Número de días laborables",
+          presets:"Añadir rápidamente", copy:"Copiar resultado", copied:"Copiado", holidayFormat:"Una fecha por línea en formato YYYY-MM-DD.",
+          ignored:"Fechas festivas no válidas ignoradas:"
+        },
+        ar: {
+          between:"الأيام بين تاريخين", add:"إضافة أيام عمل", start:"تاريخ البداية", end:"تاريخ النهاية",
+          weekend:"عطلة نهاية الأسبوع", satSun:"السبت والأحد", friSat:"الجمعة والسبت", sun:"الأحد فقط",
+          include:"احتساب تاريخ النهاية أيضًا", holidays:"العطلات المستبعدة",
+          holidayHint:"أدخل تاريخًا واحدًا في كل سطر بصيغة YYYY-MM-DD (مثال: 2026-12-25).",
+          chooseBoth:"يرجى اختيار التاريخين.", chooseStart:"يرجى اختيار تاريخ بداية صحيح.",
+          invalidDays:"أدخل عددًا صحيحًا موجبًا من أيام العمل.",
+          tooMany:"أدخل من 1 إلى 100,000 يوم عمل.",
+          range:"يرجى اختيار نطاق أقل من 60 سنة.",
+          swapped:"تاريخ النهاية أسبق من البداية؛ يتم عرض النطاق بينهما.",
+          calendar:"إجمالي الأيام التقويمية", weekendDays:"أيام نهاية الأسبوع المستبعدة", holidayCount:"العطلات المستبعدة",
+          resultDate:"التاريخ الناتج", days:"أيام عمل", count:"عدد أيام العمل",
+          presets:"إضافة سريعة", copy:"نسخ النتيجة", copied:"تم النسخ", holidayFormat:"تاريخ واحد في كل سطر بصيغة YYYY-MM-DD.",
+          ignored:"تم تجاهل تواريخ العطلات غير الصحيحة:"
+        }
+      }[locale];
+      function label(key) { return words[key] || key; }
+      function makeDate(y, m, d) {
+        var date = new Date(0);
+        date.setUTCHours(0,0,0,0);
+        date.setUTCFullYear(y, m, d);
+        return date;
       }
-      var today = new Date();
-      start.value = formatUsDate(today);
-      var later = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 14);
-      end.value = formatUsDate(later);
-
+      function iso(date) {
+        return String(date.getUTCFullYear()).padStart(4,"0") + "-" +
+          String(date.getUTCMonth()+1).padStart(2,"0") + "-" +
+          String(date.getUTCDate()).padStart(2,"0");
+      }
       function parse(value) {
-        var text = String(value || "").trim();
-        var match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(text);
-        var y, m, d;
-        if (match) {
-          m = +match[1] - 1;
-          d = +match[2];
-          y = +match[3];
-        } else {
-          // Keep ISO dates supported for the holiday list.
+        var text = String(value || "").trim(), match, y, m, d;
+        match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(text);
+        if (match) { m=+match[1]-1; d=+match[2]; y=+match[3]; }
+        else {
           match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
           if (!match) return null;
-          y = +match[1];
-          m = +match[2] - 1;
-          d = +match[3];
+          y=+match[1]; m=+match[2]-1; d=+match[3];
         }
-        var dt = new Date(Date.UTC(y, m, d));
-        if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m || dt.getUTCDate() !== d) return null;
-        return dt;
+        var date=makeDate(y,m,d);
+        return date.getUTCFullYear()===y && date.getUTCMonth()===m && date.getUTCDate()===d ? date : null;
       }
-
-      function calculate() {
-        out.textContent = "";
-        lastSummary = "";
-        var a = parse(start.value), b = parse(end.value);
-        if (!a || !b) { out.appendChild(E("p", { class: "hint" }, "Choose both dates.")); return; }
-        var swapped = a.getTime() > b.getTime();
-        var from = Math.min(a.getTime(), b.getTime());
-        var to = Math.max(a.getTime(), b.getTime());
-        if ((to - from) / 86400000 > 365 * 60) { out.appendChild(E("p", { class: "msg er" }, "Please use a range shorter than 60 years.")); return; }
-        var weekendDays = weekendMode.value.split(",").map(Number);
-        var holidaySet = Object.create(null);
-        var invalidLines = [];
-        holidays.value.split(/\r?\n/).forEach(function (line) {
-          var trimmed = line.trim();
-          if (!trimmed) return;
-          var date = parse(trimmed);
-          if (date) holidaySet[date.getTime()] = true;
-          else invalidLines.push(trimmed);
+      function formatUs(date) {
+        return String(date.getUTCMonth()+1).padStart(2,"0") + "/" +
+          String(date.getUTCDate()).padStart(2,"0") + "/" + date.getUTCFullYear();
+      }
+      function longDate(date) {
+        return QT.formatDate(date,{weekday:"long",month:"long",day:"numeric",year:"numeric",timeZone:"UTC"});
+      }
+      function getHolidays() {
+        var set=Object.create(null), invalid=[];
+        holidays.value.split(/\r?\n/).forEach(function(line) {
+          var value=line.trim();
+          if (!value) return;
+          var date=parse(value);
+          if (date) set[date.getTime()]=true; else invalid.push(value);
         });
-        var business = 0, weekend = 0, holidayCount = 0, total = 0;
-        var cursor = new Date(from);
-        while (cursor.getTime() < to || (includeEnd.checked && cursor.getTime() === to)) {
-          total += 1;
-          var day = cursor.getUTCDay();
-          if (weekendDays.indexOf(day) !== -1) weekend += 1;
-          else if (holidaySet[cursor.getTime()]) holidayCount += 1;
-          else business += 1;
-          cursor.setUTCDate(cursor.getUTCDate() + 1);
-        }
-        var summaryHeading = QT.quantity(business, "businessDay");
-        lastSummary = summaryHeading;
-        out.appendChild(E("p", { class: "big-result" }, summaryHeading));
-        if (swapped) {
-          out.appendChild(E("p", { class: "hint" }, "End date is earlier than start date — showing the absolute range between them."));
-        }
-        if (invalidLines.length) {
-          out.appendChild(E("p", { class: "msg warn" }, QT.t("Ignored invalid holiday dates:") + " " + invalidLines.slice(0, 5).join(", ")));
-        }
-        out.appendChild(kv([
-          ["Calendar days counted", nf(total)],
-          ["Weekend days", nf(weekend)],
-          ["Holidays excluded", nf(holidayCount)],
-          ["Start", QT.formatDate(new Date(from), { timeZone: "UTC", weekday: "long", year: "numeric", month: "long", day: "numeric" })],
-          ["End", QT.formatDate(new Date(to), { timeZone: "UTC", weekday: "long", year: "numeric", month: "long", day: "numeric" })]
-        ], "compact"));
+        return {set:set,invalid:invalid};
       }
 
-      [start, end, weekendMode, includeEnd, holidays].forEach(function (node) {
-        node.addEventListener("input", QT.debounce(calculate, 150));
-        node.addEventListener("change", calculate);
+      var todayLocal = new Date();
+      var todayUtc = makeDate(todayLocal.getFullYear(),todayLocal.getMonth(),todayLocal.getDate());
+      var start = E("input",{type:"text",class:"ltr",dir:"ltr",inputmode:"numeric",placeholder:"MM/DD/YYYY",maxlength:"10",autocomplete:"off","aria-label":label("start")});
+      var end = E("input",{type:"text",class:"ltr",dir:"ltr",inputmode:"numeric",placeholder:"MM/DD/YYYY",maxlength:"10",autocomplete:"off","aria-label":label("end")});
+      var addStart = E("input",{type:"text",class:"ltr",dir:"ltr",inputmode:"numeric",placeholder:"MM/DD/YYYY",maxlength:"10",autocomplete:"off","aria-label":label("start")});
+      var amount = E("input",{type:"number",min:"1",max:"100000",step:"1",value:"5",inputmode:"numeric","aria-label":label("count")});
+      var weekendMode = E("select",{},
+        E("option",{value:"0,6"},label("satSun")),
+        E("option",{value:"5,6"},label("friSat")),
+        E("option",{value:"0"},label("sun"))
+      );
+      var includeEnd = E("input",{type:"checkbox",class:"checkbox"});
+      var holidays = E("textarea",{class:"area ltr",dir:"ltr",placeholder:"2026-12-25\n2027-01-01","aria-label":label("holidays")});
+      var resultBetween = E("div",{class:"result-block","aria-live":"polite"});
+      var resultAdd = E("div",{class:"result-block","aria-live":"polite"});
+      var betweenSummary="", addSummary="";
+      var betweenPanel=E("section",{class:"business-days-panel"});
+      var addPanel=E("section",{class:"business-days-panel",hidden:true});
+      var tabBetween=E("button",{type:"button",class:"btn primary","aria-pressed":"true"},label("between"));
+      var tabAdd=E("button",{type:"button",class:"btn","aria-pressed":"false"},label("add"));
+      var tabs=E("div",{class:"tool-actions business-days-tabs",role:"tablist","aria-label":"Business days calculator mode"},tabBetween,tabAdd);
+
+      start.value=formatUs(todayUtc);
+      var afterTwoWeeks=makeDate(todayUtc.getUTCFullYear(),todayUtc.getUTCMonth(),todayUtc.getUTCDate()+14);
+      end.value=formatUs(afterTwoWeeks);
+      addStart.value=formatUs(todayUtc);
+
+      function setMode(mode) {
+        var adding=mode==="add";
+        betweenPanel.hidden=adding; addPanel.hidden=!adding;
+        tabBetween.className=adding?"btn":"btn primary";
+        tabAdd.className=adding?"btn primary":"btn";
+        tabBetween.setAttribute("aria-pressed",adding?"false":"true");
+        tabAdd.setAttribute("aria-pressed",adding?"true":"false");
+      }
+      tabBetween.addEventListener("click",function(){setMode("between");});
+      tabAdd.addEventListener("click",function(){setMode("add");});
+
+      function calculateBetween() {
+        resultBetween.textContent=""; betweenSummary="";
+        var a=parse(start.value), b=parse(end.value);
+        if (!a || !b) { resultBetween.appendChild(E("p",{class:"hint"},label("chooseBoth"))); return; }
+        var swapped=a.getTime()>b.getTime();
+        var from=Math.min(a.getTime(),b.getTime()), to=Math.max(a.getTime(),b.getTime());
+        if ((to-from)/86400000>365*60) { resultBetween.appendChild(E("p",{class:"msg er"},label("range"))); return; }
+        var weekendDays=weekendMode.value.split(",").map(Number), holidayData=getHolidays();
+        var business=0, weekend=0, holidayCount=0, total=0, cursor=new Date(from);
+        while(cursor.getTime()<to || (includeEnd.checked && cursor.getTime()===to)) {
+          total++;
+          var day=cursor.getUTCDay();
+          if(weekendDays.indexOf(day)!==-1) weekend++;
+          else if(holidayData.set[cursor.getTime()]) holidayCount++;
+          else business++;
+          cursor.setUTCDate(cursor.getUTCDate()+1);
+        }
+        betweenSummary=QT.quantity(business,"businessDay");
+        resultBetween.appendChild(E("p",{class:"big-result"},betweenSummary));
+        if(swapped) resultBetween.appendChild(E("p",{class:"hint"},label("swapped")));
+        if(holidayData.invalid.length) resultBetween.appendChild(E("p",{class:"msg warn"},label("ignored")+" "+holidayData.invalid.slice(0,5).join(", ")));
+        resultBetween.appendChild(kv([
+          [label("calendar"),nf(total)],
+          [label("weekendDays"),nf(weekend)],
+          [label("holidayCount"),nf(holidayCount)],
+          [label("start"),QT.formatDate(new Date(from),{timeZone:"UTC",weekday:"long",year:"numeric",month:"long",day:"numeric"})],
+          [label("end"),QT.formatDate(new Date(to),{timeZone:"UTC",weekday:"long",year:"numeric",month:"long",day:"numeric"})]
+        ],"compact"));
+      }
+
+      function calculateAdd() {
+        resultAdd.textContent=""; addSummary="";
+        var first=parse(addStart.value), countText=String(amount.value).trim();
+        var count=Number(countText);
+        if(!first) { resultAdd.appendChild(E("p",{class:"hint"},label("chooseStart"))); return; }
+        if(!/^\d+$/.test(countText) || !Number.isSafeInteger(count) || count<=0) {
+          resultAdd.appendChild(E("p",{class:"msg er"},label("invalidDays"))); return;
+        }
+        if(count>100000) { resultAdd.appendChild(E("p",{class:"msg er"},label("tooMany"))); return; }
+        var weekendDays=weekendMode.value.split(",").map(Number), holidayData=getHolidays();
+        var cursor=new Date(first), business=0, weekend=0, holidayCount=0, total=0, guard=0;
+        while(business<count && guard<1000000) {
+          cursor.setUTCDate(cursor.getUTCDate()+1); total++; guard++;
+          var day=cursor.getUTCDay();
+          if(weekendDays.indexOf(day)!==-1) weekend++;
+          else if(holidayData.set[cursor.getTime()]) holidayCount++;
+          else business++;
+        }
+        if(business!==count || isNaN(cursor.getTime())) {
+          resultAdd.appendChild(E("p",{class:"msg er"},label("range"))); return;
+        }
+        var target=longDate(cursor);
+        addSummary=target+" ("+iso(cursor)+") — "+QT.quantity(count,"businessDay")+
+          "; "+label("calendar")+": "+total+
+          "; "+label("weekendDays")+": "+weekend+
+          "; "+label("holidayCount")+": "+holidayCount;
+        resultAdd.appendChild(E("p",{class:"hint"},label("resultDate")));
+        resultAdd.appendChild(E("p",{class:"big-result"},target));
+        resultAdd.appendChild(E("p",{class:"hint ltr"},iso(cursor)));
+        if(holidayData.invalid.length) resultAdd.appendChild(E("p",{class:"msg warn"},label("ignored")+" "+holidayData.invalid.slice(0,5).join(", ")));
+        resultAdd.appendChild(kv([
+          [label("days"),QT.quantity(count,"businessDay")],
+          [label("calendar"),nf(total)],
+          [label("weekendDays"),nf(weekend)],
+          [label("holidayCount"),nf(holidayCount)]
+        ],"compact"));
+      }
+
+      function copySummary(value) {
+        return copyButton(function(){return value();},label("copy"));
+      }
+      var betweenCopy=copySummary(function(){return betweenSummary;});
+      var addCopy=copySummary(function(){return addSummary;});
+      var presetButtons=E("div",{class:"tool-actions business-days-presets"});
+      [5,10,15,20,30,40].forEach(function(n){
+        presetButtons.appendChild(E("button",{type:"button",class:"btn small",onclick:function(){
+          amount.value=String(n); calculateAdd();
+        }},"+"+n));
       });
-      el.appendChild(row(F("Start date", start), F("End date", end), F("Weekend", weekendMode)));
-      el.appendChild(E("label", { class: "check" }, includeEnd, E("span", {}, "Count the end date as well")));
-      el.appendChild(F("Holidays to exclude", holidays, "One date per line in YYYY-MM-DD format (for example, 2026-12-25). Start and end dates use MM/DD/YYYY."));
-      el.appendChild(out);
-      el.appendChild(E("div", { class: "tool-actions" }, copyButton(function () { return lastSummary; }, "Copy result")));
-      calculate();
+
+      [start,end,weekendMode,includeEnd,holidays].forEach(function(node){
+        node.addEventListener("input",QT.debounce(calculateBetween,150));
+        node.addEventListener("change",calculateBetween);
+      });
+      [addStart,amount].forEach(function(node){
+        node.addEventListener("input",QT.debounce(calculateAdd,150));
+        node.addEventListener("change",calculateAdd);
+      });
+      weekendMode.addEventListener("input",calculateAdd);
+      weekendMode.addEventListener("change",calculateAdd);
+      holidays.addEventListener("input",QT.debounce(function(){calculateBetween();calculateAdd();},150));
+      holidays.addEventListener("change",function(){calculateBetween();calculateAdd();});
+
+      betweenPanel.appendChild(row(F(label("start"),start),F(label("end"),end),F(label("weekend"),weekendMode)));
+      betweenPanel.appendChild(E("label",{class:"check"},includeEnd,E("span",{},label("include"))));
+      betweenPanel.appendChild(F(label("holidays"),holidays,label("holidayHint")));
+      betweenPanel.appendChild(resultBetween);
+      betweenPanel.appendChild(E("div",{class:"tool-actions"},betweenCopy));
+
+      addPanel.appendChild(row(F(label("start"),addStart)));
+      addPanel.appendChild(F(label("count"),amount));
+      addPanel.appendChild(E("p",{class:"hint"},label("presets")));
+      addPanel.appendChild(presetButtons);
+      addPanel.appendChild(F(label("weekend"),weekendMode));
+      addPanel.appendChild(F(label("holidays"),holidays,label("holidayHint")));
+      addPanel.appendChild(resultAdd);
+      addPanel.appendChild(E("div",{class:"tool-actions"},addCopy));
+
+      el.appendChild(tabs);
+      el.appendChild(betweenPanel);
+      el.appendChild(addPanel);
+      calculateBetween(); calculateAdd();
     }
-  });
+  });;
 })();
 
 /*!
