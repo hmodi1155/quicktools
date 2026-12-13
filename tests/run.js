@@ -754,7 +754,9 @@ check("sitemap and robots are consistent", () => {
   const expected = 1 + tools.length + catKeys.length + 1 + Object.keys(pages).length + 1; // standalone Studio route
   const articleUrls = locs.filter(loc => loc.includes("/articles/")).length;
   const realEstateUrls = locs.filter(loc => loc.includes("/real-estate-tools/")).length;
-  const expectedWithLocales = expected * QT_SEO_LOCALE_ORDER.length + articleUrls + realEstateUrls;
+  const standaloneAnalyzerUrls = locs.filter(loc => /\\/(?:es\\/|ar\\/)?whatsapp-chat-analyzer\\/$/.test(new URL(loc).pathname));
+  const expectedWithLocales = expected * QT_SEO_LOCALE_ORDER.length + articleUrls + realEstateUrls + 3; // EN, ES and AR standalone analyzer routes
+  assert(standaloneAnalyzerUrls.length === 3, "expected EN, ES and AR standalone WhatsApp analyzer URLs, found " + standaloneAnalyzerUrls.length);
   assert(realEstateUrls === 52, "expected 52 US Real Estate URLs in sitemap, found " + realEstateUrls);
   assert(locs.length === expectedWithLocales, locs.length + " URLs instead of " + expectedWithLocales);
   assert(!locs.some(loc => /\/(?:fr|de|ja|pt|hi|ru|tr|ko|zh|id|bn|ur)\//.test(new URL(loc).pathname)), "retired language URLs must not appear in sitemap");
