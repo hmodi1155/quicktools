@@ -1348,7 +1348,7 @@
     cat: "time",
     icon: "📅",
     added: "2026-11-30",
-    updated: "2026-12-07",
+    updated: "2026-12-14",
     kw: "date calculator, online date calculator, days between dates, add days to a date",
     desc: "Calculate the days between two dates, or add and subtract days, weeks, months and years. Free, instant and private in your browser.",
     intro: "Find the number of calendar days between two dates, choose whether to include both endpoints, or add and subtract years, months, weeks and days from a date. Results include the weekday and ISO date. For working-day counts that exclude weekends and your chosen holidays, use the Business Days Calculator.",
@@ -1365,6 +1365,7 @@
       var weeks = E("input", { type: "number", value: "0", step: "1" });
       var days = E("input", { type: "number", value: "30", step: "1" });
       var moved = E("div", { class: "result-block", "aria-live": "polite" });
+      var presets = E("div", { class: "tool-actions date-presets", "aria-label": "Quick day presets" });
 
       function formatUsDate(d) {
         return String(d.getMonth() + 1).padStart(2, "0") + "/" +
@@ -1473,6 +1474,11 @@
       [years, months, weeks, days].forEach(function (node) {
         node.addEventListener("input", debouncedMove);
       });
+      [7, 30, 60, 90, 180, 365].forEach(function (amount) {
+        presets.appendChild(E("button", { type: "button", class: "btn small", onclick: function () {
+          years.value = "0"; months.value = "0"; weeks.value = "0"; days.value = String(amount); move();
+        } }, "+" + amount + "d"));
+      });
 
       el.appendChild(E("section", { class: "subtool" },
         E("h3", {}, "Days between two dates"),
@@ -1491,12 +1497,16 @@
         E("div", { class: "row four" },
           F("Years", years), F("Months", months), F("Weeks", weeks), F("Days", days)
         ),
+        presets,
         moved
       ));
-      var todayUs = formatUsDate(new Date());
+      var now = new Date();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var inThirtyDays = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 30);
+      var todayUs = formatUsDate(today);
       start.value = todayUs;
       from.value = todayUs;
-      to.value = todayUs;
+      to.value = formatUsDate(inThirtyDays);
       difference();
       move();
     }
