@@ -837,8 +837,8 @@
     cat: "dev",
     icon: "64",
     added: "2026-11-30",
-    updated: "2026-11-30",
-    kw: "base64 encode, base64 decode, base64url, utf-8",
+    updated: "2026-12-14",
+    kw: "base64 encode, base64 decode, base64url, utf-8, unicode",
     desc: "Encode text to Base64 or decode it back, with full Unicode and URL-safe support.",
     intro: "Base64 turns text or binary data into plain ASCII. This encoder works on UTF-8, so emoji, Arabic, Chinese and other non-Latin scripts survive a round trip, and the URL-safe variant replaces + and / so the result can go in a query string.",
     related: ["url-codec", "json-formatter", "image-to-base64"],
@@ -847,7 +847,37 @@
       var output = E("textarea", { class: "area code ltr", readonly: "", "aria-label": "Result" });
       var mode = "encode";
       var urlSafe = E("input", { type: "checkbox", class: "checkbox" });
+      var omitPadding = E("input", { type: "checkbox", class: "checkbox" });
       var message = E("p", { class: "hint", "aria-live": "polite" });
+      var locale = (document.documentElement.lang || "en").toLowerCase().split("-")[0];
+      var labels = {
+        es: {
+          urlSafe: "Alfabeto seguro para URL (− y _ en lugar de + y /)",
+          omit: "Omitir relleno (=)",
+          text: "Ejemplo: texto", json: "Ejemplo: JSON", unicode: "Ejemplo: Unicode/emoji",
+          chars: "caracteres", bytes: "bytes"
+        },
+        ar: {
+          urlSafe: "أبجدية آمنة للروابط (− و _ بدلًا من + و /)",
+          omit: "حذف الحشو (=)",
+          text: "مثال: نص", json: "مثال: JSON", unicode: "مثال: Unicode/إيموجي",
+          chars: "حرف", bytes: "بايت"
+        }
+      };
+      var words = labels[locale] || {
+        urlSafe: "URL-safe alphabet (− and _ instead of + and /)",
+        omit: "Omit padding (=)",
+        text: "Sample: Text", json: "Sample: JSON", unicode: "Sample: Unicode/Emoji",
+        chars: "chars", bytes: "bytes"
+      };
+      function countText(value) {
+        var chars = Array.from(value).length;
+        var byteCount = new TextEncoder().encode(value).length;
+        return nf(chars, 0) + " " + words.chars + " · " + nf(byteCount, 0) + " " + words.bytes;
+      }
+      var inputCount = E("p", { class: "hint base64-counter", "aria-live": "polite" }, countText(""));
+      var outputCount = E("p", { class: "hint base64-counter", "aria-live": "polite" }, countText(""));
+      var samples = E("div", { class: "tool-actions base64-samples", "aria-label": "Quick samples" });
 
       var buttons = E("div", { class: "segmented", role: "group", "aria-label": "Mode" });
       function syncModeUI() {
@@ -857,6 +887,7 @@
           child.setAttribute("aria-pressed", active ? "true" : "false");
         });
         urlSafe.disabled = mode !== "encode";
+        omitPadding.disabled = mode !== "encode";
       }
       [["encode", "Text → Base64"], ["decode", "Base64 → Text"]].forEach(function (pair) {
         var b = E("button", { type: "button", class: "segment" + (pair[0] === mode ? " is-active" : ""), "aria-pressed": pair[0] === mode ? "true" : "false", onclick: function () {
@@ -871,40 +902,70 @@
         var value = input.value;
         message.className = "hint";
         message.textContent = "";
-        if (!value) { output.value = ""; return; }
+        inputCount.textContent = countText(value);
+        if (!value) {
+          output.value = "";
+          outputCount.textContent = countText("");
+          return;
+        }
         try {
           if (mode === "encode") {
             var encoded = QT.bytesToBase64(new TextEncoder().encode(value));
-            if (urlSafe.checked) encoded = encoded.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+            if (urlSafe.checked) encoded = encoded.replace(/\+/g, "-").replace(/\//g, "_");
+            if (omitPadding.checked) encoded = encoded.replace(/=+$/, "");
             output.value = encoded;
             message.textContent = QT.t("Encoded ") + nf(Array.from(value).length, 0) + QT.t(" characters into ") + nf(encoded.length, 0) + QT.t(" Base64 characters.");
           } else {
-            if (!value.trim()) { output.value = ""; return; }
-            var bytesArray = QT.base64ToBytes(value);
+            var normalized = value.replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
+            if (normalized.length % 4 === 1) throw new Error("Invalid Base64 length");
+            normalized += "=".repeat((4 - normalized.length % 4) % 4);
+            var bytesArray = QT.base64ToBytes(normalized);
             try {
               output.value = new TextDecoder("utf-8", { fatal: true }).decode(bytesArray);
             } catch (decodeErr) {
               output.value = "";
+              outputCount.textContent = countText("");
               message.className = "msg er";
               message.textContent = QT.t("Decoded data is not valid UTF-8 text.");
               return;
             }
             message.textContent = QT.t("Decoded ") + nf(bytesArray.length, 0) + QT.t(" bytes.");
           }
+          outputCount.textContent = countText(output.value);
         } catch (err) {
           output.value = "";
+          outputCount.textContent = countText("");
           message.className = "msg er";
           message.textContent = QT.t("That is not valid Base64 for this mode. Check for missing characters or padding.");
         }
       }
 
+      [
+        ["Sample: Text", words.text, "Hello, Base64!"],
+        ["Sample: JSON", words.json, '{"name":"QuickToolls","type":"Base64","enabled":true}'],
+        ["Sample: Unicode/Emoji", words.unicode, "مرحبا 🌍 — Hello, 世界! 🚀"]
+      ].forEach(function (sample) {
+        samples.appendChild(E("button", { type: "button", class: "btn", onclick: function () {
+          input.value = sample[2];
+          mode = "encode";
+          syncModeUI();
+          run();
+          input.focus();
+        } }, sample[1]));
+      });
+
       input.addEventListener("input", QT.debounce(run, 120));
       urlSafe.addEventListener("change", run);
+      omitPadding.addEventListener("change", run);
 
+      el.appendChild(samples);
       el.appendChild(F("Input", input));
+      el.appendChild(inputCount);
       el.appendChild(buttons);
-      el.appendChild(E("label", { class: "check" }, urlSafe, E("span", {}, "URL-safe alphabet (− and _ instead of + and /)")));
+      el.appendChild(E("label", { class: "check" }, urlSafe, E("span", {}, words.urlSafe)));
+      el.appendChild(E("label", { class: "check" }, omitPadding, E("span", {}, words.omit)));
       el.appendChild(F("Result", output));
+      el.appendChild(outputCount);
       el.appendChild(message);
       el.appendChild(E("div", { class: "tool-actions" },
         copyButton(function () { run(); return output.value; }, "Copy"),
@@ -918,14 +979,14 @@
           run();
         } }, "Swap"),
         E("button", { type: "button", class: "btn", onclick: function () {
-          input.value = ""; output.value = ""; message.textContent = ""; message.className = "hint"; input.focus();
+          input.value = ""; output.value = ""; inputCount.textContent = countText(""); outputCount.textContent = countText("");
+          message.textContent = ""; message.className = "hint"; input.focus();
         } }, "Clear")
       ));
       syncModeUI();
       run();
     }
   });
-
   /* ================================================================== *
    * 6. URL encoder / decoder
    * ================================================================== */
