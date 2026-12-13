@@ -1854,7 +1854,9 @@ function localize(html, locale, rel) {
         const businessDaysLink = locale === "es"
           ? ' Para contar días laborables, consulta la <a href="' + esc(businessDaysHref) + '">Calculadora de días laborables</a>.'
           : ' لحساب أيام العمل، استخدم <a href="' + esc(businessDaysHref) + '">حاسبة أيام العمل</a>.';
-        out = out.replace(/(<p data-seo-intro>[\\s\\S]*?)(<\\/p>)/, "$1" + businessDaysLink + "$2");
+        const introStart = out.indexOf('<p data-seo-intro>');
+        const introEnd = out.indexOf('</p>', introStart);
+        if (introStart >= 0 && introEnd >= 0) out = out.slice(0, introEnd) + businessDaysLink + out.slice(introEnd);
       }
       if (locale === "hi" && isHindiEditorialReady(toolRoute[1])) {
         const guideRoute = "articles/" + hindiArticleSlug(toolRoute[1]) + "/index.html";
