@@ -160,7 +160,9 @@
       clearTimeout(timer);
       apply();
       var directory = document.getElementById("directory");
-      if (directory && window.innerWidth < 860) {
+      // Search starts in the hero, while results live farther down the page.
+      // Always bring the directory into view after an explicit search action.
+      if (directory) {
         directory.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
