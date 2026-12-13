@@ -593,6 +593,8 @@ header.site[data-open="true"] .mobile-menu { display: block; }
 .business-days-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 4px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2); margin: 0 0 18px; }
 .business-days-tabs .btn { justify-content: center; min-width: 0; }
 .business-days-presets { margin-top: 6px; }
+.date-presets { margin-top: 8px; gap: 7px; }
+.date-presets .btn { border-radius: 999px; padding-inline: 12px; }
 .business-days-panel[hidden] { display: none !important; }
 @media (max-width: 420px) { .business-days-tabs .btn { padding-inline: 8px; font-size: .82rem; } .business-days-presets { gap: 7px; } }
 
