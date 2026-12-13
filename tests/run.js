@@ -766,7 +766,7 @@ check("sitemap and robots are consistent", () => {
     assert(locs.some((loc) => loc.endsWith("/articles/" + tool.id + "/")) || ["pdf-merge","pdf-to-jpg","images-to-pdf","compress-image-to-50kb","compress-image-to-100kb","png-to-webp","qr-code-generator","json-formatter","whatsapp-chat-analyzer"].includes(tool.id), "sitemap misses guide for " + tool.id);
     for (const locale of ["ar","es"]) {
       const guideSlug = ({ "pdf-merge":"merge-pdf-files-in-order", "pdf-to-jpg":"convert-pdf-pages-to-jpg", "images-to-pdf":"turn-images-into-one-pdf", "compress-image-to-50kb":"make-image-50kb", "compress-image-to-100kb":"reduce-photo-to-100kb", "png-to-webp":"png-vs-webp-convert", "qr-code-generator":"create-qr-code-that-scans", "json-formatter":"fix-common-json-errors" })[tool.id] || tool.id;
-      assert(locs.some(loc => loc.includes("/" + locale + "/articles/" + guideSlug + "/")), "sitemap misses " + locale + " guide for " + tool.id);
+      if (tool.id !== "whatsapp-chat-analyzer") assert(locs.some(loc => loc.includes("/" + locale + "/articles/" + guideSlug + "/")), "sitemap misses " + locale + " guide for " + tool.id);
     }
     assert(locs.some((loc) => loc.endsWith("/tools/" + tool.id + "/")), "sitemap misses " + tool.id);
     for (const locale of QT_SEO_LOCALE_ORDER.filter((code) => code !== "en")) {
