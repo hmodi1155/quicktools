@@ -773,13 +773,30 @@
     $("cardPreview").style.display = "block";
 
     const fileName = `whatsapp-wrapped-${state.filterMode}-${ratio}.png`;
-    if (nativeShare && navigator.canShare) {
-      const file = new File([blob], fileName, { type: "image/png" });
-      if (navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({ files: [file], title: "WhatsApp Wrapped 2026" });
-          return;
-        } catch (e) { return; }
+    const shareUrl = window.location.href.split("#")[0];
+    const shareText = {
+      ar: "حلّل محادثة قروبك مجاناً وبخصوصية تامة عبر أداة WhatsApp Wrapped:",
+      en: "Create your free, private WhatsApp chat Wrapped:",
+      es: "Crea tu resumen de WhatsApp gratis y de forma privada:"
+    }[state.lang] || "Try WhatsApp Wrapped:";
+    if (nativeShare && navigator.share) {
+      const shareData = { title: "WhatsApp Wrapped 2026", text: shareText, url: shareUrl };
+      if (typeof File !== "undefined" && navigator.canShare) {
+        const file = new File([blob], fileName, { type: "image/png" });
+        if (navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ ...shareData, files: [file] });
+            return;
+          } catch (e) {
+            if (e && e.name === "AbortError") return;
+          }
+        }
+      }
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
       }
     }
     const a = document.createElement("a");
