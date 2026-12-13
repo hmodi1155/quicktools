@@ -35,7 +35,7 @@
       shareNativeBtn: "🚀 مشاركة مباشرة",
       shareToolBtn: "🔗 شارك رابط الأداة",
       shareToolText: "افتح أداة ملخص واتساب وحلّل قروبك مجاناً:",
-      shareToolCopied: "تم نسخ رابط الأداة — أرسله لأصدقائك."
+      shareToolCopied: "تم نسخ رابط الأداة — أرسله لأصدقائك.",
       prev: "السابق", next: "التالي", done: "حفظ البطاقة 📸",
       loading: "⏳ جاري تحليل المحادثة داخل جهازك...",
       errNoZip: "مكتبة فك الضغط لم تُحمّل بعد، حاول بعد ثانية أو ارفع ملف .txt مباشرة.",
@@ -92,7 +92,7 @@
       shareNativeBtn: "🚀 Share Directly",
       shareToolBtn: "🔗 Share this tool",
       shareToolText: "Open WhatsApp Wrapped and analyze your group for free:",
-      shareToolCopied: "Tool link copied — send it to your friends."
+      shareToolCopied: "Tool link copied — send it to your friends.",
       prev: "Back", next: "Next", done: "Save Card 📸",
       loading: "⏳ Analyzing your chat locally...",
       errNoZip: "ZIP library is still loading. Try again in a second or upload a .txt file.",
@@ -149,7 +149,7 @@
       shareNativeBtn: "🚀 Compartir ahora",
       shareToolBtn: "🔗 Compartir esta herramienta",
       shareToolText: "Abre WhatsApp Wrapped y analiza tu grupo gratis:",
-      shareToolCopied: "Enlace copiado — compártelo con tus amigos."
+      shareToolCopied: "Enlace copiado — compártelo con tus amigos.",
       prev: "Atrás", next: "Siguiente", done: "Guardar Tarjeta 📸",
       loading: "⏳ Analizando tu chat localmente...",
       errNoZip: "Cargando lector ZIP, intenta de nuevo o sube el archivo .txt.",
