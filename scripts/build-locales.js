@@ -1849,6 +1849,13 @@ function localize(html, locale, rel) {
         .replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/, '<h1>' + esc(seoMetaH1(localizedTool[0], locale, toolRoute[1])) + '</h1>')
         .replace(/(<p class="lede">)[\s\S]*?(<\/p>)/, "$1" + esc(localizedTool[1]) + "$2")
         .replace(/<p data-seo-intro>[\s\S]*?<\/p>/, '<p data-seo-intro>' + esc(seoIntro) + '</p>');
+      if (toolRoute[1] === "date-calculator" && (locale === "es" || locale === "ar")) {
+        const businessDaysHref = urlFor(locale, "tools/business-days/index.html");
+        const businessDaysLink = locale === "es"
+          ? ' Para contar días laborables, consulta la <a href="' + esc(businessDaysHref) + '">Calculadora de días laborables</a>.'
+          : ' لحساب أيام العمل، استخدم <a href="' + esc(businessDaysHref) + '">حاسبة أيام العمل</a>.';
+        out = out.replace(/(<p data-seo-intro>[\\s\\S]*?)(<\\/p>)/, "$1" + businessDaysLink + "$2");
+      }
       if (locale === "hi" && isHindiEditorialReady(toolRoute[1])) {
         const guideRoute = "articles/" + hindiArticleSlug(toolRoute[1]) + "/index.html";
         const publishedRoute = "/hi/articles/" + hindiArticleSlug(toolRoute[1]) + "/";
