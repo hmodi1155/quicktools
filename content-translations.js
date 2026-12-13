@@ -1961,12 +1961,12 @@ module.exports = {
     "business-days": {
       "how": [
         "Introduce la fecha inicial y la fecha final del periodo.",
-        "Selecciona los días de la semana que cuentan como laborables, si la opción está disponible.",
+        "Para añadir días laborables, elige una fecha de inicio e introduce la cantidad deseada; también puedes contar los días entre dos fechas.",
         "Consulta el total; los festivos locales solo se descuentan si se incluyen expresamente."
       ],
       "who": "Para responsables de proyectos que estiman plazos de entrega, equipos de RR. HH. que calculan preavisos y autónomos que planifican alrededor de festivos.",
       "ex": "Por ejemplo, calcula los días laborables entre dos fechas para estimar un plazo administrativo.",
-      "lim": "Supone una semana laboral de lunes a viernes. No conoce los festivos de tu país, por lo que debes añadirlos manualmente.",
+      "lim": "Los festivos públicos no se cargan automáticamente. Añade las fechas de los festivos de tu región u organización en la lista para excluirlos.",
       "faq": [
         [
           "¿Se excluyen dos veces los festivos que caen en fin de semana?",
@@ -4609,12 +4609,12 @@ module.exports = {
     "business-days": {
       "how": [
         "اختر تاريخ البداية والنهاية.",
-        "حدد ما إذا كان ينبغي احتساب يوم النهاية.",
+        "اختر وضع إضافة أيام العمل لتحديد تاريخ بداية وعدد أيام العمل، أو استخدم وضع الحساب بين تاريخين.",
         "أضف الإجازات، كل تاريخ بصيغة YYYY-MM-DD في سطر، ثم راجع إجمالي أيام العمل."
       ],
       "who": "تفيد مديري المشاريع الذين يقدرون مدة التسليم، وفرق الموارد البشرية التي تحسب فترات الإشعار، والمستقلين الذين يخططون حول العطلات الرسمية.",
       "ex": "من ١ إلى ٣١ ديسمبر ٢٠٢٦، وبعد استبعاد عطلات نهاية الأسبوع وإجازتين، يتبقى ٢١ يوم عمل.",
-      "lim": "تفترض الحاسبة أسبوع عمل من الاثنين إلى الجمعة. ولا تعرف العطلات الرسمية في بلدك، لذلك يجب إضافتها بنفسك.",
+      "lim": "لا تُحمّل العطلات الرسمية تلقائيًا. أضف تواريخ العطلات المعتمدة في منطقتك أو مؤسستك إلى القائمة لاستبعادها من الحساب.",
       "faq": [
         [
           "هل تُستبعد العطلات الواقعة في عطلة نهاية الأسبوع مرتين؟",
