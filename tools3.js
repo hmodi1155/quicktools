@@ -2464,7 +2464,7 @@
       el.appendChild(addPanel);
       calculateBetween(); calculateAdd();
     }
-  });;
+  });
 })();
 
 /*!
