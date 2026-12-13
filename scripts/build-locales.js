@@ -541,6 +541,11 @@ function phraseMap(locale) {
   /* Common editorial labels on every tool detail page. */
   if (locale === "ar") {
     Object.assign(map, {
+      "WhatsApp Chat Analyzer": "محلل محادثات واتساب",
+      "WhatsApp Chat Analyzer & Wrapped 2026": "محلل محادثات واتساب وملخص 2026",
+      "Analyze WhatsApp group chats, find funny awards and create a shareable Wrapped story. Private, free and processed on your device.": "حلّل محادثات مجموعات واتساب، واكتشف الألقاب المضحكة وأنشئ ملخصاً قابلاً للمشاركة. مجاني وخاص وتتم معالجته على جهازك.",
+      "Discover who chats the most, peak group hours and funny awards. Create a shareable chat summary — your messages stay on your device.": "اكتشف أكثر شخص يرسل الرسائل وأوقات نشاط القروب والألقاب المضحكة. أنشئ ملخصاً لمشاركته مع أصدقائك — وتبقى محادثاتك على جهازك.",
+      "Privacy · Chat": "الخصوصية · المحادثات",
       "How to use it": "طريقة الاستخدام",
       "Who it helps": "لمن تفيد هذه الأداة",
       "Worked example": "مثال عملي",
@@ -713,6 +718,11 @@ function phraseMap(locale) {
 
   if (locale === "es") {
     Object.assign(map, {
+      "WhatsApp Chat Analyzer": "Analizador de chats de WhatsApp",
+      "WhatsApp Chat Analyzer & Wrapped 2026": "Analizador de chats de WhatsApp y Wrapped 2026",
+      "Analyze WhatsApp group chats, find funny awards and create a shareable Wrapped story. Private, free and processed on your device.": "Analiza chats de grupos de WhatsApp, descubre premios divertidos y crea un resumen para compartir. Gratis, privado y procesado en tu dispositivo.",
+      "Discover who chats the most, peak group hours and funny awards. Create a shareable chat summary — your messages stay on your device.": "Descubre quién habla más, las horas de mayor actividad y premios divertidos. Crea un resumen para compartir: tus mensajes permanecen en tu dispositivo.",
+      "Privacy · Chat": "Privacidad · Chats",
       "Free online tools, built for privacy and speed": "Herramientas online gratuitas, rápidas y diseñadas para proteger tu privacidad",
       "Small, focused pages instead of an app you have to trust.": "Páginas sencillas y específicas, en lugar de una aplicación en la que tengas que confiar.",
       "Private by design": "Privacidad desde el diseño",
