@@ -3553,7 +3553,7 @@
       "css-minifier": [
         "Minificador CSS",
         "Reduce el tamaño del CSS eliminando comentarios y espacios innecesarios."
-      ]
+      ],
       "whatsapp-chat-analyzer": [
         "Analizador de chats de WhatsApp y resumen Wrapped",
         "Analiza exportaciones de chats de WhatsApp en tu dispositivo. Descubre estadísticas de mensajes, participantes activos, horas punta, premios divertidos y tarjetas Wrapped para compartir."
