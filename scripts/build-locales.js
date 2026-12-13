@@ -1858,6 +1858,21 @@ function localize(html, locale, rel) {
         const introEnd = out.indexOf('</p>', introStart);
         if (introStart >= 0 && introEnd >= 0) out = out.slice(0, introEnd) + businessDaysLink + out.slice(introEnd);
       }
+      if (toolRoute[1] === "base64" && (locale === "es" || locale === "ar")) {
+        const imageToolHref = urlFor(locale, "tools/image-to-base64/index.html");
+        const imageToolLabel = locale === "es" ? "conversor de imágenes a Base64" : "أداة تحويل الصور إلى Base64";
+        const limitationHeading = '<h2>' + esc(replacements["Limitations"] || "Limitations") + '</h2>';
+        const limitationStart = out.indexOf(limitationHeading);
+        const paragraphStart = out.indexOf("<p>", limitationStart);
+        const paragraphEnd = out.indexOf("</p>", paragraphStart);
+        if (limitationStart >= 0 && paragraphStart >= 0 && paragraphEnd >= 0) {
+          const paragraph = out.slice(paragraphStart, paragraphEnd);
+          const linkedLabel = '<a href="' + esc(imageToolHref) + '">' + imageToolLabel + '</a>';
+          if (!paragraph.includes('href="' + esc(imageToolHref) + '"')) {
+            out = out.slice(0, paragraphStart) + paragraph.replace(imageToolLabel, linkedLabel) + out.slice(paragraphEnd);
+          }
+        }
+      }
       if (locale === "hi" && isHindiEditorialReady(toolRoute[1])) {
         const guideRoute = "articles/" + hindiArticleSlug(toolRoute[1]) + "/index.html";
         const publishedRoute = "/hi/articles/" + hindiArticleSlug(toolRoute[1]) + "/";
