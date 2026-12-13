@@ -734,8 +734,10 @@ function build(options) {
       desc: "Format, validate, and beautify JSON data online with syntax highlighting and instant error detection. 100% client-side privacy."
     },
     "business-days": {
-      title: "Business Days Calculator – Count Working Days | Quicktoolls",
-      desc: "Count working days between two dates, excluding weekends and holidays. Free business days calculator for deadlines, delivery estimates, and schedules."
+      title: "Business Days Calculator – Count or Add Working Days From Today | QuickToolls",
+      desc: "Free business days calculator to count working days between two dates or add 5, 10, 20, or 40 business days from today. Excludes weekends and custom holidays.",
+      h1: "Business Days Calculator",
+      lede: "Count working days between two dates or find the exact date after adding business days from today, excluding weekends and custom holidays."
     },
     "url-parser": {
       title: "URL Parser – Query Parameters & Components | Quicktoolls",
@@ -1031,7 +1033,7 @@ function build(options) {
       '<div class="w">' +
       crumbs([{ label: "Home", href: root }, { label: cat.name, href: root + "categories/" + tool.cat + "/" }, { label: tool.name }]) +
       '<header class="page-head"><span class="badge">' + esc(cat.name) + "</span><h1>" + esc((TOOL_META[tool.id] && TOOL_META[tool.id].h1) || tool.name) + "</h1>" +
-      '<p class="lede">' + esc(tool.desc) + "</p>" +
+      '<p class="lede">' + esc((TOOL_META[tool.id] && TOOL_META[tool.id].lede) || tool.desc) + "</p>" +
       '<p class="meta-line">Updated <time datetime="' + esc(updated) + '">' + esc(prettyDate(updated)) + "</time> · Free · No sign-up · Runs on your device</p></header>" +
       '<div class="tool-layout">' +
       '<div class="tool-panel"><h2 class="sr">Use ' + esc(tool.name) + '</h2><div id="tool-mount"><p class="loading">Loading the tool…</p>' +
