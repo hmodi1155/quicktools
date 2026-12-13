@@ -1040,7 +1040,7 @@ function build(options) {
       '<noscript><p class="msg warn">This tool needs JavaScript. Everything still runs on your device.</p></noscript></div></div>' +
       '<aside class="ad-slot ad-slot-tool" aria-label="Advertisement"><span class="ad-slot-label">Advertisement</span><div class="ad-slot-inner" data-ad-slot="tool-square" aria-hidden="true"></div></aside><p class="ad-support-note">Ads help keep this tool free.</p>' +
       '<article class="prose">' +
-      "<h2>About this tool</h2><p data-seo-intro>" + esc(seoParagraph(tool, item, privacy)) + "</p>" +
+      "<h2>About this tool</h2><p data-seo-intro>" + (tool.id === "date-calculator" ? esc(seoParagraph(tool, item, privacy)).replace("the Business Days Calculator", 'the <a href="' + root + 'tools/business-days/">Business Days Calculator</a>') : esc(seoParagraph(tool, item, privacy))) + "</p>" +
       "<h2>How to use it</h2><ol class=\"steps\">" + steps.map((step) => "<li>" + esc(step) + "</li>").join("") + "</ol>" +
       "<h2>Who it helps</h2><p>" + esc(item.who) + "</p>" +
       "<h2>Worked example</h2><p>" + esc(item.ex) + "</p>" +
