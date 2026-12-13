@@ -96,10 +96,10 @@ window.QT_CONTENT_SEO = {
     },
     "business-days": {
       faqAdd: [
-        ["How do I use a business days calculator?", "Choose both dates to count Monday-through-Friday workdays in the range. Weekends are excluded automatically; enter any holiday dates yourself and decide whether the end date counts."],
+        ["How do I use a business days calculator?", "Choose Days Between Dates to count working days in a range, or Add Business Days to find a target date from a start date. Select your weekend pattern and enter any regional holidays to exclude."],
         ["Does this calculator include U.S. federal holidays automatically?", "No. Add the holiday dates you want excluded, one per line in YYYY-MM-DD format. The calculator does not load a U.S. or other country holiday calendar."],
         ["Does the end date count in a business-day calculation?", "No, the end date is excluded by default. Select Count the end date as well when you want to include it."],
-        ["Can I calculate 40 business days from today?", "Not directly. This calculator counts business days between two dates; it does not add a number of business days to a start date. Enter both endpoints to count a range."],
+        ["Can I calculate 40 business days from today?", "Yes. Select Add Business Days, keep today as the start date or choose another date, and enter 40. The result includes the target date and a breakdown of calendar days, skipped weekends and excluded holidays."],
         ["What does 1 or 2 business days mean?", "Here, a business day is a Monday-through-Friday date that is not one of the holidays you enter. Real delivery or processing estimates may also depend on cut-off times and the provider's calendar, which this tool does not model."]
       ]
     },
