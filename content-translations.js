@@ -2629,6 +2629,24 @@ module.exports = {
           "نعم، احتفظ دائمًا بنسخة أصلية من الملفات المهمة."
         ]
       ]
+    },
+    "whatsapp-chat-analyzer": {
+      "how": [
+        "Exporta un chat de WhatsApp sin archivos multimedia como archivo .txt, o elige la exportación .zip de un iPhone.",
+        "Abre el analizador y selecciona el archivo exportado o arrástralo a la página. El análisis se realiza en tu navegador.",
+        "Consulta el total de mensajes, los participantes más activos, las horas punta, las palabras repetidas, los emojis y los premios del chat.",
+        "Oculta los nombres antes de exportar una tarjeta Wrapped cuadrada o en formato historia para compartir."
+      ],
+      "who": "Para miembros de grupos de WhatsApp que quieren recordar la actividad del chat, comparar la participación y descubrir estadísticas sin enviar conversaciones privadas a un servidor.",
+      "ex": "Un grupo puede descubrir quién envía más mensajes, cuándo está más activa la conversación, qué emojis se repiten y quién recibe el premio al más nocturno.",
+      "lim": "El analizador admite exportaciones de texto estándar de WhatsApp en formatos TXT y ZIP. Los resultados dependen del formato de fecha y de la estructura del archivo exportado; no analiza archivos multimedia. Los premios sobre tiempos de respuesta son estimaciones basadas en las marcas de tiempo, no demuestran que alguien haya leído un mensaje.",
+      "faq": [
+        ["¿Se suben mis mensajes de WhatsApp?", "No. El archivo se lee y analiza localmente en tu navegador. No se sube a Quicktoolls."],
+        ["¿Qué formatos de exportación admite?", "El analizador acepta archivos .txt y archivos .zip que contienen una exportación de chat de WhatsApp en formato .txt."],
+        ["¿Puedo ocultar los nombres antes de compartir el informe?", "Sí. Activa Ocultar nombres antes de exportar una tarjeta para sustituir los nombres de los participantes por etiquetas anónimas."],
+        ["¿Funciona con exportaciones de iPhone y Android?", "Sí. Usa la exportación ZIP de iPhone o la exportación TXT de Android. Para obtener mejores resultados, exporta sin archivos multimedia."],
+        ["¿Puedo usar el analizador en el móvil?", "Sí. Abre la página en un navegador móvil moderno. Los archivos de chat muy grandes pueden tardar más y utilizar más memoria del dispositivo."]
+      ]
     }
   },
   "ar": {
@@ -5258,6 +5276,24 @@ module.exports = {
           "هل يجب الاحتفاظ بالملف الأصلي؟",
           "نعم، احتفظ بنسخة أصلية من الملفات المهمة قبل إجراء أي تعديل."
         ]
+      ]
+    },
+    "whatsapp-chat-analyzer": {
+      "how": [
+        "صدّر محادثة واتساب دون الوسائط بصيغة TXT، أو اختر ملف ZIP عند التصدير من iPhone.",
+        "افتح المحلل واختر الملف المُصدّر أو اسحبه إلى الصفحة. تتم عملية التحليل داخل متصفحك.",
+        "استكشف إجمالي الرسائل والأعضاء الأكثر نشاطًا وأوقات الذروة والكلمات المتكررة والرموز التعبيرية وجوائز المحادثة.",
+        "أخفِ أسماء المشاركين قبل تصدير بطاقة Wrapped مربعة أو بتنسيق القصة لمشاركتها."
+      ],
+      "who": "تفيد أعضاء مجموعات واتساب الراغبين في استعادة ملخص ممتع لنشاط المحادثة ومقارنة المشاركة وفهم أنماط الرسائل دون إرسال محادثاتهم الخاصة إلى خادم.",
+      "ex": "يمكن للمجموعة معرفة العضو الأكثر إرسالًا للرسائل، والفترة الأكثر نشاطًا، والرموز التعبيرية الأكثر تكرارًا، ومن يستحق جائزة السهر.",
+      "lim": "يدعم المحلل ملفات تصدير محادثات واتساب النصية القياسية بصيغتي TXT وZIP. تعتمد النتائج على تنسيق التاريخ وبنية الرسائل في الملف المُصدّر، ولا يتم تحليل الوسائط. جوائز سرعة الرد تقديرات مبنية على الطوابع الزمنية وليست دليلًا على قراءة الرسالة.",
+      "faq": [
+        ["هل تُرفع رسائل واتساب إلى خادم؟", "لا. تتم قراءة ملف المحادثة وتحليله محليًا داخل متصفحك، ولا يُرفع إلى Quicktoolls."],
+        ["ما صيغ الملفات التي يدعمها المحلل؟", "يدعم ملفات TXT وملفات ZIP التي تحتوي على ملف محادثة واتساب بصيغة TXT."],
+        ["هل يمكنني إخفاء الأسماء قبل مشاركة التقرير؟", "نعم. فعّل خيار إخفاء الأسماء قبل تصدير البطاقة لاستبدال أسماء المشاركين بتسميات مجهولة."],
+        ["هل يعمل مع ملفات التصدير من iPhone وAndroid؟", "نعم. استخدم ملف ZIP المُصدّر من iPhone أو ملف TXT من Android. ولأفضل نتيجة، صدّر المحادثة دون الوسائط."],
+        ["هل يمكن استخدام المحلل على الهاتف؟", "نعم. افتح الصفحة في متصفح حديث على الهاتف. قد تستغرق ملفات المحادثات الكبيرة وقتًا أطول وتستهلك ذاكرة أكبر من الجهاز."]
       ]
     }
   },
