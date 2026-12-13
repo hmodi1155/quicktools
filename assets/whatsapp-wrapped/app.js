@@ -33,6 +33,9 @@
       dlStoryBtn: "⬇️ تحميل بطاقة ستوري (9:16)",
       dlSquareBtn: "⬇️ تحميل بطاقة مربعة (1:1)",
       shareNativeBtn: "🚀 مشاركة مباشرة",
+      shareToolBtn: "🔗 شارك رابط الأداة",
+      shareToolText: "افتح أداة ملخص واتساب وحلّل قروبك مجاناً:",
+      shareToolCopied: "تم نسخ رابط الأداة — أرسله لأصدقائك."
       prev: "السابق", next: "التالي", done: "حفظ البطاقة 📸",
       loading: "⏳ جاري تحليل المحادثة داخل جهازك...",
       errNoZip: "مكتبة فك الضغط لم تُحمّل بعد، حاول بعد ثانية أو ارفع ملف .txt مباشرة.",
@@ -87,6 +90,9 @@
       dlStoryBtn: "⬇️ Download Story Card (9:16)",
       dlSquareBtn: "⬇️ Download Square Card (1:1)",
       shareNativeBtn: "🚀 Share Directly",
+      shareToolBtn: "🔗 Share this tool",
+      shareToolText: "Open WhatsApp Wrapped and analyze your group for free:",
+      shareToolCopied: "Tool link copied — send it to your friends."
       prev: "Back", next: "Next", done: "Save Card 📸",
       loading: "⏳ Analyzing your chat locally...",
       errNoZip: "ZIP library is still loading. Try again in a second or upload a .txt file.",
@@ -141,6 +147,9 @@
       dlStoryBtn: "⬇️ Descargar Story (9:16)",
       dlSquareBtn: "⬇️ Descargar Cuadrada (1:1)",
       shareNativeBtn: "🚀 Compartir ahora",
+      shareToolBtn: "🔗 Compartir esta herramienta",
+      shareToolText: "Abre WhatsApp Wrapped y analiza tu grupo gratis:",
+      shareToolCopied: "Enlace copiado — compártelo con tus amigos."
       prev: "Atrás", next: "Siguiente", done: "Guardar Tarjeta 📸",
       loading: "⏳ Analizando tu chat localmente...",
       errNoZip: "Cargando lector ZIP, intenta de nuevo o sube el archivo .txt.",
@@ -760,7 +769,7 @@
     ctx.textAlign = "center";
     ctx.fillStyle = "#94a3b8";
     ctx.font = `700 26px ${font}`;
-    ctx.fillText(`${t.cardFooter}  ${SITE_BRAND}`, center, H - 55);
+    ctx.fillText(`${t.cardFooter}  ${window.location.host}${window.location.pathname}`, center, H - 55);
 
     return new Promise(resolve => canvas.toBlob(resolve, "image/png"));
   }
@@ -780,7 +789,7 @@
       es: "Crea tu resumen de WhatsApp gratis y de forma privada:"
     }[state.lang] || "Try WhatsApp Wrapped:";
     if (nativeShare && navigator.share) {
-      const shareData = { title: "WhatsApp Wrapped 2026", text: shareText, url: shareUrl };
+      const shareData = { title: "WhatsApp Wrapped 2026", text: `${shareText}\\n${shareUrl}`, url: shareUrl };
       if (typeof File !== "undefined" && navigator.canShare) {
         const file = new File([blob], fileName, { type: "image/png" });
         if (navigator.canShare({ files: [file] })) {
@@ -970,6 +979,29 @@
   $("dlStoryBtn").addEventListener("click", () => exportCard("story", false));
   $("dlSquareBtn").addEventListener("click", () => exportCard("square", false));
   $("shareNativeBtn").addEventListener("click", () => exportCard("story", true));
+  $("shareToolBtn").addEventListener("click", async () => {
+    const t = I18N[state.lang];
+    const shareUrl = window.location.href.split("#")[0];
+    const shareData = { title: "WhatsApp Wrapped 2026", text: t.shareToolText + "\\n" + shareUrl, url: shareUrl };
+    if (navigator.share) {
+      try { await navigator.share(shareData); return; }
+      catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setStatus("", t.shareToolCopied);
+    } catch (e) {
+      const field = document.createElement("textarea");
+      field.value = shareUrl;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      try { document.execCommand("copy"); setStatus("", t.shareToolCopied); }
+      finally { field.remove(); }
+    }
+  });
 
   applyLanguage(state.lang);
 })();
