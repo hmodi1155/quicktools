@@ -2443,9 +2443,9 @@
       holidays.addEventListener("input",QT.debounce(function(){calculateBetween();calculateAdd();},150));
       holidays.addEventListener("change",function(){calculateBetween();calculateAdd();});
 
-      betweenPanel.appendChild(row(F(label("start"),start),F(label("end"),end),F(label("weekend"),weekendMode)));
+      betweenPanel.appendChild(row(F(label("start"),start),F(label("end"),end)));
       betweenPanel.appendChild(E("label",{class:"check"},includeEnd,E("span",{},label("include"))));
-      betweenPanel.appendChild(F(label("holidays"),holidays,label("holidayHint")));
+      
       betweenPanel.appendChild(resultBetween);
       betweenPanel.appendChild(E("div",{class:"tool-actions"},betweenCopy));
 
@@ -2453,12 +2453,13 @@
       addPanel.appendChild(F(label("count"),amount));
       addPanel.appendChild(E("p",{class:"hint"},label("presets")));
       addPanel.appendChild(presetButtons);
-      addPanel.appendChild(F(label("weekend"),weekendMode));
-      addPanel.appendChild(F(label("holidays"),holidays,label("holidayHint")));
+      
       addPanel.appendChild(resultAdd);
       addPanel.appendChild(E("div",{class:"tool-actions"},addCopy));
 
       el.appendChild(tabs);
+      el.appendChild(F(label("weekend"),weekendMode));
+      el.appendChild(F(label("holidays"),holidays,label("holidayHint")));
       el.appendChild(betweenPanel);
       el.appendChild(addPanel);
       calculateBetween(); calculateAdd();
