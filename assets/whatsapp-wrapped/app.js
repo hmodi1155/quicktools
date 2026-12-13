@@ -789,7 +789,7 @@
       es: "Crea tu resumen de WhatsApp gratis y de forma privada:"
     }[state.lang] || "Try WhatsApp Wrapped:";
     if (nativeShare && navigator.share) {
-      const shareData = { title: "WhatsApp Wrapped 2026", text: `${shareText}\\n${shareUrl}`, url: shareUrl };
+      const shareData = { title: "WhatsApp Wrapped 2026", text: `${shareText}\n${shareUrl}`, url: shareUrl };
       if (typeof File !== "undefined" && navigator.canShare) {
         const file = new File([blob], fileName, { type: "image/png" });
         if (navigator.canShare({ files: [file] })) {
@@ -982,7 +982,7 @@
   $("shareToolBtn").addEventListener("click", async () => {
     const t = I18N[state.lang];
     const shareUrl = window.location.href.split("#")[0];
-    const shareData = { title: "WhatsApp Wrapped 2026", text: t.shareToolText + "\\n" + shareUrl, url: shareUrl };
+    const shareData = { title: "WhatsApp Wrapped 2026", text: t.shareToolText + "\n" + shareUrl, url: shareUrl };
     if (navigator.share) {
       try { await navigator.share(shareData); return; }
       catch (e) { if (e && e.name === "AbortError") return; }
