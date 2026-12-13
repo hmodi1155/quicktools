@@ -572,7 +572,7 @@ check("tool cards include premium category illustrations", () => {
   assert(html.includes('class="card-art"'), "tool illustration panel is missing");
   assert(html.includes('class="art-label"'), "category label is missing from tool illustrations");
   const cards = (html.match(/data-tool-card/g) || []).length;
-  const illustrations = (html.match(/class="[^"]*\\bcard-art\\b[^"]*"/g) || []).length;
+  const illustrations = (html.match(/class="(?:[^"]+ )?card-art(?: [^"]+)?"/g) || []).length;
   assert(illustrations === cards, illustrations + " illustrations for " + cards + " tool cards");
   return cards + " illustrated tool cards";
 });
