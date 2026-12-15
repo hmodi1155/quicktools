@@ -199,6 +199,7 @@ function build() {
       [root + "#directory", "All tools", "tools"],
       [root + "real-estate-tools/", "Real Estate", "real-estate"],
       [root + "categories/", "Categories", "categories"],
+      [root + "articles/", "Articles and guides", "articles"],
       [root + "pages/studio/", "Studio", "studio"],
       [root + "pages/about/", "About", "about"],
       [root + "pages/contact/", "Contact", "contact"]
