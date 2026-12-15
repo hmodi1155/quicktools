@@ -1883,3 +1883,25 @@ input:focus, select:focus, textarea:focus {
   .tool-panel { padding: 17px; }
   .page-head { padding-top: 28px; }
 }
+
+
+/* Temporary AdSense pause: hide ad placements while the site is reviewed.
+   Keep ad configuration and ads.txt so monetization can be restored after approval. */
+.ad-slot,
+.ad-slot-tool,
+.ad-slot-label,
+.ad-slot-inner,
+.adsbygoogle,
+.ad-container,
+.ad-banner,
+.advertisement,
+[data-ad-slot],
+[data-ad-unit] {
+  display: none !important;
+  visibility: hidden !important;
+  min-height: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
