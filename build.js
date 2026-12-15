@@ -743,23 +743,23 @@ function build(options) {
       desc: "Format, validate, and beautify JSON data online with syntax highlighting and instant error detection. 100% client-side privacy."
     },
     "business-days": {
-      title: "Business Days Calculator – 5, 10, 15 & 30 Days From Today | Quicktoolls",
+      title: "Business Days Calculator: 5, 10, 15 & 30 Days | Quicktoolls",
       desc: "Add 5, 10, 15 or 30 business days from today, or count working days between dates. Exclude weekends and add custom holidays with this free calculator.",
       h1: "Business Days Calculator",
       lede: "Add common working-day periods from today or count business days between two dates. Exclude weekends and enter the holidays that apply to your schedule."
     },
     "date-calculator": {
-      title: "Online Date Calculator – Days Between Dates & Add Days | Quicktoolls",
+      title: "Online Date Calculator – Days Between Dates | Quicktoolls",
       desc: "Use this online date calculator to find days between dates or add and subtract days, weeks, months and years. See the exact date and weekday instantly.",
       h1: "Online Date Calculator"
     },
     "checklist": {
-      title: "Free Online Checklist Maker – Create & Track To-Do Lists | Quicktoolls",
+      title: "Checklist Maker – Create & Track To-Do Lists | Quicktoolls",
       desc: "Create a custom checklist, add tasks, track completion and export your list as text. Your checklist is saved in this browser and does not sync to a server.",
       h1: "Online Checklist Maker"
     },
     "case-converter": {
-      title: "Text Case Converter – Uppercase, Lowercase & Title Case | Quicktoolls",
+      title: "Text Case Converter – Uppercase & Lowercase | Quicktoolls",
       desc: "Convert text to uppercase, lowercase, title case, sentence case, camelCase, snake_case and more. Preview, copy or download the result in your browser.",
       h1: "Text Case Converter"
     },
