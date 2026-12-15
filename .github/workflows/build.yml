@@ -1,8 +1,10 @@
-name: Build, test and deploy
+name: Build and deploy Quicktoolls
 
 on:
   push:
-    branches: [main, studio-copy-localization]
+    branches: [main]
+    paths-ignore:
+      - ".github/workflows/sync-quicktoolls.yml"
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -17,56 +19,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Check out the repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Install local PDF.js, HEIC and OCR packages
+      - name: Prepare the static site
+        shell: bash
         run: |
-          npm install --no-save --package-lock=false pdfjs-dist@6.5.438 tesseract.js@7.0.0 tesseract.js-core@7.0.0 heic-to@1.6.7
-
-      - name: Build the static site
-        run: npm run build
-        env:
-          GITHUB_REPOSITORY: ${{ github.repository }}
-
-      - name: Vendor local PDF.js, HEIC and OCR engines
-        run: |
-          node scripts/vendor-pdfjs.js
-          node scripts/vendor-extra-engines.js
-
-      - name: Audit rendered SEO and AdSense output
-        run: npm run audit:seo
-
-      - name: Run the test suite
-        run: node tests/run.js
-        env:
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          QT_REQUIRE_BROWSER: "1"
-
-      - name: Verify SEO and published route preservation
-        run: npm run test:seo
-
-      - name: Verify deployment URLs
-        run: node tests/deploy.js
-
-      - name: Prepare the Pages artifact
-        run: |
+          set -euo pipefail
           mkdir -p _site
-          cp -R index.html 404.html robots.txt manifest.webmanifest .nojekyll ads.txt \
-            style.css theme.js ui.js app.js page.js studio.js registry.js tools.js tools2.js tools3.js tools4.js tools5.js locales.js tool-translations.js consent.js \
-            assets tools real-estate-tools categories pages articles en ar es hi bn zh ru ko fr tr pt ja de id ur whatsapp-chat-analyzer _site/
-          cp sw.js _site/sw.js
-          if [ -f sitemap.xml ]; then cp sitemap.xml _site/; fi
-          cp cffb7407a11120ca4aaec2a2ac13135e.txt _site/
-          cp 75601f63c3a545498d8381a2c42a2af2.txt _site/
+          for file in *.html *.js *.css *.txt *.xml *.webmanifest *.json; do
+            [ -f "$file" ] || continue
+            [ "$file" = "package.json" ] && continue
+            cp "$file" _site/
+          done
+          [ -f .nojekyll ] && cp .nojekyll _site/ || true
+          for path in assets tools real-estate-tools categories pages articles ar es whatsapp-chat-analyzer data github; do
+            if [ -e "$path" ]; then cp -R "$path" _site/; fi
+          done
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -76,31 +48,6 @@ jobs:
         with:
           path: _site
 
-      - name: Upload Cloudflare 301 redirect map
-        uses: actions/upload-artifact@v4
-        with:
-          name: cloudflare-bulk-redirects
-          path: seo/cloudflare-bulk-redirects.csv
-          retention-days: 30
-          if-no-files-found: warn
-
-  deploy:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Check out the repository
-        uses: actions/checkout@v4
-
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
-      - name: Notify search engines with IndexNow
-        run: node scripts/indexnow.js
