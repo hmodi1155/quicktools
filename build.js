@@ -299,6 +299,7 @@ function build(options) {
       '<script defer src="' + o.root + 'consent.js' + v("consent.js") + '"></script>\n' +
       '<script src="' + o.root + 'theme.js' + v("theme.js") + '"></script>\n' +
       '<link rel="stylesheet" href="' + o.root + 'style.css' + v("style.css") + '">\n' +
+      '<link rel="stylesheet" href="' + o.root + 'assets/css/quicktoolls-v2.css">\n' +
       ld + "\n" +
       "</head>\n";
   }
@@ -759,9 +760,9 @@ function build(options) {
       h1: "Free Online Percentage Calculator"
     },
     "date-calculator": {
-      title: "Online Date Calculator – Days Between Dates & Add/Subtract Days | QuickToolls",
-      desc: "Free online date calculator to count days, weeks, months, or years between two dates, or add and subtract days from any date. Instant, private, no sign-up.",
-      h1: "Online Date Calculator"
+      title: "Date Calculator – Days Between Dates | Quicktoolls",
+      desc: "Calculate days between dates or add and subtract time. Free online date calculator with instant, private results and no sign-up.",
+      h1: "Date Calculator for Days Between Dates"
     },
     "csv-viewer": {
       title: "CSV Viewer Online – Open & Search Files | Quicktoolls",

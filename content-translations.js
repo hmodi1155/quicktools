@@ -292,6 +292,7 @@ module.exports = {
       ]
     },
     "date-calculator": {
+      "intro": "Calcula los días naturales entre dos fechas o suma y resta años, meses, semanas y días para encontrar una fecha futura o pasada.",
       "how": [
         "Elige si quieres sumar o restar tiempo, o calcular la diferencia entre fechas.",
         "Introduce la fecha inicial y los años, meses, semanas o días correspondientes.",
