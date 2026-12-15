@@ -1,3 +1,4 @@
+# Deploy the unified 128-tool homepage updates.
 name: Build and deploy Quicktoolls
 
 on:
