@@ -23,7 +23,7 @@ for (const page of pages) {
   const tools = (html.match(/class="tool-tile"/g) || []).length;
   if (tools !== 83) throw new Error(page.source + " must contain 83 static tool cards; found " + tools);
   const tabs = (html.match(/class="cat-tab/g) || []).length;
-  if (tabs !== 9) throw new Error(page.source + " must contain all 9 category filters; found " + tabs);
+  if (tabs !== 11) throw new Error(page.source + " must contain all 11 category filters; found " + tabs);
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.copyFileSync(source, target);
   console.log("Restored " + page.target + " (" + tools + " tools, " + tabs + " filters).");
