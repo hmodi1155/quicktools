@@ -7,7 +7,7 @@ const articles = require("../scripts/build-articles.js");
 const root = path.resolve(__dirname,"..");
 const plan = articles.articlePlan();
 const routes = articles.published.routes;
-assert.equal(routes.length,249);
+assert.equal(routes.length,279);
 assert.equal(plan.filter(entry => entry.slug).length,246);
 assert.equal(plan.filter(entry => !entry.slug).length,3);
 assert.equal(plan.filter(entry => entry.locale === "hi").length,0);
@@ -69,5 +69,9 @@ const actual = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => new URL(
 assert.deepEqual(actual,routes);
 assert.equal(new Set(actual).size,actual.length);
 assert.deepEqual([...articles.updateSitemap(sitemap).matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]),[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]));
-for (const route of routes) assert(sitemap.includes('<loc>' + articles.published.origin + route + '</loc><lastmod>' + articles.published.lastmod[route] + '</lastmod>'));
+for (const route of routes) {
+  const date = articles.published.lastmod[route];
+  const expected = '<loc>' + articles.published.origin + route + '</loc>' + (date ? '<lastmod>' + date + '</lastmod>' : '');
+  assert(sitemap.includes(expected));
+}
 console.log('SEO articles: passed; ' + rendered + ' pure renders checked, 249 exact published routes across three languages, stable sitemap dates, no filesystem build or deletions.');

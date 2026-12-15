@@ -338,8 +338,12 @@ function buildHub(locale, entries) {
   }).join("\n");
   return page(locale,route,t.hubTitle + " | Quicktoolls",t.hubIntro,'<main class="article-hub"><section class="article-hero"><h1>' + esc(t.hubTitle) + '</h1><p>' + esc(t.hubIntro) + '</p></section><section class="article-grid">' + cards + '</section></main>');
 }
+const externalArticleSlugs = new Set(["rental-property-cash-flow","cap-rate-explained","rental-property-roi","brrrr-method-explained","how-much-house-can-i-afford","mortgage-payment-breakdown","rental-property-expenses-guide","vacancy-rate-how-to-calculate","how-to-calculate-monthly-rent","rental-yield-vs-cap-rate"]);
 function articlePlan() {
-  return published.routes.map(route => {
+  return published.routes.filter(route => {
+    const match = route.match(routePattern);
+    return !match || !externalArticleSlugs.has(match[2] || "");
+  }).map(route => {
     const match = route.match(routePattern), locale = match[1] || "en", slug = match[2] || null;
     return { route, locale, slug, tool: slug ? tools.find(tool => articleSlug(tool.id) === slug) : null };
   });
