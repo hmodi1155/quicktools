@@ -31,8 +31,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          npm run build
-          npm run test:seo
+          node scripts/build-real-estate.js
+          node scripts/build-real-estate-articles.js
+          node tests/seo-articles.js
           mkdir -p _site
           for file in *.html *.js *.css *.txt *.xml *.webmanifest *.json; do
             [ -f "$file" ] || continue
