@@ -1,0 +1,100 @@
+name: Sync approved redesign and deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/sync-quicktoolls.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: quicktoolls-redesign-deploy
+  cancel-in-progress: false
+
+jobs:
+  sync-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the official Quicktoolls repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Fetch the approved complete site from the design repository
+        run: |
+          git clone --depth 1 --branch unify-new-design https://github.com/hmodi1155/quicktoolls-improvements.git /tmp/quicktoolls-redesign
+
+      - name: Replace site files while preserving official GitHub Actions workflows
+        shell: bash
+        run: |
+          set -euo pipefail
+          rsync -a --delete \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='node_modules/' \
+            --exclude='_site/' \
+            /tmp/quicktoolls-redesign/ ./
+
+      - name: Verify the complete site before publishing
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s index.html
+          test -s assets/css/style.css
+          test -s assets/js/app.js
+          test -s ar/index.html
+          test -s es/index.html
+          test -s sitemap.xml
+          test -s ads.txt
+          test -s tools/base64/index.html
+          tool_pages=$(find tools -mindepth 2 -name index.html | wc -l)
+          echo "Tool pages found: $tool_pages"
+          test "$tool_pages" -ge 70
+          grep -q 'quicktoolls.com' index.html
+
+      - name: Commit the synchronized site to the official repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Official repository already matches the approved redesign."
+          else
+            git commit -m "Deploy approved Quicktoolls redesign and complete site"
+            git push origin HEAD:main
+          fi
+
+      - name: Prepare GitHub Pages artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          for file in *.html *.js *.css *.txt *.xml *.webmanifest *.json; do
+            [ -f "$file" ] || continue
+            [ "$file" = "package.json" ] && continue
+            cp "$file" _site/
+          done
+          [ -f .nojekyll ] && cp .nojekyll _site/ || true
+          for path in assets tools real-estate-tools categories pages articles ar es whatsapp-chat-analyzer data github; do
+            if [ -e "$path" ]; then cp -R "$path" _site/; fi
+          done
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy the approved redesign
+        id: deployment
+        uses: actions/deploy-pages@v4
