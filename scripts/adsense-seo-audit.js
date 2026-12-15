@@ -20,7 +20,7 @@ const warnings = [];
 function walk(dir) {
   const out = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if ([".git", "node_modules", "_site", ".qt-node"].includes(entry.name)) continue;
+    if ([".git", "node_modules", "_site", ".qt-node", "tests"].includes(entry.name)) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) out.push(...walk(full));
     else if (entry.isFile() && entry.name.toLowerCase().endsWith(".html")) out.push(full);
