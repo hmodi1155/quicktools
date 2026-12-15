@@ -59,7 +59,7 @@
     });
   }
 
-  // Homepage search covers the 83 everyday tools plus all 45 real estate calculators.
+  // The unified homepage directory contains 83 core tools plus 45 real estate calculators (128 total).
   const searchInput = document.getElementById("toolSearch");
   const catTabs = document.querySelectorAll("[data-filter]");
   const toolsGrid = document.querySelector(".tools-grid");
@@ -69,14 +69,13 @@
   if (toolsGrid) {
     realEstateTools.forEach(function (item) {
       const tile = document.createElement("a");
-      tile.href = "./real-estate-tools/" + item[0] + "/";
+      tile.href = (document.body.getAttribute("data-root") || "./") + "real-estate-tools/" + item[0] + "/";
       tile.className = "tool-tile real-estate-search-tile";
       tile.setAttribute("data-category", "realestate");
       tile.setAttribute("data-slug", item[0]);
       tile.innerHTML = '<div class="tile-badge">HOME</div><div class="tile-body"><h3></h3><p></p></div>';
       tile.querySelector("h3").textContent = item[1];
       tile.querySelector("p").textContent = "Real estate calculator · " + item[2];
-      tile.style.display = "none";
       toolsGrid.appendChild(tile);
     });
   }
@@ -89,7 +88,7 @@
       const c = (tile.getAttribute("data-category") || "").toLowerCase();
       const hay = (tile.textContent + " " + (tile.getAttribute("data-slug") || "")).toLowerCase();
       const isRealEstate = c === "realestate";
-      const okCat = activeCat === "all" ? (!isRealEstate || q.length > 0) : c === activeCat;
+      const okCat = activeCat === "all" || c === activeCat;
       const okQ = !q || hay.includes(q);
       const show = okCat && okQ;
       tile.style.display = show ? "flex" : "none";
@@ -106,6 +105,8 @@
       filterTools();
     });
   });
+  // Show all 128 tools on first load, including the 45 real estate calculators.
+  filterTools();
 
   // Hero Smart File Dropzone Auto-Router
   const heroDrop = document.getElementById("heroDropzone");
