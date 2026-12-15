@@ -2424,7 +2424,7 @@
       var betweenCopy=copySummary(function(){return betweenSummary;});
       var addCopy=copySummary(function(){return addSummary;});
       var presetButtons=E("div",{class:"tool-actions business-days-presets"});
-      [5,10,15,20,30,40].forEach(function(n){
+      [5,10,15,30].forEach(function(n){
         presetButtons.appendChild(E("button",{type:"button",class:"btn small",onclick:function(){
           amount.value=String(n); calculateAdd();
         }},"+"+n));
