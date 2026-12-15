@@ -852,3 +852,25 @@ body.ads-enabled .ad-slot { display: block; }
 .redactor-faq p{margin:12px 0 0;color:var(--text-secondary)}
 .footer-bottom nav{display:flex;flex-wrap:wrap;gap:16px}
 @media(max-width:600px){.workspace-card{padding:18px}.footer-bottom nav{width:100%;gap:12px}}
+
+
+/* Temporary AdSense pause: hide ad placements while the site is reviewed.
+   Keep ad configuration and ads.txt so monetization can be restored after approval. */
+.ad-slot,
+.ad-slot-tool,
+.ad-slot-label,
+.ad-slot-inner,
+.adsbygoogle,
+.ad-container,
+.ad-banner,
+.advertisement,
+[data-ad-slot],
+[data-ad-unit] {
+  display: none !important;
+  visibility: hidden !important;
+  min-height: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
