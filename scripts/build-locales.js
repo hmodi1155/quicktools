@@ -1852,11 +1852,10 @@ function localize(html, locale, rel) {
       if (toolRoute[1] === "date-calculator" && (locale === "es" || locale === "ar")) {
         const businessDaysHref = urlFor(locale, "tools/business-days/index.html");
         const businessDaysLink = locale === "es"
-          ? ' Para contar días laborables, consulta la <a href="' + esc(businessDaysHref) + '">Calculadora de días laborables</a>.'
-          : ' لحساب أيام العمل، استخدم <a href="' + esc(businessDaysHref) + '">حاسبة أيام العمل</a>.';
-        const introStart = out.indexOf('<p data-seo-intro>');
-        const introEnd = out.indexOf('</p>', introStart);
-        if (introStart >= 0 && introEnd >= 0) out = out.slice(0, introEnd) + businessDaysLink + out.slice(introEnd);
+          ? '<p class="related-calculator-link">¿Necesitas contar solo los días laborables? Consulta la <a href="' + esc(businessDaysHref) + '">Calculadora de días laborables</a>.</p>'
+          : '<p class="related-calculator-link">لحساب أيام العمل فقط، استخدم <a href="' + esc(businessDaysHref) + '">حاسبة أيام العمل</a>.</p>';
+        const introEnd = out.indexOf('</p>', out.indexOf('<p data-seo-intro>'));
+        if (introEnd >= 0) out = out.slice(0, introEnd + 4) + businessDaysLink + out.slice(introEnd + 4);
       }
       if (toolRoute[1] === "base64" && (locale === "es" || locale === "ar")) {
         const imageToolHref = urlFor(locale, "tools/image-to-base64/index.html");
