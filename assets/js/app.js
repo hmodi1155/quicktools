@@ -89,7 +89,7 @@
       const c = (tile.getAttribute("data-category") || "").toLowerCase();
       const hay = (tile.textContent + " " + (tile.getAttribute("data-slug") || "")).toLowerCase();
       const isRealEstate = c === "realestate";
-      const okCat = activeCat === "all" ? !isRealEstate : c === activeCat;
+      const okCat = activeCat === "all" ? (!isRealEstate || q.length > 0) : c === activeCat;
       const okQ = !q || hay.includes(q);
       const show = okCat && okQ;
       tile.style.display = show ? "flex" : "none";
