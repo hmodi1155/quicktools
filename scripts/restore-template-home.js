@@ -24,6 +24,8 @@ for (const page of pages) {
   if (tools !== 83) throw new Error(page.source + " must contain 83 static tool cards; found " + tools);
   const tabs = (html.match(/class="cat-tab/g) || []).length;
   if (tabs !== 11) throw new Error(page.source + " must contain all 11 category filters; found " + tabs);
+  if (!html.includes('data-filter="realestate"') || !/Real Estate \(51\)|العقارات \(51\)|Inmobiliario \(51\)/.test(html)) throw new Error(page.source + " must expose all 51 real estate calculators.");
+  if (!/134/.test(html)) throw new Error(page.source + " must display the unified total of 134 tools.");
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.copyFileSync(source, target);
   console.log("Restored " + page.target + " (" + tools + " tools, " + tabs + " filters).");
