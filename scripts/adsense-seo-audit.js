@@ -108,6 +108,13 @@ for (const file of files) {
   if (toolId && !publishedIds.has(toolId)) fail(file, "data-tool id is not in the published registry: " + toolId);
 }
 
+for (const localizedHome of ["index.html", "ar/index.html", "es/index.html"]) {
+  const html = htmlByPath.get(localizedHome) || "";
+  if (!html || !/href=["'][^"']*articles\//i.test(html)) {
+    failures.push(localizedHome + ": main navigation is missing the Articles and guides link");
+  }
+}
+
 const home = htmlByPath.get("index.html") || "";
 const category = htmlByPath.get("categories/index.html") || "";
 const sourceCount = publishedTools.length;
