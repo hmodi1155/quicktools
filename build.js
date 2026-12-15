@@ -94,9 +94,16 @@ function esc(value) {
 function clamp(value, max) {
   const text = String(value || "").replace(/\s+/g, " ").trim();
   if (text.length <= max) return text;
-  const cut = text.slice(0, max - 1);
-  const space = cut.lastIndexOf(" ");
-  return (space > max * 0.55 ? cut.slice(0, space) : cut).replace(/[,;:.\-–—]$/, "") + "…";
+  const candidate = text.slice(0, max - 1);
+  const sentenceEnds = Array.from(candidate.matchAll(/[.!?؟。！？।۔](?=\s|$)/g));
+  const sentenceEnd = sentenceEnds.length ? sentenceEnds[sentenceEnds.length - 1].index : -1;
+  if (sentenceEnd >= Math.floor(max * 0.55)) return candidate.slice(0, sentenceEnd + 1).trim();
+  const wordEnd = candidate.lastIndexOf(" ");
+  if (wordEnd >= Math.floor(max * 0.55)) {
+    return candidate.slice(0, wordEnd).replace(/[,;:\-–—]+$/, "").trim() + "…";
+  }
+  // Never split a long word merely to satisfy a character budget.
+  return text;
 }
 
 function jsonld(value) {
@@ -309,6 +316,7 @@ function build(options) {
       [root + "#directory", "All tools", "tools"],
       [root + "real-estate-tools/", "Real Estate", "real-estate"],
       [root + "categories/", "Categories", "categories"],
+      [root + "articles/", "Articles and guides", "articles"],
       [root + "pages/studio/", "Studio", "studio"],
       [root + "pages/about/", "About", "about"],
       [root + "pages/contact/", "Contact", "contact"]
@@ -735,10 +743,25 @@ function build(options) {
       desc: "Format, validate, and beautify JSON data online with syntax highlighting and instant error detection. 100% client-side privacy."
     },
     "business-days": {
-      title: "Business Days Calculator – Count or Add Working Days From Today | QuickToolls",
-      desc: "Free business days calculator to count working days between two dates or add 5, 10, 20, or 40 business days from today. Excludes weekends and custom holidays.",
+      title: "Business Days Calculator: 5, 10, 15 & 30 Days | Quicktoolls",
+      desc: "Add 5, 10, 15 or 30 business days from today, or count working days between dates. Exclude weekends and add custom holidays with this free calculator.",
       h1: "Business Days Calculator",
-      lede: "Count working days between two dates or find the exact date after adding business days from today, excluding weekends and custom holidays."
+      lede: "Add common working-day periods from today or count business days between two dates. Exclude weekends and enter the holidays that apply to your schedule."
+    },
+    "date-calculator": {
+      title: "Online Date Calculator – Days Between Dates | Quicktoolls",
+      desc: "Use this online date calculator to find days between dates or add and subtract days, weeks, months and years. See the exact date and weekday instantly.",
+      h1: "Online Date Calculator"
+    },
+    "checklist": {
+      title: "Checklist Maker – Create & Track To-Do Lists | Quicktoolls",
+      desc: "Create a custom checklist, add tasks, track completion and export your list as text. Your checklist is saved in this browser and does not sync to a server.",
+      h1: "Online Checklist Maker"
+    },
+    "case-converter": {
+      title: "Text Case Converter – Uppercase & Lowercase | Quicktoolls",
+      desc: "Convert text to uppercase, lowercase, title case, sentence case, camelCase, snake_case and more. Preview, copy or download the result in your browser.",
+      h1: "Text Case Converter"
     },
     "url-parser": {
       title: "URL Parser – Query Parameters & Components | Quicktoolls",

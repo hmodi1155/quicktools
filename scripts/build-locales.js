@@ -1445,9 +1445,16 @@ function localizedSeoParagraph(locale, name, description, editorial) {
 function clampText(value, max) {
   const text = String(value || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   if (text.length <= max) return text;
-  const cut = text.slice(0, max - 1);
-  const space = cut.lastIndexOf(" ");
-  return (space > max * 0.55 ? cut.slice(0, space) : cut).replace(/[,;:.\-–—]$/, "") + "…";
+  const candidate = text.slice(0, max - 1);
+  const sentenceEnds = Array.from(candidate.matchAll(/[.!?؟。！？।۔](?=\s|$)/g));
+  const sentenceEnd = sentenceEnds.length ? sentenceEnds[sentenceEnds.length - 1].index : -1;
+  if (sentenceEnd >= Math.floor(max * 0.55)) return candidate.slice(0, sentenceEnd + 1).trim();
+  const wordEnd = candidate.lastIndexOf(" ");
+  if (wordEnd >= Math.floor(max * 0.55)) {
+    return candidate.slice(0, wordEnd).replace(/[,;:\-–—]+$/, "").trim() + "…";
+  }
+  // Preserve a complete token rather than cutting through a word.
+  return text;
 }
 
 function renderSpanishPage(html) {
