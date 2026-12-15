@@ -18,7 +18,7 @@ for (const [route, lang, canonical] of pages) {
   if (!langMatch || langMatch[1] !== lang) throw new Error("Incorrect language: " + route);
   if (!html.includes('<link rel="canonical" href="' + canonical + '">')) throw new Error("Incorrect canonical: " + route);
   if ((html.match(/class="tool-tile"/g) || []).length !== 83) throw new Error("Homepage tool count mismatch: " + route);
-  if ((html.match(/class="cat-tab/g) || []).length !== 9) throw new Error("Homepage category count mismatch: " + route);
+  if ((html.match(/class="cat-tab/g) || []).length !== 11) throw new Error("Homepage category count mismatch: " + route);
   if (/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(html)) throw new Error("External font dependency remains: " + route);
 }
-console.log("Homepage templates: 3 locales, 83 tools each, 9 categories each — PASS.");
+console.log("Homepage templates: 3 locales, 83 tools each, 11 categories each — PASS.");
