@@ -155,8 +155,11 @@ header.site {
 .nav {
   display: flex;
   align-items: center;
-  gap: 18px;
-  height: var(--header);
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  min-height: var(--header);
+  height: auto;
+  padding-block: 8px;
 }
 
 .logo {
@@ -169,6 +172,8 @@ header.site {
   color: var(--text);
   text-decoration: none;
   flex: none;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 .logo b { color: var(--primary); font-weight: 800; }
 .logo-mark {
@@ -180,14 +185,15 @@ header.site {
 }
 .logo-mark svg { width: 20px; height: 20px; display: block; }
 
-.nav-links { display: flex; align-items: center; gap: 4px; margin-inline-start: auto; }
+.nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-inline-start: auto; min-width: 0; }
 .nav-links a {
   color: var(--muted);
   text-decoration: none;
   font-size: .925rem;
   font-weight: 550;
-  padding: 8px 11px;
+  padding: 7px 10px;
   border-radius: 9px;
+  white-space: nowrap;
   transition: color .15s, background .15s;
 }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--text); background: var(--surface); }
