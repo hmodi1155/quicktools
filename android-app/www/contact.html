@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com https://fundingchoicesmessages.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://fundingchoicesmessages.google.com; frame-src https://www.google.com https://fundingchoicesmessages.google.com; media-src 'self' blob:; form-action 'self'">
+  <title>Contact Us — Support, Bug Reports &amp; Tool Requests | QuickToolls</title>
+  <meta name="description" content="Contact the QuickToolls team via support@quicktoolls.com for bug reports, calculator feedback, privacy inquiries, or feature suggestions. Replies within 1–2 business days.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <link rel="canonical" href="https://quicktoolls.com/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QuickToolls">
+  <meta property="og:title" content="Contact Us | QuickToolls">
+  <meta property="og:description" content="Reach QuickToolls support for bug reports, feature requests, and privacy questions.">
+  <meta property="og:url" content="https://quicktoolls.com/contact.html">
+  <meta property="og:image" content="https://quicktoolls.com/assets/img/og-cover.png">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"Contact QuickToolls","description":"Contact QuickToolls for bug reports, feature suggestions, or privacy inquiries.","url":"https://quicktoolls.com/contact.html","inLanguage":"en","publisher":{"@type":"Organization","name":"QuickToolls","url":"https://quicktoolls.com/","email":"support@quicktoolls.com"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://quicktoolls.com/"},{"@type":"ListItem","position":2,"name":"Contact Us","item":"https://quicktoolls.com/contact.html"}]}</script>
+<link rel="stylesheet" href="./app-native.css">
+</head>
+<body data-root="./">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="QuickToolls Home">
+        <img src="./assets/img/favicon.svg" alt="QuickToolls Logo" class="brand-logo" width="36" height="36">
+        <span>Quick<span class="brand-accent">Toolls</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="./index.html#all-tools">All Tools</a>
+        <a href="./real-estate-tools/index.html">Real Estate</a>
+        <a href="./articles/index.html">Guides</a>
+        <a href="./about.html">About</a>
+        <a href="./contact.html" class="active" aria-current="page">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switcher" aria-label="Language Switcher">
+          <a href="./index.html" class="active" hreflang="en">EN</a>
+          <a href="./ar/index.html" hreflang="ar">AR</a>
+          <a href="./es/index.html" hreflang="es">ES</a>
+        </div>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"></button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="container-narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="./index.html">Home</a><span>/</span><span aria-current="page">Contact Us</span>
+    </nav>
+    <section class="section">
+      <div class="tool-page-head">
+        <h1>Contact QuickToolls</h1>
+        <p>Report a bug, suggest a new browser tool or real estate calculator, or ask a privacy question.</p>
+      </div>
+      <article class="editorial-card prose">
+        <h2>Direct Contact Details</h2>
+        <div class="callout">
+          <p><strong>Email:</strong> <a href="mailto:support@quicktoolls.com">support@quicktoolls.com</a><br>
+          <strong>Website:</strong> <a href="https://quicktoolls.com/">https://quicktoolls.com</a><br>
+          <strong>Operator:</strong> Mohammed Al-Juhani — Quicktoolls<br>
+          <strong>Expected Response Time:</strong> 1–2 business days (Monday–Friday)</p>
+        </div>
+
+        <h2>Quick Message Composer (100% Client-Side)</h2>
+        <p>Because QuickToolls runs without backend servers or third-party form trackers, this form prepares a structured email directly in your own mail app so you stay in full control of what you send.</p>
+        <form id="qtContactForm" class="controls-grid" style="grid-template-columns:1fr;gap:14px;margin:18px 0;">
+          <div class="control-field">
+            <label for="cfName">Your Name (optional)</label>
+            <input type="text" id="cfName" placeholder="e.g., Alex Morgan" autocomplete="name">
+          </div>
+          <div class="control-field">
+            <label for="cfTopic">Inquiry Type</label>
+            <select id="cfTopic">
+              <option value="Bug Report">Report a Tool or Calculator Bug</option>
+              <option value="Feature Suggestion">Suggest a New Tool or Preset</option>
+              <option value="Privacy or Legal Inquiry">Privacy, GDPR/CCPA, or Legal Inquiry</option>
+              <option value="Advertising & Partnerships">Advertising or Editorial Feedback</option>
+              <option value="General Inquiry">General Question</option>
+            </select>
+          </div>
+          <div class="control-field">
+            <label for="cfPage">Tool or Page URL (optional)</label>
+            <input type="text" id="cfPage" placeholder="e.g., https://quicktoolls.com/tools/business-days/">
+          </div>
+          <div class="control-field">
+            <label for="cfMessage">Message</label>
+            <textarea id="cfMessage" rows="5" required placeholder="Describe your question, the steps to reproduce an issue, or the calculator you would like to see..."></textarea>
+          </div>
+          <div>
+            <button type="submit" class="btn btn-primary">Open Pre-Filled Email</button>
+            <p id="qtContactStatus" aria-live="polite" style="margin-top:10px;font-size:0.92rem;"></p>
+          </div>
+        </form>
+
+        <h2>Helpful Tips for Faster Support</h2>
+        <ul>
+          <li><strong>Bug Reports:</strong> Include the tool name, your browser and device (e.g., Chrome on Windows or Safari on iOS), and the steps that produced the issue. If a specific PDF or image triggered an error, describe its format and file size rather than attaching private files.</li>
+          <li><strong>Calculator Corrections:</strong> If you notice an outdated fee rate or formula note on any US real estate calculator, let us know the calculator URL and state/source so we can review and update it promptly.</li>
+          <li><strong>Email Privacy:</strong> Please never email passwords, Social Security numbers, bank credentials, identity documents, or confidential files. Review our <a href="./privacy.html">Privacy</a> and <a href="./disclaimer.html">Disclaimer</a> before sending a message.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="./index.html" class="brand">
+            <img src="./assets/img/favicon.svg" alt="" class="brand-logo" width="34" height="34">
+            <span>Quick<span class="brand-accent">Toolls</span></span>
+          </a>
+          <p>83 free client-side browser tools &amp; 52 US real estate calculators. Zero file uploads, zero sign-ups, instant results.</p>
+        </div>
+        <div class="footer-col">
+          <h4>PDF &amp; Image Suite</h4>
+          <ul>
+            <li><a href="./tools/image-tool/index.html">Image Compressor &amp; WebP</a></li>
+            <li><a href="./tools/pdf-merge/index.html">Merge PDF</a></li>
+            <li><a href="./tools/compress-pdf-to-200kb/index.html">Compress PDF to 200KB</a></li>
+            <li><a href="./tools/compress-pdf-to-500kb/index.html">Compress PDF to 500KB</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Text &amp; Developer</h4>
+          <ul>
+            <li><a href="./tools/word-counter/index.html">Word &amp; Character Counter</a></li>
+            <li><a href="./tools/find-replace/index.html">Find &amp; Replace Text</a></li>
+            <li><a href="./tools/json-formatter/index.html">JSON Formatter &amp; Validator</a></li>
+            <li><a href="./tools/checklist/index.html">Online Checklist Creator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Time &amp; Real Estate</h4>
+          <ul>
+            <li><a href="./tools/business-days/index.html">Business Days Calculator</a></li>
+            <li><a href="./tools/date-calculator/index.html">Online Date Calculator</a></li>
+            <li><a href="./real-estate-tools/homeowners-insurance-calculator/index.html">Homeowners Insurance Calc</a></li>
+            <li><a href="./real-estate-tools/index.html">All 52 Real Estate Tools</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company &amp; Legal</h4>
+          <ul>
+            <li><a href="./articles/index.html">Guides &amp; Articles</a></li>
+            <li><a href="./about.html">About Us</a></li>
+            <li><a href="./contact.html">Contact Us</a></li>
+            <li><a href="./privacy.html">Privacy</a></li>
+            <li><a href="./terms.html">Terms of Service</a></li>
+            <li><a href="./disclaimer.html">Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 QuickToolls (quicktoolls.com). All rights reserved.</span>
+        <span>100% Client-Side Browser Execution &bull; EN / AR / ES</span>
+      </div>
+    </div>
+  </footer>
+  <script defer src="./consent.js"></script>
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/app.js"></script>
+  <script defer src="./assets/js/contact-form.js"></script>
+<script src="./app-bridge.js" defer></script>
+</body>
+</html>

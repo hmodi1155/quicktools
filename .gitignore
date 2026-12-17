@@ -12,3 +12,8 @@ tests/artifacts/
 .DS_Store
 Thumbs.db
 *.log
+
+# Android Capacitor app build artifacts and dependencies
+android-app/node_modules
+android-app/android/.gradle
+android-app/android/app/build

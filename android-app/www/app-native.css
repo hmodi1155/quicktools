@@ -1,0 +1,21 @@
+/* QuickToolls Android App Native Adjustments */
+body {
+  padding-bottom: 65px !important;
+}
+
+button,
+.btn,
+[role="button"],
+nav,
+nav a,
+menu,
+.menu,
+.nav,
+.navbar,
+[role="menu"],
+[role="menuitem"],
+header a {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
