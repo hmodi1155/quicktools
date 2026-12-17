@@ -414,11 +414,15 @@ function build(options) {
       '</svg>';
   }
 
+  function tool3dImg(id, name, root, size, cls, eager) {
+    return '<img class="' + cls + '" src="' + root + 'assets/img/tools-3d/' + esc(id) + '.png" alt="' + esc(name || "") + '" width="' + size + '" height="' + size + '" loading="' + (eager ? "eager" : "lazy") + '" decoding="async">';
+  }
+
   function card(tool, root) {
     const cat = cats[tool.cat];
     return '<article class="card" data-tool-card data-id="' + tool.id + '" data-cat="' + tool.cat + '" data-name="' + esc(tool.name) +
       '" data-desc="' + esc(tool.desc) + '" data-kw="' + esc(tool.kw || "") + '" data-added="' + esc(tool.added || "") + '">' +
-      '<div class="card-art" aria-hidden="true"><span class="art-orbit art-orbit-one"></span><span class="art-orbit art-orbit-two"></span><span class="ic">' + toolArtwork(tool) + '</span><span class="art-label">' + esc(cat.short) + '</span><span class="art-spark art-spark-one">✦</span><span class="art-spark art-spark-two">✧</span></div>' +
+      '<div class="card-art" aria-hidden="true"><span class="art-orbit art-orbit-one"></span><span class="art-orbit art-orbit-two"></span><span class="ic">' + tool3dImg(tool.id, "", root, 62, "card-3d-icon", false) + '</span><span class="art-label">' + esc(cat.short) + '</span><span class="art-spark art-spark-one">✦</span><span class="art-spark art-spark-two">✧</span></div>' +
       '<a class="title" href="' + root + "tools/" + tool.id + '/">' + esc(tool.name) + "</a>" +
       "<p>" + esc(tool.desc) + "</p>" +
       '<div class="meta"><span>' + esc(cat.short) + '</span><span aria-hidden="true">→</span></div>' +
@@ -1040,8 +1044,8 @@ function build(options) {
     const body =
       '<div class="w">' +
       crumbs([{ label: "Home", href: root }, { label: cat.name, href: root + "categories/" + tool.cat + "/" }, { label: tool.name }]) +
-      '<header class="page-head"><span class="badge">' + esc(cat.name) + "</span><h1>" + esc((TOOL_META[tool.id] && TOOL_META[tool.id].h1) || tool.name) + "</h1>" +
-      '<p class="lede">' + esc((TOOL_META[tool.id] && TOOL_META[tool.id].lede) || tool.desc) + "</p>" +
+      '<header class="page-head"><span class="badge">' + esc(cat.name) + '</span><div class="page-head-3d">' + tool3dImg(tool.id, tool.name, root, 72, "page-head-3d-icon", true) + '<div><h1>' + esc((TOOL_META[tool.id] && TOOL_META[tool.id].h1) || tool.name) + "</h1>" +
+      '<p class="lede">' + esc((TOOL_META[tool.id] && TOOL_META[tool.id].lede) || tool.desc) + "</p></div></div>" +
       '<p class="meta-line">Updated <time datetime="' + esc(updated) + '">' + esc(prettyDate(updated)) + "</time> · Free · No sign-up · Runs on your device</p></header>" +
       '<div class="tool-layout">' +
       '<div class="tool-panel"><h2 class="sr">Use ' + esc(tool.name) + '</h2><div id="tool-mount"><p class="loading">Loading the tool…</p>' +

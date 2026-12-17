@@ -300,12 +300,13 @@ function build() {
       "</head>\n";
   }
 
-  function cardHtml(tool, hrefPrefix) {
+  function cardHtml(tool, hrefPrefix, assetRoot) {
     const cat = catById[tool.cat];
-    const iconSvg = icons.tools[tool.id];
+    const imgBase = assetRoot || "../";
+    const iconImg = '<img class="re-3d-icon" src="' + imgBase + 'assets/img/tools-3d/' + esc(tool.id) + '.png" alt="" width="52" height="52" loading="lazy" decoding="async">';
     return '<a class="re-card" data-re-card data-cat="' + esc(tool.cat) + '" data-name="' + esc(tool.name) + '" data-desc="' + esc(tool.cardDesc) + '" data-kw="' + esc(tool.kw) + '" href="' + hrefPrefix + tool.id + '/">' +
       '<div class="re-card-top">' +
-        '<span class="re-card-icon" aria-hidden="true">' + iconSvg + "</span>" +
+        '<span class="re-card-icon" aria-hidden="true">' + iconImg + "</span>" +
         '<span class="re-card-cat"><span class="re-card-cat-dot" aria-hidden="true"></span>' + esc(cat.short) + "</span>" +
       "</div>" +
       "<h3>" + esc(tool.name) + "</h3>" +
@@ -487,7 +488,7 @@ function build() {
         ]) +
         '<header class="re-page-head">' +
           '<div class="re-page-head-card" data-cat="' + esc(tool.cat) + '">' +
-            '<span class="re-page-head-icon" aria-hidden="true">' + icons.tools[tool.id] + "</span>" +
+            '<span class="re-page-head-icon" aria-hidden="true"><img class="re-3d-head-icon" src="../../assets/img/tools-3d/' + esc(tool.id) + '.png" alt="" width="68" height="68" loading="eager" decoding="async"></span>' +
             '<div class="re-page-head-copy">' +
               '<span class="re-cat-badge"><span class="re-card-cat-dot" aria-hidden="true"></span>' + esc(cat.name) + ' · US Market</span>' +
               "<h1>" + esc(displayH1) + "</h1>" +
@@ -525,7 +526,7 @@ function build() {
         "</article>" +
         '<section class="re-related-section" aria-labelledby="re-related-heading">' +
           '<div class="section-head"><div><h2 id="re-related-heading">Related US Real Estate Calculators</h2><p>Continue your analysis with these connected tools, or <a href="../">browse all 52 US real estate calculators</a>.</p></div></div>' +
-          '<div class="re-card-grid">' + relatedTools.map((rel) => cardHtml(rel, "../")).join("") + "</div>" +
+          '<div class="re-card-grid">' + relatedTools.map((rel) => cardHtml(rel, "../", "../../")).join("") + "</div>" +
         "</section>" +
       "</div>";
 

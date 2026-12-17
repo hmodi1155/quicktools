@@ -486,7 +486,7 @@ function buildRelatedHtml(locale, ids, rootPrefix) {
   const toolBase = locale === "en" ? rootPrefix + "tools/" : rootPrefix + locale + "/tools/";
   const cards = ids.filter((id) => cat[id]).map((id) => {
     const [name, desc] = cat[id];
-    return '<a class="related-tool-card" href="' + toolBase + id + '/"><strong>' + esc(name) + '</strong><span>' + esc(desc) + '</span></a>';
+    return '<a class="related-tool-card" href="' + toolBase + id + '/"><div class="related-tool-head"><img class="related-tool-3d" src="' + rootPrefix + 'assets/img/tools-3d/' + id + '.png" alt="" width="38" height="38" loading="lazy" decoding="async"><strong>' + esc(name) + '</strong></div><span>' + esc(desc) + '</span></a>';
   }).join("\n        ");
   return '\n    <section class="related-tools-section" aria-labelledby="related-tools-heading">\n' +
     '      <h2 id="related-tools-heading">' + esc(heading) + '</h2>\n' +
@@ -794,8 +794,7 @@ function upgradePage(relPath, locale, id, data) {
     '  <main class="container-narrow">\n' +
     '    <nav class="breadcrumbs" aria-label="Breadcrumb">' + crumbsHtml + "</nav>\n" +
     '    <div class="tool-page-head">\n' +
-    "      <h1>" + esc(h1) + "</h1>\n" +
-    "      <p>" + esc(lede) + "</p>\n" +
+    '      <div class="tool-head-3d"><img class="tool-head-3d-img" src="' + root + 'assets/img/tools-3d/' + id + '.png" alt="" width="72" height="72" loading="eager" decoding="async"><div><h1>' + esc(h1) + '</h1><p>' + esc(lede) + '</p></div></div>\n' +
     "    </div>\n" +
     "    " + workspaceHtml + adBlock + "\n" +
     "    " + editorialHtml + relatedHtml + "\n" +

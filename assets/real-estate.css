@@ -1487,3 +1487,24 @@
   .re-home-promo-card { gap: 12px; padding: 16px; }
   .re-home-promo-icon { flex-basis: 44px; height: 44px; border-radius: 13px; }
 }
+
+/* 3D Real Estate Calculator Icons */
+.re-card-icon img.re-3d-icon {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 5px 10px rgba(15, 23, 42, 0.16));
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.re-card:hover .re-card-icon img.re-3d-icon {
+  transform: translateY(-2px) scale(1.08);
+  filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.22));
+}
+.re-page-head-icon img.re-3d-head-icon {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.18));
+}

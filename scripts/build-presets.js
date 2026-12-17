@@ -228,7 +228,7 @@ for (const preset of BD_PRESETS) {
   ];
 
   const relatedCards = relatedIds.map(([id, name, copy]) =>
-    '<article class="card"><a class="title" href="../' + id + '/">' + esc(name) + '</a><p>' + esc(copy) + '</p><div class="meta"><span>Date &amp; Time</span><span aria-hidden="true">→</span></div></article>'
+    '<article class="card"><div class="card-art" aria-hidden="true"><span class="ic"><img class="card-3d-icon" src="../../assets/img/tools-3d/' + id + '.png" alt="" width="62" height="62" loading="lazy" decoding="async"></span></div><a class="title" href="../' + id + '/">' + esc(name) + '</a><p>' + esc(copy) + '</p><div class="meta"><span>Date &amp; Time</span><span aria-hidden="true">→</span></div></article>'
   ).join("");
 
   const html = "<!doctype html>\n" +
@@ -264,7 +264,7 @@ for (const preset of BD_PRESETS) {
     sharedHeader("../../") +
     '<main id="main"><div class="w">' +
       '<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span class="sep" aria-hidden="true">/</span><a href="../business-days/">Business Days Calculator</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">' + esc(h1) + '</span></nav>' +
-      '<header class="page-head"><span class="badge">Date &amp; Time Tools</span><h1>' + esc(h1) + '</h1><p class="lede">Instantly check the exact calendar date ' + preset.days + ' working days from today—automatically skipping Saturdays and Sundays locally in your browser.</p><p class="meta-line">Updated <time datetime="' + BUILD_DATE + '">' + BUILD_DATE + '</time> · Free · Instant · 100% Private</p></header>' +
+      '<header class="page-head"><span class="badge">Date &amp; Time Tools</span><div class="page-head-3d"><img class="page-head-3d-icon" src="../../assets/img/tools-3d/' + slug + '.png" alt="" width="72" height="72" loading="eager" decoding="async"><div><h1>' + esc(h1) + '</h1><p class="lede">Instantly check the exact calendar date ' + preset.days + ' working days from today—automatically skipping Saturdays and Sundays locally in your browser.</p></div></div><p class="meta-line">Updated <time datetime="' + BUILD_DATE + '">' + BUILD_DATE + '</time> · Free · Instant · 100% Private</p></header>' +
       '<div class="tool-layout">' +
         '<section class="tool-panel bd-tool-panel" aria-labelledby="result-heading">' +
           '<div class="bd-result-top"><span class="bd-eyebrow">Your exact target date</span><span class="bd-live">Live local clock</span></div>' +
@@ -381,7 +381,7 @@ for (const preset of BD_PRESETS) {
     ["pdf-to-jpg", "PDF to JPG Converter", "Export PDF pages as high-resolution JPG images in one ZIP."],
     ["pdf-extract-pages", "Split & Extract PDF Pages", "Remove extra pages before compressing for sharper quality."]
   ].map(([id, name, copy]) =>
-    '<article class="card"><a class="title" href="../' + id + '/">' + esc(name) + '</a><p>' + esc(copy) + '</p><div class="meta"><span>PDF</span><span aria-hidden="true">→</span></div></article>'
+    '<article class="card"><div class="card-art" aria-hidden="true"><span class="ic"><img class="card-3d-icon" src="../../assets/img/tools-3d/' + id + '.png" alt="" width="62" height="62" loading="lazy" decoding="async"></span></div><a class="title" href="../' + id + '/">' + esc(name) + '</a><p>' + esc(copy) + '</p><div class="meta"><span>PDF</span><span aria-hidden="true">→</span></div></article>'
   ).join("");
 
   const html = "<!doctype html>\n" +
@@ -416,7 +416,7 @@ for (const preset of BD_PRESETS) {
     sharedHeader("../../") +
     '<main id="main"><div class="w">' +
       '<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span class="sep" aria-hidden="true">/</span><a href="../../categories/pdf/">PDF Tools</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Compress PDF to 500KB</span></nav>' +
-      '<header class="page-head"><span class="badge">PDF Tools</span><h1>' + esc(h1) + '</h1><p class="lede">Reduce multi-page PDFs to 500 KB or less while keeping text, signatures, and tables crisp—100% locally in your browser with zero file uploads.</p><p class="meta-line">Updated <time datetime="' + BUILD_DATE + '">' + BUILD_DATE + '</time> · Free · No sign-up · Runs on your device</p></header>' +
+      '<header class="page-head"><span class="badge">PDF Tools</span><div class="page-head-3d"><img class="page-head-3d-icon" src="../../assets/img/tools-3d/' + slug + '.png" alt="" width="72" height="72" loading="eager" decoding="async"><div><h1>' + esc(h1) + '</h1><p class="lede">Reduce multi-page PDFs to 500 KB or less while keeping text, signatures, and tables crisp—100% locally in your browser with zero file uploads.</p></div></div><p class="meta-line">Updated <time datetime="' + BUILD_DATE + '">' + BUILD_DATE + '</time> · Free · No sign-up · Runs on your device</p></header>' +
       '<div class="tool-layout">' +
         '<div class="tool-panel"><h2 class="sr">Use Compress PDF to 500KB</h2><div id="tool-mount"><p class="loading">Loading the PDF compressor…</p><noscript><p class="msg warn">This tool needs JavaScript. Everything runs locally on your device.</p></noscript></div></div>' +
         '<article class="prose">' +

@@ -179,11 +179,12 @@
   if (toolsGrid) {
     realEstateTools.forEach(function (item) {
       const tile = document.createElement("a");
-      tile.href = (document.body.getAttribute("data-root") || "./") + "real-estate-tools/" + item[0] + "/";
+      const rootPath = document.body.getAttribute("data-root") || "./";
+      tile.href = rootPath + "real-estate-tools/" + item[0] + "/";
       tile.className = "tool-tile real-estate-search-tile";
       tile.setAttribute("data-category", "realestate");
       tile.setAttribute("data-slug", item[0]);
-      tile.innerHTML = '<div class="tile-badge">HOME</div><div class="tile-body"><h3></h3><p></p></div>';
+      tile.innerHTML = '<div class="tile-badge"><img class="tool-3d-icon" src="' + rootPath + 'assets/img/tools-3d/' + item[0] + '.png" alt="" width="48" height="48" loading="lazy" decoding="async"></div><div class="tile-body"><h3></h3><p></p></div>';
       tile.querySelector("h3").textContent = (realEstateNames[lang] && realEstateNames[lang][item[0]]) || item[1];
       tile.querySelector("p").textContent = lang === "ar"
         ? "حاسبة للسوق العقاري الأمريكي · تفتح الأداة باللغة الإنجليزية"

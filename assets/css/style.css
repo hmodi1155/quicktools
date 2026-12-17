@@ -433,14 +433,53 @@ code, .mono { font-family: var(--font-mono); }
   color: inherit;
 }
 .tile-badge {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 56px;
+  height: 56px;
+  padding: 4px;
+  border-radius: 15px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
   font-weight: 800;
   font-size: 0.78rem;
+  overflow: visible;
+}
+.tool-3d-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.14));
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.tool-tile:hover .tool-3d-icon {
+  transform: translateY(-2px) scale(1.08);
+  filter: drop-shadow(0 7px 14px rgba(15, 23, 42, 0.2));
+}
+.tool-head-3d {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.tool-head-3d-img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.16));
+}
+.related-tool-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.related-tool-3d {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.14));
+}
   letter-spacing: -0.01em;
 }
 .tool-tile[data-category="pdf"] .tile-badge { background: var(--cat-pdf-bg); color: var(--cat-pdf-fg); }

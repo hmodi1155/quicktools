@@ -2477,6 +2477,7 @@ function localize(html, locale, rel) {
        and point nav/footer links cleanly up to the canonical English /real-estate-tools/. */
     out = out.replace(/<section[^>]*data-en-only-block="true"[\s\S]*?<\/section>/gi, "");
     out = out.replace(/href="((?:\.\.\/)*)real-estate-tools\/"/g, 'href="../$1real-estate-tools/"');
+    out = out.replace(/src="((?:\.\.\/)*)assets\/img\/tools-3d\//g, 'src="../$1assets/img/tools-3d/');
     if (/^tools\//.test(rel) && out.includes('registry.js') && !out.includes('tool-translations.js')) {
       out = out.replace(/(<script[^>]*src="([^"]*?)registry\.js)/, '<script defer src="$2tool-translations.js"></script>$1');
     }
@@ -2541,7 +2542,7 @@ for (const locale of QT_LOCALE_ORDER) {
         recursive: true,
         filter: (entry) => {
           const relative = path.relative(source, entry).split(path.sep).join("/");
-          return relative !== "vendor" && !relative.startsWith("vendor/") && !relative.startsWith("real-estate");
+          return relative !== "vendor" && !relative.startsWith("vendor/") && !relative.startsWith("real-estate") && relative !== "img/tools-3d" && !relative.startsWith("img/tools-3d/");
         }
       });
     } else {
