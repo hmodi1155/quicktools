@@ -480,8 +480,6 @@ code, .mono { font-family: var(--font-mono); }
   flex-shrink: 0;
   filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.14));
 }
-  letter-spacing: -0.01em;
-}
 .tool-tile[data-category="pdf"] .tile-badge { background: var(--cat-pdf-bg); color: var(--cat-pdf-fg); }
 .tool-tile[data-category="image"] .tile-badge { background: var(--cat-image-bg); color: var(--cat-image-fg); }
 .tool-tile[data-category="text"] .tile-badge { background: var(--cat-text-bg); color: var(--cat-text-fg); }
@@ -490,6 +488,8 @@ code, .mono { font-family: var(--font-mono); }
 .tool-tile[data-category="time"] .tile-badge { background: var(--cat-time-bg); color: var(--cat-time-fg); }
 .tool-tile[data-category="design"] .tile-badge { background: var(--cat-design-bg); color: var(--cat-design-fg); }
 .tool-tile[data-category="productivity"] .tile-badge { background: var(--cat-prod-bg); color: var(--cat-prod-fg); }
+.tool-tile[data-category="conv"] .tile-badge { background: rgba(14, 165, 233, 0.12); color: #0284c7; }
+.tool-tile[data-category="realestate"] .tile-badge { background: rgba(16, 185, 129, 0.12); color: #059669; }
 
 .tile-body h3 {
   margin: 0 0 4px;

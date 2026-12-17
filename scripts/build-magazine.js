@@ -95,8 +95,8 @@ const MAG_STYLE = [
   ".mag-cta-copy{flex:1 1 260px;min-width:0}",
   ".mag-cta h2{margin:0 0 6px;font-size:1.18rem}",
   ".mag-cta p{margin:0}",
-  ".mag-cta .btn-go{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:12px;background:var(--primary);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}",
-  ".mag-cta .btn-go:hover{filter:brightness(.94)}",
+  ".mag-cta .btn-go{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:12px;background:var(--primary);color:#fff!important;font-weight:700;text-decoration:none!important;white-space:nowrap}",
+  ".mag-cta .btn-go:hover{color:#fff!important;filter:brightness(.94)}",
   ".mag .table-wrap{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--border);border-radius:12px}",
   ".mag table{width:100%;border-collapse:collapse;font-size:.95rem}",
   ".mag th,.mag td{padding:11px 14px;border-bottom:1px solid var(--border);text-align:start}",
@@ -218,7 +218,7 @@ function renderShell(loc, route, metaTitle, metaDesc, bodyHtml, alternatesHtml, 
     + '<meta property="og:description" content="' + esc(metaDesc) + '">'
     + '<meta property="og:url" content="' + canonical + '">'
     + enHead
-    + '<link rel="stylesheet" href="' + assets + 'style.css">'
+    + '<link rel="stylesheet" href="' + assets + 'style.css?v=20261217b">'
     + '<style>' + styleBlock + '</style>'
     + schemaTags
     + '<script src="' + assets + 'theme.js"></script>'
@@ -312,7 +312,11 @@ function renderArticlePage(baseArticle, loc) {
       + "</ul></section>"
     : "";
 
-  const ctaCard = '<aside class="mag-cta"><div class="mag-cta-copy"><h2>' + esc(tName) + "</h2><p>" + esc(tDesc) + '</p></div><a class="btn-go" href="' + tHref + '">' + esc(ui.open) + "</a></aside>";
+  const magAssets = "../".repeat(route.split("/").filter(Boolean).length);
+  const magIcon = fs.existsSync(path.join(ROOT, "assets", "img", "tools-3d", baseArticle.tool + ".png"))
+    ? '<img class="mag-cta-3d" src="' + magAssets + 'assets/img/tools-3d/' + esc(baseArticle.tool) + '.png" alt="" width="60" height="60" loading="lazy" decoding="async">'
+    : "";
+  const ctaCard = '<aside class="mag-cta">' + magIcon + '<div class="mag-cta-copy"><h2>' + esc(tName) + "</h2><p>" + esc(tDesc) + '</p></div><a class="btn-go" href="' + tHref + '">' + esc(ui.open) + "</a></aside>";
 
   let enMetaRow = "";
   let enQuickHtml = "";

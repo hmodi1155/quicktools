@@ -767,7 +767,7 @@ function upgradePage(relPath, locale, id, data) {
     '  <meta name="twitter:card" content="summary_large_image">\n' +
     '  <meta name="twitter:title" content="' + esc(data.title) + '">\n' +
     '  <meta name="twitter:description" content="' + esc(data.desc) + '">\n' +
-    '  <link rel="stylesheet" href="' + root + 'assets/css/style.css">\n' +
+    '  <link rel="stylesheet" href="' + root + 'assets/css/style.css?v=20261217b">\n' +
     "  " + ldBlocks + "\n" +
     "</head>\n" +
     '<body data-root="' + root + '">\n' +
@@ -801,7 +801,10 @@ function upgradePage(relPath, locale, id, data) {
     "  </main>\n" +
     footerHtml + "\n" +
     '  <script defer src="' + root + 'consent.js"></script>\n' +
-    bodyEndScripts.map((src) => '  <script src="' + src + '"></script>').join("\n") + "\n" +
+    bodyEndScripts.map((src) => {
+      const clean = src.replace(/\?v=[^"']+$/, "");
+      return '  <script src="' + (clean.endsWith("/app.js") ? clean + "?v=20261217b" : src) + '"></script>';
+    }).join("\n") + "\n" +
     "</body>\n</html>\n";
 
   fs.writeFileSync(full, out, "utf8");

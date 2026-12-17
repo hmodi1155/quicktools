@@ -1935,3 +1935,51 @@ input:focus, select:focus, textarea:focus {
   .page-head-3d { flex-direction: column; align-items: flex-start; gap: 10px; }
   .page-head-3d-icon { width: 58px; height: 58px; }
 }
+
+/* Article CTA Button Contrast & 3D Tool Icons */
+.article-detail a.article-tool-open,
+a.article-tool-open,
+.guide a.article-tool-btn,
+a.article-tool-btn,
+.mag a.btn-go,
+.mag-cta a.btn-go,
+.re-guide .cta a {
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font-weight: 700;
+}
+.article-detail a.article-tool-open:hover,
+a.article-tool-open:hover,
+.guide a.article-tool-btn:hover,
+a.article-tool-btn:hover,
+.mag a.btn-go:hover,
+.mag-cta a.btn-go:hover,
+.re-guide .cta a:hover {
+  color: #ffffff !important;
+  text-decoration: none !important;
+  filter: brightness(0.92);
+}
+.article-cta-3d,
+.mag-cta-3d,
+.re-cta-3d {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.16));
+}
+.article-hub-3d {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.16));
+}
+.article-guide-3d {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.18));
+}
