@@ -837,8 +837,8 @@
     cat: "dev",
     icon: "64",
     added: "2026-11-30",
-    updated: "2026-11-30",
-    kw: "base64 encode, base64 decode, base64url, utf-8",
+    updated: "2026-12-14",
+    kw: "base64 encode, base64 decode, base64url, utf-8, unicode",
     desc: "Encode text to Base64 or decode it back, with full Unicode and URL-safe support.",
     intro: "Base64 turns text or binary data into plain ASCII. This encoder works on UTF-8, so emoji, Arabic, Chinese and other non-Latin scripts survive a round trip, and the URL-safe variant replaces + and / so the result can go in a query string.",
     related: ["url-codec", "json-formatter", "image-to-base64"],
@@ -847,7 +847,37 @@
       var output = E("textarea", { class: "area code ltr", readonly: "", "aria-label": "Result" });
       var mode = "encode";
       var urlSafe = E("input", { type: "checkbox", class: "checkbox" });
+      var omitPadding = E("input", { type: "checkbox", class: "checkbox" });
       var message = E("p", { class: "hint", "aria-live": "polite" });
+      var locale = (document.documentElement.lang || "en").toLowerCase().split("-")[0];
+      var labels = {
+        es: {
+          urlSafe: "Alfabeto seguro para URL (− y _ en lugar de + y /)",
+          omit: "Omitir relleno (=)",
+          text: "Ejemplo: texto", json: "Ejemplo: JSON", unicode: "Ejemplo: Unicode/emoji",
+          chars: "caracteres", bytes: "bytes"
+        },
+        ar: {
+          urlSafe: "أبجدية آمنة للروابط (− و _ بدلًا من + و /)",
+          omit: "حذف الحشو (=)",
+          text: "مثال: نص", json: "مثال: JSON", unicode: "مثال: Unicode/إيموجي",
+          chars: "حرف", bytes: "بايت"
+        }
+      };
+      var words = labels[locale] || {
+        urlSafe: "URL-safe alphabet (− and _ instead of + and /)",
+        omit: "Omit padding (=)",
+        text: "Sample: Text", json: "Sample: JSON", unicode: "Sample: Unicode/Emoji",
+        chars: "chars", bytes: "bytes"
+      };
+      function countText(value) {
+        var chars = Array.from(value).length;
+        var byteCount = new TextEncoder().encode(value).length;
+        return nf(chars, 0) + " " + words.chars + " · " + nf(byteCount, 0) + " " + words.bytes;
+      }
+      var inputCount = E("p", { class: "hint base64-counter", "aria-live": "polite" }, countText(""));
+      var outputCount = E("p", { class: "hint base64-counter", "aria-live": "polite" }, countText(""));
+      var samples = E("div", { class: "tool-actions base64-samples", "aria-label": "Quick samples" });
 
       var buttons = E("div", { class: "segmented", role: "group", "aria-label": "Mode" });
       function syncModeUI() {
@@ -857,6 +887,7 @@
           child.setAttribute("aria-pressed", active ? "true" : "false");
         });
         urlSafe.disabled = mode !== "encode";
+        omitPadding.disabled = mode !== "encode";
       }
       [["encode", "Text → Base64"], ["decode", "Base64 → Text"]].forEach(function (pair) {
         var b = E("button", { type: "button", class: "segment" + (pair[0] === mode ? " is-active" : ""), "aria-pressed": pair[0] === mode ? "true" : "false", onclick: function () {
@@ -871,40 +902,70 @@
         var value = input.value;
         message.className = "hint";
         message.textContent = "";
-        if (!value) { output.value = ""; return; }
+        inputCount.textContent = countText(value);
+        if (!value) {
+          output.value = "";
+          outputCount.textContent = countText("");
+          return;
+        }
         try {
           if (mode === "encode") {
             var encoded = QT.bytesToBase64(new TextEncoder().encode(value));
-            if (urlSafe.checked) encoded = encoded.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+            if (urlSafe.checked) encoded = encoded.replace(/\+/g, "-").replace(/\//g, "_");
+            if (omitPadding.checked) encoded = encoded.replace(/=+$/, "");
             output.value = encoded;
             message.textContent = QT.t("Encoded ") + nf(Array.from(value).length, 0) + QT.t(" characters into ") + nf(encoded.length, 0) + QT.t(" Base64 characters.");
           } else {
-            if (!value.trim()) { output.value = ""; return; }
-            var bytesArray = QT.base64ToBytes(value);
+            var normalized = value.replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
+            if (normalized.length % 4 === 1) throw new Error("Invalid Base64 length");
+            normalized += "=".repeat((4 - normalized.length % 4) % 4);
+            var bytesArray = QT.base64ToBytes(normalized);
             try {
               output.value = new TextDecoder("utf-8", { fatal: true }).decode(bytesArray);
             } catch (decodeErr) {
               output.value = "";
+              outputCount.textContent = countText("");
               message.className = "msg er";
               message.textContent = QT.t("Decoded data is not valid UTF-8 text.");
               return;
             }
             message.textContent = QT.t("Decoded ") + nf(bytesArray.length, 0) + QT.t(" bytes.");
           }
+          outputCount.textContent = countText(output.value);
         } catch (err) {
           output.value = "";
+          outputCount.textContent = countText("");
           message.className = "msg er";
           message.textContent = QT.t("That is not valid Base64 for this mode. Check for missing characters or padding.");
         }
       }
 
+      [
+        ["Sample: Text", words.text, "Hello, Base64!"],
+        ["Sample: JSON", words.json, '{"name":"QuickToolls","type":"Base64","enabled":true}'],
+        ["Sample: Unicode/Emoji", words.unicode, "مرحبا 🌍 — Hello, 世界! 🚀"]
+      ].forEach(function (sample) {
+        samples.appendChild(E("button", { type: "button", class: "btn", onclick: function () {
+          input.value = sample[2];
+          mode = "encode";
+          syncModeUI();
+          run();
+          input.focus();
+        } }, sample[1]));
+      });
+
       input.addEventListener("input", QT.debounce(run, 120));
       urlSafe.addEventListener("change", run);
+      omitPadding.addEventListener("change", run);
 
+      el.appendChild(samples);
       el.appendChild(F("Input", input));
+      el.appendChild(inputCount);
       el.appendChild(buttons);
-      el.appendChild(E("label", { class: "check" }, urlSafe, E("span", {}, "URL-safe alphabet (− and _ instead of + and /)")));
+      el.appendChild(E("label", { class: "check" }, urlSafe, E("span", {}, words.urlSafe)));
+      el.appendChild(E("label", { class: "check" }, omitPadding, E("span", {}, words.omit)));
       el.appendChild(F("Result", output));
+      el.appendChild(outputCount);
       el.appendChild(message);
       el.appendChild(E("div", { class: "tool-actions" },
         copyButton(function () { run(); return output.value; }, "Copy"),
@@ -918,14 +979,14 @@
           run();
         } }, "Swap"),
         E("button", { type: "button", class: "btn", onclick: function () {
-          input.value = ""; output.value = ""; message.textContent = ""; message.className = "hint"; input.focus();
+          input.value = ""; output.value = ""; inputCount.textContent = countText(""); outputCount.textContent = countText("");
+          message.textContent = ""; message.className = "hint"; input.focus();
         } }, "Clear")
       ));
       syncModeUI();
       run();
     }
   });
-
   /* ================================================================== *
    * 6. URL encoder / decoder
    * ================================================================== */
@@ -1237,9 +1298,11 @@
     intro: "Enter a date of birth to see the exact age on any date, the total number of days lived, the weekday you were born on and how long until the next birthday. Dates are handled in UTC so daylight saving never shifts the result.",
     related: ["date-calculator", "days-until", "time-zone-converter"],
     render: function (el) {
-      var birth = E("input", { type: "date", "aria-label": "Date of birth" });
-      var asOf = E("input", { type: "date", "aria-label": "Calculate age on" });
-      asOf.value = QT.today();
+      var birth = E("input", { type: "text", class: "ltr", dir: "ltr", inputmode: "numeric", placeholder: "MM/DD/YYYY", maxlength: "10", autocomplete: "off", "aria-label": "Date of birth (MM/DD/YYYY)" });
+      var asOf = E("input", { type: "text", class: "ltr", dir: "ltr", inputmode: "numeric", placeholder: "MM/DD/YYYY", maxlength: "10", autocomplete: "off", "aria-label": "Calculate age on (MM/DD/YYYY)" });
+      function formatUsDate(d) { return String(d.getMonth() + 1).padStart(2, "0") + "/" + String(d.getDate()).padStart(2, "0") + "/" + d.getFullYear(); }
+      function localTodayUs() { return formatUsDate(new Date()); }
+      asOf.value = localTodayUs();
       var out = E("div", { class: "age-result", "aria-live": "polite" });
 
       function utcDate(year, month, day) {
@@ -1248,9 +1311,11 @@
         return d;
       }
       function parseDate(value) {
-        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-        if (!m) return null;
-        var y = +m[1], mo = +m[2] - 1, day = +m[3];
+        var text = String(value || "").trim();
+        var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(text);
+        var y, mo, day;
+        if (m) { mo = +m[1] - 1; day = +m[2]; y = +m[3]; }
+        else { m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text); if (!m) return null; y = +m[1]; mo = +m[2] - 1; day = +m[3]; }
         var d = utcDate(y, mo, day);
         if (d.getUTCFullYear() !== y || d.getUTCMonth() !== mo || d.getUTCDate() !== day) return null;
         return d;
@@ -1328,7 +1393,7 @@
       el.appendChild(out);
       el.appendChild(E("div", { class: "tool-actions" },
         E("button", { type: "button", class: "btn primary", onclick: calculate }, "Calculate"),
-        E("button", { type: "button", class: "btn", onclick: function () { asOf.value = QT.today(); calculate(); } }, "Use today"),
+        E("button", { type: "button", class: "btn", onclick: function () { asOf.value = localTodayUs(); calculate(); } }, "Use today"),
         copyButton(function () { return lastSummary; }, "Copy result")
       ));
       calculate();
@@ -1344,33 +1409,40 @@
     cat: "time",
     icon: "📅",
     added: "2026-11-30",
-    updated: "2026-12-07",
+    updated: "2026-12-14",
     kw: "date calculator, online date calculator, days between dates, add days to a date",
-    desc: "Find the days between two dates, or add and subtract years, months, weeks and days.",
-    intro: "Compare two dates in calendar days, with an option to include both endpoints, or add and subtract years, months, weeks, and days. Results include the weekday and ISO date. For weekday counts that exclude weekends, use the Business Days Calculator.",
+    desc: "Calculate the days between two dates, or add and subtract days, weeks, months and years. Free, instant and private in your browser.",
+    intro: "Find the number of calendar days between two dates, choose whether to include both endpoints, or add and subtract years, months, weeks and days from a date. Results include the weekday and ISO date. For working-day counts that exclude weekends and your chosen holidays, use the Business Days Calculator.",
     related: ["age-calculator", "business-days", "days-until"],
     render: function (el) {
-      var from = E("input", { type: "date" });
-      var to = E("input", { type: "date" });
+      var from = E("input", { type: "text", class: "ltr", dir: "ltr", inputmode: "numeric", placeholder: "MM/DD/YYYY", maxlength: "10", autocomplete: "off", "aria-label": "From date (MM/DD/YYYY)" });
+      var to = E("input", { type: "text", class: "ltr", dir: "ltr", inputmode: "numeric", placeholder: "MM/DD/YYYY", maxlength: "10", autocomplete: "off", "aria-label": "To date (MM/DD/YYYY)" });
       var inclusive = E("input", { type: "checkbox", class: "checkbox" });
       var gap = E("div", { class: "result-block", "aria-live": "polite" });
 
-      var start = E("input", { type: "date" });
+      var start = E("input", { type: "text", class: "ltr", dir: "ltr", inputmode: "numeric", placeholder: "MM/DD/YYYY", maxlength: "10", autocomplete: "off", "aria-label": "Start date (MM/DD/YYYY)" });
       var years = E("input", { type: "number", value: "0", step: "1" });
       var months = E("input", { type: "number", value: "0", step: "1" });
       var weeks = E("input", { type: "number", value: "0", step: "1" });
       var days = E("input", { type: "number", value: "30", step: "1" });
       var moved = E("div", { class: "result-block", "aria-live": "polite" });
+      var presets = E("div", { class: "tool-actions date-presets", "aria-label": "Quick day presets" });
 
+      function formatUsDate(d) {
+        return String(d.getMonth() + 1).padStart(2, "0") + "/" +
+          String(d.getDate()).padStart(2, "0") + "/" + d.getFullYear();
+      }
       function utcDate(year, month, day) {
         var d = new Date(0);
         d.setUTCFullYear(year, month, day);
         return d;
       }
       function parse(value) {
-        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
-        if (!m) return null;
-        var y = +m[1], mo = +m[2] - 1, day = +m[3];
+        var text = String(value || "").trim();
+        var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(text);
+        var y, mo, day;
+        if (m) { mo = +m[1] - 1; day = +m[2]; y = +m[3]; }
+        else { m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text); if (!m) return null; y = +m[1]; mo = +m[2] - 1; day = +m[3]; }
         var d = utcDate(y, mo, day);
         if (d.getUTCFullYear() !== y || d.getUTCMonth() !== mo || d.getUTCDate() !== day) return null;
         return d;
@@ -1463,6 +1535,11 @@
       [years, months, weeks, days].forEach(function (node) {
         node.addEventListener("input", debouncedMove);
       });
+      [7, 30, 60, 90, 180, 365].forEach(function (amount) {
+        presets.appendChild(E("button", { type: "button", class: "btn small", onclick: function () {
+          years.value = "0"; months.value = "0"; weeks.value = "0"; days.value = String(amount); move();
+        } }, "+" + amount + "d"));
+      });
 
       el.appendChild(E("section", { class: "subtool" },
         E("h3", {}, "Days between two dates"),
@@ -1481,11 +1558,16 @@
         E("div", { class: "row four" },
           F("Years", years), F("Months", months), F("Weeks", weeks), F("Days", days)
         ),
+        presets,
         moved
       ));
-      start.value = QT.today();
-      from.value = start.value;
-      to.value = start.value;
+      var now = new Date();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var inThirtyDays = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 30);
+      var todayUs = formatUsDate(today);
+      start.value = todayUs;
+      from.value = todayUs;
+      to.value = formatUsDate(inThirtyDays);
       difference();
       move();
     }

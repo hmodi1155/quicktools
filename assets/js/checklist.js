@@ -77,5 +77,10 @@
     URL.revokeObjectURL(url);
   });
 
+  const btnPrint = document.getElementById("chkPrintBtn");
+  if (btnPrint) {
+    btnPrint.addEventListener("click", function () { window.print(); });
+  }
+
   render();
 })();

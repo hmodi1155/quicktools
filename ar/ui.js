@@ -72,7 +72,9 @@
     });
   }
 
-  if (currentLocale === "en" && window.location.protocol !== "file:") {
+  var isEnglishOnlyPage = root.hasAttribute("data-en-only") || window.location.pathname.indexOf("/real-estate-tools/") !== -1;
+
+  if (currentLocale === "en" && !isEnglishOnlyPage && window.location.protocol !== "file:") {
     var saved = null;
 
     try {

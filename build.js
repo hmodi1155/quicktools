@@ -727,232 +727,211 @@ function build(options) {
   };
   const TOOL_META = {
     "word-counter": {
-      title: "Word Counter & Character Count Online | Quicktoolls",
-      desc: "Count words, characters, sentences, paragraphs, and reading time in real time. Free, private online word counter with no signup required."
+      title: "Word Counter & Character Count Online — Free & Instant | QuickToolls",
+      desc: "Count words, characters, sentences, paragraphs, and reading time in real time. Free, instant, 100% private online word counter with no signup required.",
+      h1: "Free Online Word & Character Counter"
     },
     "text-diff": {
-      title: "Text Diff Checker \u2014 Compare Text Online | Quicktoolls",
-      desc: "Compare two text blocks or code files side by side and highlight every difference instantly. Free, fast, and 100% private in-browser tool."
+      title: "Text Diff Checker — Compare Text Online Free & Private | QuickToolls",
+      desc: "Compare two text blocks or code files side by side and highlight every difference instantly. Free, fast, and 100% private in-browser tool.",
+      h1: "Free Online Text Diff Checker"
     },
     "base64": {
-      title: "Base64 Encode & Decode Online Free | Quicktoolls",
-      desc: "Encode text to Base64 or decode Base64 strings to plain text in seconds. Supports UTF-8 and runs locally in your browser for full privacy."
+      title: "Base64 Encode & Decode Online Free & Private | QuickToolls",
+      desc: "Encode text to Base64 or decode Base64 strings to plain text in seconds. Supports UTF-8 and runs locally in your browser with zero uploads."
     },
     "json-formatter": {
-      title: "JSON Formatter & Validator Online Free | Quicktoolls",
-      desc: "Format, validate, and beautify JSON data online with syntax highlighting and instant error detection. 100% client-side privacy."
+      title: "JSON Formatter & Validator Online — Free & Private | QuickToolls",
+      desc: "Format, validate, and beautify JSON data online with syntax highlighting and instant error detection. 100% client-side privacy—no upload.",
+      h1: "Free Online JSON Formatter & Validator"
     },
     "business-days": {
-      title: "Business Days Calculator: 5, 10, 15 & 30 Days | Quicktoolls",
-      desc: "Add 5, 10, 15 or 30 business days from today, or count working days between dates. Exclude weekends and add custom holidays with this free calculator.",
-      h1: "Business Days Calculator",
-      lede: "Add common working-day periods from today or count business days between two dates. Exclude weekends and enter the holidays that apply to your schedule."
+      title: "Business Days Calculator (Free) — Days From Today | QuickToolls",
+      desc: "Calculate 5, 10, 15, 30, or 40 business days from today instantly. Skip weekends automatically—100% free, private, no signup, runs in your browser.",
+      h1: "Free Business Days Calculator — Instant Working Days From Today",
+      lede: "Calculate 5, 10, 15, 30, or 40 business days from today or count working days between dates. Exclude weekends and custom holidays locally in your browser."
     },
     "date-calculator": {
-      title: "Online Date Calculator – Days Between Dates | Quicktoolls",
-      desc: "Use this online date calculator to find days between dates or add and subtract days, weeks, months and years. See the exact date and weekday instantly.",
-      h1: "Online Date Calculator"
+      title: "Online Date Calculator — Free Days Between Dates | QuickToolls",
+      desc: "Free online date calculator to count exact days, weeks, months, and years between dates or add/subtract days. Instant, 100% private, zero signup.",
+      h1: "Free Online Date Calculator — Days Between Dates & Add/Subtract"
     },
     "checklist": {
-      title: "Checklist Maker – Create & Track To-Do Lists | Quicktoolls",
-      desc: "Create a custom checklist, add tasks, track completion and export your list as text. Your checklist is saved in this browser and does not sync to a server.",
-      h1: "Online Checklist Maker"
-    },
-    "case-converter": {
-      title: "Text Case Converter – Uppercase & Lowercase | Quicktoolls",
-      desc: "Convert text to uppercase, lowercase, title case, sentence case, camelCase, snake_case and more. Preview, copy or download the result in your browser.",
-      h1: "Text Case Converter"
-    },
-    "url-parser": {
-      title: "URL Parser – Query Parameters & Components | Quicktoolls",
-      desc: "Parse URLs online and inspect protocol, hostname, port, path, fragment, and decoded query parameters. Free browser-based URL parser."
-    },
-    "pdf-organize-pages": {
-      title: "Organize PDF Pages Online – Reorder & Rotate | Quicktoolls",
-      desc: "Reorder, rotate, duplicate or delete PDF pages in your browser. Download a new PDF without installation. Free and private.",
-      h1: "Organize PDF Pages"
-    },
-    "pdf-merge": {
-      title: "Merge PDF Online Free — Combine PDF Files | Quicktoolls",
-      desc: "Combine several PDF files into one document, set the page order and download the merged PDF. Free, private and processed in your browser — no uploads.",
-      h1: "Merge PDF Files Online Free"
-    },
-    "percentage-calculator": {
-      title: "Percentage Calculator – Increase & Decrease | Quicktoolls",
-      desc: "Calculate percentages, percentage increase, decrease and discounts in seconds. Free online percentage calculator with instant results and no sign-up.",
-      h1: "Free Online Percentage Calculator"
-    },
-    "date-calculator": {
-      title: "Date Calculator – Days Between Dates | Quicktoolls",
-      desc: "Calculate days between dates or add and subtract time. Free online date calculator with instant, private results and no sign-up.",
-      h1: "Date Calculator for Days Between Dates"
-    },
-    "csv-viewer": {
-      title: "CSV Viewer Online – Open & Search Files | Quicktoolls",
-      desc: "Open CSV files in a searchable table in your browser. No Excel or sign-up needed. Private, client-side CSV viewing with a 20 MB file limit.",
-      h1: "Free Online CSV Viewer"
-    },
-    "image-tool": {
-      title: "Compress Image Online Free — Resize & Convert | Quicktoolls",
-      desc: "Compress, resize and convert JPG, PNG, WebP and AVIF images in your browser. Set a target size or quality and download the result. Free and private.",
-      h1: "Compress Image Online Free"
-    },
-    "unit-converter": {
-      title: "Free Online Unit Converter \u2014 Instant | Quicktoolls",
-      desc: "Convert length, weight, temperature, volume, speed, and area with instant precision. Clean, fast, private online converter with no signup."
-    },
-    "qr-code-generator": {
-      title: "Free QR Code Generator – Create & Download | Quicktoolls",
-      desc: "Generate static QR codes for URLs, Wi-Fi, text, email and contacts. Customize colors and download PNG or SVG. Free, with no sign-up.",
-      h1: "Free QR Code Generator"
-    },
-    "checklist": {
-      title: "Free Checklist Maker – Create & Print Lists | Quicktoolls",
-      desc: "Create and manage free online checklists for daily tasks, travel and projects. Check off items and export a text copy. No account required.",
+      title: "Free Online Checklist Maker — Create & Track Lists | QuickToolls",
+      desc: "Create and manage free online checklists for daily tasks, travel, and projects. Check off items and export a copy—100% private, no signup.",
       h1: "Free Online Checklist Maker"
     },
-        "find-replace": {
-      title: "Find & Replace Text Online | Quicktoolls",
-      desc: "Find and replace words, phrases or regex patterns in text. Use case-sensitive or whole-word matching for quick bulk edits. Free and browser-based.",
-      h1: "Find and Replace Text Online"
-    },
-    "text-cleaner": {
-      title: "Free Online Text Cleaner \u2014 Fix Spaces | Quicktoolls",
-      desc: "Clean messy text in one click. Remove extra spaces, empty lines, duplicate lines, and unwanted formatting instantly in your browser.",
-      h1: "Text Cleaner"
-    },
-    "stopwatch-timer": {
-      title: "Online Stopwatch & Countdown Timer – Free | Quicktoolls",
-      desc: "Use a free online stopwatch with lap times or set a countdown with presets and an alert. Start, pause and reset instantly in your browser."
-    },
-    "url-codec": {
-      title: "URL Encode & Decode Online Free Tool | Quicktoolls",
-      desc: "Encode or decode URLs, query parameters, and special characters safely in one click. Fast, free, and processed privately in your browser."
-    },
-    "password-generator": {
-      title: "Random Password Generator \u2014 Secure | Quicktoolls",
-      desc: "Generate strong, random passwords with custom length, symbols, and numbers. Created locally in your browser so passwords never leave."
-    },
     "case-converter": {
-      title: "Text Case Converter – Uppercase & Lowercase | Quicktoolls",
-      desc: "Convert text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case and more. Free, fast and browser-based.",
+      title: "Text Case Converter — Uppercase, Lowercase & Title | QuickToolls",
+      desc: "Convert text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case and more. Free, instant, 100% private in your browser.",
       h1: "Free Text Case Converter"
     },
     "url-parser": {
-      title: "URL Parser Online — Parse URL Components | Quicktoolls",
-      desc: "Parse a URL's protocol, host, port, path, fragment and decoded query parameters. Copy query data as JSON; the destination is never fetched.",
+      title: "URL Parser Online — Parse Query Parameters Free | QuickToolls",
+      desc: "Parse a URL's protocol, host, port, path, fragment, and decoded query parameters. Copy query data as JSON—100% private, destination never fetched.",
       h1: "URL Parser Online"
     },
+    "pdf-organize-pages": {
+      title: "Organize PDF Pages Online — Free Reorder & Rotate | QuickToolls",
+      desc: "Reorder, rotate, duplicate, or delete PDF pages locally in your browser. Download a new PDF instantly—free, 100% private, no file uploads.",
+      h1: "Organize PDF Pages Online Free"
+    },
+    "pdf-merge": {
+      title: "Merge PDF Online Free — Combine PDF Files, No Upload | QuickToolls",
+      desc: "Combine multiple PDF files into one document in your browser, set the exact page order, and download instantly. Free, 100% private, zero uploads.",
+      h1: "Merge PDF Files Online Free"
+    },
+    "percentage-calculator": {
+      title: "Percentage Calculator — Free Increase & Decrease | QuickToolls",
+      desc: "Calculate percentages, percentage increase, decrease, and discounts in seconds. Free online percentage calculator—instant, private, no signup.",
+      h1: "Free Online Percentage Calculator"
+    },
+    "csv-viewer": {
+      title: "CSV Viewer Online — Open & Search CSV Free | QuickToolls",
+      desc: "Open CSV files in a searchable table locally in your browser. No Excel or signup needed. 100% private client-side CSV viewer with zero uploads.",
+      h1: "Free Online CSV Viewer"
+    },
+    "image-tool": {
+      title: "Compress Image Online Free — Resize & Convert | QuickToolls",
+      desc: "Compress, resize, and convert JPG, PNG, WebP, and AVIF images locally in your browser. Free, instant, 100% private with zero server uploads.",
+      h1: "Compress Image Online Free — Resize & Convert"
+    },
+    "unit-converter": {
+      title: "Free Online Unit Converter — Instant & Private | QuickToolls",
+      desc: "Convert length, weight, temperature, volume, speed, and area with instant precision. Clean, fast, 100% private online converter with no signup."
+    },
+    "qr-code-generator": {
+      title: "Free QR Code Generator — Create & Download PNG/SVG | QuickToolls",
+      desc: "Generate static QR codes for URLs, Wi-Fi, text, email, and contacts. Customize colors and download PNG or SVG—free, instant, no signup.",
+      h1: "Free QR Code Generator"
+    },
+    "find-replace": {
+      title: "Find & Replace Text Online — Free, Instant & Private | QuickToolls",
+      desc: "Find and replace words, phrases, or regex patterns in text instantly. Supports case-sensitive and whole-word matches. Free, 100% private, no upload.",
+      h1: "Free Online Find and Replace Text Tool (Instant & Private)"
+    },
+    "text-cleaner": {
+      title: "Free Online Text Cleaner — Fix Spaces & Lines | QuickToolls",
+      desc: "Clean messy text in one click. Remove extra spaces, empty lines, duplicate lines, and unwanted formatting instantly—100% private in your browser.",
+      h1: "Free Online Text Cleaner"
+    },
+    "stopwatch-timer": {
+      title: "Online Stopwatch & Countdown Timer — Free & Instant | QuickToolls",
+      desc: "Use a free online stopwatch with lap times or set a countdown with presets and an alert. Start, pause, and reset instantly in your browser."
+    },
+    "url-codec": {
+      title: "URL Encode & Decode Online — Free & Private Tool | QuickToolls",
+      desc: "Encode or decode URLs, query parameters, and special characters safely in one click. Fast, free, and processed 100% privately in your browser."
+    },
+    "password-generator": {
+      title: "Random Password Generator — Free & Secure Local | QuickToolls",
+      desc: "Generate strong, random passwords with custom length, symbols, and numbers. Created 100% locally in your browser so passwords never leave your device."
+    },
     "pdf-metadata-remover": {
-      title: "PDF Metadata Remover Online | Quicktoolls",
-      desc: "Remove common PDF metadata in your browser and download a cleaned copy. Page text, annotations and attachments stay unchanged.",
+      title: "PDF Metadata Remover Online — Free & Private | QuickToolls",
+      desc: "Remove hidden PDF metadata locally in your browser and download a cleaned copy. Free, instant, 100% private with zero file uploads.",
       h1: "Remove Metadata From a PDF Online"
     },
     "pdf-extract-pages": {
-      title: "Split PDF Online Free — Extract Pages & Save | Quicktoolls",
-      desc: "Split a PDF online or extract selected pages and page ranges. Download each part or one extracted PDF — free, private and processed in your browser.",
+      title: "Split PDF Online Free — Extract Pages, No Upload | QuickToolls",
+      desc: "Split a PDF online or extract selected pages and page ranges locally. Download instantly—free, 100% private browser processing, zero uploads.",
       h1: "Split PDF Online Free"
     },
     "pdf-rotate": {
-      title: "Rotate PDF Pages Online — Free Tool | Quicktoolls",
-      desc: "Rotate all or selected PDF pages by 90, 180 or 270 degrees, then download the corrected file. Free, private and processed in your browser."
+      title: "Rotate PDF Pages Online — Free & No Upload | QuickToolls",
+      desc: "Rotate all or selected PDF pages by 90, 180, or 270 degrees, then download the corrected file. Free, instant, 100% private in your browser."
     },
-        "image-resizer": {
-      title: "Free Image Resizer & Pixel Reducer Online | Quicktoolls",
-      desc: "Resize images to exact pixel limits while preserving aspect ratio. Export PNG, JPG or WebP and adjust quality in your browser. Free and private.",
+    "image-resizer": {
+      title: "Free Image Resizer & Pixel Reducer Online | QuickToolls",
+      desc: "Resize images to exact pixel limits while preserving aspect ratio. Export PNG, JPG, or WebP locally in your browser—free, 100% private, no upload.",
       h1: "Free Image Resizer by Pixels"
     },
     "png-to-webp": {
-      title: "PNG to WebP Converter Online Free & Private | Quicktoolls",
-      desc: "Convert PNG images to smaller WebP files online. Adjust quality, keep transparency where supported and download the result — free and private.",
+      title: "PNG to WebP Converter Online — Free & Private | QuickToolls",
+      desc: "Convert PNG images to smaller WebP files locally in your browser. Adjust quality, keep transparency, and download instantly—free, no upload.",
       h1: "PNG to WebP Converter Online"
     },
     "compress-image-to-50kb": {
-      title: "Compress Image to 50KB Online Free — JPG & PNG | Quicktoolls",
-      desc: "Compress an image to 50 KB online for forms and websites. Reduce JPG or PNG size in your browser and download the result — free and private.",
+      title: "Compress Image to 50KB Free — No Upload | QuickToolls",
+      desc: "Compress an image to 50 KB online for forms and portals. Reduce JPG or PNG size locally in your browser—free, instant, 100% private.",
       h1: "Compress Image to 50KB Online"
     },
     "compress-image-to-100kb": {
-      title: "Compress Image to 100KB Free — JPG & PNG | Quicktoolls",
-      desc: "Compress an image to 100 KB online. The tool tests smaller dimensions and JPEG quality in your browser, then downloads the smallest result it can reach.",
+      title: "Compress Image to 100KB Free — No Upload | QuickToolls",
+      desc: "Compress an image to 100 KB online locally in your browser. Resize and optimize JPG or PNG quality—free, instant, 100% private, zero uploads.",
       h1: "Compress Image to 100KB Online"
     },
     "heic-to-jpg": {
-      title: "HEIC to JPG Converter Online Free & Private | Quicktoolls",
-      desc: "Convert HEIC and HEIF iPhone photos to JPG online. Choose quality, convert up to 20 photos and download the JPEGs privately in your browser.",
+      title: "HEIC to JPG Converter Online — Free & No Upload | QuickToolls",
+      desc: "Convert iPhone HEIC and HEIF photos to JPG locally in your browser. Convert up to 20 photos at once—free, instant, 100% private, zero uploads.",
       h1: "HEIC to JPG Converter Online"
     },
     "pdf-to-jpg": {
-      title: "PDF to JPG Converter Online Free & Private | Quicktoolls",
-      desc: "Convert PDF pages to JPG images online. Choose resolution and quality, preview pages and download every image in one ZIP. Free, private, no uploads.",
+      title: "PDF to JPG Converter Online — Free & No Upload | QuickToolls",
+      desc: "Convert PDF pages to JPG images locally in your browser. Choose resolution and download all images in one ZIP—free, 100% private, zero uploads.",
       h1: "PDF to JPG Converter Online"
     },
     "compress-pdf-to-100kb": {
-      title: "Compress PDF to 100KB Online Free & Private | Quicktoolls",
-      desc: "Compress a PDF toward 100 KB for strict upload limits. Adjust quality and check readability before downloading. Free, private and processed locally.",
-      h1: "Compress PDF to 100KB Online"
+      title: "Compress PDF to 100KB Free — Instant, No Upload | QuickToolls",
+      desc: "Compress PDF to 100KB or less online for strict forms and portals. 100% private browser compression with zero file uploads, no watermarks, free.",
+      h1: "Compress PDF to 100KB Online — Free & 100% Private"
     },
     "compress-pdf-to-200kb": {
-      title: "Compress PDF to 200KB Online Free & Private | Quicktoolls",
-      desc: "Compress a PDF toward 200 KB for forms and attachments. Adjust quality, check the file size and download it — free, private and processed locally.",
-      h1: "Compress PDF to 200KB Online"
+      title: "Compress PDF to 200KB Free — Instant, No Upload | QuickToolls",
+      desc: "Compress PDF to 200KB online for applications, portals, and email attachments. Free, instant, 100% private browser processing with zero uploads.",
+      h1: "Compress PDF to 200KB Online — Free & 100% Private"
     },
     "avif-to-jpg": {
-      title: "AVIF to JPG Converter Online Free & Private | Quicktoolls",
-      desc: "Convert AVIF images to JPG online. Choose JPG quality, handle transparency and download the converted image privately in your browser.",
+      title: "AVIF to JPG Converter Online — Free & No Upload | QuickToolls",
+      desc: "Convert AVIF images to JPG locally in your browser. Choose JPG quality, handle transparency, and download instantly—free, 100% private.",
       h1: "AVIF to JPG Converter Online"
     },
-        "images-to-pdf": {
-      title: "JPG to PDF Converter – Free & Private | Quicktoolls",
-      desc: "Convert JPG, JPEG, PNG and WebP images into one multi-page PDF. Choose page size and margins; files stay on your device. Free, no upload.",
+    "images-to-pdf": {
+      title: "JPG to PDF Converter — Free, Instant & No Upload | QuickToolls",
+      desc: "Convert JPG, JPEG, PNG, and WebP images into one multi-page PDF locally in your browser. Choose page size and margins—free, 100% private.",
       h1: "JPG to PDF Converter Online"
     },
     "age-calculator": {
-      title: "Age Calculator — Years, Months & Days | Quicktoolls",
-      desc: "Calculate exact age in years, months and days, including total days and the next birthday. Free online calculator with no account required."
-    },
-    "business-days": {
-      title: "Business Days Calculator From Today | Quicktoolls",
-      desc: "Calculate 5, 10, or any business days from today, or count working days between dates excluding weekends and holidays. Free and instant.",
-      h1: "Calculate Business Days Between Dates"
+      title: "Age Calculator — Exact Years, Months & Days Free | QuickToolls",
+      desc: "Calculate exact age in years, months, and days, including total days lived and next birthday countdown. Free, instant, private online calculator."
     },
     "discount-calculator": {
-      title: "Discount Calculator — Sale Price & Savings | Quicktoolls",
-      desc: "Calculate the sale price and money saved from a discount, or find the original price. Free online calculator with clear results and no sign-up."
+      title: "Discount Calculator — Free Sale Price & Savings | QuickToolls",
+      desc: "Calculate the sale price and money saved from any percentage discount, or find the original price. Free, instant online calculator—no signup."
     },
     "loan-calculator": {
-      title: "Loan Calculator — Payment & Interest | Quicktoolls",
-      desc: "Estimate monthly payments, total interest and repayment time for a fixed-rate loan. Free calculator for planning; verify important decisions independently."
+      title: "Loan Calculator — Free Monthly Payment & Interest | QuickToolls",
+      desc: "Estimate monthly loan payments, total interest, and payoff schedule for fixed-rate loans. Free, instant, 100% private browser calculator."
     },
     "random-number-generator": {
-      title: "Random Number Generator — Free Online Tool | Quicktoolls",
-      desc: "Generate random integers within a range, with optional unique values and sorting. Free online tool that runs in your browser with no account."
+      title: "Random Number Generator — Free & Instant Online | QuickToolls",
+      desc: "Generate random integers within any range, with optional unique values and sorting. Free, instant online tool running locally in your browser."
     },
-        "box-shadow-generator": {
-      title: "CSS Box Shadow Generator – Visual Shadow Maker | Quicktoolls",
-      desc: "Create CSS box shadows with live preview. Adjust offsets, blur, spread, color and inset settings, then copy the CSS code instantly.",
+    "box-shadow-generator": {
+      title: "CSS Box Shadow Generator — Free Visual Maker | QuickToolls",
+      desc: "Create CSS box shadows with live preview. Adjust offsets, blur, spread, color, and inset settings, then copy clean CSS instantly. Free & private.",
       h1: "CSS Box Shadow Generator"
     },
     "slug-generator": {
-      title: "URL Slug Generator – SEO-Friendly URLs | Quicktoolls",
-      desc: "Turn a title or text into a clean, lowercase URL slug. Choose hyphens or underscores, remove filler words and normalize accents. Free and browser-based.",
+      title: "URL Slug Generator — Free SEO-Friendly Slugs | QuickToolls",
+      desc: "Turn any title or text into a clean, lowercase SEO URL slug. Choose hyphens or underscores and strip stop words—free, instant, browser-based.",
       h1: "Free URL Slug Generator"
     },
     "random-picker": {
-      title: "Random Picker – Names & Winners | Quicktoolls",
-      desc: "Pick random names or items from a list, draw multiple winners and remove selected entries to avoid repeats. Free random picker with no sign-up.",
+      title: "Random Name Picker — Free Winner & List Drawer | QuickToolls",
+      desc: "Pick random names or items from a list, draw multiple winners, and avoid repeats. Free, instant random picker running privately in your browser.",
       h1: "Free Random Name Picker"
     },
     "password-strength": {
-      title: "Password Strength Checker – Free Online | Quicktoolls",
-      desc: "Check password strength, estimated entropy and approximate crack time in your browser. Your input is not sent to Quicktoolls. Free and private.",
+      title: "Password Strength Checker — Free & 100% Private | QuickToolls",
+      desc: "Check password strength, entropy, and estimated crack time locally in your browser. Your password never leaves your device—free and private.",
       h1: "Password Strength Checker"
     },
     "xml-formatter": {
-      title: "Free XML Formatter & Beautifier Online | Quicktoolls",
-      desc: "Format and validate XML syntax with readable indentation in your browser. Detect malformed tags and download the formatted XML. Free and private.",
+      title: "Free XML Formatter & Validator Online | QuickToolls",
+      desc: "Format and validate XML syntax with readable indentation locally in your browser. Detect malformed tags and download clean XML—free and private.",
       h1: "XML Formatter Online"
-    },
+    }
   };
   function seoTitle(name, toolId) {
     if (TOOL_META[toolId]) return TOOL_META[toolId].title;
@@ -1013,10 +992,15 @@ function build(options) {
     const steps = String(item.how).split("|").map((step) => step.trim()).filter(Boolean);
     const updated = tool.updated || tool.added || BUILD_DATE;
     const relatedIds = new Set(tool.related || []);
-    tools.filter(other => other.cat === tool.cat && other.id !== tool.id).slice(0, 3).forEach(other => {
-      if (relatedIds.size < 3) relatedIds.add(other.id);
+    tools.filter(other => other.cat === tool.cat && other.id !== tool.id).forEach(other => {
+      if (relatedIds.size < 6) relatedIds.add(other.id);
     });
-    const related = Array.from(relatedIds).map(id => byId[id]).filter(Boolean);
+    if (relatedIds.size < 4) {
+      POPULAR.forEach(pid => {
+        if (relatedIds.size < 4 && pid !== tool.id && byId[pid]) relatedIds.add(pid);
+      });
+    }
+    const related = Array.from(relatedIds).slice(0, 6).map(id => byId[id]).filter(Boolean);
     const privacy = tool.cat === "image" || tool.cat === "pdf"
       ? "Files you open are read by your browser and processed on this device. They are not uploaded to Quicktoolls or to any third party. Closing the tab discards them."
       : "What you type or paste is processed in memory in this tab. It is not sent to a server, and nothing is saved after you close the page unless the tool says otherwise.";
@@ -1028,7 +1012,7 @@ function build(options) {
       description: seoDescription(tool),
       applicationCategory: "UtilitiesApplication",
       applicationSubCategory: cat.name,
-      operatingSystem: "Any (modern web browser)",
+      operatingSystem: "Any",
       browserRequirements: "Requires JavaScript",
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -1062,10 +1046,11 @@ function build(options) {
       '<div class="tool-layout">' +
       '<div class="tool-panel"><h2 class="sr">Use ' + esc(tool.name) + '</h2><div id="tool-mount"><p class="loading">Loading the tool…</p>' +
       '<noscript><p class="msg warn">This tool needs JavaScript. Everything still runs on your device.</p></noscript></div></div>' +
-      '<aside class="ad-slot ad-slot-tool" aria-label="Advertisement"><span class="ad-slot-label">Advertisement</span><div class="ad-slot-inner" data-ad-slot="tool-square" aria-hidden="true"></div></aside><p class="ad-support-note">Ads help keep this tool free.</p>' +
+      (cfg.adsEnabled === true ? '<aside class="ad-slot ad-slot-tool" aria-label="Advertisement"><span class="ad-slot-label">Advertisement</span><div class="ad-slot-inner" data-ad-slot="tool-square" aria-hidden="true"></div></aside><p class="ad-support-note">Ads help keep this tool free.</p>' : "") +
       '<article class="prose">' +
       "<h2>About this tool</h2><p data-seo-intro>" + (tool.id === "date-calculator" ? esc(seoParagraph(tool, item, privacy)).replace("the Business Days Calculator", 'the <a href="' + root + 'tools/business-days/">Business Days Calculator</a>') : esc(seoParagraph(tool, item, privacy))) + "</p>" +
       "<h2>How to use it</h2><ol class=\"steps\">" + steps.map((step) => "<li>" + esc(step) + "</li>").join("") + "</ol>" +
+      "<h2>Key benefits</h2><ul class=\"tips\"><li><strong>100% Private:</strong> Runs entirely in your browser with zero file uploads or server tracking.</li><li><strong>Instant Results:</strong> Zero queues, zero waiting, and works on desktop, tablet, and mobile.</li><li><strong>Completely Free:</strong> No account, no daily quotas, and no watermarks.</li></ul>" +
       "<h2>Who it helps</h2><p>" + esc(item.who) + "</p>" +
       "<h2>Worked example</h2><p>" + esc(item.ex) + "</p>" +
       (Array.isArray(item.tips) && item.tips.length ? "<h2>Good to know</h2><ul class=\"tips\">" + item.tips.map((tip) => "<li>" + esc(tip) + "</li>").join("") + "</ul>" : "") +
@@ -1096,7 +1081,6 @@ function build(options) {
       ld,
       body,
       scripts: '<script src="' + root + "ui.js" + v("ui.js") + '"></script>' +
-        '<script src="' + root + "tool-translations.js" + v("tool-translations.js") + '"></script>' +
         '<script src="' + root + "registry.js" + v("registry.js") + '"></script>' +
         '<script src="' + root + origin[tool.id] + v(origin[tool.id]) + '"></script>' +
         '<script src="' + root + "page.js" + v("page.js") + '"></script>'

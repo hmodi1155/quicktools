@@ -4,7 +4,7 @@
  */
 window.QT_PAGES_EN = {
   about: ["About Quicktoolls", [
-    "<p>Quicktoolls is a free collection of browser-based tools for working with text, images, PDF files, data, dates and everyday calculations. We built it around a simple idea: you should not have to send a private file to an unknown server just to resize an image or count words.</p>",
+    "<p>Quicktoolls is a free collection of 135 browser-based utilities—including 83 everyday tools and 52 US real estate calculators—for working with text, images, PDF files, data, dates, and property finance. We built it around a simple mission: fast, free, privacy-first browser tools with zero server uploads.</p>",
     "<h2>How the tools work</h2>",
     "<p>Each tool is built with HTML, CSS and JavaScript. Text is processed in the page, images are handled by your browser with a canvas, and PDF files are processed using an open-source engine served from this website. The tools do not upload the content you enter or select to Quicktoolls. The site has no user accounts, file-upload endpoint or database of user files.</p>",
     "<h2>What we will not do</h2>",
@@ -19,6 +19,8 @@ window.QT_PAGES_EN = {
 
   contact: ["Contact Quicktoolls", [
     "<p>{{CONTACT_BLOCK}}</p>",
+    "<h2>Response time &amp; expectations</h2>",
+    "<p>We review messages Monday through Friday and typically reply within 1–2 business days. Bug reports that affect active calculators or PDF/image tools are prioritized first.</p>",
     "<h2>Report a problem</h2>",
     "<p>A useful report includes the tool name, browser, operating system, the steps that caused the problem and what you expected to happen. If a particular file causes an issue, describe its type and size rather than sending the file itself.</p>",
     "<h2>Suggest a tool</h2>",
@@ -37,10 +39,11 @@ window.QT_PAGES_EN = {
     "<p>These values remain in your browser. They are not sent to Quicktoolls, synchronised or linked to an account. You can remove them by clearing this site's data in your browser settings.</p>",
     "<h2>Analytics and cookies</h2>",
     "<p>Quicktoolls uses Google Analytics (measurement ID G-KEBEMYK6TE) to understand visits, pages viewed and general device and browser information. Google Analytics is not loaded and analytics data is not sent before you select “Allow analytics”. You can reject analytics or change your choice later using the Privacy settings control at the bottom of the page. After consent, Google may use cookies or similar technologies under its own policies. Text, images and files processed inside the tools are not sent to Google Analytics.</p>",
-    "<h2>Advertising and Google AdSense</h2>",
-    "<p>Google AdSense ads are not currently displayed on Quicktoolls. When AdSense code or ads are active, Google, its third-party vendors and advertising partners may place and read cookies in your browser, use web beacons, IP addresses or similar identifiers, and process device or usage information. These technologies may be used to deliver ads, limit how often an ad appears, measure performance and, where permitted, personalise ads based on visits to this site or other sites.</p>",
-    "<p>You can read <a href='https://policies.google.com/technologies/partner-sites?hl=en'>How Google uses data when you use our partners’ sites or apps</a> and manage personalised advertising in <a href='https://adssettings.google.com/'>Google Ads Settings</a>. You can also visit <a href='https://www.aboutads.info/choices/'>aboutads.info choices</a> for information about opting out of some participating companies’ personalised advertising.</p>",
-    "<p>For visitors in the European Economic Area, the United Kingdom and Switzerland, Google requires a CMP certified by Google and integrated with the IAB Transparency and Consent Framework when serving personalised ads. The current banner controls Google Analytics only and is not an advertising CMP. We will configure an appropriate certified CMP and meet applicable consent requirements before serving ads where required.</p>",
+    "<h2>Advertising, Google AdSense &amp; DART Cookies</h2>",
+    "<p>Google AdSense ads are not currently displayed while the site is under review. When Google AdSense is enabled, Google and third-party vendors use cookies (including the DoubleClick DART cookie) to serve ads based on a visitor's prior visits to Quicktoolls or other websites on the internet. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and/or other sites.</p>",
+    "<p>Users may opt out of personalized advertising by visiting <a href='https://adssettings.google.com/'>Google Ads Settings</a>. Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising by visiting <a href='https://www.aboutads.info/choices/'>www.aboutads.info/choices</a> or <a href='https://youronlinechoices.eu/'>Your Online Choices</a> (EU). Read <a href='https://policies.google.com/technologies/partner-sites?hl=en'>How Google uses data when you use our partners’ sites or apps</a> for full details.</p>",
+    "<h2>GDPR (EEA, UK &amp; Switzerland) and CCPA/CPRA (California) Rights</h2>",
+    "<p>Because Quicktoolls operates 100% locally in your browser without user accounts or server-side file storage, we do not sell, rent, or store personal files or form inputs. Visitors in the EEA, UK, and Switzerland have rights under GDPR to access, correct, delete, or restrict processing of personal data and to withdraw consent at any time; before serving personalized ads in those regions, we will deploy a Google-certified IAB TCF v2.2 Consent Management Platform (CMP). California residents have rights under CCPA/CPRA to know what data is collected, request deletion, and opt out of the sale or sharing of personal information; you can manage analytics consent via Privacy Settings or contact {{EMAIL_REF}}.</p>",
     "<h2>Third-party requests</h2>",
     "<p>The site loads its CSS, JavaScript, PDF engine and QR-code library from this website. Google Analytics is loaded only after consent to measure site usage. Google may process that usage information under its own policies. The contents of files and text you process in a tool are not sent to the analytics service.</p>",
     "<h2>Clipboard and downloads</h2>",
@@ -75,8 +78,8 @@ window.QT_PAGES_EN = {
 
   disclaimer: ["Disclaimer", [
     "<p>Quicktoolls provides general-purpose tools for everyday tasks. Information and results on this website are not professional advice.</p>",
-    "<h2>Financial calculators</h2>",
-    "<p>Loan, interest, discount, tax and tip calculators provide estimates for planning. They depend on the values you enter and simplified assumptions, such as a constant rate and no extra fees. They are not a loan offer, tax filing or financial advice. Check important figures with your lender, accountant or tax authority.</p>",
+    "<h2>Real estate, mortgage, insurance &amp; financial calculators</h2>",
+    "<p>All calculators in our <a href='../../real-estate-tools/'>US Real Estate Tools</a> section—including homeowners insurance, VA/FHA/USDA loans, closing costs, mortgage amortization, property tax, rental ROI, cap rate, DSCR, and security deposit calculators—as well as general loan, interest, discount, sales tax, and tip calculators provide <strong>estimates for informational and educational purposes only</strong>. They rely on user-supplied values and simplified industry formulas and do <strong>not</strong> constitute financial, mortgage lending, insurance, tax, investment, or legal advice. Actual insurance premiums, lender closing disclosures, interest rates, state transfer taxes, and landlord-tenant rules vary significantly by state, county, lender, and personal profile. Always verify figures with a licensed lender, insurance agent, CPA, or real estate attorney before making financial or legal decisions.</p>",
     "<h2>Health calculators</h2>",
     "<p>BMI and similar tools are screening aids, not medical diagnoses. They do not account for muscle mass, age, pregnancy or individual medical conditions. Speak with a qualified health professional about health decisions.</p>",
     "<h2>Files and conversions</h2>",

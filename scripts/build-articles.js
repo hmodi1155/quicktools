@@ -11,6 +11,8 @@ const publishedRoutes = require("../seo/published-article-routes.json");
 const published = { origin: "https://quicktoolls.com", routes: publishedRoutes, lastmod: Object.fromEntries(publishedRoutes.map(route => [route, "2026-12-04"])) };
 const ROOT = path.resolve(__dirname, "..");
 const BASE = "https://quicktoolls.com";
+const SITE_CFG = JSON.parse(fs.readFileSync(path.join(ROOT, "site.json"), "utf8").replace(/^\uFEFF/, ""));
+const ADS_ENABLED = SITE_CFG.adsEnabled === true;
 const registry = loadRegistry(ROOT);
 const tools = registry.tools || [];
 const sourceContent = registry.content || {};
@@ -69,7 +71,7 @@ function alternateLinks(id) {
   return html;
 }
 function languageOptions(id) { return (id ? articleLocales(id) : locales.filter(locale => routes.has(prefix(locale) + "/articles/"))).map(locale => '<option value="' + locale + '">' + localeLabels[locale] + '</option>').join(""); }
-const style = '.guide,.article-hub{max-width:1000px;margin:auto;padding:36px 20px 72px}.guide{max-width:900px}.guide h1,.article-hub h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.2}.guide p,.guide li{line-height:1.85}.guide p,.article-card-desc{color:var(--muted)}.guide section{margin:28px 0}.guide .intro{font-size:1.12rem}.guide details{padding:14px 0;border-bottom:1px solid var(--border)}.guide summary{cursor:pointer;font-weight:700}.support{padding:16px;border:1px dashed var(--border);border-radius:14px;text-align:center}.article-tool-launch{padding:24px;border:1px solid var(--border);border-radius:18px;background:var(--surface)}.article-tool-icon{display:inline-flex;padding:12px 18px;border-radius:12px;background:var(--primary);color:#fff;text-decoration:none;font-weight:700}.article-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:26px}.article-card{padding:18px;border:1px solid var(--border);border-radius:18px;background:var(--surface)}.article-card-main{display:flex;flex-direction:column;gap:12px;color:inherit;text-decoration:none}.article-art{width:88px;height:76px}.article-hero{padding:24px;border:1px solid var(--border);border-radius:20px;background:var(--surface)}';
+const style = '.guide,.article-hub{max-width:1000px;margin:auto;padding:36px 20px 72px}.guide{max-width:900px}.guide h1,.article-hub h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.2}.guide p,.guide li{line-height:1.85}.guide p,.article-card-desc{color:var(--muted)}.guide section{margin:28px 0}.guide .intro{font-size:1.12rem}.guide details{padding:14px 0;border-bottom:1px solid var(--border)}.guide summary{cursor:pointer;font-weight:700}.support{padding:16px;border:1px dashed var(--border);border-radius:14px;text-align:center}.article-cta-card{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:22px 24px;margin:24px 0;border:1px solid var(--border);border-inline-start:5px solid var(--primary,#4f46e5);border-radius:18px;background:var(--surface)}.article-cta-copy{flex:1;min-width:220px}.article-cta-kicker{display:block;font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--primary,#4f46e5);margin-bottom:4px}.article-cta-card strong{display:block;font-size:1.15rem;margin-bottom:4px;color:var(--text)}.article-cta-card p{margin:0;font-size:.95rem}.article-tool-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:12px;background:var(--primary,#4f46e5);color:#fff!important;text-decoration:none;font-weight:700;white-space:nowrap}.article-tool-btn:hover{filter:brightness(.94)}.article-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:26px}.article-card{padding:18px;border:1px solid var(--border);border-radius:18px;background:var(--surface)}.article-card-main{display:flex;flex-direction:column;gap:12px;color:inherit;text-decoration:none}.article-art{width:88px;height:76px}.article-hero{padding:24px;border:1px solid var(--border);border-radius:20px;background:var(--surface)}.article-footer-nav{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}.article-footer-nav a{color:var(--muted);text-decoration:none;font-size:.9rem}.article-footer-nav a:hover{color:var(--primary,#4f46e5)}';
 function articleIllustration(tool,locale){
   const id=String(tool.id||"tool"), hash=Array.from(id).reduce((n,ch)=>((n*31)+ch.charCodeAt(0))>>>0,7);
   const hue=hash%360, hue2=(hue+52)%360, cat=tool.cat||"text";
@@ -194,9 +196,24 @@ const hindiArticleExtras = {
     privacy: "फ्लैटनिंग दस्तावेज़ को संपादन से सीमित कर सकती है, लेकिन यह पासवर्ड या एन्क्रिप्शन नहीं है। संवेदनशील फ़ाइल को सुरक्षित तरीके से साझा करें।"
   }
 };
-function page(locale, route, title, description, body, id, schema) {
+function legalLinks(locale) {
+  if (locale === "ar") {
+    return '<a href="/ar/pages/about/">من نحن</a><a href="/ar/pages/contact/">اتصل بنا</a><a href="/ar/pages/privacy/">سياسة الخصوصية</a><a href="/ar/pages/terms/">الشروط والأحكام</a><a href="/ar/pages/disclaimer/">إخلاء المسؤولية</a>';
+  }
+  if (locale === "es") {
+    return '<a href="/es/pages/about/">Acerca de</a><a href="/es/pages/contact/">Contacto</a><a href="/es/pages/privacy/">Privacidad</a><a href="/es/pages/terms/">Términos</a><a href="/es/pages/disclaimer/">Aviso legal</a>';
+  }
+  return '<a href="/about.html">About Us</a><a href="/contact.html">Contact Us</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a><a href="/disclaimer.html">Disclaimer</a>';
+}
+function page(locale, route, title, description, body, id, schema, breadcrumbSchema) {
   const t = copy[locale], assets = route.split("/").filter(Boolean).map(() => "../").join("");
-  return '<!doctype html><html lang="' + locale + '" dir="' + (locale === "ar" ? "rtl" : "ltr") + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow,max-image-preview:large"><title>' + esc(title) + '</title><meta name="description" content="' + esc(description) + '"><link rel="canonical" href="' + BASE + route + '">' + alternateLinks(id) + '<meta property="og:type" content="' + (id ? "article" : "website") + '"><meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(description) + '"><meta property="og:url" content="' + BASE + route + '"><link rel="stylesheet" href="' + assets + 'style.css">' + (schema ? '<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g,"\\u003c") + '</script>' : "") + '<style>' + style + '</style></head><body><header class="site"><div class="w nav"><a class="logo" href="' + prefix(locale) + '/"><span>Quick<b>toolls</b></span></a><nav class="nav-links"><a href="' + prefix(locale) + '/">' + esc(t.all) + '</a><a href="' + hubRoute(locale) + '">' + esc(t.crumb) + '</a></nav><div class="nav-tools"><label class="language-picker"><span class="sr-only">' + esc(t.language) + '</span><select id="locale-select" data-locale-select aria-label="' + esc(t.language) + '">' + languageOptions(id) + '</select></label><button type="button" class="icon-btn" id="theme-toggle" aria-label="' + esc(t.theme) + '">◐</button></div></div></header>' + body + '<footer class="site"><div class="w"><p>Quicktoolls · ' + esc(t.crumb) + '</p></div></footer><script src="' + assets + 'theme.js"></script><script src="' + assets + 'locales.js"></script><script src="' + assets + 'ui.js"></script></body></html>';
+  const adsMeta = SITE_CFG.googleAdSenseAccount ? '<meta name="google-adsense-account" content="' + esc(SITE_CFG.googleAdSenseAccount) + '">' : "";
+  const navExtra = locale === "ar"
+    ? '<a href="/real-estate-tools/">حاسبات العقار</a><a href="/ar/pages/about/">من نحن</a><a href="/ar/pages/contact/">اتصل بنا</a>'
+    : locale === "es"
+      ? '<a href="/real-estate-tools/">Inmobiliaria</a><a href="/es/pages/about/">Acerca de</a><a href="/es/pages/contact/">Contacto</a>'
+      : '<a href="/real-estate-tools/">Real Estate</a><a href="/about.html">About</a><a href="/contact.html">Contact</a>';
+  return '<!doctype html><html lang="' + locale + '" dir="' + (locale === "ar" ? "rtl" : "ltr") + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow,max-image-preview:large"><title>' + esc(title) + '</title><meta name="description" content="' + esc(description) + '"><link rel="canonical" href="' + BASE + route + '">' + alternateLinks(id) + '<meta property="og:type" content="' + (id ? "article" : "website") + '"><meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(description) + '"><meta property="og:url" content="' + BASE + route + '">' + adsMeta + '<link rel="stylesheet" href="' + assets + 'style.css">' + (schema ? '<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g,"\\u003c") + '</script>' : "") + (breadcrumbSchema ? '<script type="application/ld+json">' + JSON.stringify(breadcrumbSchema).replace(/</g,"\\u003c") + '</script>' : "") + '<style>' + style + '</style></head><body><header class="site"><div class="w nav"><a class="logo" href="' + prefix(locale) + '/"><span>Quick<b>toolls</b></span></a><nav class="nav-links"><a href="' + prefix(locale) + '/">' + esc(t.all) + '</a><a href="' + hubRoute(locale) + '">' + esc(t.crumb) + '</a>' + navExtra + '</nav><div class="nav-tools"><label class="language-picker"><span class="sr-only">' + esc(t.language) + '</span><select id="locale-select" data-locale-select aria-label="' + esc(t.language) + '">' + languageOptions(id) + '</select></label><button type="button" class="icon-btn" id="theme-toggle" aria-label="' + esc(t.theme) + '">◐</button></div></div></header>' + body + '<footer class="site"><div class="w"><p>© 2026 Quicktoolls · ' + esc(t.crumb) + ' · 100% Client-Side Browser Tools</p><nav class="article-footer-nav" aria-label="Legal">' + legalLinks(locale) + '</nav></div></footer><script defer src="' + assets + 'consent.js"></script><script src="' + assets + 'theme.js"></script><script src="' + assets + 'locales.js"></script><script src="' + assets + 'ui.js"></script></body></html>';
 }
 // These known appended site-wide questions are not tool-specific editorial.
 const genericQuestions = new Set([
@@ -322,9 +339,28 @@ function buildArticle(tool, locale) {
   const schema = [{ "@context": "https://schema.org", "@type": "Article", headline, description: meta, inLanguage: locale, mainEntityOfPage: BASE + route, author: { "@type": "Organization", name: "Quicktoolls" }, publisher: { "@type": "Organization", name: "Quicktoolls" } }];
   // Saved sitemap lastmod is used only in the sitemap, not invented as datePublished.
   if (faq.length) schema.push({ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: locale, mainEntity: faq.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) });
-  const related = (tool.related || []).map(id => tools.find(item => item.id === id)).filter(Boolean).slice(0,4).map(item => '<li><a href="' + prefix(locale) + '/tools/' + esc(item.id) + '/">' + esc(toolMetadata(item, locale).name) + '</a>' + (routes.has(articleRoute(item.id, locale)) ? ' · <a href="' + articleRoute(item.id, locale) + '">' + esc(t.crumb) + '</a>' : "") + '</li>').join("");
-  const body = '<main class="guide"><p class="crumb"><a href="' + hubRoute(locale) + '">' + esc(t.crumb) + '</a></p><p class="article-label">Quicktoolls · ' + esc(t.label) + '</p>' + illustration(tool,locale) + '<h1>' + esc(headline) + '</h1><p class="intro">' + esc(desc) + '</p><aside class="article-cta" style="background:#f0f4f8;border-left:4px solid #1b365d;padding:16px 20px;margin:20px 0;border-radius:8px;color:#172033"><strong>' + esc(t.open) + ':</strong> <a href="' + prefix(locale) + '/tools/' + esc(tool.id) + '/" style="color:#1b365d;font-weight:700;text-decoration:underline">' + esc(name) + '</a></aside>' + section(t.what,p(intro)) + section(t.steps,'<ol>' + how.map(step => '<li>' + esc(step) + '</li>').join("") + '</ol>') + section(t.audience,p(who)) + section(t.example,p(example)) + section(t.limits,p(limit)) + specificExtras + (faq.length ? section(t.faq,faq.map(([question, answer]) => '<details><summary>' + esc(question) + '</summary>' + p(answer) + '</details>').join("")) : "") + '<section class="article-tool-launch"><h2>' + esc(t.open) + '</h2><a class="article-tool-icon" href="' + prefix(locale) + '/tools/' + esc(tool.id) + '/">' + esc(name) + '</a></section>' + (related ? section(t.related,'<ul>' + related + '</ul>') : "") + '<section class="support" aria-label="' + esc(t.ad) + '"><strong>' + esc(t.ad) + '</strong>' + p(t.support) + '</section></main>';
-  return { html: page(locale,route,metaTitle,meta,body,tool.id,schema), title: headline, meta, canonical: BASE + route };
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: locale === "ar" ? "الرئيسية" : locale === "es" ? "Inicio" : "Home", item: BASE + prefix(locale) + "/" },
+      { "@type": "ListItem", position: 2, name: t.crumb, item: BASE + hubRoute(locale) },
+      { "@type": "ListItem", position: 3, name: headline, item: BASE + route }
+    ]
+  };
+  const relatedList = (tool.related || []).map(id => tools.find(item => item.id === id)).filter(Boolean);
+  for (const cand of tools) {
+    if (relatedList.length >= 6) break;
+    if (cand.cat === tool.cat && cand.id !== tool.id && !relatedList.some(r => r.id === cand.id)) relatedList.push(cand);
+  }
+  const related = relatedList.slice(0, 6).map(item => '<li><a href="' + prefix(locale) + '/tools/' + esc(item.id) + '/">' + esc(toolMetadata(item, locale).name) + '</a>' + (routes.has(articleRoute(item.id, locale)) ? ' · <a href="' + articleRoute(item.id, locale) + '">' + esc(t.crumb) + '</a>' : "") + '</li>').join("");
+  const ctaKicker = locale === "ar" ? "جرّب الأداة المجانية الآن" : locale === "es" ? "Prueba la herramienta gratis ahora" : "Try the Free Tool Now";
+  const ctaSub = locale === "ar" ? "تعمل محلياً 100% في متصفحك بدون رفع ملفات أو تسجيل." : locale === "es" ? "100% local en tu navegador, gratis, al instante y sin subir archivos." : "100% private in-browser execution — instant results, zero file uploads, no signup.";
+  const toolHref = prefix(locale) + '/tools/' + esc(tool.id) + '/';
+  const ctaCard = '<aside class="article-cta-card"><div class="article-cta-copy"><span class="article-cta-kicker">' + esc(ctaKicker) + '</span><strong>' + esc(name) + '</strong><p>' + esc(ctaSub) + '</p></div><a class="article-tool-btn" href="' + toolHref + '">' + esc(t.open) + ' →</a></aside>';
+  const supportBlock = ADS_ENABLED ? '<section class="support" aria-label="' + esc(t.ad) + '"><strong>' + esc(t.ad) + '</strong>' + p(t.support) + '</section>' : "";
+  const body = '<main class="guide"><p class="crumb"><a href="' + prefix(locale) + '/">' + esc(locale === "ar" ? "الرئيسية" : locale === "es" ? "Inicio" : "Home") + '</a> / <a href="' + hubRoute(locale) + '">' + esc(t.crumb) + '</a></p><p class="article-label">Quicktoolls · ' + esc(t.label) + '</p>' + illustration(tool,locale) + '<h1>' + esc(headline) + '</h1><p class="intro">' + esc(desc) + '</p>' + ctaCard + section(t.what,p(intro)) + section(t.steps,'<ol>' + how.map(step => '<li>' + esc(step) + '</li>').join("") + '</ol>') + section(t.audience,p(who)) + section(t.example,p(example)) + section(t.limits,p(limit)) + specificExtras + (faq.length ? section(t.faq,faq.map(([question, answer]) => '<details><summary>' + esc(question) + '</summary>' + p(answer) + '</details>').join("")) : "") + ctaCard + (related ? section(t.related,'<ul>' + related + '</ul>') : "") + supportBlock + '</main>';
+  return { html: page(locale,route,metaTitle,meta,body,tool.id,schema,breadcrumbSchema), title: headline, meta, canonical: BASE + route };
 }
 function buildHub(locale, entries) {
   const t = copy[locale], route = prefix(locale) + "/articles/";
@@ -349,16 +385,52 @@ function articlePlan() {
   });
 }
 function normalizePreservedArticle(html, entry) {
-  // Preserve authored body, publication dates and tool-specific detail. Only repair route metadata.
+  // Preserve authored body, publication dates and tool-specific detail. Only repair route metadata and bloat.
   html = html.replace(/<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=)[^>]*>\s*/gi, "");
   html = html.replace(/<\/head>/i, alternateLinks(entry.tool?.id || existing[entry.slug] || entry.slug) + '</head>');
   const id = entry.tool?.id || existing[entry.slug] || entry.slug;
   html = html.replace(/(<select\b[^>]*(?:id=["']locale-select["']|data-locale-select)[^>]*>)[\s\S]*?(<\/select>)/gi, (_, start, end) => start + languageOptions(id) + end);
+  // Deduplicate repeated inline <style> blocks and repeated .article-nav-tools rules that bloated preserved guides.
+  const seenStyles = new Set();
+  html = html.replace(/<style>([\s\S]*?)<\/style>/gi, (full, css) => {
+    const cleanCss = css.replace(/(\.article-nav-tools\{[^}]*\}\.article-theme-toggle\{[^}]*\}@media\(max-width:650px\)\{\.article-nav-tools\{[^}]*\}\}\s*){2,}/g, "$1");
+    const key = cleanCss.trim();
+    if (seenStyles.has(key)) return "";
+    seenStyles.add(key);
+    return "<style>" + cleanCss + "</style>";
+  });
+  if (!ADS_ENABLED) {
+    html = html.replace(/<section\b[^>]*class=["'][^"']*article-support-ad[^"']*["'][^>]*>[\s\S]*?<\/section>/gi, "");
+    html = html.replace(/<div\b[^>]*class=["'][^"']*article-support-ad[^"']*["'][^>]*>[\s\S]*?<\/div>/gi, "");
+  }
   const headline = text(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]);
   const description = text(html.match(/<meta\b[^>]*name="description"[^>]*content="([^"]*)"/i)?.[1]);
   const visibleDate = html.match(/<time\b[^>]*datetime=["'](\d{4}-\d{2}-\d{2})["']/i)?.[1];
   const canonical = BASE + entry.route;
   html = html.replace(/(<link\b[^>]*rel="canonical"[^>]*href=")[^"]*(")/i, '$1' + canonical + '$2');
+  // Add top + bottom Try the Free Tool CTA card idempotently on full preserved articles (skipping minimal unit test fixtures).
+  if (/<main\b/i.test(html) && entry.tool) {
+    const t = copy[entry.locale] || copy.en;
+    const toolHref = prefix(entry.locale) + "/tools/" + esc(entry.tool.id) + "/";
+    const toolName = toolMetadata(entry.tool, entry.locale).name;
+    const ctaKicker = entry.locale === "ar" ? "جرّب الأداة المجانية الآن" : entry.locale === "es" ? "Prueba la herramienta gratis ahora" : "Try the Free Tool Now";
+    const ctaSub = entry.locale === "ar" ? "تعمل محلياً 100% في متصفحك بدون رفع ملفات." : entry.locale === "es" ? "100% local en tu navegador, gratis y sin subir archivos." : "100% private browser tool — instant results, zero uploads, free.";
+    const topCta = '<aside class="article-tool-card" data-qt-top-cta="1"><div class="article-tool-copy"><span class="tool-kicker">' + esc(ctaKicker) + '</span><h2>' + esc(toolName) + '</h2><p>' + esc(ctaSub) + '</p></div><a class="article-tool-open" href="' + toolHref + '">' + esc(t.open) + ' →</a></aside>';
+    const botCta = '<aside class="article-tool-card" data-qt-bottom-cta="1"><div class="article-tool-copy"><span class="tool-kicker">' + esc(ctaKicker) + '</span><h2>' + esc(toolName) + '</h2><p>' + esc(ctaSub) + '</p></div><a class="article-tool-open" href="' + toolHref + '">' + esc(t.open) + ' →</a></aside>';
+    if (!html.includes('data-qt-top-cta="1"')) {
+      html = html.replace(/(<\/h1>)/i, "$1" + topCta);
+    }
+    if (!html.includes('data-qt-bottom-cta="1"')) {
+      html = html.replace(/(<\/main>)/i, botCta + "$1");
+    }
+    const assets = entry.route.split("/").filter(Boolean).map(() => "../").join("");
+    if (!html.includes("consent.js")) {
+      html = html.replace(/<\/body>/i, '<script defer src="' + assets + 'consent.js"></script></body>');
+    }
+    if (SITE_CFG.googleAdSenseAccount && !html.includes('name="google-adsense-account"')) {
+      html = html.replace(/<\/head>/i, '<meta name="google-adsense-account" content="' + esc(SITE_CFG.googleAdSenseAccount) + '"></head>');
+    }
+  }
   function repair(node) {
     if (Array.isArray(node)) return node.map(repair);
     if (!node || typeof node !== "object") return node;

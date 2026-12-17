@@ -1,5 +1,5 @@
 /*!
- * Quicktoolls — US Real Estate Calculators (All 51 Calculators)
+ * Quicktoolls — US Real Estate Calculators (All 52 Calculators)
  * Established US financial, mortgage, investment, renting, valuation & area formulas.
  * All defaults are clearly illustrative examples; users control every input.
  */
@@ -3424,6 +3424,102 @@
           { label: "Weekly Equivalent (÷ 52)", value: usd2(weekly) },
           { label: "Daily Cost (÷ 365)", value: usd2(daily) }
         ]
+      };
+    }
+  };
+
+  /* 52. VA Loan Closing Costs Calculator */
+  CALCS["va-loan-closing-costs-calculator"] = {
+    name: "VA Loan Closing Costs Calculator",
+    fields: [
+      { id: "price", label: "Home Purchase Price", prefix: "$", default: 400000, min: 0, step: 1000 },
+      { id: "downPct", label: "Down Payment (%)", suffix: "%", default: 0, min: 0, max: 100, step: 1, hint: "Eligible VA buyers can finance up to 100% (0% down)." },
+      { id: "usage", label: "VA Funding Fee Status", type: "select", default: "first", options: [
+        { value: "first", label: "First-Time VA Use (2.15% at 0% down)" },
+        { value: "subsequent", label: "Subsequent VA Use (3.30% at 0% down)" },
+        { value: "exempt", label: "Funding Fee Exempt (VA Disability / Purple Heart)" }
+      ]},
+      { id: "fundingFeePct", label: "VA Funding Fee (%)", suffix: "%", default: 2.15, min: 0, max: 5, step: 0.05, hint: "Auto-updates by usage tier and down payment; editable." },
+      { id: "origPct", label: "Lender Origination Fee (VA 1% Cap)", suffix: "%", default: 1.0, min: 0, max: 1, step: 0.1, hint: "VA caps flat lender origination fees at 1% of loan amount." },
+      { id: "appraisalCredit", label: "VA Appraisal & Credit Report", prefix: "$", default: 750, min: 0, step: 50 },
+      { id: "titleRecording", label: "Title Insurance, Survey & Recording", prefix: "$", default: 2600, min: 0, step: 100 },
+      { id: "prepaids", label: "Prepaid Property Taxes & Insurance Escrow", prefix: "$", default: 3200, min: 0, step: 100 },
+      { id: "sellerCredit", label: "Seller Concessions / Closing Credits", prefix: "$", default: 0, min: 0, step: 500, hint: "Sellers can pay standard closing costs plus concessions up to 4% of price." },
+      { id: "financeFee", label: "Roll VA Funding Fee into loan balance", type: "checkbox", default: true, full: true }
+    ],
+    onFieldChange: function (fieldId, state, rerender, mountEl) {
+      if (fieldId === "usage" || fieldId === "downPct") {
+        var dp = clamp(num(state.downPct, 0), 0, 100);
+        var suggested = 0;
+        if (state.usage === "exempt") suggested = 0;
+        else if (dp >= 10) suggested = 1.25;
+        else if (dp >= 5) suggested = 1.5;
+        else suggested = state.usage === "subsequent" ? 3.3 : 2.15;
+        state.fundingFeePct = suggested;
+        if (rerender) rerender();
+        else if (mountEl) {
+          var feeIn = mountEl.querySelector("#re-in-fundingFeePct");
+          if (feeIn) feeIn.value = RE.fmtFixed(suggested, 2);
+        }
+      }
+    },
+    compute: function (s) {
+      var price = Math.max(0, num(s.price, 0));
+      var downPct = clamp(num(s.downPct, 0), 0, 100);
+      var downAmt = price * (downPct / 100);
+      var baseLoan = Math.max(0, price - downAmt);
+      var feePct = clamp(num(s.fundingFeePct, 0), 0, 10);
+      var fundingFee = baseLoan * (feePct / 100);
+      var origFee = baseLoan * (clamp(num(s.origPct, 1.0), 0, 1.0) / 100);
+      var appraisal = Math.max(0, num(s.appraisalCredit, 0));
+      var title = Math.max(0, num(s.titleRecording, 0));
+      var prepaids = Math.max(0, num(s.prepaids, 0));
+      var sellerCredit = Math.max(0, num(s.sellerCredit, 0));
+      var maxConcession = price * 0.04;
+
+      var allowableBuyerCosts = origFee + appraisal + title + prepaids;
+      var grossClosingCosts = allowableBuyerCosts + fundingFee;
+      var financedFee = s.financeFee ? fundingFee : 0;
+      var upfrontFundingFee = s.financeFee ? 0 : fundingFee;
+      var netOutOfPocketClosing = Math.max(0, allowableBuyerCosts + upfrontFundingFee - sellerCredit);
+      var totalCashToClose = downAmt + netOutOfPocketClosing;
+      var finalLoanAmount = baseLoan + financedFee;
+      var pctOfPrice = price > 0 ? (grossClosingCosts / price) * 100 : 0;
+
+      return {
+        hero: {
+          label: "Estimated VA Cash to Close",
+          value: usd(totalCashToClose),
+          sub: "Gross VA Closing Costs: " + usd(grossClosingCosts) + " (" + pct(pctOfPrice, 2) + " of price)" + (s.financeFee && fundingFee > 0 ? " · Funding Fee Financed" : "")
+        },
+        kpis: [
+          { label: "VA Funding Fee", value: usd(fundingFee), sub: s.financeFee ? "Financed into loan" : "Paid at closing" },
+          { label: "Allowable Buyer Fees", value: usd(allowableBuyerCosts), sub: "Origination, appraisal, title, prepaids" },
+          { label: "Final VA Loan Amount", value: usd(finalLoanAmount), sub: "Base loan + financed fee" },
+          { label: "4% Seller Concession Cap", value: usd(maxConcession), sub: sellerCredit > maxConcession ? "Credit exceeds 4% cap" : "Max VA concessions allowed" }
+        ],
+        breakdown: [
+          { label: "Lender Origination Fee (VA 1% Max)", value: usd(origFee) },
+          { label: "VA Appraisal & Credit Report", value: usd(appraisal) },
+          { label: "Title Insurance, Survey & Recording", value: usd(title) },
+          { label: "Prepaid Taxes & Homeowners Insurance", value: usd(prepaids) },
+          { label: "VA Funding Fee (" + pct(feePct, 2) + ")", value: usd(fundingFee) + (s.financeFee ? " (financed)" : "") },
+          { label: "Less: Seller Credits / Concessions", value: "-" + usd(sellerCredit) },
+          { label: "Net Out-of-Pocket Closing Costs", value: usd(netOutOfPocketClosing), total: true },
+          { label: "Down Payment (" + pct(downPct, 1) + ")", value: usd(downAmt) },
+          { label: "Total Cash Needed at Closing", value: usd(totalCashToClose), total: true }
+        ],
+        chart: {
+          type: "bar",
+          title: "VA Closing Cost Breakdown",
+          items: [
+            { label: "VA Funding Fee", value: fundingFee, color: "#4f46e5" },
+            { label: "Origination (≤1%)", value: origFee, color: "#0ea5e9" },
+            { label: "Title & Recording", value: title, color: "#10b981" },
+            { label: "Prepaids & Escrow", value: prepaids, color: "#f59e0b" },
+            { label: "Appraisal & Credit", value: appraisal, color: "#8b5cf6" }
+          ]
+        }
       };
     }
   };

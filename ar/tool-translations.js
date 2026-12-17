@@ -1897,7 +1897,11 @@
       "css-minifier": [
         "ضغط CSS",
         "قلّل حجم CSS بإزالة التعليقات والمسافات غير الضرورية."
-      ]
+      ],
+    "whatsapp-chat-analyzer": [
+      "محلل محادثات واتساب وملخص Wrapped",
+      "حلّل محادثات واتساب محليًا واكتشف إحصاءات الرسائل والأعضاء الأكثر نشاطًا وأوقات الذروة والجوائز الممتعة وبطاقات Wrapped قابلة للمشاركة."
+    ],
     },
     "pdf-page-numbers": [
       "إضافة أرقام الصفحات إلى PDF",
@@ -3549,7 +3553,11 @@
       "css-minifier": [
         "Minificador CSS",
         "Reduce el tamaño del CSS eliminando comentarios y espacios innecesarios."
-      ]
+      ],
+      "whatsapp-chat-analyzer": [
+        "Analizador de chats de WhatsApp y resumen Wrapped",
+        "Analiza exportaciones de chats de WhatsApp en tu dispositivo. Descubre estadísticas de mensajes, participantes activos, horas punta, premios divertidos y tarjetas Wrapped para compartir."
+      ],
     },
     "ui": {
       "Cancel": "Cancelar",

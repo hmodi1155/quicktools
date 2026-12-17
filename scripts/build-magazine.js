@@ -210,6 +210,7 @@ function renderShell(loc, route, metaTitle, metaDesc, bodyHtml, alternatesHtml, 
     + '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">'
     + '<title>' + esc(metaTitle) + '</title>'
     + '<meta name="description" content="' + esc(metaDesc) + '">'
+    + '<meta name="google-adsense-account" content="ca-pub-1675331288955107">'
     + '<link rel="canonical" href="' + canonical + '">'
     + alternatesHtml
     + '<meta property="og:type" content="' + ogType + '">'
@@ -236,6 +237,7 @@ function renderShell(loc, route, metaTitle, metaDesc, bodyHtml, alternatesHtml, 
     + '<a href="' + prefix(loc) + '/pages/terms/">' + esc(ui.terms) + '</a>'
     + '<a href="' + prefix(loc) + '/pages/about/">' + esc(ui.about) + '</a>'
     + '<a href="' + prefix(loc) + '/pages/contact/">' + esc(ui.contact) + '</a>'
+    + '<a href="' + prefix(loc) + '/pages/disclaimer/">' + esc(loc === "ar" ? "إخلاء المسؤولية" : loc === "es" ? "Aviso legal" : "Disclaimer") + '</a>'
     + '</div></div></footer>'
     + '<script src="' + assets + 'locales.js"></script>'
     + '<script src="' + assets + 'ui.js"></script>'

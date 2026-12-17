@@ -155,13 +155,36 @@
 
   if (search) {
     var timer = 0;
+    var searchForm = search.closest("form");
+    function runSearch() {
+      clearTimeout(timer);
+      apply();
+      var directory = document.getElementById("directory");
+      // Search starts in the hero, while results live farther down the page.
+      // Always bring the directory into view after an explicit search action.
+      if (directory) {
+        directory.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
     search.addEventListener("input", function () {
       clearTimeout(timer);
       timer = setTimeout(apply, 90);
     });
+    search.addEventListener("search", runSearch);
+    search.addEventListener("change", runSearch);
     search.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") { search.value = ""; apply(); }
+      if (event.key === "Enter") {
+        event.preventDefault();
+        runSearch();
+      }
+      if (event.key === "Escape") { search.value = ""; runSearch(); }
     });
+    if (searchForm) {
+      searchForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        runSearch();
+      });
+    }
   }
   if (sort) sort.addEventListener("change", apply);
   if (favOnly) favOnly.addEventListener("change", apply);

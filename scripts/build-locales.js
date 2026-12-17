@@ -80,14 +80,20 @@ function walk(dir) {
     if (Object.prototype.hasOwnProperty.call(QT_LOCALES, ent.name) && dir === ROOT) continue;
 
     if (
-      ent.isDirectory() &&
-      [".qt-node", "node_modules", "tests", ".git", ".github", "scripts", "real-estate-tools"].includes(ent.name)
+      ent.isDirectory() && (
+        [".qt-node", "node_modules", "tests", ".git", ".github", "_site"].includes(ent.name) ||
+        (dir === ROOT && ["scripts", "real-estate-tools", "templates", "docs", "data", "github", "assets", "seo"].includes(ent.name))
+      )
     ) continue;
 
     if (ent.isDirectory()) {
+      const relDir = path.relative(ROOT, full).replace(/\\/g, "/");
+      if (/^tools\/(?:\d+-business-days-from-today|compress-pdf-to-500kb)$/.test(relDir)) continue;
       walk(full);
     } else if (ent.name.endsWith(".html")) {
-      htmlFiles.push(path.relative(ROOT, full).replace(/\\/g, "/"));
+      const relFile = path.relative(ROOT, full).replace(/\\/g, "/");
+      if (["about.html", "contact.html", "privacy.html", "terms.html", "disclaimer.html"].includes(relFile)) continue;
+      htmlFiles.push(relFile);
     }
   }
 }
@@ -2471,6 +2477,9 @@ function localize(html, locale, rel) {
        and point nav/footer links cleanly up to the canonical English /real-estate-tools/. */
     out = out.replace(/<section[^>]*data-en-only-block="true"[\s\S]*?<\/section>/gi, "");
     out = out.replace(/href="((?:\.\.\/)*)real-estate-tools\/"/g, 'href="../$1real-estate-tools/"');
+    if (/^tools\//.test(rel) && out.includes('registry.js') && !out.includes('tool-translations.js')) {
+      out = out.replace(/(<script[^>]*src="([^"]*?)registry\.js)/, '<script defer src="$2tool-translations.js"></script>$1');
+    }
   }
   out = alignVisibleSchema(out, locale, rel);
   const ogLocale = OG_LOCALE[locale] || locale;
@@ -2542,7 +2551,7 @@ for (const locale of QT_LOCALE_ORDER) {
           const relative = path.relative(source, entry).split(path.sep).join("/");
           // The Text Redactor has separately authored EN/AR/ES pages. Do not
           // overwrite the translated AR/ES files with the English source copy.
-          if (folder === "tools" && (relative === "text-redactor" || relative.startsWith("text-redactor/"))) return false;
+          if (folder === "tools" && (relative === "text-redactor" || relative.startsWith("text-redactor/") || /^\d+-business-days-from-today(?:\/|$)/.test(relative) || relative === "compress-pdf-to-500kb" || relative.startsWith("compress-pdf-to-500kb/"))) return false;
           return true;
         }
       });
@@ -2609,6 +2618,7 @@ for (const [legacyPath, targetPath] of legacyRedirects) {
   }
 }
 
+if (process.env.BUILD_LEGACY_REDIRECT_FILES === "true") {
 for (const [legacyPath, targetPath] of redirectsToWrite) {
   const legacyFile = path.join(ROOT, legacyPath, "index.html");
   const targetUrl = redirectBase + "/" + targetPath;
@@ -2624,6 +2634,7 @@ for (const [legacyPath, targetPath] of redirectsToWrite) {
       '<script>location.replace(' + JSON.stringify(targetUrl) + ');</script></body></html>\n',
     "utf8"
   );
+}
 }
 
 

@@ -773,7 +773,7 @@ check("sitemap and robots are consistent", () => {
   const expectedWithLocales = (expected - 1) * QT_SEO_LOCALE_ORDER.length + articleUrls + realEstateUrls + 6; // 3 standalone WhatsApp routes + 3 Text Redactor routes
   assert(standaloneAnalyzerUrls.length === 3, "expected EN, ES and AR standalone WhatsApp analyzer URLs, found " + standaloneAnalyzerUrls.length);
   for (const route of ["/tools/text-redactor/","/ar/tools/text-redactor/","/es/tools/text-redactor/"]) assert(locs.some(loc => new URL(loc).pathname === route), "sitemap misses Text Redactor route " + route);
-  assert(realEstateUrls === 52, "expected 52 US Real Estate URLs in sitemap, found " + realEstateUrls);
+  assert(realEstateUrls === 53, "expected 53 US Real Estate URLs in sitemap, found " + realEstateUrls);
   assert(locs.length === expectedWithLocales, locs.length + " URLs instead of " + expectedWithLocales);
   assert(!locs.some(loc => /\/(?:fr|de|ja|pt|hi|ru|tr|ko|zh|id|bn|ur)\//.test(new URL(loc).pathname)), "retired language URLs must not appear in sitemap");
   assert(new Set(locs).size === locs.length, "duplicate URLs in sitemap");
@@ -1587,7 +1587,7 @@ check("US Real Estate Tools hub and all 51 calculators are generated and English
   assert(!exists("ar/real-estate-tools/index.html") && !exists("es/real-estate-tools/index.html") && !exists("hi/real-estate-tools/index.html"), "real-estate-tools must not be translated into other locales");
   const catalogs = ["seo/real-estate-cat-ab.json", "seo/real-estate-cat-cd.json", "seo/real-estate-cat-ef.json"];
   const reTools = catalogs.flatMap(f => JSON.parse(read(f)).tools);
-  assert(reTools.length === 51, "expected 51 US real estate calculators, found " + reTools.length);
+  assert(reTools.length === 52, "expected 52 US real estate calculators, found " + reTools.length);
   const disclaimer = "All results are estimates for informational and educational purposes only.";
   for (const t of reTools) {
     const file = "real-estate-tools/" + t.id + "/index.html";

@@ -50,7 +50,7 @@ const ALL_GRID_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 
 const HUB_FAQ = [
   [
-    "Are all 51 US real estate calculators free to use?",
+    "Are all 52 US real estate calculators free to use?",
     "Yes. Every mortgage, homeownership, real estate investing, renting, selling, and property area calculator on Quicktoolls is free to use in your browser with no account, paywall, or usage limit."
   ],
   [
@@ -126,9 +126,10 @@ function build() {
   const v = (file) => (ver[file] ? "?v=" + ver[file] : "");
 
   const { categories, tools, icons } = loadCatalog();
-  if (tools.length !== 51) {
-    throw new Error("Expected 51 US Real Estate tools, found " + tools.length);
+  if (tools.length !== 52) {
+    throw new Error("Expected 52 US Real Estate tools, found " + tools.length);
   }
+  const ADS_ENABLED = cfg.adsEnabled === true;
 
   const catById = Object.fromEntries(categories.map((c) => [c.id, c]));
   const toolById = Object.fromEntries(tools.map((t) => [t.id, t]));
@@ -243,16 +244,16 @@ function build() {
       '<div class="footer-brand"><a class="logo" href="' + root + '"><span class="logo-mark" aria-hidden="true">' + LOGO_SVG + '</span><span>Quick<b>toolls</b></span></a>' +
       "<p>Free, browser-based US real estate calculators and everyday digital tools. No accounts, no uploads, and instant estimates.</p>" +
       '<p><span class="badge"><span class="dot"></span>US Market · English Only · 100% Client-Side</span></p></div>\n' +
-      '<div><h3>US Real Estate Categories</h3>' + catLinks + '<a href="' + root + 'real-estate-tools/">All 51 Real Estate Tools</a></div>\n' +
+      '<div><h3>US Real Estate Categories</h3>' + catLinks + '<a href="' + root + 'real-estate-tools/">All 52 Real Estate Tools</a></div>\n' +
       '<div><h3>Popular Real Estate Tools</h3>' + popLinks + "</div>\n" +
       '<div><h3>Site</h3>' +
       '<a href="' + root + '">All Quicktoolls</a>' +
       '<a href="' + root + 'categories/">Categories</a>' +
-      '<a href="' + root + 'pages/about/">About</a>' +
-      '<a href="' + root + 'pages/contact/">Contact</a>' +
-      '<a href="' + root + 'pages/privacy/">Privacy policy</a>' +
-      '<a href="' + root + 'pages/terms/">Terms of use</a>' +
-      '<a href="' + root + 'pages/disclaimer/">Disclaimer</a>' +
+      '<a href="' + root + 'about.html">About Us</a>' +
+      '<a href="' + root + 'contact.html">Contact Us</a>' +
+      '<a href="' + root + 'privacy.html">Privacy Policy</a>' +
+      '<a href="' + root + 'terms.html">Terms of Service</a>' +
+      '<a href="' + root + 'disclaimer.html">Disclaimer</a>' +
       "</div>\n</div>\n" +
       '<div class="footer-bottom"><p>© <span class="re-num" dir="ltr" lang="en-US" translate="no" data-year>2026</span> ' + SITE_NAME + ". Free US Real Estate Calculators. Estimates only; not financial, legal, or tax advice.</p>" +
       "<p>Built with plain HTML, CSS and JavaScript.</p></div>\n</div>\n</footer>\n";
@@ -327,8 +328,8 @@ function build() {
   /* ------------------------------------------------------------------ *
    * 1. Hub Landing Page: /real-estate-tools/
    * ------------------------------------------------------------------ */
-  const hubTitle = "Free US Real Estate Calculators — 51 Property & Mortgage Tools | Quicktoolls";
-  const hubDesc = "51 free US real estate calculators for mortgages, FHA/VA/USDA loans, property taxes, closing costs, rental ROI, Cap Rate, DSCR, BRRRR, renting, and lot area.";
+  const hubTitle = "Free US Real Estate Calculators — 52 Property & Mortgage Tools | QuickToolls";
+  const hubDesc = "52 free US real estate calculators for mortgages, FHA/VA/USDA loans, VA closing costs, homeowners insurance, property taxes, Cap Rate, DSCR, and BRRRR.";
 
   const hubTabs = '<button type="button" class="re-tab is-active" data-re-tab="all" aria-pressed="true"><span class="re-tab-icon" aria-hidden="true">' + ALL_GRID_SVG + '</span><span>All Calculators</span><span class="re-tab-count" dir="ltr" lang="en-US" translate="no">' + tools.length + "</span></button>" +
     categories.map((c) => {
@@ -370,7 +371,7 @@ function build() {
       '<div class="re-search-row">' +
         '<div class="re-search-wrap">' +
           SEARCH_SVG +
-          '<input id="re-hub-search" type="search" dir="ltr" lang="en-US" placeholder="Search 51 US real estate calculators (e.g., Mortgage, FHA, Cap Rate, PMI, DSCR, Acres)..." aria-label="Search US real estate calculators" autocomplete="off">' +
+          '<input id="re-hub-search" type="search" dir="ltr" lang="en-US" placeholder="Search 52 US real estate calculators (e.g., Mortgage, VA Closing Costs, FHA, Cap Rate, PMI, DSCR, Acres)..." aria-label="Search US real estate calculators" autocomplete="off">' +
           '<button type="button" class="re-search-clear" id="re-hub-clear" aria-label="Clear search" hidden>×</button>' +
           '<kbd class="re-search-kbd" aria-hidden="true">/</kbd>' +
         "</div>" +
@@ -381,8 +382,8 @@ function build() {
     "</div></div></section>\n" +
     '<div class="w re-shell">' +
       hubSections +
-      '<div class="re-empty" id="re-hub-empty" hidden><strong>No calculators match your search.</strong><p>Try a broader term such as "mortgage", "tax", "rental", "equity", or "acres", or reset your filters to view all 51 calculators.</p><button type="button" class="btn primary" id="re-hub-reset-empty">Show All 51 Calculators</button></div>' +
-      '<div class="re-ad-wrap"><aside class="re-ad-banner" aria-label="Advertisement"><span class="ad-slot-label">Advertisement</span><div data-ad-slot="re-hub-banner" aria-hidden="true"></div></aside><p class="re-ad-note">Ads help keep all 51 US real estate calculators free.</p></div>' +
+      '<div class="re-empty" id="re-hub-empty" hidden><strong>No calculators match your search.</strong><p>Try a broader term such as "mortgage", "va", "tax", "rental", "equity", or "acres", or reset your filters to view all 52 calculators.</p><button type="button" class="btn primary" id="re-hub-reset-empty">Show All 52 Calculators</button></div>' +
+      (ADS_ENABLED ? '<div class="re-ad-wrap"><aside class="re-ad-banner" aria-label="Advertisement"><span class="ad-slot-label">Advertisement</span><div data-ad-slot="re-hub-banner" aria-hidden="true"></div></aside><p class="re-ad-note">Ads help keep all 52 US real estate calculators free.</p></div>' : "") +
       '<div class="re-disclaimer" role="note"><strong>Important Notice:</strong> ' + esc(DISCLAIMER_TEXT) + "</div>" +
       '<article class="re-editorial">' +
         '<h2>Built for the United States Real Estate Market</h2>' +
@@ -439,16 +440,21 @@ function build() {
     const urlPath = "real-estate-tools/" + tool.id + "/";
     generatedRoutes.push("/" + urlPath);
 
-    const relatedTools = (tool.related || []).map((id) => toolById[id]).filter(Boolean);
+    const relatedSet = new Set(tool.related || []);
+    tools.filter((other) => other.cat === tool.cat && other.id !== tool.id).forEach((other) => {
+      if (relatedSet.size < 6) relatedSet.add(other.id);
+    });
+    const relatedTools = Array.from(relatedSet).slice(0, 6).map((id) => toolById[id]).filter(Boolean);
+    const displayH1 = tool.seoH1 || tool.name;
     const toolLd = [
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        name: tool.name,
+        name: displayH1,
         description: tool.seoDesc,
         applicationCategory: "FinanceApplication",
         applicationSubCategory: cat.name,
-        operatingSystem: "Any (modern web browser)",
+        operatingSystem: "Any",
         browserRequirements: "Requires JavaScript",
         isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -484,29 +490,41 @@ function build() {
             '<span class="re-page-head-icon" aria-hidden="true">' + icons.tools[tool.id] + "</span>" +
             '<div class="re-page-head-copy">' +
               '<span class="re-cat-badge"><span class="re-card-cat-dot" aria-hidden="true"></span>' + esc(cat.name) + ' · US Market</span>' +
-              "<h1>" + esc(tool.name) + "</h1>" +
+              "<h1>" + esc(displayH1) + "</h1>" +
               '<p class="lede">' + esc(tool.cardDesc) + "</p>" +
               '<p class="meta-line">Updated <time class="re-num" dir="ltr" lang="en-US" translate="no" datetime="' + esc(BUILD_DATE) + '">' + esc(BUILD_DATE) + '</time> · USD ($) · Free · Private Browser Calculation · Estimates Only</p>' +
             "</div>" +
           "</div>" +
         "</header>" +
         '<div id="re-tool-mount" dir="ltr" lang="en-US"><p class="loading">Loading ' + esc(tool.name) + '…</p><noscript><p class="msg warn">JavaScript is required to run this interactive US real estate calculator in your browser.</p></noscript></div>' +
-        '<div class="re-disclaimer" role="note"><strong>Estimate Notice — </strong>' + esc(DISCLAIMER_TEXT) + "</div>" +
-        '<aside class="ad-slot ad-slot-tool" aria-label="Advertisement"><span class="ad-slot-label">Advertisement</span><div class="ad-slot-inner" data-ad-slot="re-tool-square" aria-hidden="true"></div></aside><p class="ad-support-note">Ads help keep this calculator free.</p>' +
+        '<div class="re-disclaimer" role="note"><strong>Estimate Notice — </strong>' + esc(DISCLAIMER_TEXT) + ' <a href="../../disclaimer.html">Read full Disclaimer</a>.</div>' +
+        (ADS_ENABLED ? '<aside class="ad-slot ad-slot-tool" aria-label="Advertisement"><span class="ad-slot-label">Advertisement</span><div class="ad-slot-inner" data-ad-slot="re-tool-square" aria-hidden="true"></div></aside><p class="ad-support-note">Ads help keep this calculator free.</p>' : "") +
         '<article class="re-editorial">' +
           "<h2>About the " + esc(tool.name) + "</h2>" +
           "<p>" + esc(tool.intro) + "</p>" +
+          "<h2>How to Use This Calculator</h2>" +
+          '<ol class="steps">' +
+            "<li>Enter your US property price, loan details, or local rate assumptions in the calculator fields above.</li>" +
+            "<li>Adjust optional inputs such as taxes, insurance, down payment, or credits to match your state and lender quote.</li>" +
+            "<li>Review the instant itemized summary, visual chart, and key metrics—then compare conservative and base scenarios.</li>" +
+          "</ol>" +
           "<h2>How the Calculation Works</h2>" +
           "<p>" + esc(tool.how) + "</p>" +
+          "<h2>Key Benefits</h2>" +
+          '<ul class="re-assumptions">' +
+            "<li><strong>100% Private &amp; Local:</strong> All financial math runs inside your browser with zero uploads and no account required.</li>" +
+            "<li><strong>Instant US-Market Estimates:</strong> Uses USD ($), US lending rules, and customizable local tax and insurance assumptions.</li>" +
+            "<li><strong>Transparent Breakdowns:</strong> Every line item and formula assumption is visible so you can verify figures with your lender or advisor.</li>" +
+          "</ul>" +
           "<h2>Key Assumptions &amp; US Local Variations</h2>" +
           '<ul class="re-assumptions">' + tool.assumptions.map((a) => "<li>" + esc(a) + "</li>").join("") + "</ul>" +
-          "<h2>Example Calculation</h2>" +
+          "<h2>Example Calculation (US Dollars)</h2>" +
           '<div class="re-example-card" dir="ltr" lang="en-US"><p style="margin:0">' + esc(tool.example) + "</p></div>" +
           "<h2>Frequently Asked Questions</h2>" +
           faqHtml(tool.faq) +
         "</article>" +
         '<section class="re-related-section" aria-labelledby="re-related-heading">' +
-          '<div class="section-head"><div><h2 id="re-related-heading">Related US Real Estate Calculators</h2><p>Continue your analysis with these connected tools, or <a href="../">browse all 51 US real estate calculators</a>.</p></div></div>' +
+          '<div class="section-head"><div><h2 id="re-related-heading">Related US Real Estate Calculators</h2><p>Continue your analysis with these connected tools, or <a href="../">browse all 52 US real estate calculators</a>.</p></div></div>' +
           '<div class="re-card-grid">' + relatedTools.map((rel) => cardHtml(rel, "../")).join("") + "</div>" +
         "</section>" +
       "</div>";

@@ -2559,7 +2559,10 @@
     desc: "Compress a PDF to 200 KB online for application forms and uploads. Free, private and browser-based. No sign-up or file uploads; download your PDF quickly.",
     intro: "Choose a PDF and aim for a maximum size of 200 KB. This target gives documents more room than a 100 KB limit while helping meet common application upload rules. The tool rebuilds pages as optimized images locally in your browser. Text in the result is not selectable or searchable, and image-heavy or long PDFs may still remain above the target.",
     related: ["compress-pdf-to-100kb", "pdf-merge", "pdf-to-jpg"],
-    render: function (el) { renderTargetPdfCompressor(el, 200); }
+    render: function (el) {
+      var customTarget = Number(document.body && document.body.getAttribute("data-pdf-target"));
+      renderTargetPdfCompressor(el, customTarget > 0 ? customTarget : 200);
+    }
   });
 
   /* ================================================================== *

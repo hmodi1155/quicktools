@@ -20,7 +20,7 @@ const warnings = [];
 function walk(dir) {
   const out = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if ([".git", "node_modules", "_site", ".qt-node", "tests"].includes(entry.name)) continue;
+    if ([".git", "node_modules", "_site", ".qt-node", "tests", "templates"].includes(entry.name)) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) out.push(...walk(full));
     else if (entry.isFile() && entry.name.toLowerCase().endsWith(".html")) out.push(full);
@@ -38,6 +38,7 @@ function existsForUrl(url) {
   let pathname;
   try { pathname = decodeURIComponent(new URL(url).pathname); } catch (_) { return false; }
   const rel = pathname.replace(/^\/+/, "");
+  if (rel.endsWith(".html")) return fs.existsSync(path.join(ROOT, rel));
   const target = path.join(ROOT, rel, "index.html");
   return fs.existsSync(target) || (rel === "" && fs.existsSync(path.join(ROOT, "index.html")));
 }
@@ -118,11 +119,17 @@ for (const localizedHome of ["index.html", "ar/index.html", "es/index.html"]) {
 const home = htmlByPath.get("index.html") || "";
 const category = htmlByPath.get("categories/index.html") || "";
 const sourceCount = publishedTools.length;
+const homeTiles = (home.match(/class="tool-tile"/g) || []).length;
 const homeCount = home.match(/<meta\s+name=["']description["']\s+content=["'](\d+)\s+free online tools/i);
 const categoryCount = category.match(/<title>[\s\S]*?(\d+)\s+Tools\s*\|/i) ||
   category.match(/<meta\s+name=["']description["']\s+content=["']Browse\s+(\d+)\s+free/i);
-if (!homeCount) failures.push("index.html: cannot read published tool count from homepage description");
-else if (Number(homeCount[1]) !== sourceCount) failures.push("index.html: count " + homeCount[1] + " does not match registry " + sourceCount);
+if (homeTiles > 0) {
+  if (homeTiles !== sourceCount) failures.push("index.html: static tile count " + homeTiles + " does not match registry " + sourceCount);
+} else if (!homeCount) {
+  failures.push("index.html: cannot read published tool count from homepage description");
+} else if (Number(homeCount[1]) !== sourceCount) {
+  failures.push("index.html: count " + homeCount[1] + " does not match registry " + sourceCount);
+}
 if (!categoryCount) failures.push("categories/index.html: cannot read published tool count");
 else if (Number(categoryCount[1]) !== sourceCount) failures.push("categories/index.html: count " + categoryCount[1] + " does not match registry " + sourceCount);
 
@@ -144,7 +151,9 @@ else {
 }
 
 for (const id of publishedIds) {
-  const route = path.join(ROOT, "tools", id, "index.html");
+  const route = id === "whatsapp-chat-analyzer"
+    ? path.join(ROOT, "whatsapp-chat-analyzer", "index.html")
+    : path.join(ROOT, "tools", id, "index.html");
   if (!fs.existsSync(route)) failures.push("tools/" + id + "/: published tool page is missing");
 }
 
